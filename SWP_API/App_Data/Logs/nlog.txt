@@ -1,0 +1,613 @@
+2023-07-18 11:54:53.1248 Info Message Template Auto Format enabled
+2023-07-18 11:54:53.2055 Debug Adding target NLog.Targets.ColoredConsoleTarget(Name=consolelog)
+2023-07-18 11:54:53.2055 Info Registered target NLog.Targets.ColoredConsoleTarget(Name=consolelog)
+2023-07-18 11:54:53.2166 Debug Adding target NLog.Targets.FileTarget(Name=filelog)
+2023-07-18 11:54:53.2166 Info Registered target NLog.Targets.FileTarget(Name=filelog)
+2023-07-18 11:54:53.2166 Debug Adding target NLog.Targets.EventLogTarget(Name=eventlog)
+2023-07-18 11:54:53.2166 Info Registered target NLog.Targets.EventLogTarget(Name=eventlog)
+2023-07-18 11:54:53.2285 Debug Object reflection needed to resolve type: NLog.Targets.DatabaseTarget, NLog.Database
+2023-07-18 11:54:53.2285 Error Error has been raised. Exception: NLog.NLogConfigurationException: Failed to create Target of type: Database ---> System.ArgumentException: Target type-alias is unknown: 'Database'. Extension NLog.Database not included?
+   at NLog.Config.FactoryExtensions.CreateInstance[TBaseType](IFactory`1 factory, String typeAlias)
+   at NLog.Config.LoggingConfigurationParser.FactoryCreateInstance[T](String typeName, IFactory`1 factory)
+   --- End of inner exception stack trace ---
+2023-07-18 11:54:53.2285 Error Exception when loading configuration C:\Ebam VS\SWP_API\SWP_API\NLog.config Exception: NLog.NLogConfigurationException: Failed to create Target of type: Database ---> System.ArgumentException: Target type-alias is unknown: 'Database'. Extension NLog.Database not included?
+   at NLog.Config.FactoryExtensions.CreateInstance[TBaseType](IFactory`1 factory, String typeAlias)
+   at NLog.Config.LoggingConfigurationParser.FactoryCreateInstance[T](String typeName, IFactory`1 factory)
+   --- End of inner exception stack trace ---
+   at NLog.Config.LoggingConfigurationParser.FactoryCreateInstance[T](String typeName, IFactory`1 factory)
+   at NLog.Config.LoggingConfigurationParser.AddNewTargetFromConfig(String targetTypeName, ValidatedConfigurationElement targetElement, Boolean asyncWrap, Dictionary`2 typeNameToDefaultTargetParameters, ValidatedConfigurationElement defaultWrapperElement)
+   at NLog.Config.LoggingConfigurationParser.ParseTargetsElement(ValidatedConfigurationElement targetsElement)
+   at NLog.Config.LoggingConfigurationParser.ParseNLogSection(ILoggingConfigurationElement configSection)
+   at NLog.Config.LoggingConfigurationParser.LoadConfig(ILoggingConfigurationElement nlogConfig, String basePath)
+   at NLog.Config.XmlLoggingConfiguration.ParseNLogElement(ILoggingConfigurationElement nlogElement, String filePath, Boolean autoReloadDefault)
+   at NLog.Config.XmlLoggingConfiguration.Initialize(XmlReader reader, String fileName, Boolean ignoreErrors)
+2023-07-18 11:54:53.2285 Error Error has been raised. Exception: NLog.NLogConfigurationException: Exception when loading configuration C:\Ebam VS\SWP_API\SWP_API\NLog.config ---> NLog.NLogConfigurationException: Failed to create Target of type: Database ---> System.ArgumentException: Target type-alias is unknown: 'Database'. Extension NLog.Database not included?
+   at NLog.Config.FactoryExtensions.CreateInstance[TBaseType](IFactory`1 factory, String typeAlias)
+   at NLog.Config.LoggingConfigurationParser.FactoryCreateInstance[T](String typeName, IFactory`1 factory)
+   --- End of inner exception stack trace ---
+   at NLog.Config.LoggingConfigurationParser.FactoryCreateInstance[T](String typeName, IFactory`1 factory)
+   at NLog.Config.LoggingConfigurationParser.AddNewTargetFromConfig(String targetTypeName, ValidatedConfigurationElement targetElement, Boolean asyncWrap, Dictionary`2 typeNameToDefaultTargetParameters, ValidatedConfigurationElement defaultWrapperElement)
+   at NLog.Config.LoggingConfigurationParser.ParseTargetsElement(ValidatedConfigurationElement targetsElement)
+   at NLog.Config.LoggingConfigurationParser.ParseNLogSection(ILoggingConfigurationElement configSection)
+   at NLog.Config.LoggingConfigurationParser.LoadConfig(ILoggingConfigurationElement nlogConfig, String basePath)
+   at NLog.Config.XmlLoggingConfiguration.ParseNLogElement(ILoggingConfigurationElement nlogElement, String filePath, Boolean autoReloadDefault)
+   at NLog.Config.XmlLoggingConfiguration.Initialize(XmlReader reader, String fileName, Boolean ignoreErrors)
+   --- End of inner exception stack trace ---
+   at NLog.Config.XmlLoggingConfiguration.Initialize(XmlReader reader, String fileName, Boolean ignoreErrors)
+   at NLog.Config.LoggingConfigurationFileLoader.LoadXmlLoggingConfiguration(XmlReader xmlReader, String configFile, LogFactory logFactory)
+2023-07-18 11:54:53.2285 Error Failed loading from config file location: C:\Ebam VS\SWP_API\SWP_API\NLog.config Exception: NLog.NLogConfigurationException: Exception when loading configuration C:\Ebam VS\SWP_API\SWP_API\NLog.config ---> NLog.NLogConfigurationException: Failed to create Target of type: Database ---> System.ArgumentException: Target type-alias is unknown: 'Database'. Extension NLog.Database not included?
+   at NLog.Config.FactoryExtensions.CreateInstance[TBaseType](IFactory`1 factory, String typeAlias)
+   at NLog.Config.LoggingConfigurationParser.FactoryCreateInstance[T](String typeName, IFactory`1 factory)
+   --- End of inner exception stack trace ---
+   at NLog.Config.LoggingConfigurationParser.FactoryCreateInstance[T](String typeName, IFactory`1 factory)
+   at NLog.Config.LoggingConfigurationParser.AddNewTargetFromConfig(String targetTypeName, ValidatedConfigurationElement targetElement, Boolean asyncWrap, Dictionary`2 typeNameToDefaultTargetParameters, ValidatedConfigurationElement defaultWrapperElement)
+   at NLog.Config.LoggingConfigurationParser.ParseTargetsElement(ValidatedConfigurationElement targetsElement)
+   at NLog.Config.LoggingConfigurationParser.ParseNLogSection(ILoggingConfigurationElement configSection)
+   at NLog.Config.LoggingConfigurationParser.LoadConfig(ILoggingConfigurationElement nlogConfig, String basePath)
+   at NLog.Config.XmlLoggingConfiguration.ParseNLogElement(ILoggingConfigurationElement nlogElement, String filePath, Boolean autoReloadDefault)
+   at NLog.Config.XmlLoggingConfiguration.Initialize(XmlReader reader, String fileName, Boolean ignoreErrors)
+   --- End of inner exception stack trace ---
+   at NLog.Config.XmlLoggingConfiguration.Initialize(XmlReader reader, String fileName, Boolean ignoreErrors)
+   at NLog.Config.LoggingConfigurationFileLoader.LoadXmlLoggingConfiguration(XmlReader xmlReader, String configFile, LogFactory logFactory)
+   at NLog.Config.LoggingConfigurationFileLoader.LoadXmlLoggingConfigurationFile(LogFactory logFactory, String configFile)
+   at NLog.Config.LoggingConfigurationFileLoader.TryLoadLoggingConfiguration(LogFactory logFactory, String configFile, LoggingConfiguration& config)
+2023-07-18 11:54:53.2285 Debug No file exists at candidate config file location: C:\Ebam VS\SWP_API\SWP_API\web.nlog
+2023-07-18 11:54:53.2285 Debug Reading config from XML file: C:\Ebam VS\SWP_API\SWP_API\NLog.config
+2023-07-18 11:54:53.2285 Info Loading NLog config from XML file: C:\Ebam VS\SWP_API\SWP_API\NLog.config
+2023-07-18 11:54:53.2285 Info Message Template Auto Format enabled
+2023-07-18 11:54:53.2285 Debug Adding target NLog.Targets.ColoredConsoleTarget(Name=consolelog)
+2023-07-18 11:54:53.2285 Info Registered target NLog.Targets.ColoredConsoleTarget(Name=consolelog)
+2023-07-18 11:54:53.2285 Debug Adding target NLog.Targets.FileTarget(Name=filelog)
+2023-07-18 11:54:53.2285 Info Registered target NLog.Targets.FileTarget(Name=filelog)
+2023-07-18 11:54:53.2285 Debug Adding target NLog.Targets.EventLogTarget(Name=eventlog)
+2023-07-18 11:54:53.2285 Info Registered target NLog.Targets.EventLogTarget(Name=eventlog)
+2023-07-18 11:54:53.2285 Debug Object reflection needed to resolve type: NLog.Targets.DatabaseTarget, NLog.Database
+2023-07-18 11:54:53.2285 Error Error has been raised. Exception: NLog.NLogConfigurationException: Failed to create Target of type: Database ---> System.ArgumentException: Target type-alias is unknown: 'Database'. Extension NLog.Database not included?
+   at NLog.Config.FactoryExtensions.CreateInstance[TBaseType](IFactory`1 factory, String typeAlias)
+   at NLog.Config.LoggingConfigurationParser.FactoryCreateInstance[T](String typeName, IFactory`1 factory)
+   --- End of inner exception stack trace ---
+2023-07-18 11:54:53.2285 Error Exception when loading configuration C:\Ebam VS\SWP_API\SWP_API\NLog.config Exception: NLog.NLogConfigurationException: Failed to create Target of type: Database ---> System.ArgumentException: Target type-alias is unknown: 'Database'. Extension NLog.Database not included?
+   at NLog.Config.FactoryExtensions.CreateInstance[TBaseType](IFactory`1 factory, String typeAlias)
+   at NLog.Config.LoggingConfigurationParser.FactoryCreateInstance[T](String typeName, IFactory`1 factory)
+   --- End of inner exception stack trace ---
+   at NLog.Config.LoggingConfigurationParser.FactoryCreateInstance[T](String typeName, IFactory`1 factory)
+   at NLog.Config.LoggingConfigurationParser.AddNewTargetFromConfig(String targetTypeName, ValidatedConfigurationElement targetElement, Boolean asyncWrap, Dictionary`2 typeNameToDefaultTargetParameters, ValidatedConfigurationElement defaultWrapperElement)
+   at NLog.Config.LoggingConfigurationParser.ParseTargetsElement(ValidatedConfigurationElement targetsElement)
+   at NLog.Config.LoggingConfigurationParser.ParseNLogSection(ILoggingConfigurationElement configSection)
+   at NLog.Config.LoggingConfigurationParser.LoadConfig(ILoggingConfigurationElement nlogConfig, String basePath)
+   at NLog.Config.XmlLoggingConfiguration.ParseNLogElement(ILoggingConfigurationElement nlogElement, String filePath, Boolean autoReloadDefault)
+   at NLog.Config.XmlLoggingConfiguration.Initialize(XmlReader reader, String fileName, Boolean ignoreErrors)
+2023-07-18 11:54:53.2285 Error Error has been raised. Exception: NLog.NLogConfigurationException: Exception when loading configuration C:\Ebam VS\SWP_API\SWP_API\NLog.config ---> NLog.NLogConfigurationException: Failed to create Target of type: Database ---> System.ArgumentException: Target type-alias is unknown: 'Database'. Extension NLog.Database not included?
+   at NLog.Config.FactoryExtensions.CreateInstance[TBaseType](IFactory`1 factory, String typeAlias)
+   at NLog.Config.LoggingConfigurationParser.FactoryCreateInstance[T](String typeName, IFactory`1 factory)
+   --- End of inner exception stack trace ---
+   at NLog.Config.LoggingConfigurationParser.FactoryCreateInstance[T](String typeName, IFactory`1 factory)
+   at NLog.Config.LoggingConfigurationParser.AddNewTargetFromConfig(String targetTypeName, ValidatedConfigurationElement targetElement, Boolean asyncWrap, Dictionary`2 typeNameToDefaultTargetParameters, ValidatedConfigurationElement defaultWrapperElement)
+   at NLog.Config.LoggingConfigurationParser.ParseTargetsElement(ValidatedConfigurationElement targetsElement)
+   at NLog.Config.LoggingConfigurationParser.ParseNLogSection(ILoggingConfigurationElement configSection)
+   at NLog.Config.LoggingConfigurationParser.LoadConfig(ILoggingConfigurationElement nlogConfig, String basePath)
+   at NLog.Config.XmlLoggingConfiguration.ParseNLogElement(ILoggingConfigurationElement nlogElement, String filePath, Boolean autoReloadDefault)
+   at NLog.Config.XmlLoggingConfiguration.Initialize(XmlReader reader, String fileName, Boolean ignoreErrors)
+   --- End of inner exception stack trace ---
+   at NLog.Config.XmlLoggingConfiguration.Initialize(XmlReader reader, String fileName, Boolean ignoreErrors)
+   at NLog.Config.LoggingConfigurationFileLoader.LoadXmlLoggingConfiguration(XmlReader xmlReader, String configFile, LogFactory logFactory)
+2023-07-18 11:54:53.2285 Error Failed loading from config file location: C:\Ebam VS\SWP_API\SWP_API\NLog.config Exception: NLog.NLogConfigurationException: Exception when loading configuration C:\Ebam VS\SWP_API\SWP_API\NLog.config ---> NLog.NLogConfigurationException: Failed to create Target of type: Database ---> System.ArgumentException: Target type-alias is unknown: 'Database'. Extension NLog.Database not included?
+   at NLog.Config.FactoryExtensions.CreateInstance[TBaseType](IFactory`1 factory, String typeAlias)
+   at NLog.Config.LoggingConfigurationParser.FactoryCreateInstance[T](String typeName, IFactory`1 factory)
+   --- End of inner exception stack trace ---
+   at NLog.Config.LoggingConfigurationParser.FactoryCreateInstance[T](String typeName, IFactory`1 factory)
+   at NLog.Config.LoggingConfigurationParser.AddNewTargetFromConfig(String targetTypeName, ValidatedConfigurationElement targetElement, Boolean asyncWrap, Dictionary`2 typeNameToDefaultTargetParameters, ValidatedConfigurationElement defaultWrapperElement)
+   at NLog.Config.LoggingConfigurationParser.ParseTargetsElement(ValidatedConfigurationElement targetsElement)
+   at NLog.Config.LoggingConfigurationParser.ParseNLogSection(ILoggingConfigurationElement configSection)
+   at NLog.Config.LoggingConfigurationParser.LoadConfig(ILoggingConfigurationElement nlogConfig, String basePath)
+   at NLog.Config.XmlLoggingConfiguration.ParseNLogElement(ILoggingConfigurationElement nlogElement, String filePath, Boolean autoReloadDefault)
+   at NLog.Config.XmlLoggingConfiguration.Initialize(XmlReader reader, String fileName, Boolean ignoreErrors)
+   --- End of inner exception stack trace ---
+   at NLog.Config.XmlLoggingConfiguration.Initialize(XmlReader reader, String fileName, Boolean ignoreErrors)
+   at NLog.Config.LoggingConfigurationFileLoader.LoadXmlLoggingConfiguration(XmlReader xmlReader, String configFile, LogFactory logFactory)
+   at NLog.Config.LoggingConfigurationFileLoader.LoadXmlLoggingConfigurationFile(LogFactory logFactory, String configFile)
+   at NLog.Config.LoggingConfigurationFileLoader.TryLoadLoggingConfiguration(LogFactory logFactory, String configFile, LoggingConfiguration& config)
+2023-07-18 11:56:33.8571 Info AppDomain Shutting down. LogFactory closing...
+2023-07-18 11:56:33.8571 Info LogFactory has been closed.
+2023-07-18 11:57:27.2039 Info Message Template Auto Format enabled
+2023-07-18 11:57:27.2839 Debug Adding target NLog.Targets.ColoredConsoleTarget(Name=consolelog)
+2023-07-18 11:57:27.2839 Info Registered target NLog.Targets.ColoredConsoleTarget(Name=consolelog)
+2023-07-18 11:57:27.2839 Debug Adding target NLog.Targets.FileTarget(Name=filelog)
+2023-07-18 11:57:27.2839 Info Registered target NLog.Targets.FileTarget(Name=filelog)
+2023-07-18 11:57:27.2959 Debug Adding target NLog.Targets.EventLogTarget(Name=eventlog)
+2023-07-18 11:57:27.2959 Info Registered target NLog.Targets.EventLogTarget(Name=eventlog)
+2023-07-18 11:57:27.2959 Debug Object reflection needed to resolve type: NLog.Targets.DatabaseTarget, NLog.Database
+2023-07-18 11:57:27.2959 Error Error has been raised. Exception: NLog.NLogConfigurationException: Failed to create Target of type: Database ---> System.ArgumentException: Target type-alias is unknown: 'Database'. Extension NLog.Database not included?
+   at NLog.Config.FactoryExtensions.CreateInstance[TBaseType](IFactory`1 factory, String typeAlias)
+   at NLog.Config.LoggingConfigurationParser.FactoryCreateInstance[T](String typeName, IFactory`1 factory)
+   --- End of inner exception stack trace ---
+2023-07-18 11:57:27.2959 Error Exception when loading configuration C:\Ebam VS\SWP_API\SWP_API\NLog.config Exception: NLog.NLogConfigurationException: Failed to create Target of type: Database ---> System.ArgumentException: Target type-alias is unknown: 'Database'. Extension NLog.Database not included?
+   at NLog.Config.FactoryExtensions.CreateInstance[TBaseType](IFactory`1 factory, String typeAlias)
+   at NLog.Config.LoggingConfigurationParser.FactoryCreateInstance[T](String typeName, IFactory`1 factory)
+   --- End of inner exception stack trace ---
+   at NLog.Config.LoggingConfigurationParser.FactoryCreateInstance[T](String typeName, IFactory`1 factory)
+   at NLog.Config.LoggingConfigurationParser.AddNewTargetFromConfig(String targetTypeName, ValidatedConfigurationElement targetElement, Boolean asyncWrap, Dictionary`2 typeNameToDefaultTargetParameters, ValidatedConfigurationElement defaultWrapperElement)
+   at NLog.Config.LoggingConfigurationParser.ParseTargetsElement(ValidatedConfigurationElement targetsElement)
+   at NLog.Config.LoggingConfigurationParser.ParseNLogSection(ILoggingConfigurationElement configSection)
+   at NLog.Config.LoggingConfigurationParser.LoadConfig(ILoggingConfigurationElement nlogConfig, String basePath)
+   at NLog.Config.XmlLoggingConfiguration.ParseNLogElement(ILoggingConfigurationElement nlogElement, String filePath, Boolean autoReloadDefault)
+   at NLog.Config.XmlLoggingConfiguration.Initialize(XmlReader reader, String fileName, Boolean ignoreErrors)
+2023-07-18 11:57:27.2959 Error Error has been raised. Exception: NLog.NLogConfigurationException: Exception when loading configuration C:\Ebam VS\SWP_API\SWP_API\NLog.config ---> NLog.NLogConfigurationException: Failed to create Target of type: Database ---> System.ArgumentException: Target type-alias is unknown: 'Database'. Extension NLog.Database not included?
+   at NLog.Config.FactoryExtensions.CreateInstance[TBaseType](IFactory`1 factory, String typeAlias)
+   at NLog.Config.LoggingConfigurationParser.FactoryCreateInstance[T](String typeName, IFactory`1 factory)
+   --- End of inner exception stack trace ---
+   at NLog.Config.LoggingConfigurationParser.FactoryCreateInstance[T](String typeName, IFactory`1 factory)
+   at NLog.Config.LoggingConfigurationParser.AddNewTargetFromConfig(String targetTypeName, ValidatedConfigurationElement targetElement, Boolean asyncWrap, Dictionary`2 typeNameToDefaultTargetParameters, ValidatedConfigurationElement defaultWrapperElement)
+   at NLog.Config.LoggingConfigurationParser.ParseTargetsElement(ValidatedConfigurationElement targetsElement)
+   at NLog.Config.LoggingConfigurationParser.ParseNLogSection(ILoggingConfigurationElement configSection)
+   at NLog.Config.LoggingConfigurationParser.LoadConfig(ILoggingConfigurationElement nlogConfig, String basePath)
+   at NLog.Config.XmlLoggingConfiguration.ParseNLogElement(ILoggingConfigurationElement nlogElement, String filePath, Boolean autoReloadDefault)
+   at NLog.Config.XmlLoggingConfiguration.Initialize(XmlReader reader, String fileName, Boolean ignoreErrors)
+   --- End of inner exception stack trace ---
+   at NLog.Config.XmlLoggingConfiguration.Initialize(XmlReader reader, String fileName, Boolean ignoreErrors)
+   at NLog.Config.LoggingConfigurationFileLoader.LoadXmlLoggingConfiguration(XmlReader xmlReader, String configFile, LogFactory logFactory)
+2023-07-18 11:57:27.2959 Error Failed loading from config file location: C:\Ebam VS\SWP_API\SWP_API\NLog.config Exception: NLog.NLogConfigurationException: Exception when loading configuration C:\Ebam VS\SWP_API\SWP_API\NLog.config ---> NLog.NLogConfigurationException: Failed to create Target of type: Database ---> System.ArgumentException: Target type-alias is unknown: 'Database'. Extension NLog.Database not included?
+   at NLog.Config.FactoryExtensions.CreateInstance[TBaseType](IFactory`1 factory, String typeAlias)
+   at NLog.Config.LoggingConfigurationParser.FactoryCreateInstance[T](String typeName, IFactory`1 factory)
+   --- End of inner exception stack trace ---
+   at NLog.Config.LoggingConfigurationParser.FactoryCreateInstance[T](String typeName, IFactory`1 factory)
+   at NLog.Config.LoggingConfigurationParser.AddNewTargetFromConfig(String targetTypeName, ValidatedConfigurationElement targetElement, Boolean asyncWrap, Dictionary`2 typeNameToDefaultTargetParameters, ValidatedConfigurationElement defaultWrapperElement)
+   at NLog.Config.LoggingConfigurationParser.ParseTargetsElement(ValidatedConfigurationElement targetsElement)
+   at NLog.Config.LoggingConfigurationParser.ParseNLogSection(ILoggingConfigurationElement configSection)
+   at NLog.Config.LoggingConfigurationParser.LoadConfig(ILoggingConfigurationElement nlogConfig, String basePath)
+   at NLog.Config.XmlLoggingConfiguration.ParseNLogElement(ILoggingConfigurationElement nlogElement, String filePath, Boolean autoReloadDefault)
+   at NLog.Config.XmlLoggingConfiguration.Initialize(XmlReader reader, String fileName, Boolean ignoreErrors)
+   --- End of inner exception stack trace ---
+   at NLog.Config.XmlLoggingConfiguration.Initialize(XmlReader reader, String fileName, Boolean ignoreErrors)
+   at NLog.Config.LoggingConfigurationFileLoader.LoadXmlLoggingConfiguration(XmlReader xmlReader, String configFile, LogFactory logFactory)
+   at NLog.Config.LoggingConfigurationFileLoader.LoadXmlLoggingConfigurationFile(LogFactory logFactory, String configFile)
+   at NLog.Config.LoggingConfigurationFileLoader.TryLoadLoggingConfiguration(LogFactory logFactory, String configFile, LoggingConfiguration& config)
+2023-07-18 11:57:51.0668 Debug No file exists at candidate config file location: C:\Ebam VS\SWP_API\SWP_API\web.nlog
+2023-07-18 11:57:51.0668 Debug Reading config from XML file: C:\Ebam VS\SWP_API\SWP_API\NLog.config
+2023-07-18 11:57:51.0668 Info Loading NLog config from XML file: C:\Ebam VS\SWP_API\SWP_API\NLog.config
+2023-07-18 11:57:51.0668 Info Message Template Auto Format enabled
+2023-07-18 11:57:51.0668 Debug Adding target NLog.Targets.ColoredConsoleTarget(Name=consolelog)
+2023-07-18 11:57:51.0668 Info Registered target NLog.Targets.ColoredConsoleTarget(Name=consolelog)
+2023-07-18 11:57:51.0668 Debug Adding target NLog.Targets.FileTarget(Name=filelog)
+2023-07-18 11:57:51.0668 Info Registered target NLog.Targets.FileTarget(Name=filelog)
+2023-07-18 11:57:51.0668 Debug Adding target NLog.Targets.EventLogTarget(Name=eventlog)
+2023-07-18 11:57:51.0668 Info Registered target NLog.Targets.EventLogTarget(Name=eventlog)
+2023-07-18 11:57:51.0668 Debug Object reflection needed to resolve type: NLog.Targets.DatabaseTarget, NLog.Database
+2023-07-18 11:57:51.0668 Error Error has been raised. Exception: NLog.NLogConfigurationException: Failed to create Target of type: Database ---> System.ArgumentException: Target type-alias is unknown: 'Database'. Extension NLog.Database not included?
+   at NLog.Config.FactoryExtensions.CreateInstance[TBaseType](IFactory`1 factory, String typeAlias)
+   at NLog.Config.LoggingConfigurationParser.FactoryCreateInstance[T](String typeName, IFactory`1 factory)
+   --- End of inner exception stack trace ---
+2023-07-18 11:57:51.0668 Error Exception when loading configuration C:\Ebam VS\SWP_API\SWP_API\NLog.config Exception: NLog.NLogConfigurationException: Failed to create Target of type: Database ---> System.ArgumentException: Target type-alias is unknown: 'Database'. Extension NLog.Database not included?
+   at NLog.Config.FactoryExtensions.CreateInstance[TBaseType](IFactory`1 factory, String typeAlias)
+   at NLog.Config.LoggingConfigurationParser.FactoryCreateInstance[T](String typeName, IFactory`1 factory)
+   --- End of inner exception stack trace ---
+   at NLog.Config.LoggingConfigurationParser.FactoryCreateInstance[T](String typeName, IFactory`1 factory)
+   at NLog.Config.LoggingConfigurationParser.AddNewTargetFromConfig(String targetTypeName, ValidatedConfigurationElement targetElement, Boolean asyncWrap, Dictionary`2 typeNameToDefaultTargetParameters, ValidatedConfigurationElement defaultWrapperElement)
+   at NLog.Config.LoggingConfigurationParser.ParseTargetsElement(ValidatedConfigurationElement targetsElement)
+   at NLog.Config.LoggingConfigurationParser.ParseNLogSection(ILoggingConfigurationElement configSection)
+   at NLog.Config.LoggingConfigurationParser.LoadConfig(ILoggingConfigurationElement nlogConfig, String basePath)
+   at NLog.Config.XmlLoggingConfiguration.ParseNLogElement(ILoggingConfigurationElement nlogElement, String filePath, Boolean autoReloadDefault)
+   at NLog.Config.XmlLoggingConfiguration.Initialize(XmlReader reader, String fileName, Boolean ignoreErrors)
+2023-07-18 11:57:51.0668 Error Error has been raised. Exception: NLog.NLogConfigurationException: Exception when loading configuration C:\Ebam VS\SWP_API\SWP_API\NLog.config ---> NLog.NLogConfigurationException: Failed to create Target of type: Database ---> System.ArgumentException: Target type-alias is unknown: 'Database'. Extension NLog.Database not included?
+   at NLog.Config.FactoryExtensions.CreateInstance[TBaseType](IFactory`1 factory, String typeAlias)
+   at NLog.Config.LoggingConfigurationParser.FactoryCreateInstance[T](String typeName, IFactory`1 factory)
+   --- End of inner exception stack trace ---
+   at NLog.Config.LoggingConfigurationParser.FactoryCreateInstance[T](String typeName, IFactory`1 factory)
+   at NLog.Config.LoggingConfigurationParser.AddNewTargetFromConfig(String targetTypeName, ValidatedConfigurationElement targetElement, Boolean asyncWrap, Dictionary`2 typeNameToDefaultTargetParameters, ValidatedConfigurationElement defaultWrapperElement)
+   at NLog.Config.LoggingConfigurationParser.ParseTargetsElement(ValidatedConfigurationElement targetsElement)
+   at NLog.Config.LoggingConfigurationParser.ParseNLogSection(ILoggingConfigurationElement configSection)
+   at NLog.Config.LoggingConfigurationParser.LoadConfig(ILoggingConfigurationElement nlogConfig, String basePath)
+   at NLog.Config.XmlLoggingConfiguration.ParseNLogElement(ILoggingConfigurationElement nlogElement, String filePath, Boolean autoReloadDefault)
+   at NLog.Config.XmlLoggingConfiguration.Initialize(XmlReader reader, String fileName, Boolean ignoreErrors)
+   --- End of inner exception stack trace ---
+   at NLog.Config.XmlLoggingConfiguration.Initialize(XmlReader reader, String fileName, Boolean ignoreErrors)
+   at NLog.Config.LoggingConfigurationFileLoader.LoadXmlLoggingConfiguration(XmlReader xmlReader, String configFile, LogFactory logFactory)
+2023-07-18 11:57:51.0668 Error Failed loading from config file location: C:\Ebam VS\SWP_API\SWP_API\NLog.config Exception: NLog.NLogConfigurationException: Exception when loading configuration C:\Ebam VS\SWP_API\SWP_API\NLog.config ---> NLog.NLogConfigurationException: Failed to create Target of type: Database ---> System.ArgumentException: Target type-alias is unknown: 'Database'. Extension NLog.Database not included?
+   at NLog.Config.FactoryExtensions.CreateInstance[TBaseType](IFactory`1 factory, String typeAlias)
+   at NLog.Config.LoggingConfigurationParser.FactoryCreateInstance[T](String typeName, IFactory`1 factory)
+   --- End of inner exception stack trace ---
+   at NLog.Config.LoggingConfigurationParser.FactoryCreateInstance[T](String typeName, IFactory`1 factory)
+   at NLog.Config.LoggingConfigurationParser.AddNewTargetFromConfig(String targetTypeName, ValidatedConfigurationElement targetElement, Boolean asyncWrap, Dictionary`2 typeNameToDefaultTargetParameters, ValidatedConfigurationElement defaultWrapperElement)
+   at NLog.Config.LoggingConfigurationParser.ParseTargetsElement(ValidatedConfigurationElement targetsElement)
+   at NLog.Config.LoggingConfigurationParser.ParseNLogSection(ILoggingConfigurationElement configSection)
+   at NLog.Config.LoggingConfigurationParser.LoadConfig(ILoggingConfigurationElement nlogConfig, String basePath)
+   at NLog.Config.XmlLoggingConfiguration.ParseNLogElement(ILoggingConfigurationElement nlogElement, String filePath, Boolean autoReloadDefault)
+   at NLog.Config.XmlLoggingConfiguration.Initialize(XmlReader reader, String fileName, Boolean ignoreErrors)
+   --- End of inner exception stack trace ---
+   at NLog.Config.XmlLoggingConfiguration.Initialize(XmlReader reader, String fileName, Boolean ignoreErrors)
+   at NLog.Config.LoggingConfigurationFileLoader.LoadXmlLoggingConfiguration(XmlReader xmlReader, String configFile, LogFactory logFactory)
+   at NLog.Config.LoggingConfigurationFileLoader.LoadXmlLoggingConfigurationFile(LogFactory logFactory, String configFile)
+   at NLog.Config.LoggingConfigurationFileLoader.TryLoadLoggingConfiguration(LogFactory logFactory, String configFile, LoggingConfiguration& config)
+2023-07-18 11:57:55.1145 Debug No file exists at candidate config file location: C:\Ebam VS\SWP_API\SWP_API\web.nlog
+2023-07-18 11:57:55.1145 Debug Reading config from XML file: C:\Ebam VS\SWP_API\SWP_API\NLog.config
+2023-07-18 11:57:55.1145 Info Loading NLog config from XML file: C:\Ebam VS\SWP_API\SWP_API\NLog.config
+2023-07-18 11:57:55.1145 Info Message Template Auto Format enabled
+2023-07-18 11:57:55.1145 Debug Adding target NLog.Targets.ColoredConsoleTarget(Name=consolelog)
+2023-07-18 11:57:55.1145 Info Registered target NLog.Targets.ColoredConsoleTarget(Name=consolelog)
+2023-07-18 11:57:55.1145 Debug Adding target NLog.Targets.FileTarget(Name=filelog)
+2023-07-18 11:57:55.1145 Info Registered target NLog.Targets.FileTarget(Name=filelog)
+2023-07-18 11:57:55.1145 Debug Adding target NLog.Targets.EventLogTarget(Name=eventlog)
+2023-07-18 11:57:55.1145 Info Registered target NLog.Targets.EventLogTarget(Name=eventlog)
+2023-07-18 11:57:55.1145 Debug Object reflection needed to resolve type: NLog.Targets.DatabaseTarget, NLog.Database
+2023-07-18 11:57:55.1145 Error Error has been raised. Exception: NLog.NLogConfigurationException: Failed to create Target of type: Database ---> System.ArgumentException: Target type-alias is unknown: 'Database'. Extension NLog.Database not included?
+   at NLog.Config.FactoryExtensions.CreateInstance[TBaseType](IFactory`1 factory, String typeAlias)
+   at NLog.Config.LoggingConfigurationParser.FactoryCreateInstance[T](String typeName, IFactory`1 factory)
+   --- End of inner exception stack trace ---
+2023-07-18 11:57:55.1145 Error Exception when loading configuration C:\Ebam VS\SWP_API\SWP_API\NLog.config Exception: NLog.NLogConfigurationException: Failed to create Target of type: Database ---> System.ArgumentException: Target type-alias is unknown: 'Database'. Extension NLog.Database not included?
+   at NLog.Config.FactoryExtensions.CreateInstance[TBaseType](IFactory`1 factory, String typeAlias)
+   at NLog.Config.LoggingConfigurationParser.FactoryCreateInstance[T](String typeName, IFactory`1 factory)
+   --- End of inner exception stack trace ---
+   at NLog.Config.LoggingConfigurationParser.FactoryCreateInstance[T](String typeName, IFactory`1 factory)
+   at NLog.Config.LoggingConfigurationParser.AddNewTargetFromConfig(String targetTypeName, ValidatedConfigurationElement targetElement, Boolean asyncWrap, Dictionary`2 typeNameToDefaultTargetParameters, ValidatedConfigurationElement defaultWrapperElement)
+   at NLog.Config.LoggingConfigurationParser.ParseTargetsElement(ValidatedConfigurationElement targetsElement)
+   at NLog.Config.LoggingConfigurationParser.ParseNLogSection(ILoggingConfigurationElement configSection)
+   at NLog.Config.LoggingConfigurationParser.LoadConfig(ILoggingConfigurationElement nlogConfig, String basePath)
+   at NLog.Config.XmlLoggingConfiguration.ParseNLogElement(ILoggingConfigurationElement nlogElement, String filePath, Boolean autoReloadDefault)
+   at NLog.Config.XmlLoggingConfiguration.Initialize(XmlReader reader, String fileName, Boolean ignoreErrors)
+2023-07-18 11:57:55.1145 Error Error has been raised. Exception: NLog.NLogConfigurationException: Exception when loading configuration C:\Ebam VS\SWP_API\SWP_API\NLog.config ---> NLog.NLogConfigurationException: Failed to create Target of type: Database ---> System.ArgumentException: Target type-alias is unknown: 'Database'. Extension NLog.Database not included?
+   at NLog.Config.FactoryExtensions.CreateInstance[TBaseType](IFactory`1 factory, String typeAlias)
+   at NLog.Config.LoggingConfigurationParser.FactoryCreateInstance[T](String typeName, IFactory`1 factory)
+   --- End of inner exception stack trace ---
+   at NLog.Config.LoggingConfigurationParser.FactoryCreateInstance[T](String typeName, IFactory`1 factory)
+   at NLog.Config.LoggingConfigurationParser.AddNewTargetFromConfig(String targetTypeName, ValidatedConfigurationElement targetElement, Boolean asyncWrap, Dictionary`2 typeNameToDefaultTargetParameters, ValidatedConfigurationElement defaultWrapperElement)
+   at NLog.Config.LoggingConfigurationParser.ParseTargetsElement(ValidatedConfigurationElement targetsElement)
+   at NLog.Config.LoggingConfigurationParser.ParseNLogSection(ILoggingConfigurationElement configSection)
+   at NLog.Config.LoggingConfigurationParser.LoadConfig(ILoggingConfigurationElement nlogConfig, String basePath)
+   at NLog.Config.XmlLoggingConfiguration.ParseNLogElement(ILoggingConfigurationElement nlogElement, String filePath, Boolean autoReloadDefault)
+   at NLog.Config.XmlLoggingConfiguration.Initialize(XmlReader reader, String fileName, Boolean ignoreErrors)
+   --- End of inner exception stack trace ---
+   at NLog.Config.XmlLoggingConfiguration.Initialize(XmlReader reader, String fileName, Boolean ignoreErrors)
+   at NLog.Config.LoggingConfigurationFileLoader.LoadXmlLoggingConfiguration(XmlReader xmlReader, String configFile, LogFactory logFactory)
+2023-07-18 11:57:55.1145 Error Failed loading from config file location: C:\Ebam VS\SWP_API\SWP_API\NLog.config Exception: NLog.NLogConfigurationException: Exception when loading configuration C:\Ebam VS\SWP_API\SWP_API\NLog.config ---> NLog.NLogConfigurationException: Failed to create Target of type: Database ---> System.ArgumentException: Target type-alias is unknown: 'Database'. Extension NLog.Database not included?
+   at NLog.Config.FactoryExtensions.CreateInstance[TBaseType](IFactory`1 factory, String typeAlias)
+   at NLog.Config.LoggingConfigurationParser.FactoryCreateInstance[T](String typeName, IFactory`1 factory)
+   --- End of inner exception stack trace ---
+   at NLog.Config.LoggingConfigurationParser.FactoryCreateInstance[T](String typeName, IFactory`1 factory)
+   at NLog.Config.LoggingConfigurationParser.AddNewTargetFromConfig(String targetTypeName, ValidatedConfigurationElement targetElement, Boolean asyncWrap, Dictionary`2 typeNameToDefaultTargetParameters, ValidatedConfigurationElement defaultWrapperElement)
+   at NLog.Config.LoggingConfigurationParser.ParseTargetsElement(ValidatedConfigurationElement targetsElement)
+   at NLog.Config.LoggingConfigurationParser.ParseNLogSection(ILoggingConfigurationElement configSection)
+   at NLog.Config.LoggingConfigurationParser.LoadConfig(ILoggingConfigurationElement nlogConfig, String basePath)
+   at NLog.Config.XmlLoggingConfiguration.ParseNLogElement(ILoggingConfigurationElement nlogElement, String filePath, Boolean autoReloadDefault)
+   at NLog.Config.XmlLoggingConfiguration.Initialize(XmlReader reader, String fileName, Boolean ignoreErrors)
+   --- End of inner exception stack trace ---
+   at NLog.Config.XmlLoggingConfiguration.Initialize(XmlReader reader, String fileName, Boolean ignoreErrors)
+   at NLog.Config.LoggingConfigurationFileLoader.LoadXmlLoggingConfiguration(XmlReader xmlReader, String configFile, LogFactory logFactory)
+   at NLog.Config.LoggingConfigurationFileLoader.LoadXmlLoggingConfigurationFile(LogFactory logFactory, String configFile)
+   at NLog.Config.LoggingConfigurationFileLoader.TryLoadLoggingConfiguration(LogFactory logFactory, String configFile, LoggingConfiguration& config)
+2023-07-18 11:57:55.1145 Debug No file exists at candidate config file location: C:\Ebam VS\SWP_API\SWP_API\web.nlog
+2023-07-18 11:57:55.1145 Debug Reading config from XML file: C:\Ebam VS\SWP_API\SWP_API\NLog.config
+2023-07-18 11:57:55.1145 Info Loading NLog config from XML file: C:\Ebam VS\SWP_API\SWP_API\NLog.config
+2023-07-18 11:57:55.1145 Info Message Template Auto Format enabled
+2023-07-18 11:57:55.1145 Debug Adding target NLog.Targets.ColoredConsoleTarget(Name=consolelog)
+2023-07-18 11:57:55.1145 Info Registered target NLog.Targets.ColoredConsoleTarget(Name=consolelog)
+2023-07-18 11:57:55.1145 Debug Adding target NLog.Targets.FileTarget(Name=filelog)
+2023-07-18 11:57:55.1145 Info Registered target NLog.Targets.FileTarget(Name=filelog)
+2023-07-18 11:57:55.1145 Debug Adding target NLog.Targets.EventLogTarget(Name=eventlog)
+2023-07-18 11:57:55.1145 Info Registered target NLog.Targets.EventLogTarget(Name=eventlog)
+2023-07-18 11:57:55.1145 Debug Object reflection needed to resolve type: NLog.Targets.DatabaseTarget, NLog.Database
+2023-07-18 11:57:55.1145 Error Error has been raised. Exception: NLog.NLogConfigurationException: Failed to create Target of type: Database ---> System.ArgumentException: Target type-alias is unknown: 'Database'. Extension NLog.Database not included?
+   at NLog.Config.FactoryExtensions.CreateInstance[TBaseType](IFactory`1 factory, String typeAlias)
+   at NLog.Config.LoggingConfigurationParser.FactoryCreateInstance[T](String typeName, IFactory`1 factory)
+   --- End of inner exception stack trace ---
+2023-07-18 11:57:55.1145 Error Exception when loading configuration C:\Ebam VS\SWP_API\SWP_API\NLog.config Exception: NLog.NLogConfigurationException: Failed to create Target of type: Database ---> System.ArgumentException: Target type-alias is unknown: 'Database'. Extension NLog.Database not included?
+   at NLog.Config.FactoryExtensions.CreateInstance[TBaseType](IFactory`1 factory, String typeAlias)
+   at NLog.Config.LoggingConfigurationParser.FactoryCreateInstance[T](String typeName, IFactory`1 factory)
+   --- End of inner exception stack trace ---
+   at NLog.Config.LoggingConfigurationParser.FactoryCreateInstance[T](String typeName, IFactory`1 factory)
+   at NLog.Config.LoggingConfigurationParser.AddNewTargetFromConfig(String targetTypeName, ValidatedConfigurationElement targetElement, Boolean asyncWrap, Dictionary`2 typeNameToDefaultTargetParameters, ValidatedConfigurationElement defaultWrapperElement)
+   at NLog.Config.LoggingConfigurationParser.ParseTargetsElement(ValidatedConfigurationElement targetsElement)
+   at NLog.Config.LoggingConfigurationParser.ParseNLogSection(ILoggingConfigurationElement configSection)
+   at NLog.Config.LoggingConfigurationParser.LoadConfig(ILoggingConfigurationElement nlogConfig, String basePath)
+   at NLog.Config.XmlLoggingConfiguration.ParseNLogElement(ILoggingConfigurationElement nlogElement, String filePath, Boolean autoReloadDefault)
+   at NLog.Config.XmlLoggingConfiguration.Initialize(XmlReader reader, String fileName, Boolean ignoreErrors)
+2023-07-18 11:57:55.1145 Error Error has been raised. Exception: NLog.NLogConfigurationException: Exception when loading configuration C:\Ebam VS\SWP_API\SWP_API\NLog.config ---> NLog.NLogConfigurationException: Failed to create Target of type: Database ---> System.ArgumentException: Target type-alias is unknown: 'Database'. Extension NLog.Database not included?
+   at NLog.Config.FactoryExtensions.CreateInstance[TBaseType](IFactory`1 factory, String typeAlias)
+   at NLog.Config.LoggingConfigurationParser.FactoryCreateInstance[T](String typeName, IFactory`1 factory)
+   --- End of inner exception stack trace ---
+   at NLog.Config.LoggingConfigurationParser.FactoryCreateInstance[T](String typeName, IFactory`1 factory)
+   at NLog.Config.LoggingConfigurationParser.AddNewTargetFromConfig(String targetTypeName, ValidatedConfigurationElement targetElement, Boolean asyncWrap, Dictionary`2 typeNameToDefaultTargetParameters, ValidatedConfigurationElement defaultWrapperElement)
+   at NLog.Config.LoggingConfigurationParser.ParseTargetsElement(ValidatedConfigurationElement targetsElement)
+   at NLog.Config.LoggingConfigurationParser.ParseNLogSection(ILoggingConfigurationElement configSection)
+   at NLog.Config.LoggingConfigurationParser.LoadConfig(ILoggingConfigurationElement nlogConfig, String basePath)
+   at NLog.Config.XmlLoggingConfiguration.ParseNLogElement(ILoggingConfigurationElement nlogElement, String filePath, Boolean autoReloadDefault)
+   at NLog.Config.XmlLoggingConfiguration.Initialize(XmlReader reader, String fileName, Boolean ignoreErrors)
+   --- End of inner exception stack trace ---
+   at NLog.Config.XmlLoggingConfiguration.Initialize(XmlReader reader, String fileName, Boolean ignoreErrors)
+   at NLog.Config.LoggingConfigurationFileLoader.LoadXmlLoggingConfiguration(XmlReader xmlReader, String configFile, LogFactory logFactory)
+2023-07-18 11:57:55.1145 Error Failed loading from config file location: C:\Ebam VS\SWP_API\SWP_API\NLog.config Exception: NLog.NLogConfigurationException: Exception when loading configuration C:\Ebam VS\SWP_API\SWP_API\NLog.config ---> NLog.NLogConfigurationException: Failed to create Target of type: Database ---> System.ArgumentException: Target type-alias is unknown: 'Database'. Extension NLog.Database not included?
+   at NLog.Config.FactoryExtensions.CreateInstance[TBaseType](IFactory`1 factory, String typeAlias)
+   at NLog.Config.LoggingConfigurationParser.FactoryCreateInstance[T](String typeName, IFactory`1 factory)
+   --- End of inner exception stack trace ---
+   at NLog.Config.LoggingConfigurationParser.FactoryCreateInstance[T](String typeName, IFactory`1 factory)
+   at NLog.Config.LoggingConfigurationParser.AddNewTargetFromConfig(String targetTypeName, ValidatedConfigurationElement targetElement, Boolean asyncWrap, Dictionary`2 typeNameToDefaultTargetParameters, ValidatedConfigurationElement defaultWrapperElement)
+   at NLog.Config.LoggingConfigurationParser.ParseTargetsElement(ValidatedConfigurationElement targetsElement)
+   at NLog.Config.LoggingConfigurationParser.ParseNLogSection(ILoggingConfigurationElement configSection)
+   at NLog.Config.LoggingConfigurationParser.LoadConfig(ILoggingConfigurationElement nlogConfig, String basePath)
+   at NLog.Config.XmlLoggingConfiguration.ParseNLogElement(ILoggingConfigurationElement nlogElement, String filePath, Boolean autoReloadDefault)
+   at NLog.Config.XmlLoggingConfiguration.Initialize(XmlReader reader, String fileName, Boolean ignoreErrors)
+   --- End of inner exception stack trace ---
+   at NLog.Config.XmlLoggingConfiguration.Initialize(XmlReader reader, String fileName, Boolean ignoreErrors)
+   at NLog.Config.LoggingConfigurationFileLoader.LoadXmlLoggingConfiguration(XmlReader xmlReader, String configFile, LogFactory logFactory)
+   at NLog.Config.LoggingConfigurationFileLoader.LoadXmlLoggingConfigurationFile(LogFactory logFactory, String configFile)
+   at NLog.Config.LoggingConfigurationFileLoader.TryLoadLoggingConfiguration(LogFactory logFactory, String configFile, LoggingConfiguration& config)
+2023-07-18 11:57:59.9254 Debug No file exists at candidate config file location: C:\Ebam VS\SWP_API\SWP_API\web.nlog
+2023-07-18 11:57:59.9254 Debug Reading config from XML file: C:\Ebam VS\SWP_API\SWP_API\NLog.config
+2023-07-18 11:57:59.9254 Info Loading NLog config from XML file: C:\Ebam VS\SWP_API\SWP_API\NLog.config
+2023-07-18 11:57:59.9254 Info Message Template Auto Format enabled
+2023-07-18 11:57:59.9254 Debug Adding target NLog.Targets.ColoredConsoleTarget(Name=consolelog)
+2023-07-18 11:57:59.9254 Info Registered target NLog.Targets.ColoredConsoleTarget(Name=consolelog)
+2023-07-18 11:57:59.9254 Debug Adding target NLog.Targets.FileTarget(Name=filelog)
+2023-07-18 11:57:59.9254 Info Registered target NLog.Targets.FileTarget(Name=filelog)
+2023-07-18 11:57:59.9254 Debug Adding target NLog.Targets.EventLogTarget(Name=eventlog)
+2023-07-18 11:57:59.9254 Info Registered target NLog.Targets.EventLogTarget(Name=eventlog)
+2023-07-18 11:57:59.9254 Debug Object reflection needed to resolve type: NLog.Targets.DatabaseTarget, NLog.Database
+2023-07-18 11:57:59.9254 Error Error has been raised. Exception: NLog.NLogConfigurationException: Failed to create Target of type: Database ---> System.ArgumentException: Target type-alias is unknown: 'Database'. Extension NLog.Database not included?
+   at NLog.Config.FactoryExtensions.CreateInstance[TBaseType](IFactory`1 factory, String typeAlias)
+   at NLog.Config.LoggingConfigurationParser.FactoryCreateInstance[T](String typeName, IFactory`1 factory)
+   --- End of inner exception stack trace ---
+2023-07-18 11:57:59.9254 Error Exception when loading configuration C:\Ebam VS\SWP_API\SWP_API\NLog.config Exception: NLog.NLogConfigurationException: Failed to create Target of type: Database ---> System.ArgumentException: Target type-alias is unknown: 'Database'. Extension NLog.Database not included?
+   at NLog.Config.FactoryExtensions.CreateInstance[TBaseType](IFactory`1 factory, String typeAlias)
+   at NLog.Config.LoggingConfigurationParser.FactoryCreateInstance[T](String typeName, IFactory`1 factory)
+   --- End of inner exception stack trace ---
+   at NLog.Config.LoggingConfigurationParser.FactoryCreateInstance[T](String typeName, IFactory`1 factory)
+   at NLog.Config.LoggingConfigurationParser.AddNewTargetFromConfig(String targetTypeName, ValidatedConfigurationElement targetElement, Boolean asyncWrap, Dictionary`2 typeNameToDefaultTargetParameters, ValidatedConfigurationElement defaultWrapperElement)
+   at NLog.Config.LoggingConfigurationParser.ParseTargetsElement(ValidatedConfigurationElement targetsElement)
+   at NLog.Config.LoggingConfigurationParser.ParseNLogSection(ILoggingConfigurationElement configSection)
+   at NLog.Config.LoggingConfigurationParser.LoadConfig(ILoggingConfigurationElement nlogConfig, String basePath)
+   at NLog.Config.XmlLoggingConfiguration.ParseNLogElement(ILoggingConfigurationElement nlogElement, String filePath, Boolean autoReloadDefault)
+   at NLog.Config.XmlLoggingConfiguration.Initialize(XmlReader reader, String fileName, Boolean ignoreErrors)
+2023-07-18 11:57:59.9254 Error Error has been raised. Exception: NLog.NLogConfigurationException: Exception when loading configuration C:\Ebam VS\SWP_API\SWP_API\NLog.config ---> NLog.NLogConfigurationException: Failed to create Target of type: Database ---> System.ArgumentException: Target type-alias is unknown: 'Database'. Extension NLog.Database not included?
+   at NLog.Config.FactoryExtensions.CreateInstance[TBaseType](IFactory`1 factory, String typeAlias)
+   at NLog.Config.LoggingConfigurationParser.FactoryCreateInstance[T](String typeName, IFactory`1 factory)
+   --- End of inner exception stack trace ---
+   at NLog.Config.LoggingConfigurationParser.FactoryCreateInstance[T](String typeName, IFactory`1 factory)
+   at NLog.Config.LoggingConfigurationParser.AddNewTargetFromConfig(String targetTypeName, ValidatedConfigurationElement targetElement, Boolean asyncWrap, Dictionary`2 typeNameToDefaultTargetParameters, ValidatedConfigurationElement defaultWrapperElement)
+   at NLog.Config.LoggingConfigurationParser.ParseTargetsElement(ValidatedConfigurationElement targetsElement)
+   at NLog.Config.LoggingConfigurationParser.ParseNLogSection(ILoggingConfigurationElement configSection)
+   at NLog.Config.LoggingConfigurationParser.LoadConfig(ILoggingConfigurationElement nlogConfig, String basePath)
+   at NLog.Config.XmlLoggingConfiguration.ParseNLogElement(ILoggingConfigurationElement nlogElement, String filePath, Boolean autoReloadDefault)
+   at NLog.Config.XmlLoggingConfiguration.Initialize(XmlReader reader, String fileName, Boolean ignoreErrors)
+   --- End of inner exception stack trace ---
+   at NLog.Config.XmlLoggingConfiguration.Initialize(XmlReader reader, String fileName, Boolean ignoreErrors)
+   at NLog.Config.LoggingConfigurationFileLoader.LoadXmlLoggingConfiguration(XmlReader xmlReader, String configFile, LogFactory logFactory)
+2023-07-18 11:57:59.9254 Error Failed loading from config file location: C:\Ebam VS\SWP_API\SWP_API\NLog.config Exception: NLog.NLogConfigurationException: Exception when loading configuration C:\Ebam VS\SWP_API\SWP_API\NLog.config ---> NLog.NLogConfigurationException: Failed to create Target of type: Database ---> System.ArgumentException: Target type-alias is unknown: 'Database'. Extension NLog.Database not included?
+   at NLog.Config.FactoryExtensions.CreateInstance[TBaseType](IFactory`1 factory, String typeAlias)
+   at NLog.Config.LoggingConfigurationParser.FactoryCreateInstance[T](String typeName, IFactory`1 factory)
+   --- End of inner exception stack trace ---
+   at NLog.Config.LoggingConfigurationParser.FactoryCreateInstance[T](String typeName, IFactory`1 factory)
+   at NLog.Config.LoggingConfigurationParser.AddNewTargetFromConfig(String targetTypeName, ValidatedConfigurationElement targetElement, Boolean asyncWrap, Dictionary`2 typeNameToDefaultTargetParameters, ValidatedConfigurationElement defaultWrapperElement)
+   at NLog.Config.LoggingConfigurationParser.ParseTargetsElement(ValidatedConfigurationElement targetsElement)
+   at NLog.Config.LoggingConfigurationParser.ParseNLogSection(ILoggingConfigurationElement configSection)
+   at NLog.Config.LoggingConfigurationParser.LoadConfig(ILoggingConfigurationElement nlogConfig, String basePath)
+   at NLog.Config.XmlLoggingConfiguration.ParseNLogElement(ILoggingConfigurationElement nlogElement, String filePath, Boolean autoReloadDefault)
+   at NLog.Config.XmlLoggingConfiguration.Initialize(XmlReader reader, String fileName, Boolean ignoreErrors)
+   --- End of inner exception stack trace ---
+   at NLog.Config.XmlLoggingConfiguration.Initialize(XmlReader reader, String fileName, Boolean ignoreErrors)
+   at NLog.Config.LoggingConfigurationFileLoader.LoadXmlLoggingConfiguration(XmlReader xmlReader, String configFile, LogFactory logFactory)
+   at NLog.Config.LoggingConfigurationFileLoader.LoadXmlLoggingConfigurationFile(LogFactory logFactory, String configFile)
+   at NLog.Config.LoggingConfigurationFileLoader.TryLoadLoggingConfiguration(LogFactory logFactory, String configFile, LoggingConfiguration& config)
+2023-07-18 11:57:59.9254 Debug No file exists at candidate config file location: C:\Ebam VS\SWP_API\SWP_API\web.nlog
+2023-07-18 11:57:59.9254 Debug Reading config from XML file: C:\Ebam VS\SWP_API\SWP_API\NLog.config
+2023-07-18 11:57:59.9254 Info Loading NLog config from XML file: C:\Ebam VS\SWP_API\SWP_API\NLog.config
+2023-07-18 11:57:59.9254 Info Message Template Auto Format enabled
+2023-07-18 11:57:59.9254 Debug Adding target NLog.Targets.ColoredConsoleTarget(Name=consolelog)
+2023-07-18 11:57:59.9254 Info Registered target NLog.Targets.ColoredConsoleTarget(Name=consolelog)
+2023-07-18 11:57:59.9254 Debug Adding target NLog.Targets.FileTarget(Name=filelog)
+2023-07-18 11:57:59.9254 Info Registered target NLog.Targets.FileTarget(Name=filelog)
+2023-07-18 11:57:59.9254 Debug Adding target NLog.Targets.EventLogTarget(Name=eventlog)
+2023-07-18 11:57:59.9254 Info Registered target NLog.Targets.EventLogTarget(Name=eventlog)
+2023-07-18 11:57:59.9254 Debug Object reflection needed to resolve type: NLog.Targets.DatabaseTarget, NLog.Database
+2023-07-18 11:57:59.9254 Error Error has been raised. Exception: NLog.NLogConfigurationException: Failed to create Target of type: Database ---> System.ArgumentException: Target type-alias is unknown: 'Database'. Extension NLog.Database not included?
+   at NLog.Config.FactoryExtensions.CreateInstance[TBaseType](IFactory`1 factory, String typeAlias)
+   at NLog.Config.LoggingConfigurationParser.FactoryCreateInstance[T](String typeName, IFactory`1 factory)
+   --- End of inner exception stack trace ---
+2023-07-18 11:57:59.9254 Error Exception when loading configuration C:\Ebam VS\SWP_API\SWP_API\NLog.config Exception: NLog.NLogConfigurationException: Failed to create Target of type: Database ---> System.ArgumentException: Target type-alias is unknown: 'Database'. Extension NLog.Database not included?
+   at NLog.Config.FactoryExtensions.CreateInstance[TBaseType](IFactory`1 factory, String typeAlias)
+   at NLog.Config.LoggingConfigurationParser.FactoryCreateInstance[T](String typeName, IFactory`1 factory)
+   --- End of inner exception stack trace ---
+   at NLog.Config.LoggingConfigurationParser.FactoryCreateInstance[T](String typeName, IFactory`1 factory)
+   at NLog.Config.LoggingConfigurationParser.AddNewTargetFromConfig(String targetTypeName, ValidatedConfigurationElement targetElement, Boolean asyncWrap, Dictionary`2 typeNameToDefaultTargetParameters, ValidatedConfigurationElement defaultWrapperElement)
+   at NLog.Config.LoggingConfigurationParser.ParseTargetsElement(ValidatedConfigurationElement targetsElement)
+   at NLog.Config.LoggingConfigurationParser.ParseNLogSection(ILoggingConfigurationElement configSection)
+   at NLog.Config.LoggingConfigurationParser.LoadConfig(ILoggingConfigurationElement nlogConfig, String basePath)
+   at NLog.Config.XmlLoggingConfiguration.ParseNLogElement(ILoggingConfigurationElement nlogElement, String filePath, Boolean autoReloadDefault)
+   at NLog.Config.XmlLoggingConfiguration.Initialize(XmlReader reader, String fileName, Boolean ignoreErrors)
+2023-07-18 11:57:59.9254 Error Error has been raised. Exception: NLog.NLogConfigurationException: Exception when loading configuration C:\Ebam VS\SWP_API\SWP_API\NLog.config ---> NLog.NLogConfigurationException: Failed to create Target of type: Database ---> System.ArgumentException: Target type-alias is unknown: 'Database'. Extension NLog.Database not included?
+   at NLog.Config.FactoryExtensions.CreateInstance[TBaseType](IFactory`1 factory, String typeAlias)
+   at NLog.Config.LoggingConfigurationParser.FactoryCreateInstance[T](String typeName, IFactory`1 factory)
+   --- End of inner exception stack trace ---
+   at NLog.Config.LoggingConfigurationParser.FactoryCreateInstance[T](String typeName, IFactory`1 factory)
+   at NLog.Config.LoggingConfigurationParser.AddNewTargetFromConfig(String targetTypeName, ValidatedConfigurationElement targetElement, Boolean asyncWrap, Dictionary`2 typeNameToDefaultTargetParameters, ValidatedConfigurationElement defaultWrapperElement)
+   at NLog.Config.LoggingConfigurationParser.ParseTargetsElement(ValidatedConfigurationElement targetsElement)
+   at NLog.Config.LoggingConfigurationParser.ParseNLogSection(ILoggingConfigurationElement configSection)
+   at NLog.Config.LoggingConfigurationParser.LoadConfig(ILoggingConfigurationElement nlogConfig, String basePath)
+   at NLog.Config.XmlLoggingConfiguration.ParseNLogElement(ILoggingConfigurationElement nlogElement, String filePath, Boolean autoReloadDefault)
+   at NLog.Config.XmlLoggingConfiguration.Initialize(XmlReader reader, String fileName, Boolean ignoreErrors)
+   --- End of inner exception stack trace ---
+   at NLog.Config.XmlLoggingConfiguration.Initialize(XmlReader reader, String fileName, Boolean ignoreErrors)
+   at NLog.Config.LoggingConfigurationFileLoader.LoadXmlLoggingConfiguration(XmlReader xmlReader, String configFile, LogFactory logFactory)
+2023-07-18 11:57:59.9254 Error Failed loading from config file location: C:\Ebam VS\SWP_API\SWP_API\NLog.config Exception: NLog.NLogConfigurationException: Exception when loading configuration C:\Ebam VS\SWP_API\SWP_API\NLog.config ---> NLog.NLogConfigurationException: Failed to create Target of type: Database ---> System.ArgumentException: Target type-alias is unknown: 'Database'. Extension NLog.Database not included?
+   at NLog.Config.FactoryExtensions.CreateInstance[TBaseType](IFactory`1 factory, String typeAlias)
+   at NLog.Config.LoggingConfigurationParser.FactoryCreateInstance[T](String typeName, IFactory`1 factory)
+   --- End of inner exception stack trace ---
+   at NLog.Config.LoggingConfigurationParser.FactoryCreateInstance[T](String typeName, IFactory`1 factory)
+   at NLog.Config.LoggingConfigurationParser.AddNewTargetFromConfig(String targetTypeName, ValidatedConfigurationElement targetElement, Boolean asyncWrap, Dictionary`2 typeNameToDefaultTargetParameters, ValidatedConfigurationElement defaultWrapperElement)
+   at NLog.Config.LoggingConfigurationParser.ParseTargetsElement(ValidatedConfigurationElement targetsElement)
+   at NLog.Config.LoggingConfigurationParser.ParseNLogSection(ILoggingConfigurationElement configSection)
+   at NLog.Config.LoggingConfigurationParser.LoadConfig(ILoggingConfigurationElement nlogConfig, String basePath)
+   at NLog.Config.XmlLoggingConfiguration.ParseNLogElement(ILoggingConfigurationElement nlogElement, String filePath, Boolean autoReloadDefault)
+   at NLog.Config.XmlLoggingConfiguration.Initialize(XmlReader reader, String fileName, Boolean ignoreErrors)
+   --- End of inner exception stack trace ---
+   at NLog.Config.XmlLoggingConfiguration.Initialize(XmlReader reader, String fileName, Boolean ignoreErrors)
+   at NLog.Config.LoggingConfigurationFileLoader.LoadXmlLoggingConfiguration(XmlReader xmlReader, String configFile, LogFactory logFactory)
+   at NLog.Config.LoggingConfigurationFileLoader.LoadXmlLoggingConfigurationFile(LogFactory logFactory, String configFile)
+   at NLog.Config.LoggingConfigurationFileLoader.TryLoadLoggingConfiguration(LogFactory logFactory, String configFile, LoggingConfiguration& config)
+2023-07-18 11:59:14.0394 Info AppDomain Shutting down. LogFactory closing...
+2023-07-18 11:59:14.0394 Info LogFactory has been closed.
+2023-07-18 11:59:43.4386 Info Message Template Auto Format enabled
+2023-07-18 11:59:43.5208 Debug Adding target NLog.Targets.ColoredConsoleTarget(Name=consolelog)
+2023-07-18 11:59:43.5208 Info Registered target NLog.Targets.ColoredConsoleTarget(Name=consolelog)
+2023-07-18 11:59:43.5208 Debug Adding target NLog.Targets.FileTarget(Name=filelog)
+2023-07-18 11:59:43.5208 Info Registered target NLog.Targets.FileTarget(Name=filelog)
+2023-07-18 11:59:43.5358 Debug Adding target NLog.Targets.EventLogTarget(Name=eventlog)
+2023-07-18 11:59:43.5358 Info Registered target NLog.Targets.EventLogTarget(Name=eventlog)
+2023-07-18 11:59:43.5358 Debug Object reflection needed to resolve type: NLog.Targets.DatabaseTarget, NLog.Database
+2023-07-18 11:59:43.5358 Error Error has been raised. Exception: NLog.NLogConfigurationException: Failed to create Target of type: Database ---> System.ArgumentException: Target type-alias is unknown: 'Database'. Extension NLog.Database not included?
+   at NLog.Config.FactoryExtensions.CreateInstance[TBaseType](IFactory`1 factory, String typeAlias)
+   at NLog.Config.LoggingConfigurationParser.FactoryCreateInstance[T](String typeName, IFactory`1 factory)
+   --- End of inner exception stack trace ---
+2023-07-18 11:59:43.5358 Error Exception when loading configuration C:\Ebam VS\SWP_API\SWP_API\NLog.config Exception: NLog.NLogConfigurationException: Failed to create Target of type: Database ---> System.ArgumentException: Target type-alias is unknown: 'Database'. Extension NLog.Database not included?
+   at NLog.Config.FactoryExtensions.CreateInstance[TBaseType](IFactory`1 factory, String typeAlias)
+   at NLog.Config.LoggingConfigurationParser.FactoryCreateInstance[T](String typeName, IFactory`1 factory)
+   --- End of inner exception stack trace ---
+   at NLog.Config.LoggingConfigurationParser.FactoryCreateInstance[T](String typeName, IFactory`1 factory)
+   at NLog.Config.LoggingConfigurationParser.AddNewTargetFromConfig(String targetTypeName, ValidatedConfigurationElement targetElement, Boolean asyncWrap, Dictionary`2 typeNameToDefaultTargetParameters, ValidatedConfigurationElement defaultWrapperElement)
+   at NLog.Config.LoggingConfigurationParser.ParseTargetsElement(ValidatedConfigurationElement targetsElement)
+   at NLog.Config.LoggingConfigurationParser.ParseNLogSection(ILoggingConfigurationElement configSection)
+   at NLog.Config.LoggingConfigurationParser.LoadConfig(ILoggingConfigurationElement nlogConfig, String basePath)
+   at NLog.Config.XmlLoggingConfiguration.ParseNLogElement(ILoggingConfigurationElement nlogElement, String filePath, Boolean autoReloadDefault)
+   at NLog.Config.XmlLoggingConfiguration.Initialize(XmlReader reader, String fileName, Boolean ignoreErrors)
+2023-07-18 11:59:43.5358 Error Error has been raised. Exception: NLog.NLogConfigurationException: Exception when loading configuration C:\Ebam VS\SWP_API\SWP_API\NLog.config ---> NLog.NLogConfigurationException: Failed to create Target of type: Database ---> System.ArgumentException: Target type-alias is unknown: 'Database'. Extension NLog.Database not included?
+   at NLog.Config.FactoryExtensions.CreateInstance[TBaseType](IFactory`1 factory, String typeAlias)
+   at NLog.Config.LoggingConfigurationParser.FactoryCreateInstance[T](String typeName, IFactory`1 factory)
+   --- End of inner exception stack trace ---
+   at NLog.Config.LoggingConfigurationParser.FactoryCreateInstance[T](String typeName, IFactory`1 factory)
+   at NLog.Config.LoggingConfigurationParser.AddNewTargetFromConfig(String targetTypeName, ValidatedConfigurationElement targetElement, Boolean asyncWrap, Dictionary`2 typeNameToDefaultTargetParameters, ValidatedConfigurationElement defaultWrapperElement)
+   at NLog.Config.LoggingConfigurationParser.ParseTargetsElement(ValidatedConfigurationElement targetsElement)
+   at NLog.Config.LoggingConfigurationParser.ParseNLogSection(ILoggingConfigurationElement configSection)
+   at NLog.Config.LoggingConfigurationParser.LoadConfig(ILoggingConfigurationElement nlogConfig, String basePath)
+   at NLog.Config.XmlLoggingConfiguration.ParseNLogElement(ILoggingConfigurationElement nlogElement, String filePath, Boolean autoReloadDefault)
+   at NLog.Config.XmlLoggingConfiguration.Initialize(XmlReader reader, String fileName, Boolean ignoreErrors)
+   --- End of inner exception stack trace ---
+   at NLog.Config.XmlLoggingConfiguration.Initialize(XmlReader reader, String fileName, Boolean ignoreErrors)
+   at NLog.Config.LoggingConfigurationFileLoader.LoadXmlLoggingConfiguration(XmlReader xmlReader, String configFile, LogFactory logFactory)
+2023-07-18 11:59:43.5358 Error Failed loading from config file location: C:\Ebam VS\SWP_API\SWP_API\NLog.config Exception: NLog.NLogConfigurationException: Exception when loading configuration C:\Ebam VS\SWP_API\SWP_API\NLog.config ---> NLog.NLogConfigurationException: Failed to create Target of type: Database ---> System.ArgumentException: Target type-alias is unknown: 'Database'. Extension NLog.Database not included?
+   at NLog.Config.FactoryExtensions.CreateInstance[TBaseType](IFactory`1 factory, String typeAlias)
+   at NLog.Config.LoggingConfigurationParser.FactoryCreateInstance[T](String typeName, IFactory`1 factory)
+   --- End of inner exception stack trace ---
+   at NLog.Config.LoggingConfigurationParser.FactoryCreateInstance[T](String typeName, IFactory`1 factory)
+   at NLog.Config.LoggingConfigurationParser.AddNewTargetFromConfig(String targetTypeName, ValidatedConfigurationElement targetElement, Boolean asyncWrap, Dictionary`2 typeNameToDefaultTargetParameters, ValidatedConfigurationElement defaultWrapperElement)
+   at NLog.Config.LoggingConfigurationParser.ParseTargetsElement(ValidatedConfigurationElement targetsElement)
+   at NLog.Config.LoggingConfigurationParser.ParseNLogSection(ILoggingConfigurationElement configSection)
+   at NLog.Config.LoggingConfigurationParser.LoadConfig(ILoggingConfigurationElement nlogConfig, String basePath)
+   at NLog.Config.XmlLoggingConfiguration.ParseNLogElement(ILoggingConfigurationElement nlogElement, String filePath, Boolean autoReloadDefault)
+   at NLog.Config.XmlLoggingConfiguration.Initialize(XmlReader reader, String fileName, Boolean ignoreErrors)
+   --- End of inner exception stack trace ---
+   at NLog.Config.XmlLoggingConfiguration.Initialize(XmlReader reader, String fileName, Boolean ignoreErrors)
+   at NLog.Config.LoggingConfigurationFileLoader.LoadXmlLoggingConfiguration(XmlReader xmlReader, String configFile, LogFactory logFactory)
+   at NLog.Config.LoggingConfigurationFileLoader.LoadXmlLoggingConfigurationFile(LogFactory logFactory, String configFile)
+   at NLog.Config.LoggingConfigurationFileLoader.TryLoadLoggingConfiguration(LogFactory logFactory, String configFile, LoggingConfiguration& config)
+2023-07-18 12:00:11.0722 Debug No file exists at candidate config file location: C:\Ebam VS\SWP_API\SWP_API\web.nlog
+2023-07-18 12:00:11.0722 Debug Reading config from XML file: C:\Ebam VS\SWP_API\SWP_API\NLog.config
+2023-07-18 12:00:11.0722 Info Loading NLog config from XML file: C:\Ebam VS\SWP_API\SWP_API\NLog.config
+2023-07-18 12:00:11.0722 Info Message Template Auto Format enabled
+2023-07-18 12:00:11.0722 Debug Adding target NLog.Targets.ColoredConsoleTarget(Name=consolelog)
+2023-07-18 12:00:11.0722 Info Registered target NLog.Targets.ColoredConsoleTarget(Name=consolelog)
+2023-07-18 12:00:11.0722 Debug Adding target NLog.Targets.FileTarget(Name=filelog)
+2023-07-18 12:00:11.0722 Info Registered target NLog.Targets.FileTarget(Name=filelog)
+2023-07-18 12:00:11.0722 Debug Adding target NLog.Targets.EventLogTarget(Name=eventlog)
+2023-07-18 12:00:11.0722 Info Registered target NLog.Targets.EventLogTarget(Name=eventlog)
+2023-07-18 12:00:11.0722 Debug Object reflection needed to resolve type: NLog.Targets.DatabaseTarget, NLog.Database
+2023-07-18 12:00:11.0722 Error Error has been raised. Exception: NLog.NLogConfigurationException: Failed to create Target of type: Database ---> System.ArgumentException: Target type-alias is unknown: 'Database'. Extension NLog.Database not included?
+   at NLog.Config.FactoryExtensions.CreateInstance[TBaseType](IFactory`1 factory, String typeAlias)
+   at NLog.Config.LoggingConfigurationParser.FactoryCreateInstance[T](String typeName, IFactory`1 factory)
+   --- End of inner exception stack trace ---
+2023-07-18 12:00:11.0722 Error Exception when loading configuration C:\Ebam VS\SWP_API\SWP_API\NLog.config Exception: NLog.NLogConfigurationException: Failed to create Target of type: Database ---> System.ArgumentException: Target type-alias is unknown: 'Database'. Extension NLog.Database not included?
+   at NLog.Config.FactoryExtensions.CreateInstance[TBaseType](IFactory`1 factory, String typeAlias)
+   at NLog.Config.LoggingConfigurationParser.FactoryCreateInstance[T](String typeName, IFactory`1 factory)
+   --- End of inner exception stack trace ---
+   at NLog.Config.LoggingConfigurationParser.FactoryCreateInstance[T](String typeName, IFactory`1 factory)
+   at NLog.Config.LoggingConfigurationParser.AddNewTargetFromConfig(String targetTypeName, ValidatedConfigurationElement targetElement, Boolean asyncWrap, Dictionary`2 typeNameToDefaultTargetParameters, ValidatedConfigurationElement defaultWrapperElement)
+   at NLog.Config.LoggingConfigurationParser.ParseTargetsElement(ValidatedConfigurationElement targetsElement)
+   at NLog.Config.LoggingConfigurationParser.ParseNLogSection(ILoggingConfigurationElement configSection)
+   at NLog.Config.LoggingConfigurationParser.LoadConfig(ILoggingConfigurationElement nlogConfig, String basePath)
+   at NLog.Config.XmlLoggingConfiguration.ParseNLogElement(ILoggingConfigurationElement nlogElement, String filePath, Boolean autoReloadDefault)
+   at NLog.Config.XmlLoggingConfiguration.Initialize(XmlReader reader, String fileName, Boolean ignoreErrors)
+2023-07-18 12:00:11.0722 Error Error has been raised. Exception: NLog.NLogConfigurationException: Exception when loading configuration C:\Ebam VS\SWP_API\SWP_API\NLog.config ---> NLog.NLogConfigurationException: Failed to create Target of type: Database ---> System.ArgumentException: Target type-alias is unknown: 'Database'. Extension NLog.Database not included?
+   at NLog.Config.FactoryExtensions.CreateInstance[TBaseType](IFactory`1 factory, String typeAlias)
+   at NLog.Config.LoggingConfigurationParser.FactoryCreateInstance[T](String typeName, IFactory`1 factory)
+   --- End of inner exception stack trace ---
+   at NLog.Config.LoggingConfigurationParser.FactoryCreateInstance[T](String typeName, IFactory`1 factory)
+   at NLog.Config.LoggingConfigurationParser.AddNewTargetFromConfig(String targetTypeName, ValidatedConfigurationElement targetElement, Boolean asyncWrap, Dictionary`2 typeNameToDefaultTargetParameters, ValidatedConfigurationElement defaultWrapperElement)
+   at NLog.Config.LoggingConfigurationParser.ParseTargetsElement(ValidatedConfigurationElement targetsElement)
+   at NLog.Config.LoggingConfigurationParser.ParseNLogSection(ILoggingConfigurationElement configSection)
+   at NLog.Config.LoggingConfigurationParser.LoadConfig(ILoggingConfigurationElement nlogConfig, String basePath)
+   at NLog.Config.XmlLoggingConfiguration.ParseNLogElement(ILoggingConfigurationElement nlogElement, String filePath, Boolean autoReloadDefault)
+   at NLog.Config.XmlLoggingConfiguration.Initialize(XmlReader reader, String fileName, Boolean ignoreErrors)
+   --- End of inner exception stack trace ---
+   at NLog.Config.XmlLoggingConfiguration.Initialize(XmlReader reader, String fileName, Boolean ignoreErrors)
+   at NLog.Config.LoggingConfigurationFileLoader.LoadXmlLoggingConfiguration(XmlReader xmlReader, String configFile, LogFactory logFactory)
+2023-07-18 12:00:11.0722 Error Failed loading from config file location: C:\Ebam VS\SWP_API\SWP_API\NLog.config Exception: NLog.NLogConfigurationException: Exception when loading configuration C:\Ebam VS\SWP_API\SWP_API\NLog.config ---> NLog.NLogConfigurationException: Failed to create Target of type: Database ---> System.ArgumentException: Target type-alias is unknown: 'Database'. Extension NLog.Database not included?
+   at NLog.Config.FactoryExtensions.CreateInstance[TBaseType](IFactory`1 factory, String typeAlias)
+   at NLog.Config.LoggingConfigurationParser.FactoryCreateInstance[T](String typeName, IFactory`1 factory)
+   --- End of inner exception stack trace ---
+   at NLog.Config.LoggingConfigurationParser.FactoryCreateInstance[T](String typeName, IFactory`1 factory)
+   at NLog.Config.LoggingConfigurationParser.AddNewTargetFromConfig(String targetTypeName, ValidatedConfigurationElement targetElement, Boolean asyncWrap, Dictionary`2 typeNameToDefaultTargetParameters, ValidatedConfigurationElement defaultWrapperElement)
+   at NLog.Config.LoggingConfigurationParser.ParseTargetsElement(ValidatedConfigurationElement targetsElement)
+   at NLog.Config.LoggingConfigurationParser.ParseNLogSection(ILoggingConfigurationElement configSection)
+   at NLog.Config.LoggingConfigurationParser.LoadConfig(ILoggingConfigurationElement nlogConfig, String basePath)
+   at NLog.Config.XmlLoggingConfiguration.ParseNLogElement(ILoggingConfigurationElement nlogElement, String filePath, Boolean autoReloadDefault)
+   at NLog.Config.XmlLoggingConfiguration.Initialize(XmlReader reader, String fileName, Boolean ignoreErrors)
+   --- End of inner exception stack trace ---
+   at NLog.Config.XmlLoggingConfiguration.Initialize(XmlReader reader, String fileName, Boolean ignoreErrors)
+   at NLog.Config.LoggingConfigurationFileLoader.LoadXmlLoggingConfiguration(XmlReader xmlReader, String configFile, LogFactory logFactory)
+   at NLog.Config.LoggingConfigurationFileLoader.LoadXmlLoggingConfigurationFile(LogFactory logFactory, String configFile)
+   at NLog.Config.LoggingConfigurationFileLoader.TryLoadLoggingConfiguration(LogFactory logFactory, String configFile, LoggingConfiguration& config)
+2023-07-18 12:00:45.3944 Info AppDomain Shutting down. LogFactory closing...
+2023-07-18 12:00:45.3974 Info LogFactory has been closed.
+2023-07-18 12:01:25.5999 Info Message Template Auto Format enabled
+2023-07-18 12:01:25.6928 Debug Adding target NLog.Targets.ColoredConsoleTarget(Name=consolelog)
+2023-07-18 12:01:25.6928 Info Registered target NLog.Targets.ColoredConsoleTarget(Name=consolelog)
+2023-07-18 12:01:25.6928 Debug Adding target NLog.Targets.FileTarget(Name=filelog)
+2023-07-18 12:01:25.6928 Info Registered target NLog.Targets.FileTarget(Name=filelog)
+2023-07-18 12:01:25.7099 Debug Adding target NLog.Targets.EventLogTarget(Name=eventlog)
+2023-07-18 12:01:25.7099 Info Registered target NLog.Targets.EventLogTarget(Name=eventlog)
+2023-07-18 12:01:25.7099 Debug Object reflection needed to resolve type: NLog.Targets.DatabaseTarget, NLog.Database
+2023-07-18 12:01:25.7099 Debug Object reflection needed to configure instance of type: NLog.Targets.DatabaseTarget
+2023-07-18 12:01:25.7099 Debug Object reflection needed to create instance of type: NLog.Targets.DatabaseParameterInfo
+2023-07-18 12:01:25.7410 Debug Adding target NLog.Targets.DatabaseTarget(Name=databaselog)
+2023-07-18 12:01:25.7410 Info Registered target NLog.Targets.DatabaseTarget(Name=databaselog)
+2023-07-18 12:01:25.7630 Debug Watching file-filter 'NLog.config' in directory: C:\Ebam VS\SWP_API\SWP_API
+2023-07-18 12:01:25.7630 Debug --- NLog configuration dump ---
+2023-07-18 12:01:25.7630 Debug Targets:
+2023-07-18 12:01:25.7630 Debug ColoredConsoleTarget(Name=consolelog)
+2023-07-18 12:01:25.7630 Debug FileTarget(Name=filelog)
+2023-07-18 12:01:25.7630 Debug EventLogTarget(Name=eventlog)
+2023-07-18 12:01:25.7630 Debug DatabaseTarget(Name=databaselog)
+2023-07-18 12:01:25.7630 Debug Rules:
+2023-07-18 12:01:25.7630 Debug logNamePattern: (:All) levels: [ Info Warn Error Fatal ] writeTo: [ filelog ]
+2023-07-18 12:01:25.7630 Debug logNamePattern: (:All) levels: [ Info Warn Error Fatal ] writeTo: [ databaselog ]
+2023-07-18 12:01:25.7630 Debug --- End of NLog configuration dump ---
+2023-07-18 12:01:25.7720 Info LogManager.ThrowExceptions = true can crash the application! Use only for unit-testing and last resort troubleshooting.
+2023-07-18 12:01:25.7720 Info Validating config: TargetNames=filelog, databaselog, ConfigItems=62, FilePath=C:\Ebam VS\SWP_API\SWP_API\NLog.config
+2023-07-18 12:01:25.7720 Debug Unused target checking is started... Rule Count: 2, Target Count: 4
+2023-07-18 12:01:25.7720 Warn Unused target detected. Add a rule for this target to the configuration. TargetName: consolelog
+2023-07-18 12:01:25.7720 Warn Unused target detected. Add a rule for this target to the configuration. TargetName: eventlog
+2023-07-18 12:01:25.7870 Debug Unused target checking is completed. Total Rule Count: 2, Total Target Count: 4, Unused Target Count: 2
+2023-07-18 12:01:25.8630 Info Configuration initialized.
+2023-07-18 12:01:25.8670 Info NLog, Version=5.0.0.0, Culture=neutral, PublicKeyToken=5120e14c03d0593c. File version: 5.2.2.1914. Product version: 5.2.2+51cc02a2dd780a9a01eb6747de52071d78e2f506. GlobalAssemblyCache: False
+2023-07-18 12:01:25.8670 Debug Targets configured when LogLevel >= Info for Logger: SWP_API.ErrorHandler.Services.Logging.NLog.NLogLogger
+2023-07-18 12:01:25.8670 Debug Logger SWP_API.ErrorHandler.Services.Logging.NLog.NLogLogger [Info] => filelog databaselog
+2023-07-18 12:01:25.8670 Debug Logger SWP_API.ErrorHandler.Services.Logging.NLog.NLogLogger [Warn] => filelog databaselog
+2023-07-18 12:01:25.8670 Debug Logger SWP_API.ErrorHandler.Services.Logging.NLog.NLogLogger [Error] => filelog databaselog
+2023-07-18 12:01:25.8670 Debug Logger SWP_API.ErrorHandler.Services.Logging.NLog.NLogLogger [Fatal] => filelog databaselog
+2023-07-18 12:01:31.7495 Debug FileTarget(Name=filelog): Preparing for new file: 'C:\Ebam VS\SWP_API\SWP_API\/App_Data/Logs/Site.log'
+2023-07-18 12:01:31.7585 Debug FileTarget(Name=filelog): Creating file appender: 'C:\Ebam VS\SWP_API\SWP_API\/App_Data/Logs/Site.log'
+2023-07-18 12:01:31.7585 Debug Watching file-filter 'Site.log' in directory: C:\Ebam VS\SWP_API\SWP_API\App_Data\Logs
+2023-07-18 12:12:36.4658 Info AppDomain Shutting down. LogFactory closing...
+2023-07-18 12:12:36.4658 Debug Stopping file watching for path 'C:\Ebam VS\SWP_API\SWP_API' filter 'NLog.config'
+2023-07-18 12:12:36.4748 Debug Flush completed
+2023-07-18 12:12:36.4748 Debug Targets not configured for Logger: SWP_API.ErrorHandler.Services.Logging.NLog.NLogLogger
+2023-07-18 12:12:36.4748 Debug Closing logging configuration...
+2023-07-18 12:12:36.4748 Debug FileTarget(Name=filelog): Closing...
+2023-07-18 12:12:36.4748 Debug FileTarget(Name=filelog): FileAppender Invalidate Closing File: 'C:\Ebam VS\SWP_API\SWP_API\/App_Data/Logs/Site.log'
+2023-07-18 12:12:36.4748 Debug Stopping file watching for path 'C:\Ebam VS\SWP_API\SWP_API\App_Data\Logs' filter 'Site.log'
+2023-07-18 12:12:36.4748 Debug FileTarget(Name=filelog): Closed.
+2023-07-18 12:12:36.4748 Debug DatabaseTarget(Name=databaselog): Closing...
+2023-07-18 12:12:36.4748 Debug DatabaseTarget(Name=databaselog): Closed.
+2023-07-18 12:12:36.4748 Debug ColoredConsoleTarget(Name=consolelog): Closing...
+2023-07-18 12:12:36.4748 Debug ColoredConsoleTarget(Name=consolelog): Closed.
+2023-07-18 12:12:36.4748 Debug EventLogTarget(Name=eventlog): Closing...
+2023-07-18 12:12:36.4748 Debug EventLogTarget(Name=eventlog): Closed.
+2023-07-18 12:12:36.4748 Debug Finished closing logging configuration.
+2023-07-18 12:12:36.4748 Info LogFactory has been closed.
