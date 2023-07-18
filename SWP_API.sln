@@ -42,4 +42,21 @@ Global
 	GlobalSection(ExtensibilityGlobals) = postSolution
 		SolutionGuid = {4680B2D6-62ED-433B-8594-928BD9B7937B}
 	EndGlobalSection
+	GlobalSection(TeamFoundationVersionControl) = preSolution
+		SccNumberOfProjects = 4
+		SccEnterpriseProvider = {4CA58AB2-18FA-4F8D-95D4-32DDF27D184C}
+		SccTeamFoundationServer = https://avantedge.visualstudio.com/
+		SccLocalPath0 = .
+		SccProjectUniqueName1 = SWP_API\\SWP_API.csproj
+		SccProjectName1 = SWP_API
+		SccLocalPath1 = SWP_API
+		SccProjectUniqueName2 = ErrorHandler\\SWP_API.ErrorHandler\\SWP_API.ErrorHandler.csproj
+		SccProjectTopLevelParentUniqueName2 = SWP_API.sln
+		SccProjectName2 = ErrorHandler/SWP_API.ErrorHandler
+		SccLocalPath2 = ErrorHandler\\SWP_API.ErrorHandler
+		SccProjectUniqueName3 = Shared\\SWP_API.Shared\\SWP_API.Shared.csproj
+		SccProjectTopLevelParentUniqueName3 = SWP_API.sln
+		SccProjectName3 = Shared/SWP_API.Shared
+		SccLocalPath3 = Shared\\SWP_API.Shared
+	EndGlobalSection
 EndGlobal
