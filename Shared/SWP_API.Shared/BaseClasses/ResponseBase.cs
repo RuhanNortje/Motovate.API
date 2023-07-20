@@ -1,0 +1,22 @@
+﻿using System.Runtime.Serialization;
+
+namespace SWP_API.Shared.BaseClasses
+{
+    [DataContract(Namespace = "SWP_API.Shared.BaseClasses", Name = "ResponseBase")]
+    [KnownType(typeof(ResponseBase))]
+    public class ResponseBase
+    {
+        [DataMember]
+        public bool IsSuccess { get; set; }
+
+        [DataMember]
+        public string SuccessMessage { get; set; }
+
+        [DataMember]
+        public int? LocalErrorCode { get; set; }
+
+        [DataMember]
+        public string FriendlyErrorMessage { get; set; }
+
+    }
+}

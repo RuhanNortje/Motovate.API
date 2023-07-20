@@ -9,13 +9,14 @@
     <AppDesignerFolder>Properties</AppDesignerFolder>
     <RootNamespace>SWP_API.Shared</RootNamespace>
     <AssemblyName>SWP_API.Shared</AssemblyName>
-    <TargetFrameworkVersion>v4.7</TargetFrameworkVersion>
+    <TargetFrameworkVersion>v4.8</TargetFrameworkVersion>
     <FileAlignment>512</FileAlignment>
     <Deterministic>true</Deterministic>
     <SccProjectName>SAK</SccProjectName>
     <SccLocalPath>SAK</SccLocalPath>
     <SccAuxPath>SAK</SccAuxPath>
     <SccProvider>SAK</SccProvider>
+    <TargetFrameworkProfile />
   </PropertyGroup>
   <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
     <DebugSymbols>true</DebugSymbols>
@@ -35,8 +36,13 @@
     <WarningLevel>4</WarningLevel>
   </PropertyGroup>
   <ItemGroup>
+    <Reference Include="Serialize.Linq, Version=3.0.134.0, Culture=neutral, PublicKeyToken=25bcc11ba213b377, processorArchitecture=MSIL">
+      <HintPath>..\..\packages\Serialize.Linq.3.0.134\lib\net48\Serialize.Linq.dll</HintPath>
+    </Reference>
     <Reference Include="System" />
     <Reference Include="System.Core" />
+    <Reference Include="System.Runtime.Serialization" />
+    <Reference Include="System.Web" />
     <Reference Include="System.Xml.Linq" />
     <Reference Include="System.Data.DataSetExtensions" />
     <Reference Include="Microsoft.CSharp" />
@@ -45,14 +51,42 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="BaseClasses\EncryptionBase.cs" />
+    <Compile Include="BaseClasses\RequestBase.cs" />
+    <Compile Include="BaseClasses\ResponseBase.cs" />
+    <Compile Include="Extensions\StringExtensions.cs" />
+    <Compile Include="Extensions\TypeExtensions.cs" />
     <Compile Include="Handlers\ErrorHandler.cs" />
+    <Compile Include="Interfaces\IReceiver.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="RequestObjects\CreateRequest.cs" />
+    <Compile Include="RequestObjects\DeleteRequest.cs" />
+    <Compile Include="RequestObjects\GetAlllRequest.cs" />
+    <Compile Include="RequestObjects\GetAllPagedAndFilteredRequest.cs" />
+    <Compile Include="RequestObjects\GetAllPagedRequest.cs" />
+    <Compile Include="RequestObjects\GetByIdRequest.cs" />
+    <Compile Include="RequestObjects\SearchFirstRequest.cs" />
+    <Compile Include="RequestObjects\SearchForRequest.cs" />
+    <Compile Include="RequestObjects\UpdateRequest.cs" />
+    <Compile Include="ResponseObjects\CreateResponse.cs" />
+    <Compile Include="ResponseObjects\DeleteResponse.cs" />
+    <Compile Include="ResponseObjects\GetAllPagedAndFilteredResponse.cs" />
+    <Compile Include="ResponseObjects\GetAllPagedResponse.cs" />
+    <Compile Include="ResponseObjects\GetAllResponse.cs" />
+    <Compile Include="ResponseObjects\GetByIdResponse.cs" />
+    <Compile Include="ResponseObjects\SearchFirstResponse.cs" />
+    <Compile Include="ResponseObjects\SearchForResponse.cs" />
+    <Compile Include="ResponseObjects\UpdateResponse.cs" />
+    <Compile Include="Utilities\PropertyCopier.cs" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\..\ErrorHandler\SWP_API.ErrorHandler\SWP_API.ErrorHandler.csproj">
       <Project>{fa1a8725-2a0e-4be4-9e36-44d569d0d0d2}</Project>
       <Name>SWP_API.ErrorHandler</Name>
     </ProjectReference>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="packages.config" />
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
 </Project>
