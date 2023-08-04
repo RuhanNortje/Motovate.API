@@ -159,6 +159,8 @@ namespace SWP_API.Models
         public string ALLOCATED_BY_USERID { get; set; }
         [DataMember]
         public string ALLOCATED_BY_FULLNAME { get; set; }
+        [DataMember]
+        public int? IdLeadSource { get; set; }
     }
 
     public static class LeadsDtoMapper
@@ -233,7 +235,8 @@ namespace SWP_API.Models
                 Interest_Rate = dto.Interest_Rate,
                 TRADEIN_MAKE = dto.TRADEIN_MAKE,
                 TRADEIN_MMCODE = dto.TRADEIN_MMCODE,
-                Is_MM_Lead = dto.Is_MM_Lead
+                Is_MM_Lead = dto.Is_MM_Lead,
+                IdLeadSource = dto.IdLeadSource
             };
         }
         public static LEAD MapRequestDtoToModel(LeadsRequest dto)
@@ -380,7 +383,8 @@ namespace SWP_API.Models
                 Deposit = model.Deposit,
                 Interest_Rate = model.Interest_Rate,
                 TRADEIN_MMCODE = model.TRADEIN_MMCODE,
-                Is_MM_Lead = model.Is_MM_Lead
+                Is_MM_Lead = model.Is_MM_Lead,
+                IdLeadSource = model.IdLeadSource
             };
         }
     }
@@ -400,6 +404,9 @@ namespace SWP_API.Models
         [JsonIgnore]
         public int ID { get; set; }
         [DataMember]
+        [JsonIgnore]
+        public string Integration_Company { get; set; }
+        [DataMember]
         [JsonRequired]
         public int SWP_DealerCode { get; set; }
         [DataMember]
@@ -417,5 +424,49 @@ namespace SWP_API.Models
         [DataMember]
         [JsonRequired]
         public string LEAD_CategoryDescription { get; set; }
+        [DataMember]
+        [JsonRequired]
+        public string LEAD_NUMBER { get; set; }
+        [DataMember]
+        public string ID_Number { get; set; }
+        [DataMember]
+        public string MobileNr { get; set; }
+
+        [DataMember]
+        public string WorkTelNr { get; set; }
+
+        [DataMember]
+        public string HomeTelNr { get; set; }
+
+        [DataMember]
+        public string Brand { get; set; }
+        [DataMember]
+        public string Series { get; set; }
+        [DataMember]
+        public string Model{ get; set; }
+        [DataMember]
+        public string VINNr { get; set; }
+        [DataMember]
+        public string Lead_Description { get; set; }
+        [DataMember]
+        public string Notes { get; set; }
+
+    }
+    public class ExternalLeadsStatusUpdateRequest
+    {
+        [DataMember]
+        [JsonRequired]
+        public int SWP_Lead_ID { get; set; }
+        [DataMember]
+        [JsonRequired]
+        public string Status { get; set; }
+        [DataMember]
+        [JsonRequired]
+        public string Reason { get; set; }
+        [DataMember]
+        [JsonRequired]
+        public string Remark { get; set; }
+
+
     }
 }

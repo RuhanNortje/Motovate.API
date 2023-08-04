@@ -59,6 +59,8 @@
     <Compile Include="AuthenticationLogic.cs" />
     <Compile Include="DataHandlerBase.cs" />
     <Compile Include="DealerLogic.cs" />
+    <Compile Include="LeadSourceLogic.cs" />
+    <Compile Include="ParamsAPILogic.cs" />
     <Compile Include="LeadCategoryLogic.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="LeadsLogic.cs" />

@@ -399,6 +399,18 @@
           <Property Name="sent_to_Dealer" Type="varchar" MaxLength="100" />
           <Property Name="IdLeadSource" Type="int" />
         </EntityType>
+        <EntityType Name="PARAMS_API">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="DEALER_ID" Type="int" Nullable="false" />
+          <Property Name="CATEGORY" Type="varchar" MaxLength="50" Nullable="false" />
+          <Property Name="CODE" Type="varchar" MaxLength="50" Nullable="false" />
+          <Property Name="DESCRIPTION" Type="varchar(max)" Nullable="false" />
+          <Property Name="PARAM_VALUE" Type="varchar(max)" />
+          <Property Name="PARAM_TYPE" Type="varchar" MaxLength="20" Nullable="false" />
+        </EntityType>
         <EntityType Name="SWP_API_Logs">
           <Key>
             <PropertyRef Name="ID" />
@@ -514,6 +526,7 @@
           <EntitySet Name="LEAD_CATEGORIES" EntityType="Self.LEAD_CATEGORIES" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="LEAD_SOURCES" EntityType="Self.LEAD_SOURCES" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="LEADS" EntityType="Self.LEADS" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="PARAMS_API" EntityType="Self.PARAMS_API" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="SWP_API_Logs" EntityType="Self.SWP_API_Logs" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="USERS" EntityType="Self.USERS" Schema="dbo" store:Type="Tables" />
           <AssociationSet Name="FK_CONTACTS_USERS" Association="Self.FK_CONTACTS_USERS">
@@ -831,6 +844,7 @@
             <End Role="LEAD" EntitySet="LEADS" />
           </AssociationSet>
           <EntitySet Name="DEALERS" EntityType="SWPModel.DEALER" />
+          <EntitySet Name="PARAMS_API" EntityType="SWPModel.PARAMS_API" />
         </EntityContainer>
         <EntityType Name="INTEGRATION_CLIENTS">
           <Key>
@@ -1052,6 +1066,18 @@
           <Property Name="DefaultServiceProviderFee" Type="Decimal" Precision="19" Scale="4" />
           <Property Name="TimeZone" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
           <Property Name="TimeZoneId" Type="String" MaxLength="250" FixedLength="false" Unicode="false" />
+        </EntityType>
+        <EntityType Name="PARAMS_API">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="DEALER_ID" Type="Int32" Nullable="false" />
+          <Property Name="CATEGORY" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="CODE" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="DESCRIPTION" Type="String" Nullable="false" MaxLength="Max" FixedLength="false" Unicode="false" />
+          <Property Name="PARAM_VALUE" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+          <Property Name="PARAM_TYPE" Type="String" Nullable="false" MaxLength="20" FixedLength="false" Unicode="false" />
         </EntityType>
       </Schema>
     </edmx:ConceptualModels>
@@ -1542,6 +1568,19 @@
                 <ScalarProperty Name="DEALER_NAME" ColumnName="DEALER_NAME" />
                 <ScalarProperty Name="DEALER_CODE" ColumnName="DEALER_CODE" />
                 <ScalarProperty Name="DEALER_ID" ColumnName="DEALER_ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="PARAMS_API">
+            <EntityTypeMapping TypeName="SWPModel.PARAMS_API">
+              <MappingFragment StoreEntitySet="PARAMS_API">
+                <ScalarProperty Name="PARAM_TYPE" ColumnName="PARAM_TYPE" />
+                <ScalarProperty Name="PARAM_VALUE" ColumnName="PARAM_VALUE" />
+                <ScalarProperty Name="DESCRIPTION" ColumnName="DESCRIPTION" />
+                <ScalarProperty Name="CODE" ColumnName="CODE" />
+                <ScalarProperty Name="CATEGORY" ColumnName="CATEGORY" />
+                <ScalarProperty Name="DEALER_ID" ColumnName="DEALER_ID" />
+                <ScalarProperty Name="ID" ColumnName="ID" />
               </MappingFragment>
             </EntityTypeMapping>
           </EntitySetMapping>

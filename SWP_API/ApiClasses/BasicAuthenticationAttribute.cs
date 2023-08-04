@@ -1,5 +1,6 @@
 ﻿using Microsoft.Ajax.Utilities;
 using SWP_API.BL;
+using SWP_API.Shared.Extensions;
 using SWP_API.Shared.Handlers;
 using System;
 using System.Collections.Generic;
@@ -42,6 +43,21 @@ namespace SWP_API.ApiClasses
                     if (auth64Token == null)
                     {
                         actionContext.Response = actionContext.Request.CreateResponse(HttpStatusCode.Unauthorized);
+                        actionContext.Response.Content = new StringContent("Failed to retrieve auth param");
+                        return;
+                    }
+
+                    var integrationID = actionContext.Request.Headers.GetValues("IntegrationID").FirstOrDefault();
+                    if(integrationID.IsNullOrWhitespace())
+                    {
+                        actionContext.Response = actionContext.Request.CreateResponse(HttpStatusCode.Unauthorized);
+                        actionContext.Response.Content = new StringContent("No Integration ID supplied");
+                        return;
+                    }
+                    if(integrationID.ToInt() == 0)
+                    {
+                        actionContext.Response = actionContext.Request.CreateResponse(HttpStatusCode.Unauthorized);
+                        actionContext.Response.Content = new StringContent("Invalid Integration ID supplied");
                         return;
                     }
 
@@ -58,9 +74,8 @@ namespace SWP_API.ApiClasses
                             actionContext.Response = actionContext.Request.CreateResponse(HttpStatusCode.Unauthorized);
                         }
                         else
-                        {
-                            AuthenticationLogic logic = new AuthenticationLogic();
-                            var result = logic.IsAuthorized(username, password);
+                        { 
+                            var result = AuthenticationLogic.IsAuthorized(username, password);
 
 
                             if (result > 0)

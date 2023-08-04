@@ -9,9 +9,9 @@ using System.Threading.Tasks;
 
 namespace SWP_API.BL
 {
-    public class AuthenticationLogic
+    public static class AuthenticationLogic
     {
-        public int IsAuthorized(string username, string password)
+        public static int IsAuthorized(string username, string password)
         {
             try
             {
@@ -39,6 +39,36 @@ namespace SWP_API.BL
             {
                 ErrorHandler.LogException(ex);
                 return 0;
+            }
+        }
+        public static INTEGRATION_CLIENTS GetIntegrationClient(int IntegrationID)
+        {
+            try
+            {
+                using (var data = new SWPEntities())
+                {
+                    var model = data.INTEGRATION_CLIENTS.Where(x => x.INTEGRATION_ID == IntegrationID).FirstOrDefault();
+
+                    return model;
+                }
+
+            }
+            catch (DbEntityValidationException dbx)
+            {
+                var ErrorMessage = dbx.EntityValidationErrors
+                                   .SelectMany(x => x.ValidationErrors)
+                                   .Select(x => x.ErrorMessage);
+
+                var fullErrorMessage = string.Join(";", ErrorMessage);
+
+                var exceptionMessage = string.Concat(dbx.Message, " The validation errors are: ", fullErrorMessage);
+
+                throw new Exception(exceptionMessage);
+            }
+            catch (Exception ex)
+            {
+                ErrorHandler.LogException(ex);
+                return null;
             }
         }
     }

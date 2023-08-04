@@ -46,5 +46,37 @@ namespace SWP_API.BL
 
 
         }
+        public async Task<DealerDto> GetByDealerID(DealerDto request)
+        {
+
+            try
+            {
+                using (var data = new SWPEntities())
+                {
+                    var dealer = await data.DEALERS.FirstOrDefaultAsync(x => x.DEALER_ID == request.DEALER_ID);
+                    return dealer != null ? MapToDto(dealer) : null;
+
+                }
+            }
+            catch (DbEntityValidationException dbx)
+            {
+                var ErrorMessage = dbx.EntityValidationErrors
+                                   .SelectMany(x => x.ValidationErrors)
+                                   .Select(x => x.ErrorMessage);
+
+                var fullErrorMessage = string.Join(";", ErrorMessage);
+
+                var exceptionMessage = string.Concat(dbx.Message, " The validation errors are: ", fullErrorMessage);
+
+                throw new Exception(exceptionMessage);
+            }
+            catch (Exception ex)
+            {
+                ErrorHandler.LogException(ex);
+                return null;
+            }
+
+
+        }
     }
 }

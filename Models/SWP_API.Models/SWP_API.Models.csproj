@@ -51,6 +51,8 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="DealerDto.cs" />
+    <Compile Include="LeadSourceDto.cs" />
+    <Compile Include="ParamsApiDto.cs" />
     <Compile Include="LeadCategoryDto.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="LeadsDto.cs" />
