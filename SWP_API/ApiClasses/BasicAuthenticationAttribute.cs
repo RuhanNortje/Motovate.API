@@ -28,6 +28,7 @@ namespace SWP_API.ApiClasses
                 if (actionContext.Request.Headers.Authorization == null)
                 {
                     actionContext.Response = actionContext.Request.CreateResponse(HttpStatusCode.Unauthorized);
+                    actionContext.Response.Content = new StringContent("No auth header supplied");
                 }
                 else
                 {
@@ -72,6 +73,7 @@ namespace SWP_API.ApiClasses
                         if (username.IsNullOrWhiteSpace() || password.IsNullOrWhiteSpace())
                         {
                             actionContext.Response = actionContext.Request.CreateResponse(HttpStatusCode.Unauthorized);
+                            actionContext.Response.Content = new StringContent("Invalid credentials");
                         }
                         else
                         { 
@@ -85,12 +87,14 @@ namespace SWP_API.ApiClasses
                             else
                             {
                                 actionContext.Response = actionContext.Request.CreateResponse(HttpStatusCode.Unauthorized);
+                                actionContext.Response.Content = new StringContent($@"User not authorized");
                             }
                         }
                     }
                     else
                     {
                         actionContext.Response = actionContext.Request.CreateResponse(HttpStatusCode.Unauthorized);
+                        actionContext.Response.Content = new StringContent("Invalid auth details");
                     }
                 }
             }
