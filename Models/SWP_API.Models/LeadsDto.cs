@@ -6,6 +6,7 @@ using System.Text;
 using System.Threading.Tasks;
 using Newtonsoft.Json;
 using SWP_API.DAL;
+using static SWP_API.Models.LeadsDto;
 
 namespace SWP_API.Models
 {
@@ -14,6 +15,14 @@ namespace SWP_API.Models
     [KnownType(typeof(LeadsDto))]
     public class LeadsDto
     {
+        public enum LeadStatusEnum
+        {
+            Unallocated = 0,
+            Allocated = 1,
+            Contacted = 2,
+            Converted = 3,
+            Cancelled = 4,
+        }
 
         [DataMember]
         public int ID { get; set; }
@@ -261,18 +270,18 @@ namespace SWP_API.Models
                 //FAX_CODE = dto.FAX_CODE,
                 //FAX = dto.FAX,
                 BRAND = dto.Brand,
-                //SERIES_CODE = dto.SERIES_CODE,
-                //MODEL_CODE = dto.MODEL_CODE,
+                SERIES_CODE = dto.Series_Code,
+                MODEL_CODE = dto.Model_Code,
                 CHASSIS_NO = dto.VINNr,
                 //PRICE = dto.PRICE,
                 REMARK = dto.Notes,
-                //CONTACTED_YN = dto.CONTACTED_YN,
-                //CANCELLED_YN = dto.CANCELLED_YN,
+                CONTACTED_YN = "N",
+                CANCELLED_YN = "N",
                 //CANCELLED_REASON = dto.CANCELLED_REASON,
                 //CANCELLED_BY = dto.CANCELLED_BY,
-                //DATE_CREATED = dto.DATE_CREATED,
-                //DATE_MODIFIED = dto.DATE_MODIFIED,
-                //ALLOCATED_YN = dto.ALLOCATED_YN,
+                DATE_CREATED = DateTime.Now,
+                DATE_MODIFIED = DateTime.Now,
+                ALLOCATED_YN = "N",
                 //DATE_ALLOCATED = dto.DATE_ALLOCATED,
                 //KEEP_IN_VIEW_YN = dto.KEEP_IN_VIEW_YN,
                 //DELETED_YN = dto.DELETED_YN,
@@ -282,9 +291,9 @@ namespace SWP_API.Models
                 SAP_LEADS_NUMBER = dto.LEAD_NUMBER,
                 //PENDING = dto.PENDING,
                 //PENDING_DATE = dto.PENDING_DATE,
-                //LEAD_TEXT = dto.LEAD_TEXT,
+                LEAD_TEXT = dto.Lead_Text,
                 //LEAD_DESC = dto.LEAD_DESC,
-                //HOT_COLD = dto.HOT_COLD,
+                HOT_COLD = "Hot",
                 SERIES_DESC = dto.Series,
                 MODEL_DESC = dto.Model,
                 //DATE_CANCELLED = dto.DATE_CANCELLED,
@@ -442,15 +451,23 @@ namespace SWP_API.Models
         [DataMember]
         public string Brand { get; set; }
         [DataMember]
+        public string Series_Code { get; set; }
+        [DataMember]
         public string Series { get; set; }
         [DataMember]
         public string Model{ get; set; }
         [DataMember]
+        public string Model_Code { get; set; }
+        [DataMember]
         public string VINNr { get; set; }
+        [DataMember]
+        public string Lead_Text { get; set; }
         [DataMember]
         public string Lead_Description { get; set; }
         [DataMember]
         public string Notes { get; set; }
+        [DataMember]
+        public LeadStatusEnum Lead_Status_Enum { get; set; }
 
     }
     public class ExternalLeadsStatusUpdateRequest
