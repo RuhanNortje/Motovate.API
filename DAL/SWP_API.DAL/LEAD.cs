@@ -90,6 +90,10 @@ namespace SWP_API.DAL
         public Nullable<bool> Is_MM_Lead { get; set; }
         public string sent_to_Dealer { get; set; }
         public Nullable<int> IdLeadSource { get; set; }
+        public Nullable<int> SF_ID { get; set; }
+        public string Vehicle_Category { get; set; }
+        public Nullable<int> Stock_ID { get; set; }
+        public string Configuration_Code { get; set; }
     
         public virtual LEAD_SOURCES LEAD_SOURCES { get; set; }
     }
