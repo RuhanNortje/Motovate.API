@@ -25,5 +25,11 @@ namespace SWP_API.MuleSoft.APIClasses
         [DataMember]
         [JsonProperty("status-reason")]
         public string statusreason { get; set; }
+        [DataMember]
+        [JsonProperty("contacted-datetime")]
+        public DateTime? contacteddatetime { get; set; }
+        [DataMember]
+        [JsonProperty("allocated-datetime")]
+        public DateTime? allocateddatetime { get; set; }
     }
 }

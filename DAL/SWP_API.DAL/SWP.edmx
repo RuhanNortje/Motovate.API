@@ -398,9 +398,9 @@
           <Property Name="Is_MM_Lead" Type="bit" />
           <Property Name="sent_to_Dealer" Type="varchar" MaxLength="100" />
           <Property Name="IdLeadSource" Type="int" />
-          <Property Name="SF_ID" Type="int" />
+          <Property Name="SF_ID" Type="varchar" MaxLength="150" />
           <Property Name="Vehicle_Category" Type="varchar" MaxLength="20" />
-          <Property Name="Stock_ID" Type="int" />
+          <Property Name="Stock_ID" Type="varchar" MaxLength="150" />
           <Property Name="Configuration_Code" Type="varchar" MaxLength="150" />
         </EntityType>
         <EntityType Name="PARAMS_API">
@@ -511,18 +511,6 @@
             </Dependent>
           </ReferentialConstraint>
         </Association>
-        <Association Name="FK_LEADS_LEAD_SOURCES">
-          <End Role="LEAD_SOURCES" Type="Self.LEAD_SOURCES" Multiplicity="0..1" />
-          <End Role="LEADS" Type="Self.LEADS" Multiplicity="*" />
-          <ReferentialConstraint>
-            <Principal Role="LEAD_SOURCES">
-              <PropertyRef Name="ID" />
-            </Principal>
-            <Dependent Role="LEADS">
-              <PropertyRef Name="IdLeadSource" />
-            </Dependent>
-          </ReferentialConstraint>
-        </Association>
         <EntityContainer Name="SWPModelStoreContainer">
           <EntitySet Name="CONTACTS" EntityType="Self.CONTACTS" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="DEALERS" EntityType="Self.DEALERS" Schema="dbo" store:Type="Tables" />
@@ -536,10 +524,6 @@
           <AssociationSet Name="FK_CONTACTS_USERS" Association="Self.FK_CONTACTS_USERS">
             <End Role="USERS" EntitySet="USERS" />
             <End Role="CONTACTS" EntitySet="CONTACTS" />
-          </AssociationSet>
-          <AssociationSet Name="FK_LEADS_LEAD_SOURCES" Association="Self.FK_LEADS_LEAD_SOURCES">
-            <End Role="LEAD_SOURCES" EntitySet="LEAD_SOURCES" />
-            <End Role="LEADS" EntitySet="LEADS" />
           </AssociationSet>
         </EntityContainer>
       </Schema></edmx:StorageModels>
@@ -845,10 +829,6 @@
           <EntitySet Name="DEALERS" EntityType="SWPModel.DEALER" />
           <EntitySet Name="PARAMS_API" EntityType="SWPModel.PARAMS_API" />
           <EntitySet Name="LEADS" EntityType="SWPModel.LEAD" />
-          <AssociationSet Name="FK_LEADS_LEAD_SOURCES" Association="SWPModel.FK_LEADS_LEAD_SOURCES">
-            <End Role="LEAD_SOURCES" EntitySet="LEAD_SOURCES" />
-            <End Role="LEAD" EntitySet="LEADS" />
-          </AssociationSet>
         </EntityContainer>
         <EntityType Name="INTEGRATION_CLIENTS">
           <Key>
@@ -869,7 +849,6 @@
           <Property Name="Get_Leads" Type="Boolean" Nullable="false" />
           <Property Name="Update_Leads_OnChange" Type="Boolean" Nullable="false" />
           <Property Name="Create_Leads" Type="Boolean" Nullable="false" />
-          <NavigationProperty Name="LEADS" Relationship="SWPModel.FK_LEADS_LEAD_SOURCES" FromRole="LEAD_SOURCES" ToRole="LEAD" />
         </EntityType>
         <EntityType Name="SWP_API_Logs">
           <Key>
@@ -1069,24 +1048,11 @@
           <Property Name="Is_MM_Lead" Type="Boolean" />
           <Property Name="sent_to_Dealer" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
           <Property Name="IdLeadSource" Type="Int32" />
-          <Property Name="SF_ID" Type="Int32" />
+          <Property Name="SF_ID" Type="String" MaxLength="150" FixedLength="false" Unicode="false" />
           <Property Name="Vehicle_Category" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
-          <Property Name="Stock_ID" Type="Int32" />
+          <Property Name="Stock_ID" Type="String" MaxLength="150" FixedLength="false" Unicode="false" />
           <Property Name="Configuration_Code" Type="String" MaxLength="150" FixedLength="false" Unicode="false" />
-          <NavigationProperty Name="LEAD_SOURCES" Relationship="SWPModel.FK_LEADS_LEAD_SOURCES" FromRole="LEAD" ToRole="LEAD_SOURCES" />
         </EntityType>
-        <Association Name="FK_LEADS_LEAD_SOURCES">
-          <End Type="SWPModel.LEAD_SOURCES" Role="LEAD_SOURCES" Multiplicity="0..1" />
-          <End Type="SWPModel.LEAD" Role="LEAD" Multiplicity="*" />
-          <ReferentialConstraint>
-            <Principal Role="LEAD_SOURCES">
-              <PropertyRef Name="ID" />
-            </Principal>
-            <Dependent Role="LEAD">
-              <PropertyRef Name="IdLeadSource" />
-            </Dependent>
-          </ReferentialConstraint>
-        </Association>
       </Schema>
     </edmx:ConceptualModels>
     <!-- C-S mapping content -->

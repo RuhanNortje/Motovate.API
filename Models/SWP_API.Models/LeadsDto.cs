@@ -198,9 +198,9 @@ namespace SWP_API.Models
         [DataMember]
         public string ALLOCATED_BY_FULLNAME { get; set; }
         [DataMember] public int? IdLeadSource { get; set; }
-        [DataMember] public int? SF_ID { get; set; }
+        [DataMember] public string SF_ID { get; set; }
         [DataMember] public string Vehicle_Category { get; set; }
-        [DataMember] public int? Stock_ID { get; set; }
+        [DataMember] public string Stock_ID { get; set; }
         [DataMember] public string Configuration_Code { get; set; }
     }
 
@@ -624,10 +624,10 @@ namespace SWP_API.Models
         public string LEAD_NUMBER { get; set; }
         [DataMember]
         [JsonRequired]
-        public int SF_ID { get; set; }
+        public string SF_ID { get; set; }
         [DataMember]
         [JsonRequired]
-        public int Stock_ID { get; set; }
+        public string Stock_ID { get; set; }
         [DataMember]
         [JsonRequired]
         public string Vehicle_Category { get; set; }

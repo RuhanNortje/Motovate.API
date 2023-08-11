@@ -18,6 +18,7 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Web.Http;
 using System.Web.Http.Description;
+using static SWP_API.Models.LeadsDto;
 
 namespace SWP_API.Controllers
 {
@@ -25,7 +26,74 @@ namespace SWP_API.Controllers
     {
         [ResponseType(typeof(LeadsResponse))]
         [HttpPost]
-        public async Task<IHttpActionResult> SubmitLead([FromBody]LeadsRequest request)
+        public async Task<IHttpActionResult> SubmitLead([FromBody] LeadsRequest request)
+        {
+            try
+            {
+                int IntegrationID = Request.Headers.GetValues("IntegrationID").FirstOrDefault().ToInt();
+                var integrationClient = AuthenticationLogic.GetIntegrationClient(IntegrationID);
+
+                if (integrationClient == null)
+                {
+                    return BadRequest("Could not retrieve a valid integration client.");
+                }
+
+                request.Integration_Company = integrationClient.INTEGRATION_COMPANY;
+
+                string requestString = "";
+                try
+                {
+
+                    string ErrorMessage = "";
+                    if (JsonPropertyValidator<LeadsRequest>.ValidateObj(request, out ErrorMessage))
+                    {
+                        requestString = JsonConvert.SerializeObject(request);
+                    }
+                    else
+                    {
+                        return BadRequest($@"Json object validation failed. {ErrorMessage}");
+                    }
+                }
+                catch (Exception ex)
+                {
+                    return BadRequest($@"Unable to serialize json object. {ex.Message}");
+                }
+
+                var log = await SharedMethods.DoAPILog(new SWP_API_LogDto()
+                {
+                    Controller_Name = "Leads",
+                    Controller_Function = "SubmitLead",
+                    From_IdIntegration = IntegrationID, //RequestContext.Principal.Identity.Name.ToInt(),
+                    FullRequest = requestString,
+                });
+
+                if (log?.ID > 0)
+                {
+                    LeadsLogic logic = new LeadsLogic();
+                    LeadsResponse response = await logic.SubmitLead(request);
+
+
+                    log.FullResponse = $@"Status:{response.Status}|Message:{response.Message}|SWP_Lead_ID:{response.SWP_Lead_ID}";
+                    log = await SharedMethods.DoAPILog(log);
+
+                    return Ok(response);
+                }
+                else
+                {
+                    return InternalServerError();
+                }
+            }
+            catch (Exception ex)
+            {
+                ErrorHandler.LogException(ex);
+                return InternalServerError(ex);
+            }
+
+        }
+
+        [ResponseType(typeof(LeadsResponse))]
+        [HttpPost]
+        public async Task<IHttpActionResult> SubmitLeadSalesForce([FromBody] LeadsRequestSalesForce request)
         {
             try
             {
@@ -44,7 +112,7 @@ namespace SWP_API.Controllers
                 {
                     
                     string ErrorMessage = "";
-                    if (JsonPropertyValidator<LeadsRequest>.ValidateObj(request, out ErrorMessage))
+                    if (JsonPropertyValidator<LeadsRequestSalesForce>.ValidateObj(request, out ErrorMessage))
                     {
                         requestString = JsonConvert.SerializeObject(request);
                     }
@@ -62,7 +130,7 @@ namespace SWP_API.Controllers
                 {
                     Controller_Name = "Leads",
                     Controller_Function = "SubmitLead",
-                    From_IdIntegration = RequestContext.Principal.Identity.Name.ToInt(),
+                    From_IdIntegration = IntegrationID, //RequestContext.Principal.Identity.Name.ToInt(),
                     FullRequest = requestString,
                 });
 
@@ -90,6 +158,79 @@ namespace SWP_API.Controllers
         
         }
 
+
+        [ResponseType(typeof(LeadsResponse))]
+        [HttpPost]
+        public async Task<IHttpActionResult> SubmitLeadWithProcessing([FromBody] LeadsRequest request)
+        {
+            try
+            {
+                int IntegrationID = Request.Headers.GetValues("IntegrationID").FirstOrDefault().ToInt();
+                var integrationClient = AuthenticationLogic.GetIntegrationClient(IntegrationID);
+
+                if (integrationClient == null)
+                {
+                    return BadRequest("Could not retrieve a valid integration client.");
+                }
+
+                //Validate status enum
+                if (!Enum.IsDefined(typeof(LeadStatusEnum), request.Lead_Status_Enum))
+                {
+                    return BadRequest("Invalid Status");
+                }
+
+                request.Integration_Company = integrationClient.INTEGRATION_COMPANY;
+
+                string requestString = "";
+                try
+                {
+
+                    string ErrorMessage = "";
+                    if (JsonPropertyValidator<LeadsRequest>.ValidateObj(request, out ErrorMessage))
+                    {
+                        requestString = JsonConvert.SerializeObject(request);
+                    }
+                    else
+                    {
+                        return BadRequest($@"Json object validation failed. {ErrorMessage}");
+                    }
+                }
+                catch (Exception ex)
+                {
+                    return BadRequest($@"Unable to serialize json object. {ex.Message}");
+                }
+
+                var log = await SharedMethods.DoAPILog(new SWP_API_LogDto()
+                {
+                    Controller_Name = "Leads",
+                    Controller_Function = "SubmitLead",
+                    From_IdIntegration = IntegrationID, //RequestContext.Principal.Identity.Name.ToInt(),
+                    FullRequest = requestString,
+                });
+
+                if (log?.ID > 0)
+                {
+                    LeadsLogic logic = new LeadsLogic();
+                    LeadsResponse response = await logic.SubmitLeadWithProcessing(request);
+
+
+                    log.FullResponse = $@"Status:{response.Status}|Message:{response.Message}|SWP_Lead_ID:{response.SWP_Lead_ID}";
+                    log = await SharedMethods.DoAPILog(log);
+
+                    return Ok(response);
+                }
+                else
+                {
+                    return InternalServerError();
+                }
+            }
+            catch (Exception ex)
+            {
+                ErrorHandler.LogException(ex);
+                return InternalServerError(ex);
+            }
+
+        }
 
         [ResponseType(typeof(UpdateLeadResponse))]
         [HttpPost]
@@ -183,7 +324,10 @@ namespace SWP_API.Controllers
                                     status = request.Status,
                                     statusreason = request.Reason,
                                     dealercomment = request.Remark,
-                                    dealer = formattedDealerCode
+                                    dealer = formattedDealerCode,
+                                    contacteddatetime = lead.DATE_CONTACTED,
+                                    allocateddatetime = lead.DATE_ALLOCATED
+
                                     //orderid
                                 }
                             });

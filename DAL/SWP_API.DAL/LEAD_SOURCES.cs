@@ -14,19 +14,10 @@ namespace SWP_API.DAL
     
     public partial class LEAD_SOURCES
     {
-        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2214:DoNotCallOverridableMethodsInConstructors")]
-        public LEAD_SOURCES()
-        {
-            this.LEADS = new HashSet<LEAD>();
-        }
-    
         public int ID { get; set; }
         public string Source_Name { get; set; }
         public bool Get_Leads { get; set; }
         public bool Update_Leads_OnChange { get; set; }
         public bool Create_Leads { get; set; }
-    
-        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
-        public virtual ICollection<LEAD> LEADS { get; set; }
     }
 }

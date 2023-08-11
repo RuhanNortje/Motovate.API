@@ -14,8 +14,7 @@
         <EntityTypeShape EntityType="SWPModel.SWP_API_Logs" Width="1.5" PointX="8.375" PointY="0.75" />
         <EntityTypeShape EntityType="SWPModel.DEALER" Width="1.5" PointX="10.375" PointY="0.75" />
         <EntityTypeShape EntityType="SWPModel.PARAMS_API" Width="1.5" PointX="12.375" PointY="0.75" />
-        <EntityTypeShape EntityType="SWPModel.LEAD" Width="1.5" PointX="7.625" PointY="8.25" />
-        <AssociationConnector Association="SWPModel.FK_LEADS_LEAD_SOURCES" />
+        <EntityTypeShape EntityType="SWPModel.LEAD" Width="1.5" PointX="7.375" PointY="7.75" />
       </Diagram>
     </edmx:Diagrams>
   </edmx:Designer>
