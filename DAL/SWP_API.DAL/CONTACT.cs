@@ -196,5 +196,7 @@ namespace SWP_API.DAL
         public Nullable<bool> Is_Vehicle_Trader { get; set; }
     
         public virtual USER USER { get; set; }
+        public virtual LOOKUP LOOKUP { get; set; }
+        public virtual Title Title1 { get; set; }
     }
 }

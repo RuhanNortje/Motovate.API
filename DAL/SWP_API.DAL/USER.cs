@@ -89,5 +89,6 @@ namespace SWP_API.DAL
     
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<CONTACT> CONTACTS { get; set; }
+        public virtual Title Title1 { get; set; }
     }
 }

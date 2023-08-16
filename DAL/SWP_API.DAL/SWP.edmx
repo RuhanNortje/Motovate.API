@@ -402,6 +402,25 @@
           <Property Name="Vehicle_Category" Type="varchar" MaxLength="20" />
           <Property Name="Stock_ID" Type="varchar" MaxLength="150" />
           <Property Name="Configuration_Code" Type="varchar" MaxLength="150" />
+          <Property Name="HD_ID" Type="varchar" MaxLength="150" />
+        </EntityType>
+        <EntityType Name="LOOKUPS">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="DEALER_ID" Type="int" Nullable="false" />
+          <Property Name="CATEGORY" Type="nvarchar" MaxLength="30" Nullable="false" />
+          <Property Name="CODE" Type="nvarchar" MaxLength="20" Nullable="false" />
+          <Property Name="DESCRIPTION" Type="nvarchar" MaxLength="100" Nullable="false" />
+          <Property Name="SEQUENCE" Type="int" />
+          <Property Name="BRAND" Type="nvarchar" MaxLength="10" />
+          <Property Name="PARENT_CATEGORY" Type="nvarchar" MaxLength="20" />
+          <Property Name="PARENT_ID" Type="int" />
+          <Property Name="LOOKUP_DELETED_YN" Type="char" MaxLength="1" Nullable="false" />
+          <Property Name="OLD_LOOKUP_YN" Type="char" MaxLength="1" />
+          <Property Name="ACTIVE_YN" Type="char" MaxLength="1" />
+          <Property Name="DISPLAY_YN" Type="char" MaxLength="1" />
         </EntityType>
         <EntityType Name="PARAMS_API">
           <Key>
@@ -415,6 +434,16 @@
           <Property Name="PARAM_VALUE" Type="varchar(max)" />
           <Property Name="PARAM_TYPE" Type="varchar" MaxLength="20" Nullable="false" />
         </EntityType>
+        <EntityType Name="REGISTER">
+          <Key>
+            <PropertyRef Name="IdRegister" />
+          </Key>
+          <Property Name="DEALER_ID" Type="int" Nullable="false" />
+          <Property Name="FLAG" Type="char" MaxLength="1" Nullable="false" />
+          <Property Name="NEXT_NUMBER" Type="int" Nullable="false" />
+          <Property Name="IdRegister" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Legend" Type="varchar" MaxLength="50" />
+        </EntityType>
         <EntityType Name="SWP_API_Logs">
           <Key>
             <PropertyRef Name="ID" />
@@ -427,6 +456,15 @@
           <Property Name="Controller_Function" Type="varchar" MaxLength="150" />
           <Property Name="FullResponse" Type="varchar(max)" />
           <Property Name="HadError" Type="bit" />
+        </EntityType>
+        <EntityType Name="Titles">
+          <Key>
+            <PropertyRef Name="IdTitle" />
+          </Key>
+          <Property Name="IdTitle" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Abbreviation" Type="char" MaxLength="10" Nullable="false" />
+          <Property Name="TitleDescription" Type="varchar" MaxLength="30" Nullable="false" />
+          <Property Name="IdGender" Type="int" Nullable="false" />
         </EntityType>
         <EntityType Name="USERS">
           <Key>
@@ -499,6 +537,30 @@
           <Property Name="UseDefaultMasterCarPreOwnedVehicleLeads" Type="char" MaxLength="1" />
           <Property Name="UserPasswordUpdated" Type="char" MaxLength="1" />
         </EntityType>
+        <Association Name="FK_CONTACTS_LOOKUPS_Category">
+          <End Role="LOOKUPS" Type="Self.LOOKUPS" Multiplicity="0..1" />
+          <End Role="CONTACTS" Type="Self.CONTACTS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="LOOKUPS">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="CONTACTS">
+              <PropertyRef Name="Category_Lookup_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_CONTACTS_Titles">
+          <End Role="Titles" Type="Self.Titles" Multiplicity="0..1" />
+          <End Role="CONTACTS" Type="Self.CONTACTS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Titles">
+              <PropertyRef Name="IdTitle" />
+            </Principal>
+            <Dependent Role="CONTACTS">
+              <PropertyRef Name="IdTitle" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
         <Association Name="FK_CONTACTS_USERS">
           <End Role="USERS" Type="Self.USERS" Multiplicity="0..1" />
           <End Role="CONTACTS" Type="Self.CONTACTS" Multiplicity="*" />
@@ -511,6 +573,18 @@
             </Dependent>
           </ReferentialConstraint>
         </Association>
+        <Association Name="FK_USERS_Titles">
+          <End Role="Titles" Type="Self.Titles" Multiplicity="0..1" />
+          <End Role="USERS" Type="Self.USERS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Titles">
+              <PropertyRef Name="IdTitle" />
+            </Principal>
+            <Dependent Role="USERS">
+              <PropertyRef Name="IdTitle" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
         <EntityContainer Name="SWPModelStoreContainer">
           <EntitySet Name="CONTACTS" EntityType="Self.CONTACTS" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="DEALERS" EntityType="Self.DEALERS" Schema="dbo" store:Type="Tables" />
@@ -518,12 +592,27 @@
           <EntitySet Name="LEAD_CATEGORIES" EntityType="Self.LEAD_CATEGORIES" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="LEAD_SOURCES" EntityType="Self.LEAD_SOURCES" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="LEADS" EntityType="Self.LEADS" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="LOOKUPS" EntityType="Self.LOOKUPS" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="PARAMS_API" EntityType="Self.PARAMS_API" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="REGISTER" EntityType="Self.REGISTER" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="SWP_API_Logs" EntityType="Self.SWP_API_Logs" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Titles" EntityType="Self.Titles" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="USERS" EntityType="Self.USERS" Schema="dbo" store:Type="Tables" />
+          <AssociationSet Name="FK_CONTACTS_LOOKUPS_Category" Association="Self.FK_CONTACTS_LOOKUPS_Category">
+            <End Role="LOOKUPS" EntitySet="LOOKUPS" />
+            <End Role="CONTACTS" EntitySet="CONTACTS" />
+          </AssociationSet>
+          <AssociationSet Name="FK_CONTACTS_Titles" Association="Self.FK_CONTACTS_Titles">
+            <End Role="Titles" EntitySet="Titles" />
+            <End Role="CONTACTS" EntitySet="CONTACTS" />
+          </AssociationSet>
           <AssociationSet Name="FK_CONTACTS_USERS" Association="Self.FK_CONTACTS_USERS">
             <End Role="USERS" EntitySet="USERS" />
             <End Role="CONTACTS" EntitySet="CONTACTS" />
+          </AssociationSet>
+          <AssociationSet Name="FK_USERS_Titles" Association="Self.FK_USERS_Titles">
+            <End Role="Titles" EntitySet="Titles" />
+            <End Role="USERS" EntitySet="USERS" />
           </AssociationSet>
         </EntityContainer>
       </Schema></edmx:StorageModels>
@@ -715,6 +804,8 @@
           <Property Name="CUSTOMERREFERENCEID" MaxLength="20" FixedLength="false" Unicode="false" Type="String" />
           <Property Name="Is_Vehicle_Trader" Type="Boolean" />
           <NavigationProperty Name="USER" Relationship="Self.FK_CONTACTS_USERS" FromRole="CONTACTS" ToRole="USERS" />
+          <NavigationProperty Name="LOOKUP" Relationship="SWPModel.FK_CONTACTS_LOOKUPS_Category" FromRole="CONTACT" ToRole="LOOKUP" />
+          <NavigationProperty Name="Title1" Relationship="SWPModel.FK_CONTACTS_Titles" FromRole="CONTACT" ToRole="Title" />
         </EntityType>
         <EntityType Name="LEAD_CATEGORIES">
           <Key>
@@ -802,6 +893,7 @@
           <Property Name="UseDefaultMasterCarPreOwnedVehicleLeads" Type="String" MaxLength="1" FixedLength="true" Unicode="false" />
           <Property Name="UserPasswordUpdated" Type="String" MaxLength="1" FixedLength="true" Unicode="false" />
           <NavigationProperty Name="CONTACTS" Relationship="Self.FK_CONTACTS_USERS" FromRole="USERS" ToRole="CONTACTS" />
+          <NavigationProperty Name="Title1" Relationship="SWPModel.FK_USERS_Titles" FromRole="USER" ToRole="Title" />
         </EntityType>
         <Association Name="FK_CONTACTS_USERS">
           <End Type="Self.USER" Multiplicity="0..1" Role="USERS" />
@@ -828,6 +920,21 @@
           <EntitySet Name="SWP_API_Logs" EntityType="SWPModel.SWP_API_Logs" />
           <EntitySet Name="DEALERS" EntityType="SWPModel.DEALER" />
           <EntitySet Name="PARAMS_API" EntityType="SWPModel.PARAMS_API" />
+          <EntitySet Name="LOOKUPS" EntityType="SWPModel.LOOKUP" />
+          <EntitySet Name="REGISTERs" EntityType="SWPModel.REGISTER" />
+          <EntitySet Name="Titles" EntityType="SWPModel.Title" />
+          <AssociationSet Name="FK_CONTACTS_LOOKUPS_Category" Association="SWPModel.FK_CONTACTS_LOOKUPS_Category">
+            <End Role="LOOKUP" EntitySet="LOOKUPS" />
+            <End Role="CONTACT" EntitySet="CONTACTS" />
+          </AssociationSet>
+          <AssociationSet Name="FK_CONTACTS_Titles" Association="SWPModel.FK_CONTACTS_Titles">
+            <End Role="Title" EntitySet="Titles" />
+            <End Role="CONTACT" EntitySet="CONTACTS" />
+          </AssociationSet>
+          <AssociationSet Name="FK_USERS_Titles" Association="SWPModel.FK_USERS_Titles">
+            <End Role="Title" EntitySet="Titles" />
+            <End Role="USER" EntitySet="USERS" />
+          </AssociationSet>
           <EntitySet Name="LEADS" EntityType="SWPModel.LEAD" />
         </EntityContainer>
         <EntityType Name="INTEGRATION_CLIENTS">
@@ -968,6 +1075,82 @@
           <Property Name="PARAM_VALUE" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
           <Property Name="PARAM_TYPE" Type="String" Nullable="false" MaxLength="20" FixedLength="false" Unicode="false" />
         </EntityType>
+        <EntityType Name="LOOKUP">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="DEALER_ID" Type="Int32" Nullable="false" />
+          <Property Name="CATEGORY" Type="String" Nullable="false" MaxLength="30" FixedLength="false" Unicode="true" />
+          <Property Name="CODE" Type="String" Nullable="false" MaxLength="20" FixedLength="false" Unicode="true" />
+          <Property Name="DESCRIPTION" Type="String" Nullable="false" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="SEQUENCE" Type="Int32" />
+          <Property Name="BRAND" Type="String" MaxLength="10" FixedLength="false" Unicode="true" />
+          <Property Name="PARENT_CATEGORY" Type="String" MaxLength="20" FixedLength="false" Unicode="true" />
+          <Property Name="PARENT_ID" Type="Int32" />
+          <Property Name="LOOKUP_DELETED_YN" Type="String" Nullable="false" MaxLength="1" FixedLength="true" Unicode="false" />
+          <Property Name="OLD_LOOKUP_YN" Type="String" MaxLength="1" FixedLength="true" Unicode="false" />
+          <Property Name="ACTIVE_YN" Type="String" MaxLength="1" FixedLength="true" Unicode="false" />
+          <Property Name="DISPLAY_YN" Type="String" MaxLength="1" FixedLength="true" Unicode="false" />
+          <NavigationProperty Name="CONTACTS" Relationship="SWPModel.FK_CONTACTS_LOOKUPS_Category" FromRole="LOOKUP" ToRole="CONTACT" />
+        </EntityType>
+        <EntityType Name="REGISTER">
+          <Key>
+            <PropertyRef Name="IdRegister" />
+          </Key>
+          <Property Name="DEALER_ID" Type="Int32" Nullable="false" />
+          <Property Name="FLAG" Type="String" Nullable="false" MaxLength="1" FixedLength="true" Unicode="false" />
+          <Property Name="NEXT_NUMBER" Type="Int32" Nullable="false" />
+          <Property Name="IdRegister" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Legend" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+        </EntityType>
+        <EntityType Name="Title">
+          <Key>
+            <PropertyRef Name="IdTitle" />
+          </Key>
+          <Property Name="IdTitle" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Abbreviation" Type="String" Nullable="false" MaxLength="10" FixedLength="true" Unicode="false" />
+          <Property Name="TitleDescription" Type="String" Nullable="false" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Name="IdGender" Type="Int32" Nullable="false" />
+          <NavigationProperty Name="CONTACTS" Relationship="SWPModel.FK_CONTACTS_Titles" FromRole="Title" ToRole="CONTACT" />
+          <NavigationProperty Name="USERS" Relationship="SWPModel.FK_USERS_Titles" FromRole="Title" ToRole="USER" />
+        </EntityType>
+        <Association Name="FK_CONTACTS_LOOKUPS_Category">
+          <End Type="SWPModel.LOOKUP" Role="LOOKUP" Multiplicity="0..1" />
+          <End Type="SWPModel.CONTACT" Role="CONTACT" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="LOOKUP">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="CONTACT">
+              <PropertyRef Name="Category_Lookup_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_CONTACTS_Titles">
+          <End Type="SWPModel.Title" Role="Title" Multiplicity="0..1" />
+          <End Type="SWPModel.CONTACT" Role="CONTACT" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Title">
+              <PropertyRef Name="IdTitle" />
+            </Principal>
+            <Dependent Role="CONTACT">
+              <PropertyRef Name="IdTitle" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_USERS_Titles">
+          <End Type="SWPModel.Title" Role="Title" Multiplicity="0..1" />
+          <End Type="SWPModel.USER" Role="USER" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Title">
+              <PropertyRef Name="IdTitle" />
+            </Principal>
+            <Dependent Role="USER">
+              <PropertyRef Name="IdTitle" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
         <EntityType Name="LEAD">
           <Key>
             <PropertyRef Name="ID" />
@@ -1052,6 +1235,7 @@
           <Property Name="Vehicle_Category" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
           <Property Name="Stock_ID" Type="String" MaxLength="150" FixedLength="false" Unicode="false" />
           <Property Name="Configuration_Code" Type="String" MaxLength="150" FixedLength="false" Unicode="false" />
+          <Property Name="HD_ID" Type="String" MaxLength="150" FixedLength="false" Unicode="false" />
         </EntityType>
       </Schema>
     </edmx:ConceptualModels>
@@ -1476,9 +1660,50 @@
               </MappingFragment>
             </EntityTypeMapping>
           </EntitySetMapping>
+          <EntitySetMapping Name="LOOKUPS">
+            <EntityTypeMapping TypeName="SWPModel.LOOKUP">
+              <MappingFragment StoreEntitySet="LOOKUPS">
+                <ScalarProperty Name="DISPLAY_YN" ColumnName="DISPLAY_YN" />
+                <ScalarProperty Name="ACTIVE_YN" ColumnName="ACTIVE_YN" />
+                <ScalarProperty Name="OLD_LOOKUP_YN" ColumnName="OLD_LOOKUP_YN" />
+                <ScalarProperty Name="LOOKUP_DELETED_YN" ColumnName="LOOKUP_DELETED_YN" />
+                <ScalarProperty Name="PARENT_ID" ColumnName="PARENT_ID" />
+                <ScalarProperty Name="PARENT_CATEGORY" ColumnName="PARENT_CATEGORY" />
+                <ScalarProperty Name="BRAND" ColumnName="BRAND" />
+                <ScalarProperty Name="SEQUENCE" ColumnName="SEQUENCE" />
+                <ScalarProperty Name="DESCRIPTION" ColumnName="DESCRIPTION" />
+                <ScalarProperty Name="CODE" ColumnName="CODE" />
+                <ScalarProperty Name="CATEGORY" ColumnName="CATEGORY" />
+                <ScalarProperty Name="DEALER_ID" ColumnName="DEALER_ID" />
+                <ScalarProperty Name="ID" ColumnName="ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="REGISTERs">
+            <EntityTypeMapping TypeName="SWPModel.REGISTER">
+              <MappingFragment StoreEntitySet="REGISTER">
+                <ScalarProperty Name="Legend" ColumnName="Legend" />
+                <ScalarProperty Name="IdRegister" ColumnName="IdRegister" />
+                <ScalarProperty Name="NEXT_NUMBER" ColumnName="NEXT_NUMBER" />
+                <ScalarProperty Name="FLAG" ColumnName="FLAG" />
+                <ScalarProperty Name="DEALER_ID" ColumnName="DEALER_ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Titles">
+            <EntityTypeMapping TypeName="SWPModel.Title">
+              <MappingFragment StoreEntitySet="Titles">
+                <ScalarProperty Name="IdGender" ColumnName="IdGender" />
+                <ScalarProperty Name="TitleDescription" ColumnName="TitleDescription" />
+                <ScalarProperty Name="Abbreviation" ColumnName="Abbreviation" />
+                <ScalarProperty Name="IdTitle" ColumnName="IdTitle" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
           <EntitySetMapping Name="LEADS">
             <EntityTypeMapping TypeName="SWPModel.LEAD">
               <MappingFragment StoreEntitySet="LEADS">
+                <ScalarProperty Name="HD_ID" ColumnName="HD_ID" />
                 <ScalarProperty Name="Configuration_Code" ColumnName="Configuration_Code" />
                 <ScalarProperty Name="Stock_ID" ColumnName="Stock_ID" />
                 <ScalarProperty Name="Vehicle_Category" ColumnName="Vehicle_Category" />

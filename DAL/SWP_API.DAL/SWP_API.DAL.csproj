@@ -83,10 +83,16 @@
       <DependentUpon>SWP.tt</DependentUpon>
     </Compile>
     <Compile Include="LogicBase.cs" />
+    <Compile Include="LOOKUP.cs">
+      <DependentUpon>SWP.tt</DependentUpon>
+    </Compile>
     <Compile Include="PARAMS_API.cs">
       <DependentUpon>SWP.tt</DependentUpon>
     </Compile>
     <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="REGISTER.cs">
+      <DependentUpon>SWP.tt</DependentUpon>
+    </Compile>
     <Compile Include="Repository.cs" />
     <Compile Include="SWP.Context.cs">
       <AutoGen>True</AutoGen>
@@ -104,6 +110,9 @@
       <DependentUpon>SWP.edmx</DependentUpon>
     </Compile>
     <Compile Include="SWP_API_Logs.cs">
+      <DependentUpon>SWP.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Title.cs">
       <DependentUpon>SWP.tt</DependentUpon>
     </Compile>
     <Compile Include="USER.cs">

@@ -202,6 +202,7 @@ namespace SWP_API.Models
         [DataMember] public string Vehicle_Category { get; set; }
         [DataMember] public string Stock_ID { get; set; }
         [DataMember] public string Configuration_Code { get; set; }
+        [DataMember] public string HD_ID { get; set; }
     }
 
     public static class LeadsDtoMapper
@@ -281,7 +282,8 @@ namespace SWP_API.Models
                 SF_ID = dto.SF_ID,
                 Vehicle_Category = dto.Vehicle_Category,
                 Stock_ID = dto.Stock_ID,
-                Configuration_Code = dto.Configuration_Code
+                Configuration_Code = dto.Configuration_Code,
+                HD_ID = dto.HD_ID
 
             };
         }
@@ -360,7 +362,8 @@ namespace SWP_API.Models
                 SF_ID = model.SF_ID,
                 Vehicle_Category = model.Vehicle_Category,
                 Stock_ID = model.Stock_ID,
-                Configuration_Code = model.Configuration_Code
+                Configuration_Code = model.Configuration_Code,
+                HD_ID = model.HD_ID 
 
             };
         }
@@ -435,6 +438,80 @@ namespace SWP_API.Models
                 //TRADEIN_MAKE = dto.TRADEIN_MAKE,
                 //TRADEIN_MMCODE = dto.TRADEIN_MMCODE,
                 //Is_MM_Lead = dto.Is_MM_Lead
+            };
+        }
+        public static LEAD MapRequestDtoToModel(LeadsRequestHashDash dto)
+        {
+            return new LEAD
+            {
+                ID = dto.ID,
+                //LEAD_CATEGORY_ID = dto.LEAD_CATEGORY_ID,
+                //DEALER_ID = dto.DEALER_ID,
+                //USER_ID = dto.USER_ID,
+                //CONTACT_NO = dto.CONTACT_NO,
+                TITLE = $@"{dto.TITLE.ToString()}.",
+                FIRST_NAME = dto.FIRST_NAME,
+                LAST_NAME = dto.LAST_NAME,
+                EMAIL_ADDRESS = dto.EMAIL_ADDRESS,
+                ID_NUMBER = dto.ID_Number,
+                //TELH_CODE = dto.TELH_CODE,
+                TELH = dto.HomeTelNr,
+                //TELW_CODE = dto.TELW_CODE,
+                TELW = dto.WorkTelNr,
+                MOBILE = dto.MobileNr,
+                //FAX_CODE = dto.FAX_CODE,
+                //FAX = dto.FAX,
+                BRAND = dto.Brand,
+                SERIES_CODE = dto.Series_Code,
+                MODEL_CODE = dto.Model_Code,
+                CHASSIS_NO = dto.VINNr,
+                //PRICE = dto.PRICE,
+                CONTACTED_YN = "N",
+                CANCELLED_YN = "N",
+                //CANCELLED_REASON = dto.CANCELLED_REASON,
+                //CANCELLED_BY = dto.CANCELLED_BY,
+                DATE_CREATED = DateTime.Now,
+                DATE_MODIFIED = DateTime.Now,
+                ALLOCATED_YN = "N",
+                //DATE_ALLOCATED = dto.DATE_ALLOCATED,
+                //KEEP_IN_VIEW_YN = dto.KEEP_IN_VIEW_YN,
+                //DELETED_YN = dto.DELETED_YN,
+                //EMAIL_LEAD_ID = dto.EMAIL_LEAD_ID,
+                //LAST_TIME_LEAD_GIVEN = dto.LAST_TIME_LEAD_GIVEN,
+                LEAD_DESC = dto.Lead_Description,
+                SAP_LEADS_NUMBER = dto.LEAD_NUMBER,
+                //PENDING = dto.PENDING,
+                //PENDING_DATE = dto.PENDING_DATE,
+                LEAD_TEXT = dto.Lead_Text,
+                //LEAD_DESC = dto.LEAD_DESC,
+                HOT_COLD = "Hot",
+                SERIES_DESC = dto.Series,
+                MODEL_DESC = dto.Model,
+                //DATE_CANCELLED = dto.DATE_CANCELLED,
+                //DATE_CONTACT_CREATED = dto.DATE_CONTACT_CREATED,
+                //DATE_CONTACTED = dto.DATE_CONTACTED,
+                //DATE_KEEP_IN_VIEW = dto.DATE_KEEP_IN_VIEW,
+                //MOBILE_CODE = dto.MOBILE_CODE,
+                //IdTitle = dto.IdTitle,
+                //IdUser = dto.IdUser,
+                VinNumber = dto.VINNr,
+                //ALLOCATED_BY_USERID = dto.ALLOCATED_BY_USERID,
+                //ALLOCATED_BY_FULLNAME = dto.ALLOCATED_BY_FULLNAME,
+                ////LEAD_CATEGORIES = dto.leadc
+                //TRADEIN_MODEL_DESC = dto.TRADEIN_MODEL_DESC,
+                //TRADEIN_MODEL_YEAR = dto.TRADEIN_MODEL_YEAR,
+                //TRADEIN_CONDITION = dto.TRADEIN_CONDITION,
+                //TRADEIN_MILEAGE = dto.TRADEIN_MILEAGE,
+                //TRADEIN_REGNO = dto.TRADEIN_REGNO,
+                //TRADEIN_AMOUNT_OFFERED = dto.TRADEIN_AMOUNT_OFFERED,
+                //TRADEIN_TRANSMISSION_TYPE = dto.TRADEIN_TRANSMISSION_TYPE,
+                //Customer_Marketing_OPT = dto.Customer_Marketing_OPT,
+                //Deposit = dto.Deposit,
+                //Interest_Rate = dto.Interest_Rate,
+                //TRADEIN_MAKE = dto.TRADEIN_MAKE,
+                //TRADEIN_MMCODE = dto.TRADEIN_MMCODE,
+                //Is_MM_Lead = dto.Is_MM_Lead
+                HD_ID = dto.HD_ID
             };
         }
         public static LEAD MapRequestDtoToModel(LeadsRequestSalesForce dto)
@@ -530,6 +607,18 @@ namespace SWP_API.Models
         public string Status { get; set; }
 
     }
+    public class LeadsResponseHashDash
+    {
+        [DataMember]
+        public string Message { get; set; }
+        [DataMember]
+        public int Contact_ID { get; set; }
+        [DataMember]
+        public int Lead_ID { get; set; }
+        [DataMember]
+        public string Status { get; set; }
+
+    }
     #endregion
     #region(Requests)
     public class LeadsRequest
@@ -590,6 +679,80 @@ namespace SWP_API.Models
         public string Lead_Description { get; set; }
         [DataMember]
         public LeadStatusEnum Lead_Status_Enum { get; set; }
+
+    }
+    public class LeadsRequestHashDash
+    {
+        [DataMember]
+        [JsonIgnore]
+        public int ID { get; set; }
+        [DataMember]
+        [JsonIgnore]
+        public string Integration_Company { get; set; }
+        [DataMember]
+        [JsonRequired]
+        public int SWP_DealerCode { get; set; }
+        [DataMember]
+        [JsonRequired]
+        public TitleEnums TITLE { get; set; }
+        [DataMember]
+        [JsonRequired]
+        public string FIRST_NAME { get; set; }
+        [DataMember]
+        [JsonRequired]
+        public string LAST_NAME { get; set; }
+        [DataMember]
+        [JsonRequired]
+        public string EMAIL_ADDRESS { get; set; }
+        [DataMember]
+        [JsonRequired]
+        public string LEAD_CategoryDescription { get; set; }
+        [DataMember]
+        [JsonRequired]
+        public string LEAD_NUMBER { get; set; }
+        [DataMember]
+        [JsonRequired]
+        public string HD_ID { get; set; }
+        [DataMember]
+        [JsonRequired]
+        public string SWP_UserID { get; set; }
+        [DataMember]
+        public string ID_Number { get; set; }
+        [DataMember]
+        public string MobileNr { get; set; }
+
+        [DataMember]
+        public string WorkTelNr { get; set; }
+
+        [DataMember]
+        public string HomeTelNr { get; set; }
+
+        [DataMember]
+        public string Brand { get; set; }
+        [DataMember]
+        public string Series_Code { get; set; }
+        [DataMember]
+        public string Series { get; set; }
+        [DataMember]
+        public string Model { get; set; }
+        [DataMember]
+        public string Model_Code { get; set; }
+        [DataMember]
+        public string VINNr { get; set; }
+        [DataMember]
+        public string Lead_Text { get; set; }
+        [DataMember]
+        public string Lead_Description { get; set; }
+        [DataMember]
+        public LeadStatusEnum Lead_Status_Enum { get; set; }
+        [DataMember]
+        public DateTime? Date_Allocated { get; set; }
+        [DataMember]
+        public DateTime? Date_Contacted { get; set; }
+        [DataMember]
+        public DateTime? Date_Cancelled { get; set; }
+        [DataMember]
+        public string Cancel_Reason { get; set; }
 
     }
 

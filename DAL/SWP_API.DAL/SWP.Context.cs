@@ -33,6 +33,9 @@ namespace SWP_API.DAL
         public virtual DbSet<SWP_API_Logs> SWP_API_Logs { get; set; }
         public virtual DbSet<DEALER> DEALERS { get; set; }
         public virtual DbSet<PARAMS_API> PARAMS_API { get; set; }
+        public virtual DbSet<LOOKUP> LOOKUPS { get; set; }
+        public virtual DbSet<REGISTER> REGISTERs { get; set; }
+        public virtual DbSet<Title> Titles { get; set; }
         public virtual DbSet<LEAD> LEADS { get; set; }
     }
 }
