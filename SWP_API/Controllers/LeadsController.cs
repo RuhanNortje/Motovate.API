@@ -168,7 +168,7 @@ namespace SWP_API.Controllers
                 int IntegrationID = Request.Headers.GetValues("IntegrationID").FirstOrDefault().ToInt();
                 var integrationClient = AuthenticationLogic.GetIntegrationClient(IntegrationID);
 
-                if(integrationClient == null)
+                if (integrationClient == null)
                 {
                     return BadRequest("Could not retrieve a valid integration client.");
                 }
@@ -178,7 +178,7 @@ namespace SWP_API.Controllers
                 string requestString = "";
                 try
                 {
-                    
+
                     string ErrorMessage = "";
                     if (JsonPropertyValidator<LeadsRequestSalesForce>.ValidateObj(request, out ErrorMessage))
                     {
@@ -193,7 +193,7 @@ namespace SWP_API.Controllers
                 {
                     return BadRequest($@"Unable to serialize json object. {ex.Message}");
                 }
-                
+
                 var log = await SharedMethods.DoAPILog(new SWP_API_LogDto()
                 {
                     Controller_Name = "Leads",
@@ -223,7 +223,7 @@ namespace SWP_API.Controllers
                 ErrorHandler.LogException(ex);
                 return InternalServerError(ex);
             }
-        
+
         }
 
         [ResponseType(typeof(UpdateLeadResponse))]
@@ -262,12 +262,12 @@ namespace SWP_API.Controllers
                 if (log?.ID > 0)
                 {
                     //Check who we need to update                    
-                    using(var logic = new LeadsLogic())
-                    using(var leadSourceLogic = new LeadSourceLogic())
-                    using(var dealerLogic = new DealerLogic())
+                    using (var logic = new LeadsLogic())
+                    using (var leadSourceLogic = new LeadSourceLogic())
+                    using (var dealerLogic = new DealerLogic())
                     {
                         var lead = await logic.GetByLeadID(request.SWP_Lead_ID);
-                        if(lead == null)
+                        if (lead == null)
                         {
                             log.FullResponse = $@"No valid lead found:{request.SWP_Lead_ID}";
                             log = await SharedMethods.DoAPILog(log);
@@ -275,22 +275,22 @@ namespace SWP_API.Controllers
                             return BadRequest($@"No valid lead found.");
                         }
 
-                        var leadSource = await leadSourceLogic.GetByLeadSourceID((int)lead.IdLeadSource);
-                        if(leadSource == null)
+                        var leadSource = await leadSourceLogic.GetByLeadSourceID(lead.IdLeadSource ?? 0);
+                        if (leadSource == null)
                         {
                             log.FullResponse = $@"No valid lead source found:{lead.IdLeadSource}";
                             log = await SharedMethods.DoAPILog(log);
                             return BadRequest($@"No lead source found for this lead.");
                         }
 
-                        if(leadSource.Source_Name == "SalesForce")
+                        if (leadSource.Source_Name == "SalesForce")
                         {
                             MuleSoftSubmitter submitter = new MuleSoftSubmitter();
                             UpdateLeadRequest updateLeadRequest = new UpdateLeadRequest();
 
                             string formattedDealerCode = "";
                             var dealer = await dealerLogic.GetByDealerID(new DealerDto() { DEALER_ID = lead.DEALER_ID });
-                            if(dealer == null)
+                            if (dealer == null)
                             {
                                 log.FullResponse = $@"Could not retrieve dealer with ID:{lead.DEALER_ID}";
                                 log = await SharedMethods.DoAPILog(log);
@@ -298,8 +298,8 @@ namespace SWP_API.Controllers
                             }
                             else
                             {
-                                //000001621
-                                int requiredLen = 9;
+                                //0000001621
+                                int requiredLen = 10;
                                 StringBuilder dealerCodeBuilder = new StringBuilder();
                                 if (dealer.DEALER_CODE.ToString().Length < requiredLen)
                                 {
@@ -309,7 +309,7 @@ namespace SWP_API.Controllers
                                 formattedDealerCode = dealerCodeBuilder.ToString();
                             }
 
-                            var submission = await submitter.UpdateLead(new MuleSoft.RequestObjects.UpdateLeadRequest()
+                            response = await submitter.UpdateLead(new MuleSoft.RequestObjects.UpdateLeadRequest()
                             {
                                 DealerID = lead.DEALER_ID,
                                 updateLead = new MuleSoft.APIClasses.UpdateLead()
@@ -320,20 +320,21 @@ namespace SWP_API.Controllers
                                     dealercomment = request.Remark,
                                     dealer = formattedDealerCode,
                                     contacteddatetime = lead.DATE_CONTACTED,
-                                    allocateddatetime = lead.DATE_ALLOCATED
-
-                                    //orderid
+                                    allocateddatetime = lead.DATE_ALLOCATED,
+                                    orderid = request.Retail_Reg_Reference
                                 }
                             });
 
+
                             return Ok(response);
+
                         }
-                       else
+                        else
                         {
                             return BadRequest("Lead source to update not found in database.");
                         }
 
-                        
+
                     }
                 }
                 else

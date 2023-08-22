@@ -21,29 +21,31 @@ namespace SWP_API.MuleSoft
     {
         public enum ResouceCalls
         {
-            [Description("leads"), EnumMember(Value = "leads")]
-            leads = 0,
+            [Description("lead"), EnumMember(Value = "lead")]
+            lead = 0,
         }
         public async Task<UpdateLeadResponse> UpdateLead(UpdateLeadRequest Request)
         {
             using (var paramLogic = new ParamsAPILogic())
             {
-                var response = new UpdateLeadResponse() { success = false };
+                var response = new UpdateLeadResponse() { success = false, FriendlyErrorMessage = "Failed to retieve api configuration from db" };
 
                 //Get Params for the integration
                 List<ParamsApiDto> paramsLst = await paramLogic.GetAllParamsForDealerByCategory(Request.DealerID, "MuleSoft");
                 var UseMuleSoft = paramsLst.FirstOrDefault(x => x.CODE == "Use_MuleSoft")?.PARAM_VALUE == "Y" ? true : false;
                 var URL = paramsLst.FirstOrDefault(x => x.CODE == "URL")?.PARAM_VALUE ?? "";
+                var clientID = paramsLst.FirstOrDefault(x => x.CODE == "client_id")?.PARAM_VALUE ?? "";
+                var clientSecret = paramsLst.FirstOrDefault(x => x.CODE == "client_secret")?.PARAM_VALUE ?? "";
 
-                if (UseMuleSoft && !URL.IsNullOrWhitespace())
+                if (UseMuleSoft && !URL.IsNullOrWhitespace() && !clientID.IsNullOrWhitespace() && !clientSecret.IsNullOrWhitespace())
                 {
-                    var PostData = JsonConvert.SerializeObject(Request);
+                    var PostData = JsonConvert.SerializeObject(Request.updateLead);
 
-                    var webResponse = await DoWebRequest(URL,ResouceCalls.leads.Description(), Method.Patch);
-
+                    var webResponse = await DoWebRequest(URL, clientID, clientSecret, ResouceCalls.lead.Description(), Method.Patch, PostData);
+                    response = Newtonsoft.Json.JsonConvert.DeserializeObject<UpdateLeadResponse>(webResponse.Content);
                     if (webResponse.IsSuccessful)
                     {
-                        response = Newtonsoft.Json.JsonConvert.DeserializeObject<UpdateLeadResponse>(webResponse.Content);
+                        
                         if (response.success)
                         {
                             response.success = true;
@@ -53,28 +55,35 @@ namespace SWP_API.MuleSoft
                         {
                             response.success = false;
                             StringBuilder errorMsges = new StringBuilder();
-                            foreach(var error in response.errorDetails)
+                            foreach (var error in response.errorDetails)
                             {
                                 errorMsges.Append($@"Code:{error.code}|Reason:{error.reason}|Message:{error.message}");
                             }
                             response.FriendlyErrorMessage = errorMsges.ToString();
                         }
                     }
-                }
+                    else
+                    {
+                        response.FriendlyErrorMessage = $@"Error calling MuleSoft API";
 
+                    }
+                }
                 return response;
             }
 
         }
-        private async Task<RestResponse> DoWebRequest(string url,string resource, RestSharp.Method method)
+        private async Task<RestResponse> DoWebRequest(string url, string client_id, string client_secret, string resource, RestSharp.Method method, string PostData)
         {
             System.Net.ServicePointManager.ServerCertificateValidationCallback = delegate { return true; };
 
             RestResponse response = new RestResponse();
             var client = new RestClient(url);
-            var request = new RestRequest(resource,method);
+            var request = new RestRequest(resource, method);
             request.AddHeader("cache-control", "no-cache");
             request.AddHeader("content-type", "application/json");
+            request.AddHeader("client_id", client_id);
+            request.AddHeader("client_secret", client_secret);
+            request.AddBody(PostData, ContentType.Json);
             return await client.ExecuteAsync(request);
         }
     }

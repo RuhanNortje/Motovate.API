@@ -836,6 +836,8 @@ namespace SWP_API.Models
         [DataMember]
         [JsonRequired]
         public string Remark { get; set; }
+        [DataMember]
+        public string Retail_Reg_Reference { get; set; }
 
 
     }
