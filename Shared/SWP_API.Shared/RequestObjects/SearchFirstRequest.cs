@@ -1,8 +1,9 @@
 ﻿using System;
 using System.Linq.Expressions;
 using System.Runtime.Serialization;
-using SWP_API.Shared.BaseClasses;
 using Serialize.Linq.Nodes;
+using SWP_API.Shared.BaseClasses;
+
 
 namespace SWP_API.Shared.RequestObjects
 {

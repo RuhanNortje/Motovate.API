@@ -465,11 +465,6 @@ namespace SWP_API.BL
                                         response.Lead_ID = result.ID;
                                         response.Contact_ID = contact?.ID ?? 0;
                                     }
-                                    else
-                                    {
-                                        response.Message = "Failed to create lead";
-                                        response.Status = "Failed";
-                                    }
                                 }
 
                             }

@@ -9,6 +9,7 @@ using System.Threading.Tasks;
 using Newtonsoft.Json;
 using Newtonsoft.Json.Linq;
 using RestSharp;
+using RestSharp.Serializers;
 using SWP_API.BL;
 using SWP_API.Models;
 using SWP_API.MuleSoft.RequestObjects;

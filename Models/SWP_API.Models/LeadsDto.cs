@@ -789,7 +789,6 @@ namespace SWP_API.Models
         [JsonRequired]
         public string SF_ID { get; set; }
         [DataMember]
-        [JsonRequired]
         public string Stock_ID { get; set; }
         [DataMember]
         [JsonRequired]
