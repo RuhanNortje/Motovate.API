@@ -26,6 +26,8 @@ namespace SWP_API.MuleSoft.ResponseObjects
         public errorDetails[] errorDetails { get; set; }
         [DataMember]
         public string FriendlyErrorMessage{ get; set; }
+        [DataMember]
+        public bool hadError { get; set; }
 
     }
 }

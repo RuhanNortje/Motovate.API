@@ -232,6 +232,14 @@ namespace SWP_API.Controllers
         {
             try
             {
+                int IntegrationID = Request.Headers.GetValues("IntegrationID").FirstOrDefault().ToInt();
+                var integrationClient = AuthenticationLogic.GetIntegrationClient(IntegrationID);
+
+                if (integrationClient == null)
+                {
+                    return BadRequest("Could not retrieve a valid integration client.");
+                }
+
                 UpdateLeadResponse response = new UpdateLeadResponse() { success = false };
                 string requestString = "";
                 try
@@ -255,7 +263,8 @@ namespace SWP_API.Controllers
                 {
                     Controller_Name = "Leads",
                     Controller_Function = "UpdateExternalLeadStatus",
-                    From_IdIntegration = RequestContext.Principal.Identity.Name.ToInt(),
+                    //From_IdIntegration = RequestContext.Principal.Identity.Name.ToInt(),
+                    From_IdIntegration = IntegrationID,
                     FullRequest = requestString,
                 });
 
@@ -314,7 +323,7 @@ namespace SWP_API.Controllers
                                 DealerID = lead.DEALER_ID,
                                 updateLead = new MuleSoft.APIClasses.UpdateLead()
                                 {
-                                    id = lead.SAP_LEADS_NUMBER,
+                                    id = lead.SF_ID,
                                     status = request.Status,
                                     statusreason = request.Reason,
                                     dealercomment = request.Remark,
@@ -325,7 +334,9 @@ namespace SWP_API.Controllers
                                 }
                             });
 
-
+                            log.FullResponse = $@"success:{response.success}|Message:{response.FriendlyErrorMessage}|ErrorList:{(response.errorDetails?.Any() == true ? JsonConvert.SerializeObject(response.errorDetails) : response.FriendlyErrorMessage)}";
+                            log.HadError = response.hadError;
+                            log = await SharedMethods.DoAPILog(log);
                             return Ok(response);
 
                         }
@@ -339,7 +350,9 @@ namespace SWP_API.Controllers
                 }
                 else
                 {
+                    ErrorHandler.LogMessage("Failed to save log for mulesoft.");
                     return InternalServerError();
+
                 }
             }
             catch (Exception ex)

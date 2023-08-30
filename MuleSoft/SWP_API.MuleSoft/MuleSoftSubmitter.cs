@@ -22,7 +22,7 @@ namespace SWP_API.MuleSoft
     {
         public enum ResouceCalls
         {
-            [Description("lead"), EnumMember(Value = "lead")]
+            [Description("/lead/"), EnumMember(Value = "/lead/")]
             lead = 0,
         }
         public async Task<UpdateLeadResponse> UpdateLead(UpdateLeadRequest Request)
@@ -40,34 +40,47 @@ namespace SWP_API.MuleSoft
 
                 if (UseMuleSoft && !URL.IsNullOrWhitespace() && !clientID.IsNullOrWhitespace() && !clientSecret.IsNullOrWhitespace())
                 {
-                    var PostData = JsonConvert.SerializeObject(Request.updateLead);
-
-                    var webResponse = await DoWebRequest(URL, clientID, clientSecret, ResouceCalls.lead.Description(), Method.Patch, PostData);
-                    response = Newtonsoft.Json.JsonConvert.DeserializeObject<UpdateLeadResponse>(webResponse.Content);
-                    if (webResponse.IsSuccessful)
+                    try
                     {
-                        
-                        if (response.success)
+                        var PostData = JsonConvert.SerializeObject(Request.updateLead);
+
+                        var webResponse = await DoWebRequest(URL, clientID, clientSecret, ResouceCalls.lead.Description(), Method.Patch, PostData);
+                        response = Newtonsoft.Json.JsonConvert.DeserializeObject<UpdateLeadResponse>(webResponse.Content);
+                        if (webResponse.IsSuccessful)
                         {
-                            response.success = true;
-                            response.FriendlyErrorMessage = response.message;
+
+                            if (response.success)
+                            {
+                                response.success = true;
+                                response.FriendlyErrorMessage = response.message;
+                            }
+                            else
+                            {
+                                response.success = false;
+                                StringBuilder errorMsges = new StringBuilder();
+                                foreach (var error in response.errorDetails)
+                                {
+                                    errorMsges.Append($@"Code:{error.code}|Reason:{error.reason}|Message:{error.message}");
+                                }
+                                response.FriendlyErrorMessage = errorMsges.ToString();
+                            }
                         }
                         else
                         {
-                            response.success = false;
-                            StringBuilder errorMsges = new StringBuilder();
-                            foreach (var error in response.errorDetails)
-                            {
-                                errorMsges.Append($@"Code:{error.code}|Reason:{error.reason}|Message:{error.message}");
-                            }
-                            response.FriendlyErrorMessage = errorMsges.ToString();
+                            response.FriendlyErrorMessage = $@"Error calling MuleSoft API";
+
                         }
                     }
-                    else
+                    catch (Exception ex)
                     {
-                        response.FriendlyErrorMessage = $@"Error calling MuleSoft API";
-
+                        response.FriendlyErrorMessage = $@"Error calling MuleSoft API. {ex.Message}";
+                        response.hadError = true;
                     }
+                   
+                }
+                else
+                {
+                    response.FriendlyErrorMessage = $@"MuleSoft integration is not configured for this dealer";
                 }
                 return response;
             }
@@ -78,8 +91,9 @@ namespace SWP_API.MuleSoft
             System.Net.ServicePointManager.ServerCertificateValidationCallback = delegate { return true; };
 
             RestResponse response = new RestResponse();
-            var client = new RestClient(url);
-            var request = new RestRequest(resource, method);
+            var client = new RestClient(url + resource);
+            var request = new RestRequest();
+            request.Method = method;
             request.AddHeader("cache-control", "no-cache");
             request.AddHeader("content-type", "application/json");
             request.AddHeader("client_id", client_id);
