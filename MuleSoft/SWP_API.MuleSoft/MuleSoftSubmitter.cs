@@ -22,7 +22,7 @@ namespace SWP_API.MuleSoft
     {
         public enum ResouceCalls
         {
-            [Description("/lead/"), EnumMember(Value = "/lead/")]
+            [Description("/lead"), EnumMember(Value = "/lead")]
             lead = 0,
         }
         public async Task<UpdateLeadResponse> UpdateLead(UpdateLeadRequest Request)
@@ -49,7 +49,7 @@ namespace SWP_API.MuleSoft
                         if (webResponse.IsSuccessful)
                         {
 
-                            if (response.success)
+                            if (response.success || response.message == "Successfully updated lead status")
                             {
                                 response.success = true;
                                 response.FriendlyErrorMessage = response.message;
@@ -58,10 +58,14 @@ namespace SWP_API.MuleSoft
                             {
                                 response.success = false;
                                 StringBuilder errorMsges = new StringBuilder();
-                                foreach (var error in response.errorDetails)
+                                if (response.errorDetails != null)
                                 {
-                                    errorMsges.Append($@"Code:{error.code}|Reason:{error.reason}|Message:{error.message}");
+                                    foreach (var error in response.errorDetails)
+                                    {
+                                        errorMsges.Append($@"Code:{error.code}|Reason:{error.reason}|Message:{error.message}");
+                                    }
                                 }
+                                
                                 response.FriendlyErrorMessage = errorMsges.ToString();
                             }
                         }
