@@ -15,6 +15,7 @@ using SWP_API.Models;
 using SWP_API.MuleSoft.RequestObjects;
 using SWP_API.MuleSoft.ResponseObjects;
 using SWP_API.Shared.Extensions;
+using SWP_API.Shared.Handlers;
 
 namespace SWP_API.MuleSoft
 {
@@ -27,83 +28,114 @@ namespace SWP_API.MuleSoft
         }
         public async Task<UpdateLeadResponse> UpdateLead(UpdateLeadRequest Request)
         {
+            
             using (var paramLogic = new ParamsAPILogic())
             {
                 var response = new UpdateLeadResponse() { success = false, FriendlyErrorMessage = "Failed to retieve api configuration from db" };
-
-                //Get Params for the integration
-                List<ParamsApiDto> paramsLst = await paramLogic.GetAllParamsForDealerByCategory(Request.DealerID, "MuleSoft");
-                var UseMuleSoft = paramsLst.FirstOrDefault(x => x.CODE == "Use_MuleSoft")?.PARAM_VALUE == "Y" ? true : false;
-                var URL = paramsLst.FirstOrDefault(x => x.CODE == "URL")?.PARAM_VALUE ?? "";
-                var clientID = paramsLst.FirstOrDefault(x => x.CODE == "client_id")?.PARAM_VALUE ?? "";
-                var clientSecret = paramsLst.FirstOrDefault(x => x.CODE == "client_secret")?.PARAM_VALUE ?? "";
-
-                if (UseMuleSoft && !URL.IsNullOrWhitespace() && !clientID.IsNullOrWhitespace() && !clientSecret.IsNullOrWhitespace())
+                try
                 {
-                    try
+                    //Get Params for the integration
+                    List<ParamsApiDto> paramsLst = await paramLogic.GetAllParamsForDealerByCategory(Request.DealerID, "MuleSoft");
+                    var UseMuleSoft = paramsLst.FirstOrDefault(x => x.CODE == "Use_MuleSoft")?.PARAM_VALUE == "Y" ? true : false;
+                    var URL = paramsLst.FirstOrDefault(x => x.CODE == "URL")?.PARAM_VALUE ?? "";
+                    var clientID = paramsLst.FirstOrDefault(x => x.CODE == "client_id")?.PARAM_VALUE ?? "";
+                    var clientSecret = paramsLst.FirstOrDefault(x => x.CODE == "client_secret")?.PARAM_VALUE ?? "";
+                    if (UseMuleSoft && !URL.IsNullOrWhitespace() && !clientID.IsNullOrWhitespace() && !clientSecret.IsNullOrWhitespace())
                     {
-                        var PostData = JsonConvert.SerializeObject(Request.updateLead);
-
-                        var webResponse = await DoWebRequest(URL, clientID, clientSecret, ResouceCalls.lead.Description(), Method.Patch, PostData);
-                        response = Newtonsoft.Json.JsonConvert.DeserializeObject<UpdateLeadResponse>(webResponse.Content);
-                        if (webResponse.IsSuccessful)
+                        try
                         {
+                            var PostData = JsonConvert.SerializeObject(Request.updateLead);
+                            var webResponse = await DoWebRequest(URL, clientID, clientSecret, ResouceCalls.lead.Description(), Method.Patch, PostData);
 
-                            if (response.success || response.message == "Successfully updated lead status")
+                            if (webResponse != null)
                             {
-                                response.success = true;
-                                response.FriendlyErrorMessage = response.message;
+                                if(webResponse.ResponseStatus == ResponseStatus.Error || webResponse.StatusCode == 0)
+                                {
+                                    ErrorHandler.LogException(webResponse.ErrorException);
+                                    response.FriendlyErrorMessage = "Failed to connect to MuleSoft see log for exception";
+                                    return response;
+                                }
+
+                                response = Newtonsoft.Json.JsonConvert.DeserializeObject<UpdateLeadResponse>(webResponse.Content);
+                                if (webResponse.IsSuccessful)
+                                {
+
+                                    if (response.success || response.message == "Successfully updated lead status")
+                                    {
+                                        response.success = true;
+                                        response.FriendlyErrorMessage = response.message;
+                                    }
+                                    else
+                                    {
+                                        response.success = false;
+                                        StringBuilder errorMsges = new StringBuilder();
+                                        if (response.errorDetails != null)
+                                        {
+                                            foreach (var error in response.errorDetails)
+                                            {
+                                                errorMsges.Append($@"Code:{error.code}|Reason:{error.reason}|Message:{error.message}");
+                                            }
+                                        }
+
+                                        response.FriendlyErrorMessage = errorMsges.ToString();
+                                    }
+                                }
+                                else
+                                {
+                                    response.FriendlyErrorMessage = $@"Error calling MuleSoft API";
+
+                                }
                             }
                             else
                             {
-                                response.success = false;
-                                StringBuilder errorMsges = new StringBuilder();
-                                if (response.errorDetails != null)
-                                {
-                                    foreach (var error in response.errorDetails)
-                                    {
-                                        errorMsges.Append($@"Code:{error.code}|Reason:{error.reason}|Message:{error.message}");
-                                    }
-                                }
-                                
-                                response.FriendlyErrorMessage = errorMsges.ToString();
+                                response.FriendlyErrorMessage = $@"Error calling MuleSoft API - Web Response is null";
                             }
                         }
-                        else
+                        catch (Exception ex)
                         {
-                            response.FriendlyErrorMessage = $@"Error calling MuleSoft API";
-
+                            response.FriendlyErrorMessage = $@"Error calling MuleSoft API. {ex.Message}";
+                            response.hadError = true;
                         }
+
                     }
-                    catch (Exception ex)
+                    else
                     {
-                        response.FriendlyErrorMessage = $@"Error calling MuleSoft API. {ex.Message}";
-                        response.hadError = true;
+                        response.FriendlyErrorMessage = $@"MuleSoft integration is not configured for this dealer";
                     }
-                   
+                    return response;
                 }
-                else
+                catch (Exception ex)
                 {
-                    response.FriendlyErrorMessage = $@"MuleSoft integration is not configured for this dealer";
+                    ErrorHandler.LogException(ex);
+                    return response;
                 }
-                return response;
+                
             }
 
         }
         private async Task<RestResponse> DoWebRequest(string url, string client_id, string client_secret, string resource, RestSharp.Method method, string PostData)
         {
-            System.Net.ServicePointManager.ServerCertificateValidationCallback = delegate { return true; };
+            try
+            {
+                System.Net.ServicePointManager.ServerCertificateValidationCallback = delegate { return true; };
 
-            RestResponse response = new RestResponse();
-            var client = new RestClient(url + resource);
-            var request = new RestRequest();
-            request.Method = method;
-            request.AddHeader("cache-control", "no-cache");
-            request.AddHeader("content-type", "application/json");
-            request.AddHeader("client_id", client_id);
-            request.AddHeader("client_secret", client_secret);
-            request.AddBody(PostData, ContentType.Json);
-            return await client.ExecuteAsync(request);
+                RestResponse response = new RestResponse();
+                var client = new RestClient(url + resource);
+                var request = new RestRequest();
+                request.Method = method;
+                request.AddHeader("cache-control", "no-cache");
+                request.AddHeader("content-type", "application/json");
+                request.AddHeader("client_id", client_id);
+                request.AddHeader("client_secret", client_secret);
+                request.AddBody(PostData, ContentType.Json);
+                return await client.ExecuteAsync(request);
+            }
+            catch (Exception ex)
+            {
+                ErrorHandler.LogException(ex);
+                return null;
+            }
+
         }
     }
 }
