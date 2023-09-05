@@ -50,6 +50,7 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="TitleDto.cs" />
     <Compile Include="UserDto.cs" />
     <Compile Include="DealerDto.cs" />
     <Compile Include="LeadSourceDto.cs" />

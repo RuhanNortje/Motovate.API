@@ -182,9 +182,8 @@ namespace SWP_API.BL
                     using (var dealerLogic = new DealerLogic())
                     using (var leadCategoryLogic = new LeadCategoryLogic())
                     using (var leadSourceLogic = new LeadSourceLogic())
+                    using(var titleLogic = new TitleLogic())
                     {
-
-
 
                         //Need to get the dealer from dealercode as well as lead category
                         DealerDto dealer = await dealerLogic.GetWithDealerCode(new DealerDto() { DEALER_CODE = request.SWP_DealerCode });
@@ -216,6 +215,9 @@ namespace SWP_API.BL
                                     modelMap.DEALER_ID = dealer.DEALER_ID;
                                     modelMap.IdLeadSource = leadSource.ID;
 
+                                    int? idTitle = (await titleLogic.GetByAbbreviation(modelMap.TITLE))?.IdTitle ?? null;
+                                    modelMap.IdTitle = idTitle;
+
 
                                     //Validate if we already received this lead...And only in unallocated state can we update the lead information.
                                     var existingLead = await data.LEADS.FirstOrDefaultAsync(x => x.SAP_LEADS_NUMBER == modelMap.SAP_LEADS_NUMBER);
@@ -232,7 +234,9 @@ namespace SWP_API.BL
                                         existingLead.TELW = modelMap.TELW;
                                         existingLead.TELH = modelMap.TELH;
                                         existingLead.BRAND = modelMap.BRAND;
+                                        existingLead.MODEL_CODE = modelMap.MODEL_CODE;
                                         existingLead.MODEL_DESC = modelMap.MODEL_DESC;
+                                        existingLead.SERIES_CODE = modelMap.SERIES_CODE;
                                         existingLead.SERIES_DESC = modelMap.SERIES_DESC;
                                         existingLead.VinNumber = modelMap.VinNumber;
                                         existingLead.CHASSIS_NO = modelMap.CHASSIS_NO;
@@ -242,6 +246,7 @@ namespace SWP_API.BL
                                         existingLead.Vehicle_Category = modelMap.Vehicle_Category;
                                         existingLead.Stock_ID = modelMap.Stock_ID;
                                         existingLead.Configuration_Code = modelMap.Configuration_Code;
+                                        existingLead.IdTitle = modelMap.IdTitle;
 
                                         result = existingLead;
                                         response.Message = $@"Lead with number {result.SAP_LEADS_NUMBER} has been found in an unallocated state and information updated successfully.";
