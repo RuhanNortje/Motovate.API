@@ -182,7 +182,7 @@ namespace SWP_API.BL
                     using (var dealerLogic = new DealerLogic())
                     using (var leadCategoryLogic = new LeadCategoryLogic())
                     using (var leadSourceLogic = new LeadSourceLogic())
-                    using(var titleLogic = new TitleLogic())
+                    using (var titleLogic = new TitleLogic())
                     {
 
                         //Need to get the dealer from dealercode as well as lead category
@@ -215,8 +215,12 @@ namespace SWP_API.BL
                                     modelMap.DEALER_ID = dealer.DEALER_ID;
                                     modelMap.IdLeadSource = leadSource.ID;
 
-                                    int? idTitle = (await titleLogic.GetByAbbreviation(modelMap.TITLE))?.IdTitle ?? null;
-                                    modelMap.IdTitle = idTitle;
+                                    TitleDto title = await titleLogic.GetByAbbreviation(modelMap.TITLE);
+                                    if (title != null)
+                                    {
+                                        modelMap.IdTitle = title.IdTitle;
+                                        modelMap.TITLE = title.Abbreviation;
+                                    }
 
 
                                     //Validate if we already received this lead...And only in unallocated state can we update the lead information.
@@ -358,7 +362,7 @@ namespace SWP_API.BL
                                     {
                                         contact = await data.CONTACTS.FirstOrDefaultAsync(x => x.DEALER_ID == existingLead.DEALER_ID && x.CONTACT_NO == existingLead.CONTACT_NO);
                                         LeadStatusEnum currentStatus = DetermineCurrentLeadStatus(existingLead);
-                                        if(currentStatus < request.Lead_Status_Enum)
+                                        if (currentStatus < request.Lead_Status_Enum)
                                         {
                                             //Update the lead information
                                             existingLead.TITLE = modelMap.TITLE;
@@ -410,7 +414,7 @@ namespace SWP_API.BL
                                                 case "Cancelled":
                                                     existingLead.CANCELLED_YN = "Y";
                                                     existingLead.CANCELLED_REASON = request.Cancel_Reason;
-                                                    existingLead.DATE_CANCELLED = request.Date_Cancelled ?? DateTime.Now;   
+                                                    existingLead.DATE_CANCELLED = request.Date_Cancelled ?? DateTime.Now;
                                                     break;
                                             }
 
@@ -420,7 +424,7 @@ namespace SWP_API.BL
                                         }
                                         else
                                         {
-                                            
+
                                             response.Message = $@"Lead with number {result.SAP_LEADS_NUMBER} has been found in an uneditable state. No action or information updated on this lead.";
                                             response.Status = "Failed";
                                         }
@@ -461,9 +465,9 @@ namespace SWP_API.BL
                                             response.Message = $@"Failed to create lead, user{request.SWP_UserID} could not be found.";
                                         }
 
-                                       
+
                                     }
-                                    
+
 
                                     if (result?.ID > 0)
                                     {
@@ -520,15 +524,15 @@ namespace SWP_API.BL
                 status = LeadStatusEnum.Cancelled;
             }
             return status;
-        }   
+        }
 
         public CONTACT CreateContactFromLead(int leadID, int userId)
         {
             try
             {
                 using (var data = new SWPEntities())
-                {   
-                    LEAD lead = data.LEADS.FirstOrDefault(x => x.ID == leadID);    
+                {
+                    LEAD lead = data.LEADS.FirstOrDefault(x => x.ID == leadID);
                     CONTACT contact = MapFromLead(lead);
                     if (contact != null)
                     {
@@ -538,7 +542,7 @@ namespace SWP_API.BL
                         if (!lead.ID_NUMBER.IsNullOrWhitespace())
                         {
                             verifiedContact = data.CONTACTS.FirstOrDefault(x => x.DEALER_ID == lead.DEALER_ID && x.CONTACT_ACTIVE_YN == "Y" && x.ID_NUMBER == lead.ID_NUMBER);
-                            if(verifiedContact != null)
+                            if (verifiedContact != null)
                             {
                                 return verifiedContact;
                             }
@@ -567,7 +571,7 @@ namespace SWP_API.BL
                         contact.POINTOFCONTACT_ID = data.LOOKUPS.FirstOrDefault(x => x.CODE == "COLDCALL" && x.DEALER_ID == lead.DEALER_ID)?.ID;
                         contact.ORIGIN_ID = data.LOOKUPS.FirstOrDefault(x => x.CODE == "LEAD" && x.DEALER_ID == lead.DEALER_ID)?.ID;
                         var register = data.REGISTERs.FirstOrDefault(x => x.DEALER_ID == lead.DEALER_ID && x.FLAG == "C");
-                        
+
                         contact.CONTACT_NO = register?.NEXT_NUMBER ?? 1;
                         register.NEXT_NUMBER++;
                         //Do gender from ID number
@@ -575,7 +579,7 @@ namespace SWP_API.BL
                         {
                             contact.GENDER = int.Parse(lead.ID_NUMBER.Substring(6, 4)) >= 5000 ? "M" : "F";
                         }
-                        
+
 
                         //Do Language from Title
                         //Afrikaans titles
