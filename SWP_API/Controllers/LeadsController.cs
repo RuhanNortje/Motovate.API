@@ -325,7 +325,7 @@ namespace SWP_API.Controllers
                                 {
                                     id = lead.SF_ID,
                                     status = request.Status,
-                                    statusreason = request.Reason == "Lead Pending" ? null : request.Reason,
+                                    statusreason = request.Reason == "PENDING" ? null : request.Reason,
                                     dealercomment = request.Remark,
                                     dealer = formattedDealerCode,
                                     contacteddatetime = lead.DATE_CONTACTED,
