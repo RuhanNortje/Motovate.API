@@ -49,18 +49,21 @@ namespace SWP_API.MuleSoft
 
                             if (webResponse != null)
                             {
-                                if(webResponse.ResponseStatus == ResponseStatus.Error || webResponse.StatusCode == 0)
+                                response = Newtonsoft.Json.JsonConvert.DeserializeObject<UpdateLeadResponse>(webResponse.Content);
+                                if (webResponse.ResponseStatus == ResponseStatus.Error || webResponse.StatusCode == 0)
                                 {
                                     ErrorHandler.LogException(webResponse.ErrorException);
-                                    response.FriendlyErrorMessage = "Failed to connect to MuleSoft see log for exception";
+
+                                    response.hadError = true;
+                                    response.FriendlyErrorMessage = "Error occured on MuleSoft DoWebRequest";
                                     return response;
                                 }
 
-                                response = Newtonsoft.Json.JsonConvert.DeserializeObject<UpdateLeadResponse>(webResponse.Content);
+                                
                                 if (webResponse.IsSuccessful)
                                 {
-
-                                    if (response.success || response.message == "Successfully updated lead status")
+                                    //ErrorHandler.LogMessage(webResponse.Content);
+                                    if (response.success || response.message.Contains("Success"))
                                     {
                                         response.success = true;
                                         response.FriendlyErrorMessage = response.message;

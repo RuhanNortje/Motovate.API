@@ -387,7 +387,7 @@ namespace SWP_API.BL
                                             {
                                                 case "Allocated":
                                                     //Check if request has UserID then it means it has been allocated in HashDash
-                                                    var user = await userLogic.GetByUserIDandDealerID(request.SWP_UserID, dealer.DEALER_ID);
+                                                    var user = await userLogic.GetByHashDashIDandDealerID(request.HD_UserID, dealer.DEALER_ID);
                                                     if (user?.ID > 0)
                                                     {
                                                         existingLead.ALLOCATED_YN = "Y";
@@ -440,7 +440,7 @@ namespace SWP_API.BL
                                         modelMap.REMARK += $@"|Lead auto sent to archive and marked as contacted by SWP_API";
 
                                         //Check if request has UserID then it means it has been allocated in HashDash
-                                        var user = await userLogic.GetByUserIDandDealerID(request.SWP_UserID, dealer.DEALER_ID);
+                                        var user = await userLogic.GetByHashDashIDandDealerID(request.HD_UserID, dealer.DEALER_ID);
                                         if (user?.ID > 0)
                                         {
                                             modelMap.ALLOCATED_YN = "Y";
@@ -462,7 +462,7 @@ namespace SWP_API.BL
                                         }
                                         else
                                         {
-                                            response.Message = $@"Failed to create lead, user{request.SWP_UserID} could not be found.";
+                                            response.Message = $@"Failed to create lead, user{request.HD_UserID} could not be found.";
                                         }
 
 

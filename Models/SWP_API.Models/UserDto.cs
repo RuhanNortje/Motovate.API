@@ -7,6 +7,7 @@ using System.Threading;
 using System.Threading.Tasks;
 using Newtonsoft.Json;
 using SWP_API.DAL;
+using static SWP_API.Models.LeadsDto;
 
 namespace SWP_API.Models
 {
@@ -247,6 +248,28 @@ namespace SWP_API.Models
                 };
             }
         }
+        public static HashDashUsers MapToHashDashUser(USER model)
+        {
+            using (var dealerRepo = new Repository<DEALER>())
+            {
+                var dealer = dealerRepo.Get(model.DEALER_ID);
+                return new HashDashUsers
+                {
+                    
+                    USER_ID = model.USER_ID,
+                    TITLE = model.TITLE,
+                    FIRST_NAME = model.FIRST_NAME,
+                    LAST_NAME = model.LAST_NAME,
+                    CELLPHONE = model.CELLPHONE,
+                    EMAIL_ADDRESS = model.EMAIL_ADDRESS,
+                    IDNUMBER = model.IDNUMBER,
+                    ACTIVE_YN = model.ACTIVE_YN,
+                    DEALER_CODE = dealer.DEALER_CODE.ToString(),
+                    DEALER_NAME = dealer.DEALER_NAME,
+                    SWP_ID = model.ID,
+                };
+            }
+        }
 
         public static USER MapToModel(UserDto dto)
         {
@@ -320,5 +343,104 @@ namespace SWP_API.Models
             };
         }
     }
-   
+
+    #region(Custom Classes)
+    public class HashDashUsers
+    {
+        [DataMember]
+        public int SWP_ID { get; set; }
+        [DataMember]
+        public string DEALER_CODE { get; set; }
+        [DataMember]
+        public string DEALER_NAME { get; set; }
+        [DataMember]
+        public string USER_ID { get; set; }
+        [DataMember]
+        public string TITLE { get; set; }
+        [DataMember]
+        public string FIRST_NAME { get; set; }
+        [DataMember]
+        public string LAST_NAME { get; set; }
+        [DataMember]
+        public string CELLPHONE { get; set; }
+        [DataMember]
+        public string EMAIL_ADDRESS { get; set; }
+        [DataMember]
+        public string IDNUMBER { get; set; }
+        [DataMember]
+        public string ACTIVE_YN { get; set; }
+    }
+    #region(Responses)
+    public class UserResponse
+    {
+        [DataMember]
+        public string Message { get; set; }
+        [DataMember]
+        public int SWP_ID { get; set; }
+        [DataMember]
+        public string Status { get; set; }
+
+        [DataMember]
+        public string DEALER_CODE { get; set; }
+        [DataMember]
+        public string DEALER_NAME { get; set; }
+        [DataMember]
+        public string USER_ID { get; set; }
+        [DataMember]
+        public string TITLE { get; set; }
+        [DataMember]
+        public string FIRST_NAME { get; set; }
+        [DataMember]
+        public string LAST_NAME { get; set; }
+        [DataMember]
+        public string CELLPHONE { get; set; }
+        [DataMember]
+        public string EMAIL_ADDRESS { get; set; }
+        [DataMember]
+        public string IDNUMBER { get; set; }
+        [DataMember]
+        public string ACTIVE_YN { get; set; }
+
+
+    }
+    public class UserHashDashResponse
+    {
+        [DataMember]
+        public string Message { get; set; }
+        
+        [DataMember]
+        public string Status { get; set; }
+
+        [DataMember]
+        public List<HashDashUsers> Users { get; set; }
+
+
+    }
+    #endregion
+    #region(Requests)
+    public class UserRequest
+    {
+        [DataMember]
+        [JsonRequired]
+        public int SWP_DealerCode { get; set; }
+        [DataMember]
+        [JsonRequired]
+        public string SWP_USER_ID { get; set; }
+    }
+    public class UserHashDashRequest
+    {
+        [DataMember]
+        [JsonIgnore]
+        public int ID { get; set; }
+        [DataMember]
+        [JsonIgnore]
+        public string Integration_Company { get; set; }
+        [DataMember]
+        [JsonRequired]
+        public string HashDash_USER_ID { get; set; }
+    }
+
+    #endregion
+    #endregion
+
 }

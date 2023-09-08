@@ -15,6 +15,7 @@ namespace SWP_API.Models
     [KnownType(typeof(LeadsDto))]
     public class LeadsDto
     {
+        #region(DataMember & Enums)
         public enum LeadStatusEnum
         {
             Unallocated = 0,
@@ -204,7 +205,7 @@ namespace SWP_API.Models
         [DataMember] public string Configuration_Code { get; set; }
         [DataMember] public string HD_ID { get; set; }
     }
-
+    #endregion
     public static class LeadsDtoMapper
     {
         public static LEAD MapDtoToModel(LeadsDto dto)
@@ -716,6 +717,9 @@ namespace SWP_API.Models
         [DataMember]
         [JsonRequired]
         public string SWP_UserID { get; set; }
+        [DataMember]
+        [JsonRequired]
+        public string HD_UserID { get; set; }
         [DataMember]
         public string ID_Number { get; set; }
         [DataMember]

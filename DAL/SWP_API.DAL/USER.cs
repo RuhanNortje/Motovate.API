@@ -86,6 +86,7 @@ namespace SWP_API.DAL
         public string UseDefaultNewVehicleLeads { get; set; }
         public string UseDefaultMasterCarPreOwnedVehicleLeads { get; set; }
         public string UserPasswordUpdated { get; set; }
+        public string HD_ID { get; set; }
     
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<CONTACT> CONTACTS { get; set; }
