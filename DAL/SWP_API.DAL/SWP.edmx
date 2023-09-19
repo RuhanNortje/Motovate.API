@@ -434,6 +434,26 @@
           <Property Name="PARAM_VALUE" Type="varchar(max)" />
           <Property Name="PARAM_TYPE" Type="varchar" MaxLength="20" Nullable="false" />
         </EntityType>
+        <EntityType Name="PARAMS_PRO">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="DEALER_ID" Type="int" Nullable="false" />
+          <Property Name="USER_ID" Type="varchar" MaxLength="50" Nullable="false" />
+          <Property Name="CATEGORY" Type="varchar" MaxLength="50" Nullable="false" />
+          <Property Name="CODE" Type="varchar" MaxLength="50" Nullable="false" />
+          <Property Name="DESCRIPTION" Type="varchar(max)" Nullable="false" />
+          <Property Name="PARAM_VALUE" Type="varchar(max)" />
+          <Property Name="PARAM_TYPE" Type="varchar" MaxLength="20" Nullable="false" />
+          <Property Name="MANDATORY_YN" Type="char" MaxLength="1" Nullable="false" />
+          <Property Name="SYSTEM_LEVEL_YN" Type="char" MaxLength="1" Nullable="false" />
+          <Property Name="DEALER_LEVEL_YN" Type="char" MaxLength="1" Nullable="false" />
+          <Property Name="USER_LEVEL_YN" Type="char" MaxLength="1" Nullable="false" />
+          <Property Name="FORM_CATEGORY" Type="varchar" MaxLength="30" Nullable="false" />
+          <Property Name="SEQUENCE" Type="int" Nullable="false" />
+          <Property Name="PARENT_ID" Type="int" />
+        </EntityType>
         <EntityType Name="REGISTER">
           <Key>
             <PropertyRef Name="IdRegister" />
@@ -456,6 +476,58 @@
           <Property Name="Controller_Function" Type="varchar" MaxLength="150" />
           <Property Name="FullResponse" Type="varchar(max)" />
           <Property Name="HadError" Type="bit" />
+        </EntityType>
+        <EntityType Name="TASKS">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="DEALER_ID" Type="int" Nullable="false" />
+          <Property Name="FOR_SALESMAN" Type="varchar" MaxLength="15" Nullable="false" />
+          <Property Name="CONTACT_NO" Type="int" Nullable="false" />
+          <Property Name="TASK_FOR" Type="char" MaxLength="1" Nullable="false" />
+          <Property Name="DATE_CREATED" Type="datetime" Nullable="false" />
+          <Property Name="CREATED_BY" Type="varchar" MaxLength="15" Nullable="false" />
+          <Property Name="DATE_UPDATED" Type="datetime" />
+          <Property Name="UPDATED_BY" Type="varchar" MaxLength="15" />
+          <Property Name="DATE_START" Type="datetime" Nullable="false" />
+          <Property Name="DATE_END" Type="datetime" Nullable="false" />
+          <Property Name="LOOKUP_ID" Type="int" Nullable="false" />
+          <Property Name="OPEN_YN" Type="char" MaxLength="1" Nullable="false" />
+          <Property Name="SYSTEM_GEN_YN" Type="char" MaxLength="1" Nullable="false" />
+          <Property Name="DELETED_YN" Type="char" MaxLength="1" Nullable="false" />
+          <Property Name="DEAL_NUMBER" Type="int" Nullable="false" />
+          <Property Name="REMINDER_DATE" Type="datetime" />
+          <Property Name="REMINDER_DISMISSED" Type="char" MaxLength="1" />
+          <Property Name="NOTES" Type="varchar" MaxLength="6000" />
+          <Property Name="USER_NOTES" Type="varchar" MaxLength="2096" />
+          <Property Name="ORIGINAL_ID" Type="int" />
+          <Property Name="SHOW_IN_DIARY_YN" Type="char" MaxLength="1" Nullable="false" />
+          <Property Name="PABX_CDR_ID" Type="int" />
+          <Property Name="AllDay_YN" Type="char" MaxLength="1" />
+          <Property Name="ATTENDEES_ID" Type="int" />
+          <Property Name="ATTENDEES_TASK_ID" Type="int" />
+          <Property Name="AUTOHUB_EXPORT_DATE" Type="datetime" />
+          <Property Name="CAR_BRAND" Type="varchar" MaxLength="50" />
+          <Property Name="CAR_MODEL" Type="varchar" MaxLength="100" />
+          <Property Name="CAR_SERIES" Type="varchar" MaxLength="50" />
+          <Property Name="COMPANY_NO" Type="int" />
+          <Property Name="ISA_STATUS" Type="char" MaxLength="1" />
+          <Property Name="ORIGIN_ID" Type="int" />
+          <Property Name="OUTLOOK_ID" Type="nvarchar" MaxLength="200" />
+          <Property Name="Recurrence" Type="varchar" MaxLength="8000" />
+          <Property Name="Snoozed" Type="char" MaxLength="1" />
+          <Property Name="Snoozed_Until" Type="datetime" />
+          <Property Name="TASK_FOLLOWUPS_ID" Type="int" />
+          <Property Name="IdContact" Type="int" />
+          <Property Name="IdUser" Type="int" />
+          <Property Name="UTC_DATE_CREATED" Type="datetime" />
+          <Property Name="UTC_DATE_UPDATED" Type="datetime" />
+          <Property Name="UTC_DATE_START" Type="datetime" />
+          <Property Name="UTC_DATE_END" Type="datetime" />
+          <Property Name="UTC_REMINDER_DATE" Type="datetime" />
+          <Property Name="UTC_AUTOHUB_EXPORT_DATE" Type="datetime" />
+          <Property Name="UTC_Snoozed_Until" Type="datetime" />
         </EntityType>
         <EntityType Name="Titles">
           <Key>
@@ -538,6 +610,75 @@
           <Property Name="UserPasswordUpdated" Type="char" MaxLength="1" />
           <Property Name="HD_ID" Type="varchar" MaxLength="150" />
         </EntityType>
+        <EntityType Name="VB_BOOKINGS">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="VB_VEHICLE_ID" Type="int" />
+          <Property Name="DEALER_ID" Type="int" Nullable="false" />
+          <Property Name="USER_ID" Type="varchar" MaxLength="50" Nullable="false" />
+          <Property Name="CONTACT_NO" Type="int" Nullable="false" />
+          <Property Name="CONTACT" Type="varchar" MaxLength="100" />
+          <Property Name="CONTACT_PHONE" Type="varchar" MaxLength="50" />
+          <Property Name="START_DATE" Type="datetime" Nullable="false" />
+          <Property Name="END_DATE" Type="datetime" Nullable="false" />
+          <Property Name="VENUE" Type="varchar" MaxLength="100" />
+          <Property Name="REASON" Type="varchar" MaxLength="100" Nullable="false" />
+          <Property Name="GATE_PASS" Type="varchar" MaxLength="100" />
+          <Property Name="NOTES" Type="varchar" MaxLength="6000" />
+          <Property Name="STATUS" Type="char" MaxLength="1" Nullable="false" />
+          <Property Name="COMPLETED_YN" Type="char" MaxLength="1" Nullable="false" />
+          <Property Name="BOOKING_STATUS" Type="varchar" MaxLength="50" Nullable="false" />
+          <Property Name="COMMENT" Type="varchar" MaxLength="2096" />
+          <Property Name="ODOMETER_READING" Type="int" />
+          <Property Name="REMINDER_DATE" Type="datetime" />
+          <Property Name="TASK_ID" Type="int" />
+          <Property Name="LeadId" Type="int" />
+          <Property Name="IdVbOdometerReading" Type="int" />
+          <Property Name="IdContact" Type="int" />
+          <Property Name="IdStock" Type="int" />
+          <Property Name="IdUser" Type="int" />
+          <Property Name="ACTUAL_START" Type="datetime" />
+          <Property Name="ACTUAL_END" Type="datetime" />
+          <Property Name="IS_BackDated" Type="varchar" MaxLength="5" />
+        </EntityType>
+        <EntityType Name="VB_VEHICLE_MODEL_MM">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="MM_Code" Type="varchar" MaxLength="10" Nullable="false" />
+          <Property Name="BRAND" Type="varchar" MaxLength="150" Nullable="false" />
+          <Property Name="MODEL_DESC" Type="varchar" MaxLength="150" Nullable="false" />
+          <Property Name="MODEL_CODE" Type="varchar" MaxLength="150" />
+        </EntityType>
+        <EntityType Name="VB_VEHICLES">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="DEALER_ID" Type="int" Nullable="false" />
+          <Property Name="USER_ID" Type="varchar" MaxLength="50" Nullable="false" />
+          <Property Name="MODEL_ID" Type="int" Nullable="false" />
+          <Property Name="COLOUR_ID" Type="int" Nullable="false" />
+          <Property Name="TRIM_ID" Type="int" Nullable="false" />
+          <Property Name="VIN_NR" Type="varchar" MaxLength="70" Nullable="false" />
+          <Property Name="ENGINE_NR" Type="varchar" MaxLength="70" Nullable="false" />
+          <Property Name="REG_NR" Type="varchar" MaxLength="10" Nullable="false" />
+          <Property Name="TRANSMISSION" Type="char" MaxLength="1" Nullable="false" />
+          <Property Name="STATUS" Type="char" MaxLength="1" Nullable="false" />
+          <Property Name="DATE_ADDED" Type="datetime" Nullable="false" />
+          <Property Name="CURRENT_ODOMETER_READING" Type="int" />
+          <Property Name="DEMO" Type="char" MaxLength="1" Nullable="false" />
+          <Property Name="MM_CODE" Type="varchar" MaxLength="10" />
+          <Property Name="MM_ONLY" Type="char" MaxLength="1" Nullable="false" />
+          <Property Name="Comments" Type="varchar(max)" />
+          <Property Name="GROUP_DEALER_ID" Type="int" />
+          <Property Name="CAN_TRANSFER" Type="bit" />
+          <Property Name="RATE" Type="money" />
+          <Property Name="IS_BILLABLE" Type="char" MaxLength="1" />
+        </EntityType>
         <Association Name="FK_CONTACTS_LOOKUPS_Category">
           <End Role="LOOKUPS" Type="Self.LOOKUPS" Multiplicity="0..1" />
           <End Role="CONTACTS" Type="Self.CONTACTS" Multiplicity="*" />
@@ -562,6 +703,18 @@
             </Dependent>
           </ReferentialConstraint>
         </Association>
+        <Association Name="FK_TASKS_CONTACTS">
+          <End Role="CONTACTS" Type="Self.CONTACTS" Multiplicity="0..1" />
+          <End Role="TASKS" Type="Self.TASKS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="CONTACTS">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="TASKS">
+              <PropertyRef Name="IdContact" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
         <Association Name="FK_USERS_Titles">
           <End Role="Titles" Type="Self.Titles" Multiplicity="0..1" />
           <End Role="USERS" Type="Self.USERS" Multiplicity="*" />
@@ -574,6 +727,18 @@
             </Dependent>
           </ReferentialConstraint>
         </Association>
+        <Association Name="FK_VbBookings_CONTACTS">
+          <End Role="CONTACTS" Type="Self.CONTACTS" Multiplicity="0..1" />
+          <End Role="VB_BOOKINGS" Type="Self.VB_BOOKINGS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="CONTACTS">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="VB_BOOKINGS">
+              <PropertyRef Name="IdContact" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
         <EntityContainer Name="SWPModelStoreContainer">
           <EntitySet Name="CONTACTS" EntityType="Self.CONTACTS" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="DEALERS" EntityType="Self.DEALERS" Schema="dbo" store:Type="Tables" />
@@ -583,10 +748,15 @@
           <EntitySet Name="LEADS" EntityType="Self.LEADS" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="LOOKUPS" EntityType="Self.LOOKUPS" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="PARAMS_API" EntityType="Self.PARAMS_API" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="PARAMS_PRO" EntityType="Self.PARAMS_PRO" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="REGISTER" EntityType="Self.REGISTER" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="SWP_API_Logs" EntityType="Self.SWP_API_Logs" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="TASKS" EntityType="Self.TASKS" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="Titles" EntityType="Self.Titles" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="USERS" EntityType="Self.USERS" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="VB_BOOKINGS" EntityType="Self.VB_BOOKINGS" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="VB_VEHICLE_MODEL_MM" EntityType="Self.VB_VEHICLE_MODEL_MM" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="VB_VEHICLES" EntityType="Self.VB_VEHICLES" Schema="dbo" store:Type="Tables" />
           <AssociationSet Name="FK_CONTACTS_LOOKUPS_Category" Association="Self.FK_CONTACTS_LOOKUPS_Category">
             <End Role="LOOKUPS" EntitySet="LOOKUPS" />
             <End Role="CONTACTS" EntitySet="CONTACTS" />
@@ -595,9 +765,17 @@
             <End Role="Titles" EntitySet="Titles" />
             <End Role="CONTACTS" EntitySet="CONTACTS" />
           </AssociationSet>
+          <AssociationSet Name="FK_TASKS_CONTACTS" Association="Self.FK_TASKS_CONTACTS">
+            <End Role="CONTACTS" EntitySet="CONTACTS" />
+            <End Role="TASKS" EntitySet="TASKS" />
+          </AssociationSet>
           <AssociationSet Name="FK_USERS_Titles" Association="Self.FK_USERS_Titles">
             <End Role="Titles" EntitySet="Titles" />
             <End Role="USERS" EntitySet="USERS" />
+          </AssociationSet>
+          <AssociationSet Name="FK_VbBookings_CONTACTS" Association="Self.FK_VbBookings_CONTACTS">
+            <End Role="CONTACTS" EntitySet="CONTACTS" />
+            <End Role="VB_BOOKINGS" EntitySet="VB_BOOKINGS" />
           </AssociationSet>
         </EntityContainer>
       </Schema></edmx:StorageModels>
@@ -791,6 +969,8 @@
           <NavigationProperty Name="USER" Relationship="Self.FK_CONTACTS_USERS" FromRole="CONTACTS" ToRole="USERS" />
           <NavigationProperty Name="LOOKUP" Relationship="SWPModel.FK_CONTACTS_LOOKUPS_Category" FromRole="CONTACT" ToRole="LOOKUP" />
           <NavigationProperty Name="Title1" Relationship="SWPModel.FK_CONTACTS_Titles" FromRole="CONTACT" ToRole="Title" />
+          <NavigationProperty Name="VB_BOOKINGS" Relationship="SWPModel.FK_VbBookings_CONTACTS" FromRole="CONTACT" ToRole="VB_BOOKINGS" />
+          <NavigationProperty Name="TASKS" Relationship="SWPModel.FK_TASKS_CONTACTS" FromRole="CONTACT" ToRole="TASK" />
         </EntityType>
         <EntityType Name="LEAD_CATEGORIES">
           <Key>
@@ -922,6 +1102,19 @@
             <End Role="USER" EntitySet="USERS" />
           </AssociationSet>
           <EntitySet Name="LEADS" EntityType="SWPModel.LEAD" />
+          <EntitySet Name="VB_VEHICLES" EntityType="SWPModel.VB_VEHICLES" />
+          <EntitySet Name="VB_BOOKINGS" EntityType="SWPModel.VB_BOOKINGS" />
+          <AssociationSet Name="FK_VbBookings_CONTACTS" Association="SWPModel.FK_VbBookings_CONTACTS">
+            <End Role="CONTACT" EntitySet="CONTACTS" />
+            <End Role="VB_BOOKINGS" EntitySet="VB_BOOKINGS" />
+          </AssociationSet>
+          <EntitySet Name="VB_VEHICLE_MODEL_MM" EntityType="SWPModel.VB_VEHICLE_MODEL_MM" />
+          <EntitySet Name="PARAMS_PRO" EntityType="SWPModel.PARAMS_PRO" />
+          <EntitySet Name="TASKS" EntityType="SWPModel.TASK" />
+          <AssociationSet Name="FK_TASKS_CONTACTS" Association="SWPModel.FK_TASKS_CONTACTS">
+            <End Role="CONTACT" EntitySet="CONTACTS" />
+            <End Role="TASK" EntitySet="TASKS" />
+          </AssociationSet>
         </EntityContainer>
         <EntityType Name="INTEGRATION_CLIENTS">
           <Key>
@@ -1223,6 +1416,173 @@
           <Property Name="Configuration_Code" Type="String" MaxLength="150" FixedLength="false" Unicode="false" />
           <Property Name="HD_ID" Type="String" MaxLength="150" FixedLength="false" Unicode="false" />
         </EntityType>
+        <EntityType Name="VB_VEHICLES">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="DEALER_ID" Type="Int32" Nullable="false" />
+          <Property Name="USER_ID" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="MODEL_ID" Type="Int32" Nullable="false" />
+          <Property Name="COLOUR_ID" Type="Int32" Nullable="false" />
+          <Property Name="TRIM_ID" Type="Int32" Nullable="false" />
+          <Property Name="VIN_NR" Type="String" Nullable="false" MaxLength="70" FixedLength="false" Unicode="false" />
+          <Property Name="ENGINE_NR" Type="String" Nullable="false" MaxLength="70" FixedLength="false" Unicode="false" />
+          <Property Name="REG_NR" Type="String" Nullable="false" MaxLength="10" FixedLength="false" Unicode="false" />
+          <Property Name="TRANSMISSION" Type="String" Nullable="false" MaxLength="1" FixedLength="true" Unicode="false" />
+          <Property Name="STATUS" Type="String" Nullable="false" MaxLength="1" FixedLength="true" Unicode="false" />
+          <Property Name="DATE_ADDED" Type="DateTime" Nullable="false" Precision="3" />
+          <Property Name="CURRENT_ODOMETER_READING" Type="Int32" />
+          <Property Name="DEMO" Type="String" Nullable="false" MaxLength="1" FixedLength="true" Unicode="false" />
+          <Property Name="MM_CODE" Type="String" MaxLength="10" FixedLength="false" Unicode="false" />
+          <Property Name="MM_ONLY" Type="String" Nullable="false" MaxLength="1" FixedLength="true" Unicode="false" />
+          <Property Name="Comments" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+          <Property Name="GROUP_DEALER_ID" Type="Int32" />
+          <Property Name="CAN_TRANSFER" Type="Boolean" />
+          <Property Name="RATE" Type="Decimal" Precision="19" Scale="4" />
+          <Property Name="IS_BILLABLE" Type="String" MaxLength="1" FixedLength="true" Unicode="false" />
+        </EntityType>
+        <EntityType Name="VB_BOOKINGS">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="VB_VEHICLE_ID" Type="Int32" />
+          <Property Name="DEALER_ID" Type="Int32" Nullable="false" />
+          <Property Name="USER_ID" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="CONTACT_NO" Type="Int32" Nullable="false" />
+          <Property Name="CONTACT" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+          <Property Name="CONTACT_PHONE" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="START_DATE" Type="DateTime" Nullable="false" Precision="3" />
+          <Property Name="END_DATE" Type="DateTime" Nullable="false" Precision="3" />
+          <Property Name="VENUE" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+          <Property Name="REASON" Type="String" Nullable="false" MaxLength="100" FixedLength="false" Unicode="false" />
+          <Property Name="GATE_PASS" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+          <Property Name="NOTES" Type="String" MaxLength="6000" FixedLength="false" Unicode="false" />
+          <Property Name="STATUS" Type="String" Nullable="false" MaxLength="1" FixedLength="true" Unicode="false" />
+          <Property Name="COMPLETED_YN" Type="String" Nullable="false" MaxLength="1" FixedLength="true" Unicode="false" />
+          <Property Name="BOOKING_STATUS" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="COMMENT" Type="String" MaxLength="2096" FixedLength="false" Unicode="false" />
+          <Property Name="ODOMETER_READING" Type="Int32" />
+          <Property Name="REMINDER_DATE" Type="DateTime" Precision="3" />
+          <Property Name="TASK_ID" Type="Int32" />
+          <Property Name="LeadId" Type="Int32" />
+          <Property Name="IdVbOdometerReading" Type="Int32" />
+          <Property Name="IdContact" Type="Int32" />
+          <Property Name="IdStock" Type="Int32" />
+          <Property Name="IdUser" Type="Int32" />
+          <Property Name="ACTUAL_START" Type="DateTime" Precision="3" />
+          <Property Name="ACTUAL_END" Type="DateTime" Precision="3" />
+          <Property Name="IS_BackDated" Type="String" MaxLength="5" FixedLength="false" Unicode="false" />
+          <NavigationProperty Name="CONTACT1" Relationship="SWPModel.FK_VbBookings_CONTACTS" FromRole="VB_BOOKINGS" ToRole="CONTACT" />
+        </EntityType>
+        <Association Name="FK_VbBookings_CONTACTS">
+          <End Type="SWPModel.CONTACT" Role="CONTACT" Multiplicity="0..1" />
+          <End Type="SWPModel.VB_BOOKINGS" Role="VB_BOOKINGS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="CONTACT">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="VB_BOOKINGS">
+              <PropertyRef Name="IdContact" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityType Name="VB_VEHICLE_MODEL_MM">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="MM_Code" Type="String" Nullable="false" MaxLength="10" FixedLength="false" Unicode="false" />
+          <Property Name="BRAND" Type="String" Nullable="false" MaxLength="150" FixedLength="false" Unicode="false" />
+          <Property Name="MODEL_DESC" Type="String" Nullable="false" MaxLength="150" FixedLength="false" Unicode="false" />
+          <Property Name="MODEL_CODE" Type="String" MaxLength="150" FixedLength="false" Unicode="false" />
+        </EntityType>
+        <EntityType Name="PARAMS_PRO">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="DEALER_ID" Type="Int32" Nullable="false" />
+          <Property Name="USER_ID" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="CATEGORY" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="CODE" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="DESCRIPTION" Type="String" Nullable="false" MaxLength="Max" FixedLength="false" Unicode="false" />
+          <Property Name="PARAM_VALUE" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+          <Property Name="PARAM_TYPE" Type="String" Nullable="false" MaxLength="20" FixedLength="false" Unicode="false" />
+          <Property Name="MANDATORY_YN" Type="String" Nullable="false" MaxLength="1" FixedLength="true" Unicode="false" />
+          <Property Name="SYSTEM_LEVEL_YN" Type="String" Nullable="false" MaxLength="1" FixedLength="true" Unicode="false" />
+          <Property Name="DEALER_LEVEL_YN" Type="String" Nullable="false" MaxLength="1" FixedLength="true" Unicode="false" />
+          <Property Name="USER_LEVEL_YN" Type="String" Nullable="false" MaxLength="1" FixedLength="true" Unicode="false" />
+          <Property Name="FORM_CATEGORY" Type="String" Nullable="false" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Name="SEQUENCE" Type="Int32" Nullable="false" />
+          <Property Name="PARENT_ID" Type="Int32" />
+        </EntityType>
+        <EntityType Name="TASK">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="DEALER_ID" Type="Int32" Nullable="false" />
+          <Property Name="FOR_SALESMAN" Type="String" Nullable="false" MaxLength="15" FixedLength="false" Unicode="false" />
+          <Property Name="CONTACT_NO" Type="Int32" Nullable="false" />
+          <Property Name="TASK_FOR" Type="String" Nullable="false" MaxLength="1" FixedLength="true" Unicode="false" />
+          <Property Name="DATE_CREATED" Type="DateTime" Nullable="false" Precision="3" />
+          <Property Name="CREATED_BY" Type="String" Nullable="false" MaxLength="15" FixedLength="false" Unicode="false" />
+          <Property Name="DATE_UPDATED" Type="DateTime" Precision="3" />
+          <Property Name="UPDATED_BY" Type="String" MaxLength="15" FixedLength="false" Unicode="false" />
+          <Property Name="DATE_START" Type="DateTime" Nullable="false" Precision="3" />
+          <Property Name="DATE_END" Type="DateTime" Nullable="false" Precision="3" />
+          <Property Name="LOOKUP_ID" Type="Int32" Nullable="false" />
+          <Property Name="OPEN_YN" Type="String" Nullable="false" MaxLength="1" FixedLength="true" Unicode="false" />
+          <Property Name="SYSTEM_GEN_YN" Type="String" Nullable="false" MaxLength="1" FixedLength="true" Unicode="false" />
+          <Property Name="DELETED_YN" Type="String" Nullable="false" MaxLength="1" FixedLength="true" Unicode="false" />
+          <Property Name="DEAL_NUMBER" Type="Int32" Nullable="false" />
+          <Property Name="REMINDER_DATE" Type="DateTime" Precision="3" />
+          <Property Name="REMINDER_DISMISSED" Type="String" MaxLength="1" FixedLength="true" Unicode="false" />
+          <Property Name="NOTES" Type="String" MaxLength="6000" FixedLength="false" Unicode="false" />
+          <Property Name="USER_NOTES" Type="String" MaxLength="2096" FixedLength="false" Unicode="false" />
+          <Property Name="ORIGINAL_ID" Type="Int32" />
+          <Property Name="SHOW_IN_DIARY_YN" Type="String" Nullable="false" MaxLength="1" FixedLength="true" Unicode="false" />
+          <Property Name="PABX_CDR_ID" Type="Int32" />
+          <Property Name="AllDay_YN" Type="String" MaxLength="1" FixedLength="true" Unicode="false" />
+          <Property Name="ATTENDEES_ID" Type="Int32" />
+          <Property Name="ATTENDEES_TASK_ID" Type="Int32" />
+          <Property Name="AUTOHUB_EXPORT_DATE" Type="DateTime" Precision="3" />
+          <Property Name="CAR_BRAND" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="CAR_MODEL" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+          <Property Name="CAR_SERIES" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="COMPANY_NO" Type="Int32" />
+          <Property Name="ISA_STATUS" Type="String" MaxLength="1" FixedLength="true" Unicode="false" />
+          <Property Name="ORIGIN_ID" Type="Int32" />
+          <Property Name="OUTLOOK_ID" Type="String" MaxLength="200" FixedLength="false" Unicode="true" />
+          <Property Name="Recurrence" Type="String" MaxLength="8000" FixedLength="false" Unicode="false" />
+          <Property Name="Snoozed" Type="String" MaxLength="1" FixedLength="true" Unicode="false" />
+          <Property Name="Snoozed_Until" Type="DateTime" Precision="3" />
+          <Property Name="TASK_FOLLOWUPS_ID" Type="Int32" />
+          <Property Name="IdContact" Type="Int32" />
+          <Property Name="IdUser" Type="Int32" />
+          <Property Name="UTC_DATE_CREATED" Type="DateTime" Precision="3" />
+          <Property Name="UTC_DATE_UPDATED" Type="DateTime" Precision="3" />
+          <Property Name="UTC_DATE_START" Type="DateTime" Precision="3" />
+          <Property Name="UTC_DATE_END" Type="DateTime" Precision="3" />
+          <Property Name="UTC_REMINDER_DATE" Type="DateTime" Precision="3" />
+          <Property Name="UTC_AUTOHUB_EXPORT_DATE" Type="DateTime" Precision="3" />
+          <Property Name="UTC_Snoozed_Until" Type="DateTime" Precision="3" />
+          <NavigationProperty Name="CONTACT" Relationship="SWPModel.FK_TASKS_CONTACTS" FromRole="TASK" ToRole="CONTACT" />
+        </EntityType>
+        <Association Name="FK_TASKS_CONTACTS">
+          <End Type="SWPModel.CONTACT" Role="CONTACT" Multiplicity="0..1" />
+          <End Type="SWPModel.TASK" Role="TASK" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="CONTACT">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="TASK">
+              <PropertyRef Name="IdContact" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
       </Schema>
     </edmx:ConceptualModels>
     <!-- C-S mapping content -->
@@ -1770,6 +2130,152 @@
                 <ScalarProperty Name="USER_ID" ColumnName="USER_ID" />
                 <ScalarProperty Name="DEALER_ID" ColumnName="DEALER_ID" />
                 <ScalarProperty Name="LEAD_CATEGORY_ID" ColumnName="LEAD_CATEGORY_ID" />
+                <ScalarProperty Name="ID" ColumnName="ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="VB_VEHICLES">
+            <EntityTypeMapping TypeName="SWPModel.VB_VEHICLES">
+              <MappingFragment StoreEntitySet="VB_VEHICLES">
+                <ScalarProperty Name="IS_BILLABLE" ColumnName="IS_BILLABLE" />
+                <ScalarProperty Name="RATE" ColumnName="RATE" />
+                <ScalarProperty Name="CAN_TRANSFER" ColumnName="CAN_TRANSFER" />
+                <ScalarProperty Name="GROUP_DEALER_ID" ColumnName="GROUP_DEALER_ID" />
+                <ScalarProperty Name="Comments" ColumnName="Comments" />
+                <ScalarProperty Name="MM_ONLY" ColumnName="MM_ONLY" />
+                <ScalarProperty Name="MM_CODE" ColumnName="MM_CODE" />
+                <ScalarProperty Name="DEMO" ColumnName="DEMO" />
+                <ScalarProperty Name="CURRENT_ODOMETER_READING" ColumnName="CURRENT_ODOMETER_READING" />
+                <ScalarProperty Name="DATE_ADDED" ColumnName="DATE_ADDED" />
+                <ScalarProperty Name="STATUS" ColumnName="STATUS" />
+                <ScalarProperty Name="TRANSMISSION" ColumnName="TRANSMISSION" />
+                <ScalarProperty Name="REG_NR" ColumnName="REG_NR" />
+                <ScalarProperty Name="ENGINE_NR" ColumnName="ENGINE_NR" />
+                <ScalarProperty Name="VIN_NR" ColumnName="VIN_NR" />
+                <ScalarProperty Name="TRIM_ID" ColumnName="TRIM_ID" />
+                <ScalarProperty Name="COLOUR_ID" ColumnName="COLOUR_ID" />
+                <ScalarProperty Name="MODEL_ID" ColumnName="MODEL_ID" />
+                <ScalarProperty Name="USER_ID" ColumnName="USER_ID" />
+                <ScalarProperty Name="DEALER_ID" ColumnName="DEALER_ID" />
+                <ScalarProperty Name="ID" ColumnName="ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="VB_BOOKINGS">
+            <EntityTypeMapping TypeName="SWPModel.VB_BOOKINGS">
+              <MappingFragment StoreEntitySet="VB_BOOKINGS">
+                <ScalarProperty Name="IS_BackDated" ColumnName="IS_BackDated" />
+                <ScalarProperty Name="ACTUAL_END" ColumnName="ACTUAL_END" />
+                <ScalarProperty Name="ACTUAL_START" ColumnName="ACTUAL_START" />
+                <ScalarProperty Name="IdUser" ColumnName="IdUser" />
+                <ScalarProperty Name="IdStock" ColumnName="IdStock" />
+                <ScalarProperty Name="IdContact" ColumnName="IdContact" />
+                <ScalarProperty Name="IdVbOdometerReading" ColumnName="IdVbOdometerReading" />
+                <ScalarProperty Name="LeadId" ColumnName="LeadId" />
+                <ScalarProperty Name="TASK_ID" ColumnName="TASK_ID" />
+                <ScalarProperty Name="REMINDER_DATE" ColumnName="REMINDER_DATE" />
+                <ScalarProperty Name="ODOMETER_READING" ColumnName="ODOMETER_READING" />
+                <ScalarProperty Name="COMMENT" ColumnName="COMMENT" />
+                <ScalarProperty Name="BOOKING_STATUS" ColumnName="BOOKING_STATUS" />
+                <ScalarProperty Name="COMPLETED_YN" ColumnName="COMPLETED_YN" />
+                <ScalarProperty Name="STATUS" ColumnName="STATUS" />
+                <ScalarProperty Name="NOTES" ColumnName="NOTES" />
+                <ScalarProperty Name="GATE_PASS" ColumnName="GATE_PASS" />
+                <ScalarProperty Name="REASON" ColumnName="REASON" />
+                <ScalarProperty Name="VENUE" ColumnName="VENUE" />
+                <ScalarProperty Name="END_DATE" ColumnName="END_DATE" />
+                <ScalarProperty Name="START_DATE" ColumnName="START_DATE" />
+                <ScalarProperty Name="CONTACT_PHONE" ColumnName="CONTACT_PHONE" />
+                <ScalarProperty Name="CONTACT" ColumnName="CONTACT" />
+                <ScalarProperty Name="CONTACT_NO" ColumnName="CONTACT_NO" />
+                <ScalarProperty Name="USER_ID" ColumnName="USER_ID" />
+                <ScalarProperty Name="DEALER_ID" ColumnName="DEALER_ID" />
+                <ScalarProperty Name="VB_VEHICLE_ID" ColumnName="VB_VEHICLE_ID" />
+                <ScalarProperty Name="ID" ColumnName="ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="VB_VEHICLE_MODEL_MM">
+            <EntityTypeMapping TypeName="SWPModel.VB_VEHICLE_MODEL_MM">
+              <MappingFragment StoreEntitySet="VB_VEHICLE_MODEL_MM">
+                <ScalarProperty Name="MODEL_CODE" ColumnName="MODEL_CODE" />
+                <ScalarProperty Name="MODEL_DESC" ColumnName="MODEL_DESC" />
+                <ScalarProperty Name="BRAND" ColumnName="BRAND" />
+                <ScalarProperty Name="MM_Code" ColumnName="MM_Code" />
+                <ScalarProperty Name="ID" ColumnName="ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="PARAMS_PRO">
+            <EntityTypeMapping TypeName="SWPModel.PARAMS_PRO">
+              <MappingFragment StoreEntitySet="PARAMS_PRO">
+                <ScalarProperty Name="PARENT_ID" ColumnName="PARENT_ID" />
+                <ScalarProperty Name="SEQUENCE" ColumnName="SEQUENCE" />
+                <ScalarProperty Name="FORM_CATEGORY" ColumnName="FORM_CATEGORY" />
+                <ScalarProperty Name="USER_LEVEL_YN" ColumnName="USER_LEVEL_YN" />
+                <ScalarProperty Name="DEALER_LEVEL_YN" ColumnName="DEALER_LEVEL_YN" />
+                <ScalarProperty Name="SYSTEM_LEVEL_YN" ColumnName="SYSTEM_LEVEL_YN" />
+                <ScalarProperty Name="MANDATORY_YN" ColumnName="MANDATORY_YN" />
+                <ScalarProperty Name="PARAM_TYPE" ColumnName="PARAM_TYPE" />
+                <ScalarProperty Name="PARAM_VALUE" ColumnName="PARAM_VALUE" />
+                <ScalarProperty Name="DESCRIPTION" ColumnName="DESCRIPTION" />
+                <ScalarProperty Name="CODE" ColumnName="CODE" />
+                <ScalarProperty Name="CATEGORY" ColumnName="CATEGORY" />
+                <ScalarProperty Name="USER_ID" ColumnName="USER_ID" />
+                <ScalarProperty Name="DEALER_ID" ColumnName="DEALER_ID" />
+                <ScalarProperty Name="ID" ColumnName="ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="TASKS">
+            <EntityTypeMapping TypeName="SWPModel.TASK">
+              <MappingFragment StoreEntitySet="TASKS">
+                <ScalarProperty Name="UTC_Snoozed_Until" ColumnName="UTC_Snoozed_Until" />
+                <ScalarProperty Name="UTC_AUTOHUB_EXPORT_DATE" ColumnName="UTC_AUTOHUB_EXPORT_DATE" />
+                <ScalarProperty Name="UTC_REMINDER_DATE" ColumnName="UTC_REMINDER_DATE" />
+                <ScalarProperty Name="UTC_DATE_END" ColumnName="UTC_DATE_END" />
+                <ScalarProperty Name="UTC_DATE_START" ColumnName="UTC_DATE_START" />
+                <ScalarProperty Name="UTC_DATE_UPDATED" ColumnName="UTC_DATE_UPDATED" />
+                <ScalarProperty Name="UTC_DATE_CREATED" ColumnName="UTC_DATE_CREATED" />
+                <ScalarProperty Name="IdUser" ColumnName="IdUser" />
+                <ScalarProperty Name="IdContact" ColumnName="IdContact" />
+                <ScalarProperty Name="TASK_FOLLOWUPS_ID" ColumnName="TASK_FOLLOWUPS_ID" />
+                <ScalarProperty Name="Snoozed_Until" ColumnName="Snoozed_Until" />
+                <ScalarProperty Name="Snoozed" ColumnName="Snoozed" />
+                <ScalarProperty Name="Recurrence" ColumnName="Recurrence" />
+                <ScalarProperty Name="OUTLOOK_ID" ColumnName="OUTLOOK_ID" />
+                <ScalarProperty Name="ORIGIN_ID" ColumnName="ORIGIN_ID" />
+                <ScalarProperty Name="ISA_STATUS" ColumnName="ISA_STATUS" />
+                <ScalarProperty Name="COMPANY_NO" ColumnName="COMPANY_NO" />
+                <ScalarProperty Name="CAR_SERIES" ColumnName="CAR_SERIES" />
+                <ScalarProperty Name="CAR_MODEL" ColumnName="CAR_MODEL" />
+                <ScalarProperty Name="CAR_BRAND" ColumnName="CAR_BRAND" />
+                <ScalarProperty Name="AUTOHUB_EXPORT_DATE" ColumnName="AUTOHUB_EXPORT_DATE" />
+                <ScalarProperty Name="ATTENDEES_TASK_ID" ColumnName="ATTENDEES_TASK_ID" />
+                <ScalarProperty Name="ATTENDEES_ID" ColumnName="ATTENDEES_ID" />
+                <ScalarProperty Name="AllDay_YN" ColumnName="AllDay_YN" />
+                <ScalarProperty Name="PABX_CDR_ID" ColumnName="PABX_CDR_ID" />
+                <ScalarProperty Name="SHOW_IN_DIARY_YN" ColumnName="SHOW_IN_DIARY_YN" />
+                <ScalarProperty Name="ORIGINAL_ID" ColumnName="ORIGINAL_ID" />
+                <ScalarProperty Name="USER_NOTES" ColumnName="USER_NOTES" />
+                <ScalarProperty Name="NOTES" ColumnName="NOTES" />
+                <ScalarProperty Name="REMINDER_DISMISSED" ColumnName="REMINDER_DISMISSED" />
+                <ScalarProperty Name="REMINDER_DATE" ColumnName="REMINDER_DATE" />
+                <ScalarProperty Name="DEAL_NUMBER" ColumnName="DEAL_NUMBER" />
+                <ScalarProperty Name="DELETED_YN" ColumnName="DELETED_YN" />
+                <ScalarProperty Name="SYSTEM_GEN_YN" ColumnName="SYSTEM_GEN_YN" />
+                <ScalarProperty Name="OPEN_YN" ColumnName="OPEN_YN" />
+                <ScalarProperty Name="LOOKUP_ID" ColumnName="LOOKUP_ID" />
+                <ScalarProperty Name="DATE_END" ColumnName="DATE_END" />
+                <ScalarProperty Name="DATE_START" ColumnName="DATE_START" />
+                <ScalarProperty Name="UPDATED_BY" ColumnName="UPDATED_BY" />
+                <ScalarProperty Name="DATE_UPDATED" ColumnName="DATE_UPDATED" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="DATE_CREATED" ColumnName="DATE_CREATED" />
+                <ScalarProperty Name="TASK_FOR" ColumnName="TASK_FOR" />
+                <ScalarProperty Name="CONTACT_NO" ColumnName="CONTACT_NO" />
+                <ScalarProperty Name="FOR_SALESMAN" ColumnName="FOR_SALESMAN" />
+                <ScalarProperty Name="DEALER_ID" ColumnName="DEALER_ID" />
                 <ScalarProperty Name="ID" ColumnName="ID" />
               </MappingFragment>
             </EntityTypeMapping>

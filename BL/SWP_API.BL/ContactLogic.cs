@@ -1,0 +1,153 @@
+﻿using SWP_API.DAL;
+using SWP_API.Models;
+using SWP_API.Shared.BaseClasses;
+using SWP_API.Shared.Handlers;
+using SWP_API.Shared.RequestObjects;
+using System;
+using System.Collections.Generic;
+using System.Data.Entity;
+using System.Data.Entity.Validation;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace SWP_API.BL
+{
+    public class ContactLogic : LogicBase<ContactDto, CONTACT>
+    {
+        public async Task<ContactResponse> CheckIfContactExistsWithIDLastNameEmailMobile(BookingCreateRequest createRequest)
+        { 
+
+            try
+            {
+                using (var data = new SWPEntities())
+                {
+                    var existingcontact = await data.CONTACTS.FirstOrDefaultAsync(x => x.DEALER_ID == createRequest.DealerID && x.FIRST_NAME == createRequest.FirstName &&
+                    x.LAST_NAME == createRequest.LastName && x.EMAIL == createRequest.EmailAddress && x.MOBILE == createRequest.PhoneNumber);
+
+                    if (existingcontact == null)
+                    {
+                        ContactRequest contactRequest = new ContactRequest();
+                        contactRequest.DealerID = createRequest.DealerID;
+                        contactRequest.FirstName = createRequest.FirstName;
+                        contactRequest.LastName = createRequest.LastName;
+                        contactRequest.EmailAddress = createRequest.EmailAddress;
+                        contactRequest.PhoneNumber = createRequest.PhoneNumber;
+                        contactRequest.Title = createRequest.Title;
+                       
+
+                        var contact = CreateContact(contactRequest);
+                        existingcontact = contact;
+
+                    }
+
+                    if (existingcontact?.ID > 0)
+                    {
+                        return new ContactResponse() { Status = "Success", Message = "Contact created.", Contact_ID = existingcontact.ID };
+                    }
+                    else
+                    {
+                        return new ContactResponse() { Status = "Failed", Message = "Failed to create contact.", Contact_ID = 0 };
+                    }   
+
+                }
+            }
+            catch (DbEntityValidationException dbx)
+            {
+                var ErrorMessage = dbx.EntityValidationErrors
+                                   .SelectMany(x => x.ValidationErrors)
+                                   .Select(x => x.ErrorMessage);
+
+                var fullErrorMessage = string.Join(";", ErrorMessage);
+
+                var exceptionMessage = string.Concat(dbx.Message, " The validation errors are: ", fullErrorMessage);
+
+                throw new Exception(exceptionMessage);
+            }
+            catch (Exception ex)
+            {
+                ErrorHandler.LogException(ex);
+                return new ContactResponse() { Status = "Failed", Message = "Failed to create contact.", Contact_ID = 0 };
+            }
+        }
+
+        public CONTACT CreateContact(ContactRequest createRequest)
+        { 
+        
+            try
+            {
+                using (var lookuplogic = new LookupLogic())
+                using (var registerLogic = new RegisterLogic()) 
+                using (var data = new SWPEntities())
+                {
+                    var contact = new CONTACT();
+                    contact.DEALER_ID = createRequest.DealerID;
+                    contact.FIRST_NAME = createRequest.FirstName;
+                    contact.LAST_NAME = createRequest.LastName;
+                    contact.EMAIL = createRequest.EmailAddress;
+                    contact.MOBILE = createRequest.PhoneNumber;
+                    contact.DEACTIVATED = "N";
+                    contact.CREATED_BY = "fduplessis";
+                    contact.CONTACT_NO = registerLogic.GetNextRegisterNumberByDealerIdAndFlag(createRequest.DealerID, "C", new RequestBase()).NEXT_NUMBER;
+                    contact.General_Info_Communication = "N";
+                    contact.Promotional_Info_Communication = "N";
+                    contact.PREF_LANGUAGE_ID = lookuplogic.GetAllByDealerIdAndCategory(0, "Languages", false).Where(x => x.CODE == "ENG").FirstOrDefault().ID;
+
+                    data.CONTACTS.Add(contact);
+                    data.SaveChanges();
+
+                    return contact;
+                }
+            }
+            catch (DbEntityValidationException dbx)
+            {
+                var ErrorMessage = dbx.EntityValidationErrors
+                                   .SelectMany(x => x.ValidationErrors)
+                                   .Select(x => x.ErrorMessage);
+
+                var fullErrorMessage = string.Join(";", ErrorMessage);
+
+                var exceptionMessage = string.Concat(dbx.Message, " The validation errors are: ", fullErrorMessage);
+
+                throw new Exception(exceptionMessage);
+            }
+            catch (Exception ex)
+            {
+                ErrorHandler.LogException(ex);
+                return null;
+            }   
+        
+        }
+
+        public CONTACT GetContactByID(int contactID, int dealerid)
+        {
+        
+            try
+            {
+                using (var data = new SWPEntities())
+                {
+                    var contact = data.CONTACTS.FirstOrDefault(x => x.ID == contactID && x.DEALER_ID == dealerid);
+                    return contact;
+                }
+            }
+            catch (DbEntityValidationException dbx)
+            {
+                var ErrorMessage = dbx.EntityValidationErrors
+                                   .SelectMany(x => x.ValidationErrors)
+                                   .Select(x => x.ErrorMessage);
+
+                var fullErrorMessage = string.Join(";", ErrorMessage);
+
+                var exceptionMessage = string.Concat(dbx.Message, " The validation errors are: ", fullErrorMessage);
+
+                throw new Exception(exceptionMessage);
+            }
+            catch (Exception ex)
+            {
+                ErrorHandler.LogException(ex);
+                return null;
+            }   
+        
+        }
+    }
+}

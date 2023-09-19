@@ -1,0 +1,62 @@
+﻿using SWP_API.DAL;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Runtime.Serialization;
+using System.Text;
+using System.Threading.Tasks;
+using System.Xml.Linq;
+namespace SWP_API.Models
+{
+
+    [DataContract(Namespace = "SWP_API.Models", Name = "VB_VEHICLE_MODEL_MMDto")]
+
+    [KnownType(typeof(VB_VEHICLE_MODEL_MMDto))]
+
+    public class VB_VEHICLE_MODEL_MMDto
+    {
+        [DataMember] public int ID { get; set; }
+        [DataMember] public string MM_Code { get; set; }
+        [DataMember] public string BRAND { get; set; }
+        [DataMember] public string MODEL_DESC { get; set; }
+        [DataMember] public string MODEL_CODE { get; set; }
+    }
+
+
+    public static class VB_VEHICLE_MODEL_MMDtoMapper
+    {
+
+        public static VB_VEHICLE_MODEL_MMDto MapToDto(VB_VEHICLE_MODEL_MM p)
+        {
+            using (var dealerRepo = new Repository<VB_VEHICLE_MODEL_MM>())
+            {
+            
+                return new VB_VEHICLE_MODEL_MMDto
+                {
+                    ID = p.ID,
+                    MM_Code = p.MM_Code,
+                    BRAND = p.BRAND,
+                    MODEL_DESC = p.MODEL_DESC,
+                    MODEL_CODE = p.MODEL_CODE,
+                };
+            }
+        }
+
+        public static VB_VEHICLE_MODEL_MM MapFromDto(VB_VEHICLE_MODEL_MMDto p)
+        {
+            using (var dealerRepo = new Repository<VB_VEHICLE_MODEL_MM>())
+            {
+            
+                return new VB_VEHICLE_MODEL_MM
+                {
+                    ID = p.ID,
+                    MM_Code = p.MM_Code,
+                    BRAND = p.BRAND,
+                    MODEL_DESC = p.MODEL_DESC,
+                    MODEL_CODE = p.MODEL_CODE,
+                };
+            }
+        }
+    }
+
+}

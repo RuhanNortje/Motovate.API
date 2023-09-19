@@ -14,6 +14,13 @@ namespace SWP_API.DAL
     
     public partial class CONTACT
     {
+        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2214:DoNotCallOverridableMethodsInConstructors")]
+        public CONTACT()
+        {
+            this.VB_BOOKINGS = new HashSet<VB_BOOKINGS>();
+            this.TASKS = new HashSet<TASK>();
+        }
+    
         public int ID { get; set; }
         public Nullable<int> DEALER_ID { get; set; }
         public Nullable<int> CONTACT_NO { get; set; }
@@ -198,5 +205,9 @@ namespace SWP_API.DAL
         public virtual USER USER { get; set; }
         public virtual LOOKUP LOOKUP { get; set; }
         public virtual Title Title1 { get; set; }
+        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
+        public virtual ICollection<VB_BOOKINGS> VB_BOOKINGS { get; set; }
+        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
+        public virtual ICollection<TASK> TASKS { get; set; }
     }
 }

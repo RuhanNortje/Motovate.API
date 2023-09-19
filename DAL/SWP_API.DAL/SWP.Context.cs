@@ -37,5 +37,10 @@ namespace SWP_API.DAL
         public virtual DbSet<REGISTER> REGISTERs { get; set; }
         public virtual DbSet<Title> Titles { get; set; }
         public virtual DbSet<LEAD> LEADS { get; set; }
+        public virtual DbSet<VB_VEHICLES> VB_VEHICLES { get; set; }
+        public virtual DbSet<VB_BOOKINGS> VB_BOOKINGS { get; set; }
+        public virtual DbSet<VB_VEHICLE_MODEL_MM> VB_VEHICLE_MODEL_MM { get; set; }
+        public virtual DbSet<PARAMS_PRO> PARAMS_PRO { get; set; }
+        public virtual DbSet<TASK> TASKS { get; set; }
     }
 }

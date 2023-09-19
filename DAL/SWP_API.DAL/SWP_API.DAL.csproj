@@ -89,6 +89,9 @@
     <Compile Include="PARAMS_API.cs">
       <DependentUpon>SWP.tt</DependentUpon>
     </Compile>
+    <Compile Include="PARAMS_PRO.cs">
+      <DependentUpon>SWP.tt</DependentUpon>
+    </Compile>
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="REGISTER.cs">
       <DependentUpon>SWP.tt</DependentUpon>
@@ -112,10 +115,22 @@
     <Compile Include="SWP_API_Logs.cs">
       <DependentUpon>SWP.tt</DependentUpon>
     </Compile>
+    <Compile Include="TASK.cs">
+      <DependentUpon>SWP.tt</DependentUpon>
+    </Compile>
     <Compile Include="Title.cs">
       <DependentUpon>SWP.tt</DependentUpon>
     </Compile>
     <Compile Include="USER.cs">
+      <DependentUpon>SWP.tt</DependentUpon>
+    </Compile>
+    <Compile Include="VB_BOOKINGS.cs">
+      <DependentUpon>SWP.tt</DependentUpon>
+    </Compile>
+    <Compile Include="VB_VEHICLES.cs">
+      <DependentUpon>SWP.tt</DependentUpon>
+    </Compile>
+    <Compile Include="VB_VEHICLE_MODEL_MM.cs">
       <DependentUpon>SWP.tt</DependentUpon>
     </Compile>
   </ItemGroup>

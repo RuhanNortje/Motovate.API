@@ -87,7 +87,11 @@
     <Compile Include="APIClasses\UpdateLead.cs" />
     <Compile Include="MuleSoftSubmitter.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="RequestObjects\BrandRequest.cs" />
     <Compile Include="RequestObjects\UpdateLeadRequest.cs" />
+    <Compile Include="RequestObjects\VehicleRequest.cs" />
+    <Compile Include="ResponseObjects\BrandResponse.cs" />
+    <Compile Include="ResponseObjects\GetVehicleResponse.cs" />
     <Compile Include="ResponseObjects\UpdateLeadResponse.cs" />
   </ItemGroup>
   <ItemGroup>

@@ -15,6 +15,7 @@ using SWP_API.Shared.Handlers;
 
 namespace SWP_API.Controllers
 {
+    [Route("api/[controller]")]
     public class TestController : ApiController
     {
         [ResponseType(typeof(bool))]
