@@ -795,7 +795,6 @@ namespace SWP_API.Models
         [DataMember]
         public string Stock_ID { get; set; }
         [DataMember]
-        [JsonRequired]
         public string Vehicle_Category { get; set; }
         [DataMember]
         public string ID_Number { get; set; }
