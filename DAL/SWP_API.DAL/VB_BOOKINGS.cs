@@ -42,7 +42,10 @@ namespace SWP_API.DAL
         public Nullable<System.DateTime> ACTUAL_START { get; set; }
         public Nullable<System.DateTime> ACTUAL_END { get; set; }
         public string IS_BackDated { get; set; }
+        public Nullable<bool> Needs_Auth { get; set; }
+        public Nullable<bool> Authenticated { get; set; }
     
         public virtual CONTACT CONTACT1 { get; set; }
+        public virtual VB_VEHICLES VB_VEHICLES { get; set; }
     }
 }

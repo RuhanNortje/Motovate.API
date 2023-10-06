@@ -4,10 +4,9 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace SWP_API.MuleSoft.RequestObjects
+namespace EmailHub
 {
-    public class BrandRequest
+    public class EmailHub
     {
-       public string brandname { get; set; }
     }
 }

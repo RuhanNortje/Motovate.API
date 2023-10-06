@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.ComponentModel;
 using System.Linq;
 using System.Runtime.Serialization;
 using System.Text;
@@ -647,6 +648,7 @@ namespace SWP_API.Models
         public string EMAIL_ADDRESS { get; set; }
         [DataMember]
         [JsonRequired]
+        [DefaultValue("Test Drive API")]
         public string LEAD_CategoryDescription { get; set; }
         [DataMember]
         [JsonRequired]

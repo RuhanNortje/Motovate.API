@@ -24,7 +24,7 @@ namespace SWP_API.Controllers
 {
     public class LeadsController : ApiController
     {
-        [ResponseType(typeof(LeadsResponse))]
+       [ResponseType(typeof(LeadsResponse))]
         [HttpPost]
         public async Task<IHttpActionResult> SubmitLead([FromBody] LeadsRequest request)
         {
@@ -361,7 +361,7 @@ namespace SWP_API.Controllers
                 return InternalServerError(ex);
             }
 
-        }
+        } 
 
     }
 }

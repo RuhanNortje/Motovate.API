@@ -12,6 +12,8 @@ namespace SWP_API.DAL
     using System;
     using System.Data.Entity;
     using System.Data.Entity.Infrastructure;
+    using System.Data.Entity.Core.Objects;
+    using System.Linq;
     
     public partial class SWPEntities : DbContext
     {
@@ -42,5 +44,18 @@ namespace SWP_API.DAL
         public virtual DbSet<VB_VEHICLE_MODEL_MM> VB_VEHICLE_MODEL_MM { get; set; }
         public virtual DbSet<PARAMS_PRO> PARAMS_PRO { get; set; }
         public virtual DbSet<TASK> TASKS { get; set; }
+    
+        public virtual ObjectResult<SP_GETVBVehicles_Result> SP_GETVBVehicles(Nullable<int> dealerID, string userID)
+        {
+            var dealerIDParameter = dealerID.HasValue ?
+                new ObjectParameter("DealerID", dealerID) :
+                new ObjectParameter("DealerID", typeof(int));
+    
+            var userIDParameter = userID != null ?
+                new ObjectParameter("UserID", userID) :
+                new ObjectParameter("UserID", typeof(string));
+    
+            return ((IObjectContextAdapter)this).ObjectContext.ExecuteFunction<SP_GETVBVehicles_Result>("SP_GETVBVehicles", dealerIDParameter, userIDParameter);
+        }
     }
 }

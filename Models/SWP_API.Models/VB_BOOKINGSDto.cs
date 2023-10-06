@@ -43,8 +43,9 @@ namespace SWP_API.Models
         [DataMember] public int? IdUser { get; set; }
         [DataMember] public DateTime? ACTUAL_START { get; set; }
         [DataMember] public DateTime? ACTUAL_END { get; set; }
-
         [DataMember] public string IS_BackDated { get; set; }
+        [DataMember] public bool? Needs_Auth { get; set; }
+        [DataMember] public bool? Authenticated { get; set; }
 
     }
 
@@ -90,6 +91,58 @@ namespace SWP_API.Models
         [JsonRequired]
         public DateTime End { get; set; }
 
+        [DataMember]
+        [JsonIgnore]
+        public bool Authenticated { get; set; }
+
+        [DataMember]
+        [JsonIgnore]
+        public ContactDto contactdto { get; set; }
+
+        [DataMember]
+        [JsonIgnore]
+        public VB_VEHICLE_MODEL_MMDto vehicleDetail { get; set; }
+
+        [DataMember]
+        [JsonIgnore]
+        public VB_VEHICLESDto vb_vehiclesdto { get; set; }
+
+        [DataMember]
+        [JsonIgnore]
+        public int taskid { get; set; }
+
+    }
+
+    public class AuthorizeBookingResponseList
+    {
+        [DataMember]
+        public string Message { get; set; }
+        [DataMember]
+        public string Status { get; set; }
+        [DataMember]
+        public List<VB_BOOKINGSDto> BOOKINGS { get; set; }
+
+    }
+
+    public class RetrieveDealerAuthBookingRequest
+    {
+        [DataMember]
+        public int dealerID { get; set; }    
+        
+    }
+
+    public class AuthorizeBookingRequest
+    {
+        [DataMember]
+        public int BookingID { get; set; }
+    
+    }
+
+    public class AuthorizeBookingResponse
+    { 
+        public string Message { get; set; } 
+        public string Status { get; set; }
+    
     }
 
     public static class VB_BOOKINGSDtoMapper
@@ -129,7 +182,9 @@ namespace SWP_API.Models
                     IdUser = p.IdUser,
                     ACTUAL_START = p.ACTUAL_START,
                     ACTUAL_END = p.ACTUAL_END,
-                    IS_BackDated = p.IS_BackDated
+                    IS_BackDated = p.IS_BackDated,
+                    Needs_Auth = p.Needs_Auth,
+                    Authenticated = p.Authenticated
                 };
             
             }
@@ -168,7 +223,9 @@ namespace SWP_API.Models
                 IdUser = dto.IdUser,
                 ACTUAL_START = dto.ACTUAL_START,
                 ACTUAL_END = dto.ACTUAL_END,
-                IS_BackDated = dto.IS_BackDated
+                IS_BackDated = dto.IS_BackDated,
+                Needs_Auth = dto.Needs_Auth,
+                Authenticated = dto.Authenticated
             };
         }
 

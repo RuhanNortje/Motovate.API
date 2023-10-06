@@ -18,6 +18,7 @@ namespace SWP_API
             FilterConfig.RegisterGlobalFilters(GlobalFilters.Filters);
             RouteConfig.RegisterRoutes(RouteTable.Routes);
             BundleConfig.RegisterBundles(BundleTable.Bundles);
+            //SwaggerConfig.Register(); // Add this line to initialize Swagger
 
         }
     }

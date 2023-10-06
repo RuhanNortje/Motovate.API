@@ -8,8 +8,16 @@ namespace SWP_API.Models
 {
     public class TimePeriod_hours
     {
-        public DateTime Begin { get; set; } 
-        public DateTime End { get; set; }   
+        public TimeSpan Begin { get; set; } 
+        public TimeSpan End { get; set; }   
 
     }
+
+    public class TimePeriod_string
+    {
+        public string Begin { get; set; } 
+        public string End { get; set; }   
+
+    }
+
 }

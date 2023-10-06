@@ -197,6 +197,34 @@ namespace SWP_API.Models
         public string TimeZoneId { get; set; }
     }
 
+    public class DealerResponseObject
+    {
+        [DataMember]
+        public int dealerID { get; set; }
+        [DataMember]
+        public string dealerName { get; set; }
+        [DataMember]
+        public int dealerCode { get; set; }
+        [DataMember]
+        public string TEL1_CODE { get; set; }
+        [DataMember]
+        public string TEL1_NUMBER { get; set; }
+        [DataMember]
+        public string BRAND { get; set; }
+
+    }
+
+    public class DealerResponse
+    {
+        [DataMember]
+        public string Message { get; set; }
+        [DataMember]
+        public List<DealerResponseObject> Dealer { get; set; }
+        [DataMember]
+        public string Status { get; set; }
+
+    }   
+
     public static class DealerDtoMapper
     {
         public static DEALER MapToModel(DealerDto dto)

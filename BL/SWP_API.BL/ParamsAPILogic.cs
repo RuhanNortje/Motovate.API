@@ -67,5 +67,50 @@ namespace SWP_API.BL
 
 
         }
+
+        public async Task<ParamsApiDto> GetDealerParamsByCategoryCode(int DealerID, string Category, string code,bool searchDefault = true)
+        {
+
+            try
+            {
+                using (var data = new SWPEntities())
+                {
+                    PARAMS_API apiResult = new PARAMS_API();
+                    if (searchDefault)
+                    { 
+                        apiResult = await data.PARAMS_API.FirstOrDefaultAsync(x => (x.DEALER_ID == 0 || x.DEALER_ID == DealerID) && x.CATEGORY == Category && x.CODE == code);
+                        return apiResult != null ? MapToDto(apiResult) : null;
+                    }
+                    else
+                    {
+                        apiResult = await data.PARAMS_API.FirstOrDefaultAsync(x => x.DEALER_ID == DealerID && x.CATEGORY == Category);
+
+                        return apiResult != null ? MapToDto(apiResult) : null;
+                    }
+                   
+                }
+
+
+            }
+            catch (DbEntityValidationException dbx)
+            {
+                var ErrorMessage = dbx.EntityValidationErrors
+                                   .SelectMany(x => x.ValidationErrors)
+                                   .Select(x => x.ErrorMessage);
+
+                var fullErrorMessage = string.Join(";", ErrorMessage);
+
+                var exceptionMessage = string.Concat(dbx.Message, " The validation errors are: ", fullErrorMessage);
+
+                throw new Exception(exceptionMessage);
+            }
+            catch (Exception ex)
+            {
+                ErrorHandler.LogException(ex);
+                return null;
+            }
+
+
+        }
     }
 }

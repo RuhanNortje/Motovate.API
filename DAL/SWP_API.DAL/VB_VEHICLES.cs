@@ -14,6 +14,12 @@ namespace SWP_API.DAL
     
     public partial class VB_VEHICLES
     {
+        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2214:DoNotCallOverridableMethodsInConstructors")]
+        public VB_VEHICLES()
+        {
+            this.VB_BOOKINGS = new HashSet<VB_BOOKINGS>();
+        }
+    
         public int ID { get; set; }
         public int DEALER_ID { get; set; }
         public string USER_ID { get; set; }
@@ -35,5 +41,9 @@ namespace SWP_API.DAL
         public Nullable<bool> CAN_TRANSFER { get; set; }
         public Nullable<decimal> RATE { get; set; }
         public string IS_BILLABLE { get; set; }
+    
+        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
+        public virtual ICollection<VB_BOOKINGS> VB_BOOKINGS { get; set; }
+        public virtual VB_VEHICLE_MODEL_MM VB_VEHICLE_MODEL_MM { get; set; }
     }
 }

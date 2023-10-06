@@ -29,10 +29,6 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "MuleSoft", "MuleSoft", "{EF
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SWP_API.MuleSoft", "MuleSoft\SWP_API.MuleSoft\SWP_API.MuleSoft.csproj", "{F3D7C15C-B19F-48A1-B974-8A2C3BC55679}"
 EndProject
-Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "TestDrives", "TestDrives", "{7A61105E-E038-47B7-943D-8C77C7EC5777}"
-EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "TestDrive_API", "TestDrive_API\TestDrive_API.csproj", "{7314892F-787D-458E-89F2-8F479CDAA259}"
-EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -67,10 +63,6 @@ Global
 		{F3D7C15C-B19F-48A1-B974-8A2C3BC55679}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{F3D7C15C-B19F-48A1-B974-8A2C3BC55679}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{F3D7C15C-B19F-48A1-B974-8A2C3BC55679}.Release|Any CPU.Build.0 = Release|Any CPU
-		{7314892F-787D-458E-89F2-8F479CDAA259}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
-		{7314892F-787D-458E-89F2-8F479CDAA259}.Debug|Any CPU.Build.0 = Debug|Any CPU
-		{7314892F-787D-458E-89F2-8F479CDAA259}.Release|Any CPU.ActiveCfg = Release|Any CPU
-		{7314892F-787D-458E-89F2-8F479CDAA259}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
@@ -82,13 +74,12 @@ Global
 		{E5260072-F751-4916-A5F0-531F47995ECE} = {AC046FC4-1490-4F50-8911-AAEFF1B4BBB9}
 		{73C0C07A-4AE7-43C7-AB42-D48A7F0E14D8} = {83E34456-BB82-4C43-8721-3046B7C818B5}
 		{F3D7C15C-B19F-48A1-B974-8A2C3BC55679} = {EFE6364C-09D3-48B8-B196-095D010C039E}
-		{7314892F-787D-458E-89F2-8F479CDAA259} = {7A61105E-E038-47B7-943D-8C77C7EC5777}
 	EndGlobalSection
 	GlobalSection(ExtensibilityGlobals) = postSolution
 		SolutionGuid = {4680B2D6-62ED-433B-8594-928BD9B7937B}
 	EndGlobalSection
 	GlobalSection(TeamFoundationVersionControl) = preSolution
-		SccNumberOfProjects = 9
+		SccNumberOfProjects = 8
 		SccEnterpriseProvider = {4CA58AB2-18FA-4F8D-95D4-32DDF27D184C}
 		SccTeamFoundationServer = https://avantedge.visualstudio.com/
 		SccLocalPath0 = .
@@ -119,9 +110,5 @@ Global
 		SccProjectTopLevelParentUniqueName7 = SWP_API.sln
 		SccProjectName7 = MuleSoft/SWP_API.MuleSoft
 		SccLocalPath7 = MuleSoft\\SWP_API.MuleSoft
-		SccProjectUniqueName8 = TestDrive_API\\TestDrive_API.csproj
-		SccProjectTopLevelParentUniqueName8 = SWP_API.sln
-		SccProjectName8 = TestDrive_API
-		SccLocalPath8 = TestDrive_API
 	EndGlobalSection
 EndGlobal

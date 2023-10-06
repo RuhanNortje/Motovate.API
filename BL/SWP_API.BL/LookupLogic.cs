@@ -12,7 +12,7 @@ namespace SWP_API.BL
 {
     public class LookupLogic : LogicBase<LookupDto, LOOKUP> 
     {
-        public List<LookupDto> GetAllByDealerIdAndCategory(int dealerId, string category, bool shouldIncludeDefault)
+        public async Task<List<LookupDto>> GetAllByDealerIdAndCategory(int dealerId, string category, bool shouldIncludeDefault)
         {
             try
             {

@@ -642,6 +642,8 @@
           <Property Name="ACTUAL_START" Type="datetime" />
           <Property Name="ACTUAL_END" Type="datetime" />
           <Property Name="IS_BackDated" Type="varchar" MaxLength="5" />
+          <Property Name="Needs_Auth" Type="bit" />
+          <Property Name="Authenticated" Type="bit" />
         </EntityType>
         <EntityType Name="VB_VEHICLE_MODEL_MM">
           <Key>
@@ -679,6 +681,30 @@
           <Property Name="RATE" Type="money" />
           <Property Name="IS_BILLABLE" Type="char" MaxLength="1" />
         </EntityType>
+        <Association Name="FK__VB_BOOKIN__VB_VE__52E702CA">
+          <End Role="VB_VEHICLES" Type="Self.VB_VEHICLES" Multiplicity="0..1" />
+          <End Role="VB_BOOKINGS" Type="Self.VB_BOOKINGS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="VB_VEHICLES">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="VB_BOOKINGS">
+              <PropertyRef Name="VB_VEHICLE_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__VB_VEHICL__MODEL__51F2DE91">
+          <End Role="VB_VEHICLE_MODEL_MM" Type="Self.VB_VEHICLE_MODEL_MM" Multiplicity="1" />
+          <End Role="VB_VEHICLES" Type="Self.VB_VEHICLES" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="VB_VEHICLE_MODEL_MM">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="VB_VEHICLES">
+              <PropertyRef Name="MODEL_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
         <Association Name="FK_CONTACTS_LOOKUPS_Category">
           <End Role="LOOKUPS" Type="Self.LOOKUPS" Multiplicity="0..1" />
           <End Role="CONTACTS" Type="Self.CONTACTS" Multiplicity="*" />
@@ -739,6 +765,10 @@
             </Dependent>
           </ReferentialConstraint>
         </Association>
+        <Function Name="SP_GETVBVehicles" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="DealerID" Type="int" Mode="In" />
+          <Parameter Name="UserID" Type="varchar" Mode="In" />
+        </Function>
         <EntityContainer Name="SWPModelStoreContainer">
           <EntitySet Name="CONTACTS" EntityType="Self.CONTACTS" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="DEALERS" EntityType="Self.DEALERS" Schema="dbo" store:Type="Tables" />
@@ -757,6 +787,14 @@
           <EntitySet Name="VB_BOOKINGS" EntityType="Self.VB_BOOKINGS" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="VB_VEHICLE_MODEL_MM" EntityType="Self.VB_VEHICLE_MODEL_MM" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="VB_VEHICLES" EntityType="Self.VB_VEHICLES" Schema="dbo" store:Type="Tables" />
+          <AssociationSet Name="FK__VB_BOOKIN__VB_VE__52E702CA" Association="Self.FK__VB_BOOKIN__VB_VE__52E702CA">
+            <End Role="VB_VEHICLES" EntitySet="VB_VEHICLES" />
+            <End Role="VB_BOOKINGS" EntitySet="VB_BOOKINGS" />
+          </AssociationSet>
+          <AssociationSet Name="FK__VB_VEHICL__MODEL__51F2DE91" Association="Self.FK__VB_VEHICL__MODEL__51F2DE91">
+            <End Role="VB_VEHICLE_MODEL_MM" EntitySet="VB_VEHICLE_MODEL_MM" />
+            <End Role="VB_VEHICLES" EntitySet="VB_VEHICLES" />
+          </AssociationSet>
           <AssociationSet Name="FK_CONTACTS_LOOKUPS_Category" Association="Self.FK_CONTACTS_LOOKUPS_Category">
             <End Role="LOOKUPS" EntitySet="LOOKUPS" />
             <End Role="CONTACTS" EntitySet="CONTACTS" />
@@ -1115,6 +1153,18 @@
             <End Role="CONTACT" EntitySet="CONTACTS" />
             <End Role="TASK" EntitySet="TASKS" />
           </AssociationSet>
+          <FunctionImport Name="SP_GETVBVehicles" ReturnType="Collection(SWPModel.SP_GETVBVehicles_Result)">
+            <Parameter Name="DealerID" Mode="In" Type="Int32" />
+            <Parameter Name="UserID" Mode="In" Type="String" />
+          </FunctionImport>
+          <AssociationSet Name="FK__VB_BOOKIN__VB_VE__52E702CA" Association="SWPModel.FK__VB_BOOKIN__VB_VE__52E702CA">
+            <End Role="VB_VEHICLES" EntitySet="VB_VEHICLES" />
+            <End Role="VB_BOOKINGS" EntitySet="VB_BOOKINGS" />
+          </AssociationSet>
+          <AssociationSet Name="FK__VB_VEHICL__MODEL__51F2DE91" Association="SWPModel.FK__VB_VEHICL__MODEL__51F2DE91">
+            <End Role="VB_VEHICLE_MODEL_MM" EntitySet="VB_VEHICLE_MODEL_MM" />
+            <End Role="VB_VEHICLES" EntitySet="VB_VEHICLES" />
+          </AssociationSet>
         </EntityContainer>
         <EntityType Name="INTEGRATION_CLIENTS">
           <Key>
@@ -1441,6 +1491,8 @@
           <Property Name="CAN_TRANSFER" Type="Boolean" />
           <Property Name="RATE" Type="Decimal" Precision="19" Scale="4" />
           <Property Name="IS_BILLABLE" Type="String" MaxLength="1" FixedLength="true" Unicode="false" />
+          <NavigationProperty Name="VB_BOOKINGS" Relationship="SWPModel.FK__VB_BOOKIN__VB_VE__52E702CA" FromRole="VB_VEHICLES" ToRole="VB_BOOKINGS" />
+          <NavigationProperty Name="VB_VEHICLE_MODEL_MM" Relationship="SWPModel.FK__VB_VEHICL__MODEL__51F2DE91" FromRole="VB_VEHICLES" ToRole="VB_VEHICLE_MODEL_MM" />
         </EntityType>
         <EntityType Name="VB_BOOKINGS">
           <Key>
@@ -1475,6 +1527,9 @@
           <Property Name="ACTUAL_END" Type="DateTime" Precision="3" />
           <Property Name="IS_BackDated" Type="String" MaxLength="5" FixedLength="false" Unicode="false" />
           <NavigationProperty Name="CONTACT1" Relationship="SWPModel.FK_VbBookings_CONTACTS" FromRole="VB_BOOKINGS" ToRole="CONTACT" />
+          <Property Name="Needs_Auth" Type="Boolean" />
+          <NavigationProperty Name="VB_VEHICLES" Relationship="SWPModel.FK__VB_BOOKIN__VB_VE__52E702CA" FromRole="VB_BOOKINGS" ToRole="VB_VEHICLES" />
+          <Property Name="Authenticated" Type="Boolean" />
         </EntityType>
         <Association Name="FK_VbBookings_CONTACTS">
           <End Type="SWPModel.CONTACT" Role="CONTACT" Multiplicity="0..1" />
@@ -1497,6 +1552,7 @@
           <Property Name="BRAND" Type="String" Nullable="false" MaxLength="150" FixedLength="false" Unicode="false" />
           <Property Name="MODEL_DESC" Type="String" Nullable="false" MaxLength="150" FixedLength="false" Unicode="false" />
           <Property Name="MODEL_CODE" Type="String" MaxLength="150" FixedLength="false" Unicode="false" />
+          <NavigationProperty Name="VB_VEHICLES" Relationship="SWPModel.FK__VB_VEHICL__MODEL__51F2DE91" FromRole="VB_VEHICLE_MODEL_MM" ToRole="VB_VEHICLES" />
         </EntityType>
         <EntityType Name="PARAMS_PRO">
           <Key>
@@ -1580,6 +1636,56 @@
             </Principal>
             <Dependent Role="TASK">
               <PropertyRef Name="IdContact" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <ComplexType Name="SP_GETVBVehicles_Result">
+          <Property Type="Int32" Name="ID" Nullable="false" />
+          <Property Type="String" Name="MODEL_DESC" Nullable="false" MaxLength="150" />
+          <Property Type="Int32" Name="COLOUR_ID" Nullable="false" />
+          <Property Type="String" Name="COLOUR" Nullable="false" MaxLength="250" />
+          <Property Type="Int32" Name="TRIM_ID" Nullable="false" />
+          <Property Type="String" Name="TRIM" Nullable="false" MaxLength="250" />
+          <Property Type="String" Name="VIN_NR" Nullable="false" MaxLength="70" />
+          <Property Type="String" Name="ENGINE_NR" Nullable="false" MaxLength="70" />
+          <Property Type="String" Name="REG_NR" Nullable="false" MaxLength="10" />
+          <Property Type="String" Name="TRANSMISSION" Nullable="false" MaxLength="1" />
+          <Property Type="String" Name="STATUS" Nullable="false" MaxLength="1" />
+          <Property Type="DateTime" Name="DATE_ADDED" Nullable="false" Precision="23" />
+          <Property Type="Int32" Name="CURRENT_ODOMETER_READING" Nullable="false" />
+          <Property Type="String" Name="DEMO" Nullable="false" MaxLength="1" />
+          <Property Type="String" Name="MM_CODE" Nullable="false" MaxLength="10" />
+          <Property Type="String" Name="MM_ONLY" Nullable="false" MaxLength="1" />
+          <Property Type="String" Name="FULL_REG_DESC" Nullable="false" MaxLength="106" />
+          <Property Type="String" Name="MAKE" Nullable="false" MaxLength="150" />
+          <Property Type="String" Name="Comments" Nullable="false" />
+          <Property Type="DateTime" Name="ExpectedBackDate" Nullable="true" Precision="23" />
+          <Property Type="Int32" Name="DEALER_ID" Nullable="false" />
+          <Property Type="Int32" Name="GROUP_DEALER_ID" Nullable="false" />
+          <Property Type="String" Name="DEALER_NAME" Nullable="false" MaxLength="50" />
+          <Property Type="Decimal" Name="RATE" Nullable="false" Precision="18" Scale="2" />
+        </ComplexType>
+        <Association Name="FK__VB_BOOKIN__VB_VE__52E702CA">
+          <End Type="SWPModel.VB_VEHICLES" Role="VB_VEHICLES" Multiplicity="0..1" />
+          <End Type="SWPModel.VB_BOOKINGS" Role="VB_BOOKINGS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="VB_VEHICLES">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="VB_BOOKINGS">
+              <PropertyRef Name="VB_VEHICLE_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__VB_VEHICL__MODEL__51F2DE91">
+          <End Type="SWPModel.VB_VEHICLE_MODEL_MM" Role="VB_VEHICLE_MODEL_MM" Multiplicity="1" />
+          <End Type="SWPModel.VB_VEHICLES" Role="VB_VEHICLES" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="VB_VEHICLE_MODEL_MM">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="VB_VEHICLES">
+              <PropertyRef Name="MODEL_ID" />
             </Dependent>
           </ReferentialConstraint>
         </Association>
@@ -2164,6 +2270,8 @@
           <EntitySetMapping Name="VB_BOOKINGS">
             <EntityTypeMapping TypeName="SWPModel.VB_BOOKINGS">
               <MappingFragment StoreEntitySet="VB_BOOKINGS">
+                <ScalarProperty Name="Authenticated" ColumnName="Authenticated" />
+                <ScalarProperty Name="Needs_Auth" ColumnName="Needs_Auth" />
                 <ScalarProperty Name="IS_BackDated" ColumnName="IS_BackDated" />
                 <ScalarProperty Name="ACTUAL_END" ColumnName="ACTUAL_END" />
                 <ScalarProperty Name="ACTUAL_START" ColumnName="ACTUAL_START" />
@@ -2280,6 +2388,36 @@
               </MappingFragment>
             </EntityTypeMapping>
           </EntitySetMapping>
+          <FunctionImportMapping FunctionImportName="SP_GETVBVehicles" FunctionName="SWPModel.Store.SP_GETVBVehicles">
+            <ResultMapping>
+              <ComplexTypeMapping TypeName="SWPModel.SP_GETVBVehicles_Result">
+                <ScalarProperty Name="ID" ColumnName="ID" />
+                <ScalarProperty Name="MODEL_DESC" ColumnName="MODEL_DESC" />
+                <ScalarProperty Name="COLOUR_ID" ColumnName="COLOUR_ID" />
+                <ScalarProperty Name="COLOUR" ColumnName="COLOUR" />
+                <ScalarProperty Name="TRIM_ID" ColumnName="TRIM_ID" />
+                <ScalarProperty Name="TRIM" ColumnName="TRIM" />
+                <ScalarProperty Name="VIN_NR" ColumnName="VIN_NR" />
+                <ScalarProperty Name="ENGINE_NR" ColumnName="ENGINE_NR" />
+                <ScalarProperty Name="REG_NR" ColumnName="REG_NR" />
+                <ScalarProperty Name="TRANSMISSION" ColumnName="TRANSMISSION" />
+                <ScalarProperty Name="STATUS" ColumnName="STATUS" />
+                <ScalarProperty Name="DATE_ADDED" ColumnName="DATE_ADDED" />
+                <ScalarProperty Name="CURRENT_ODOMETER_READING" ColumnName="CURRENT_ODOMETER_READING" />
+                <ScalarProperty Name="DEMO" ColumnName="DEMO" />
+                <ScalarProperty Name="MM_CODE" ColumnName="MM_CODE" />
+                <ScalarProperty Name="MM_ONLY" ColumnName="MM_ONLY" />
+                <ScalarProperty Name="FULL_REG_DESC" ColumnName="FULL_REG_DESC" />
+                <ScalarProperty Name="MAKE" ColumnName="MAKE" />
+                <ScalarProperty Name="Comments" ColumnName="Comments" />
+                <ScalarProperty Name="ExpectedBackDate" ColumnName="ExpectedBackDate" />
+                <ScalarProperty Name="DEALER_ID" ColumnName="DEALER_ID" />
+                <ScalarProperty Name="GROUP_DEALER_ID" ColumnName="GROUP_DEALER_ID" />
+                <ScalarProperty Name="DEALER_NAME" ColumnName="DEALER_NAME" />
+                <ScalarProperty Name="RATE" ColumnName="RATE" />
+              </ComplexTypeMapping>
+            </ResultMapping>
+          </FunctionImportMapping>
         </EntityContainerMapping>
       </Mapping>
     </edmx:Mappings>

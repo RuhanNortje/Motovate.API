@@ -1,4 +1,5 @@
-﻿using SWP_API.DAL;
+﻿using Newtonsoft.Json;
+using SWP_API.DAL;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -22,6 +23,62 @@ namespace SWP_API.Models
         [DataMember] public string MODEL_CODE { get; set; }
     }
 
+    public class BrandRequest
+    {
+        public string brandname { get; set; }
+
+        public int dealerID { get; set; }
+    }
+
+    public class DealerVehicleRequest
+    {
+        public int dealerID { get; set; }
+        public DateTime dateselect { get; set; }
+
+    }
+
+    public class VehicleResponse
+    {
+        public List<VehicleDetail> vehicleDetail { get; set; }
+
+        public bool success { get; set; }
+        public string message { get; set; }
+    }
+
+    public class AvailableVehicleResponse
+    {
+        public List<VB_VEHICLESPDto> availableVehicles { get; set; }
+
+        public bool success { get; set; }
+    }
+
+
+    public class VehicleTimeResponse
+    {
+        [JsonProperty("Vehicle")]
+
+        public VehicleDetail Vehicle { get; set; }
+
+        [JsonProperty("Timeslots")]
+
+        public List<TimePeriod_string> Timeslots { get; set; }
+
+
+        [JsonProperty("message")]
+
+        public string message { get; set; }
+
+        [JsonProperty("success")]
+        public bool success { get; set; }
+
+
+    }
+
+    public class VehicleTimeRequest
+    {
+        public int vehicleID { get; set; }
+        public DateTime selectDate { get; set; }
+    }
 
     public static class VB_VEHICLE_MODEL_MMDtoMapper
     {

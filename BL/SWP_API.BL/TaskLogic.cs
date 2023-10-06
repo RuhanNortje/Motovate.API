@@ -12,7 +12,7 @@ namespace SWP_API.BL
 {
     public class TaskLogic : LogicBase<TaskDto,TASK>
     {
-        public TASK CreateTask(TaskRequest taskRequest)
+        public async Task<TASK> CreateTask(TaskRequest taskRequest)
         {
             try
             {
@@ -22,7 +22,7 @@ namespace SWP_API.BL
                 {
                     TASK task = new TASK();
 
-                    int? lookupID = lookuplogic.GetAllByDealerIdAndCategory(0, "Tasks", false).Where(x => x.CODE == "DEMO").FirstOrDefault().ID;
+                    var lookups = await lookuplogic.GetAllByDealerIdAndCategory(0, "Tasks", false);
                     var user = userlogic.GetByUserIDandDealerID("fduplessis", taskRequest.dealerId);
 
                     task.CONTACT_NO = taskRequest.Contact_No;
@@ -43,7 +43,7 @@ namespace SWP_API.BL
                     task.SYSTEM_GEN_YN = "Y";
                     task.DEAL_NUMBER = 0;
                     task.SHOW_IN_DIARY_YN = "Y";
-                    task.LOOKUP_ID = lookupID == null ? 0 : (int)lookupID;                  // task.NOTES = tbNotes.Text;
+                    task.LOOKUP_ID = lookups?.Where(x => x.CODE == "DEMO").FirstOrDefault().ID ?? 0;                  // task.NOTES = tbNotes.Text;
                     task.OPEN_YN = "N";
                     //task.ORIGINAL_ID = ;
                     //task.ORIGIN_ID = ddlTaskOrigin.SelectedIndex != 0 && int.TryParse(ddlTaskOrigin.SelectedValue, out parseId) ? parseId : (int?)null;

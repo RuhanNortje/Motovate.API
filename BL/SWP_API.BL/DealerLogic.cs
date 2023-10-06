@@ -78,5 +78,68 @@ namespace SWP_API.BL
 
 
         }
+
+        public async Task<DealerResponse> GetDealers()
+        {
+            var response = new DealerResponse();
+            try
+            {
+                var dealerOjct = new List<DealerResponseObject>();
+                var dtos = new List<DEALER>();
+                var dealerIDS = new List<int>();
+
+                using (var parameterLogic = new ParameterLogic())
+                using (var data = new SWPEntities())
+                {
+                    var dealer = await parameterLogic.GetAllByCategoryONLY("SYSTEM", "USE_FULL_VEHICLE_BOOKING_MODULE");
+
+                    if(dealer.Any())
+                    {
+                        dealerIDS = dealer.Select(x => x.DEALER_ID).ToList();
+                    }
+                    dtos = await (from m in data.DEALERS where dealerIDS.Contains(m.DEALER_ID) select m).ToListAsync();
+
+                    foreach (var item in dtos)
+                    {
+                        DealerResponseObject dealerResponseObject = new DealerResponseObject();
+
+                        dealerResponseObject.dealerID = item.DEALER_ID;
+                        dealerResponseObject.dealerCode = item.DEALER_CODE;
+                        dealerResponseObject.dealerName = item.DEALER_NAME;
+                        dealerResponseObject.TEL1_CODE = item.TEL1_CODE;
+                        dealerResponseObject.TEL1_NUMBER = item.TEL1_NUMBER;
+                        dealerResponseObject.BRAND = item.BRAND;
+
+                        dealerOjct.Add(dealerResponseObject);
+                    }
+
+                }
+                response.Status = "Success";
+                response.Dealer = dealerOjct.Any() ? dealerOjct : null;
+                response.Message = dtos.Any() ? "Dealers were found" : "No dealers found";
+                return response;
+            }
+            catch (DbEntityValidationException dbx)
+            {
+                var ErrorMessage = dbx.EntityValidationErrors
+                                   .SelectMany(x => x.ValidationErrors)
+                                   .Select(x => x.ErrorMessage);
+
+                var fullErrorMessage = string.Join(";", ErrorMessage);
+
+                var exceptionMessage = string.Concat(dbx.Message, " The validation errors are: ", fullErrorMessage);
+
+                throw new Exception(exceptionMessage);
+            }
+            catch (Exception ex)
+            {
+                ErrorHandler.LogException(ex);
+                response.Status = "Failed";
+                response.Dealer =  null;
+                response.Message = "";
+                return response;
+            }   
+
+        }
     }
 }

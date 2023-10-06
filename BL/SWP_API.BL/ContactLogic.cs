@@ -8,6 +8,7 @@ using System.Collections.Generic;
 using System.Data.Entity;
 using System.Data.Entity.Validation;
 using System.Linq;
+using System.Runtime.Remoting.Messaging;
 using System.Text;
 using System.Threading.Tasks;
 
@@ -22,8 +23,9 @@ namespace SWP_API.BL
             {
                 using (var data = new SWPEntities())
                 {
-                    var existingcontact = await data.CONTACTS.FirstOrDefaultAsync(x => x.DEALER_ID == createRequest.DealerID && x.FIRST_NAME == createRequest.FirstName &&
-                    x.LAST_NAME == createRequest.LastName && x.EMAIL == createRequest.EmailAddress && x.MOBILE == createRequest.PhoneNumber);
+                    var existingcontact = MapToDto(await data.CONTACTS.FirstOrDefaultAsync(x => x.DEALER_ID == createRequest.DealerID && x.FIRST_NAME == createRequest.FirstName &&
+                    x.LAST_NAME == createRequest.LastName && x.EMAIL == createRequest.EmailAddress && x.MOBILE == createRequest.PhoneNumber));
+                                    
 
                     if (existingcontact == null)
                     {
@@ -36,7 +38,7 @@ namespace SWP_API.BL
                         contactRequest.Title = createRequest.Title;
                        
 
-                        var contact = CreateContact(contactRequest);
+                        var contact = await CreateContact(contactRequest);
                         existingcontact = contact;
 
                     }
@@ -71,7 +73,7 @@ namespace SWP_API.BL
             }
         }
 
-        public CONTACT CreateContact(ContactRequest createRequest)
+        public async Task<ContactDto> CreateContact(ContactRequest createRequest)
         { 
         
             try
@@ -80,6 +82,8 @@ namespace SWP_API.BL
                 using (var registerLogic = new RegisterLogic()) 
                 using (var data = new SWPEntities())
                 {
+                    var preferlang = await lookuplogic.GetAllByDealerIdAndCategory(0, "Languages", false);
+
                     var contact = new CONTACT();
                     contact.DEALER_ID = createRequest.DealerID;
                     contact.FIRST_NAME = createRequest.FirstName;
@@ -91,12 +95,12 @@ namespace SWP_API.BL
                     contact.CONTACT_NO = registerLogic.GetNextRegisterNumberByDealerIdAndFlag(createRequest.DealerID, "C", new RequestBase()).NEXT_NUMBER;
                     contact.General_Info_Communication = "N";
                     contact.Promotional_Info_Communication = "N";
-                    contact.PREF_LANGUAGE_ID = lookuplogic.GetAllByDealerIdAndCategory(0, "Languages", false).Where(x => x.CODE == "ENG").FirstOrDefault().ID;
+                    contact.PREF_LANGUAGE_ID = preferlang.Where(x => x.CODE == "ENG").FirstOrDefault().ID;
 
                     data.CONTACTS.Add(contact);
                     data.SaveChanges();
 
-                    return contact;
+                    return contact != null ? MapToDto(contact) : null;  
                 }
             }
             catch (DbEntityValidationException dbx)
@@ -119,16 +123,17 @@ namespace SWP_API.BL
         
         }
 
-        public CONTACT GetContactByID(int contactID, int dealerid)
+        public async Task<ContactDto> GetContactByID(int contactID)
         {
-        
             try
             {
                 using (var data = new SWPEntities())
                 {
-                    var contact = data.CONTACTS.FirstOrDefault(x => x.ID == contactID && x.DEALER_ID == dealerid);
-                    return contact;
+                    var contact = data.CONTACTS.FirstOrDefault(x => x.ID == contactID);
+                    return contact != null ? MapToDto(contact) : null;
                 }
+                
+
             }
             catch (DbEntityValidationException dbx)
             {

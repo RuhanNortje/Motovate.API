@@ -97,6 +97,9 @@
       <DependentUpon>SWP.tt</DependentUpon>
     </Compile>
     <Compile Include="Repository.cs" />
+    <Compile Include="SP_GETVBVehicles_Result.cs">
+      <DependentUpon>SWP.tt</DependentUpon>
+    </Compile>
     <Compile Include="SWP.Context.cs">
       <AutoGen>True</AutoGen>
       <DesignTime>True</DesignTime>

@@ -14,10 +14,19 @@ namespace SWP_API.DAL
     
     public partial class VB_VEHICLE_MODEL_MM
     {
+        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2214:DoNotCallOverridableMethodsInConstructors")]
+        public VB_VEHICLE_MODEL_MM()
+        {
+            this.VB_VEHICLES = new HashSet<VB_VEHICLES>();
+        }
+    
         public int ID { get; set; }
         public string MM_Code { get; set; }
         public string BRAND { get; set; }
         public string MODEL_DESC { get; set; }
         public string MODEL_CODE { get; set; }
+    
+        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
+        public virtual ICollection<VB_VEHICLES> VB_VEHICLES { get; set; }
     }
 }

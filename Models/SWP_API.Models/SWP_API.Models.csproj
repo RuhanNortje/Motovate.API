@@ -52,6 +52,7 @@
   <ItemGroup>
     <Compile Include="ContactDto.cs" />
     <Compile Include="LookupDto.cs" />
+    <Compile Include="ParameterDto.cs" />
     <Compile Include="RegisterDto.cs" />
     <Compile Include="TaskDto.cs" />
     <Compile Include="TimePeriod_hours.cs" />
@@ -66,6 +67,7 @@
     <Compile Include="SWP_API_LogDto.cs" />
     <Compile Include="VB_BOOKINGSDto.cs" />
     <Compile Include="VB_VEHICLESDto.cs" />
+    <Compile Include="VB_VEHICLESPDto.cs" />
     <Compile Include="VB_VEHICLE_MODEL_MMDto.cs" />
     <Compile Include="VehicleDetail.cs" />
   </ItemGroup>

@@ -1,4 +1,5 @@
-﻿using System;
+﻿using Newtonsoft.Json;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -8,8 +9,8 @@ namespace SWP_API.Models
 {
     public class VehicleDetail
     {
-        public int Vehicle_ID { get; set; } 
-
+        public int Vehicle_ID { get; set; }
+        [JsonIgnore]
         public int DealerID { get; set; } 
 
         public string REGISTRATION { get; set; }    
