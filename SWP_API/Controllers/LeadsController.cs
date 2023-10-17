@@ -232,32 +232,8 @@ namespace SWP_API.Controllers
         {
             try
             {
-                int IntegrationID = Request.Headers.GetValues("IntegrationID").FirstOrDefault().ToInt();
-                var integrationClient = AuthenticationLogic.GetIntegrationClient(IntegrationID);
-
-                if (integrationClient == null)
-                {
-                    return BadRequest("Could not retrieve a valid integration client.");
-                }
-
-                UpdateLeadResponse response = new UpdateLeadResponse() { success = false };
+                int IntegrationID = 0;
                 string requestString = "";
-                try
-                {
-                    string ErrorMessage = "";
-                    if (JsonPropertyValidator<ExternalLeadsStatusUpdateRequest>.ValidateObj(request, out ErrorMessage))
-                    {
-                        requestString = JsonConvert.SerializeObject(request);
-                    }
-                    else
-                    {
-                        return BadRequest($@"Json object validation failed. {ErrorMessage}");
-                    }
-                }
-                catch (Exception ex)
-                {
-                    return BadRequest($@"Unable to serialize json object. {ex.Message}");
-                }
 
                 var log = await SharedMethods.DoAPILog(new SWP_API_LogDto()
                 {
@@ -267,6 +243,52 @@ namespace SWP_API.Controllers
                     From_IdIntegration = IntegrationID,
                     FullRequest = requestString,
                 });
+
+                IntegrationID = Request.Headers.GetValues("IntegrationID").FirstOrDefault().ToInt();
+                var integrationClient = AuthenticationLogic.GetIntegrationClient(IntegrationID);
+
+                if (integrationClient == null)
+                {
+                    log.FullResponse = $@"Could not retrieve a valid integration client. Integration ID: {IntegrationID} - Headers: {Request.Headers} ";
+                    log.HadError = true;
+                    log = await SharedMethods.DoAPILog(log);
+
+                    return BadRequest("Could not retrieve a valid integration client.");
+                }
+                else
+                {
+                    log.From_IdIntegration = IntegrationID;
+                    log = await SharedMethods.DoAPILog(log);
+                }
+
+                UpdateLeadResponse response = new UpdateLeadResponse() { success = false };
+
+                try
+                {
+                    string ErrorMessage = "";
+                    if (JsonPropertyValidator<ExternalLeadsStatusUpdateRequest>.ValidateObj(request, out ErrorMessage))
+                    {
+                        requestString = JsonConvert.SerializeObject(request);
+                        log.FullRequest = requestString;
+                        log = await SharedMethods.DoAPILog(log);
+                    }
+                    else
+                    {
+                        log.FullResponse = $@"Json object validation failed. {ErrorMessage}";
+                        log.HadError = true;
+                        log = await SharedMethods.DoAPILog(log);
+                        return BadRequest($@"Json object validation failed. {ErrorMessage}");
+                    }
+                }
+                catch (Exception ex)
+                {
+                    log.FullResponse = $@"Unable to serialize json object. {ex.Message}";
+                    log.HadError = true;
+                    log = await SharedMethods.DoAPILog(log);
+                    return BadRequest($@"Unable to serialize json object. {ex.Message}");
+                }
+
+
 
                 if (log?.ID > 0)
                 {
@@ -325,14 +347,16 @@ namespace SWP_API.Controllers
                                 {
                                     id = lead.SF_ID,
                                     status = request.Status,
-                                    statusreason = request.Reason == "PENDING" ? null : request.Reason,
+                                    statusreason = request.Reason,
                                     dealercomment = request.Remark,
                                     dealer = formattedDealerCode,
                                     contacteddatetime = lead.DATE_CONTACTED,
                                     allocateddatetime = lead.DATE_ALLOCATED,
-                                    orderid = request.Retail_Reg_Reference
+                                    orderid = request.Retail_Reg_Reference,
+                                    leadnumber = lead.SAP_LEADS_NUMBER
                                 }
                             });
+
 
                             log.FullResponse = $@"success:{response.success}|Message:{response.FriendlyErrorMessage}|ErrorList:{(response.errorDetails?.Any() == true ? JsonConvert.SerializeObject(response.errorDetails) : response.FriendlyErrorMessage)}";
                             log.HadError = response.hadError;
@@ -361,7 +385,7 @@ namespace SWP_API.Controllers
                 return InternalServerError(ex);
             }
 
-        } 
+        }
 
     }
 }

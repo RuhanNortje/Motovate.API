@@ -31,5 +31,8 @@ namespace SWP_API.MuleSoft.APIClasses
         [DataMember]
         [JsonProperty("allocated-datetime")]
         public DateTime? allocateddatetime { get; set; }
+        [DataMember]
+        [JsonProperty("lead-number")]
+        public string leadnumber { get; set; }
     }
 }

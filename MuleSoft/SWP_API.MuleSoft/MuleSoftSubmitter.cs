@@ -28,7 +28,7 @@ namespace SWP_API.MuleSoft
         }
         public async Task<UpdateLeadResponse> UpdateLead(UpdateLeadRequest Request)
         {
-            
+
             using (var paramLogic = new ParamsAPILogic())
             {
                 var response = new UpdateLeadResponse() { success = false, FriendlyErrorMessage = "Failed to retieve api configuration from db" };
@@ -49,21 +49,51 @@ namespace SWP_API.MuleSoft
 
                             if (webResponse != null)
                             {
-                                response = Newtonsoft.Json.JsonConvert.DeserializeObject<UpdateLeadResponse>(webResponse.Content);
                                 if (webResponse.ResponseStatus == ResponseStatus.Error || webResponse.StatusCode == 0)
                                 {
-                                    ErrorHandler.LogException(webResponse.ErrorException);
 
-                                    response.hadError = true;
-                                    response.FriendlyErrorMessage = "Error occured on MuleSoft DoWebRequest";
+
+                                    try
+                                    {
+                                        response = Newtonsoft.Json.JsonConvert.DeserializeObject<UpdateLeadResponse>(webResponse.Content);
+                                        StringBuilder errorMsges = new StringBuilder();
+                                        if (response.errorDetails != null)
+                                        {
+                                            foreach (var error in response.errorDetails)
+                                            {
+                                                errorMsges.Append($@"Code:{error.code}|Reason:{error.reason}|Message:{error.message}");
+                                            }
+                                        }
+
+                                        if (errorMsges?.Length == 0)
+                                        {
+                                            ErrorHandler.LogException(webResponse.ErrorException);
+                                            ErrorHandler.LogMessage($@"Content: {webResponse.Content} - ErrorMsg:{webResponse.ErrorMessage} - Server:{webResponse.Server} - PostData: {PostData}");
+                                            ErrorHandler.LogMessage($@"URL:{URL} - DealerID:{Request.DealerID}");
+
+                                            response.FriendlyErrorMessage = $@"Error calling MuleSoft API. Check Error log {DateTime.Now}";
+                                        }
+                                        else
+                                        {
+                                            response.FriendlyErrorMessage = $@"Error calling MuleSoft API. errordetails {errorMsges.ToString()}";
+                                        }
+                                    }
+                                    catch (Exception)
+                                    {
+                                        ErrorHandler.LogException(webResponse.ErrorException);
+                                        ErrorHandler.LogMessage($@"Content: {webResponse.Content} - ErrorMsg:{webResponse.ErrorMessage} - Server:{webResponse.Server} - PostData: {PostData}");
+                                        ErrorHandler.LogMessage($@"URL:{URL} - DealerID:{Request.DealerID}");
+                                        response.FriendlyErrorMessage = $@"Error calling MuleSoft API. Check Error log {DateTime.Now}";
+                                    }
+
                                     return response;
                                 }
 
-                                
+                                response = Newtonsoft.Json.JsonConvert.DeserializeObject<UpdateLeadResponse>(webResponse.Content);
                                 if (webResponse.IsSuccessful)
                                 {
-                                    //ErrorHandler.LogMessage(webResponse.Content);
-                                    if (response.success || response.message.Contains("Success"))
+
+                                    if (response.success || response.message.Contains("Success") || response.message == "Successfully updated lead status" || response.message == "Successfully lead status updated.")
                                     {
                                         response.success = true;
                                         response.FriendlyErrorMessage = response.message;
@@ -112,7 +142,7 @@ namespace SWP_API.MuleSoft
                     ErrorHandler.LogException(ex);
                     return response;
                 }
-                
+
             }
 
         }
