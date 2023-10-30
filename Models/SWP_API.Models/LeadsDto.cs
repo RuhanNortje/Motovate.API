@@ -783,7 +783,6 @@ namespace SWP_API.Models
         [JsonRequired]
         public string LAST_NAME { get; set; }
         [DataMember]
-        [JsonRequired]
         public string EMAIL_ADDRESS { get; set; }
         [DataMember]
         [JsonRequired]

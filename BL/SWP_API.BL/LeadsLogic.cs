@@ -211,6 +211,14 @@ namespace SWP_API.BL
                                 {
                                     LEAD result = new LEAD();
                                     var modelMap = LeadsDtoMapper.MapRequestDtoToModel(request);
+
+                                    //Check if we have a contact source
+                                    if(modelMap.EMAIL_ADDRESS.IsNullOrWhitespace() && modelMap.MOBILE.IsNullOrWhitespace() && modelMap.TELW.IsNullOrWhitespace() && modelMap.TELH.IsNullOrWhitespace())
+                                    {
+                                        response.Message = "Lead validation failed, no contact information provided.";
+                                        return response;
+                                    } 
+
                                     modelMap.LEAD_CATEGORY_ID = leadCategory.ID;
                                     modelMap.DEALER_ID = dealer.DEALER_ID;
                                     modelMap.IdLeadSource = leadSource.ID;
