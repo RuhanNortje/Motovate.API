@@ -18,6 +18,8 @@ namespace SWP_API.DAL
         public USER()
         {
             this.CONTACTS = new HashSet<CONTACT>();
+            this.VB_BOOKINGS = new HashSet<VB_BOOKINGS>();
+            this.VB_BOOKINGS1 = new HashSet<VB_BOOKINGS>();
         }
     
         public int ID { get; set; }
@@ -91,5 +93,9 @@ namespace SWP_API.DAL
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<CONTACT> CONTACTS { get; set; }
         public virtual Title Title1 { get; set; }
+        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
+        public virtual ICollection<VB_BOOKINGS> VB_BOOKINGS { get; set; }
+        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
+        public virtual ICollection<VB_BOOKINGS> VB_BOOKINGS1 { get; set; }
     }
 }

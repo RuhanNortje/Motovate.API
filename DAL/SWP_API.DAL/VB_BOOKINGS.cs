@@ -44,8 +44,14 @@ namespace SWP_API.DAL
         public string IS_BackDated { get; set; }
         public Nullable<bool> Needs_Auth { get; set; }
         public Nullable<bool> Authenticated { get; set; }
+        public Nullable<int> IdVerifiedBy { get; set; }
+        public Nullable<System.DateTime> Date_Verified { get; set; }
+        public Nullable<int> IdAssignedTo { get; set; }
+        public byte[] License_upload { get; set; }
     
         public virtual CONTACT CONTACT1 { get; set; }
         public virtual VB_VEHICLES VB_VEHICLES { get; set; }
+        public virtual USER USER { get; set; }
+        public virtual USER USER1 { get; set; }
     }
 }

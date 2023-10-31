@@ -44,6 +44,7 @@ namespace SWP_API.DAL
         public virtual DbSet<VB_VEHICLE_MODEL_MM> VB_VEHICLE_MODEL_MM { get; set; }
         public virtual DbSet<PARAMS_PRO> PARAMS_PRO { get; set; }
         public virtual DbSet<TASK> TASKS { get; set; }
+        public virtual DbSet<RefreshToken> RefreshTokens { get; set; }
     
         public virtual ObjectResult<SP_GETVBVehicles_Result> SP_GETVBVehicles(Nullable<int> dealerID, string userID)
         {

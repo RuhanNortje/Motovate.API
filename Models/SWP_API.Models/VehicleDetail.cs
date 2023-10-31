@@ -22,4 +22,11 @@ namespace SWP_API.Models
         public int modelId { get; set; }
 
     }
+
+    public class VehicleBrand
+    {
+        public string brand { get; set; }
+        public string model { get; set; }
+    }
+   
 }

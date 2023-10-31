@@ -10,7 +10,8 @@ using SWP_API.Shared.Extensions;
 using SWP_API.Shared.Handlers;
 using SWP_API.Shared.Utilities;
 using System;
-using System.Collections.Generic;
+using SWP_API.EmailHub;
+using System.Configuration;
 using System.Linq;
 using System.Net;
 using System.Net.Http;
@@ -18,13 +19,19 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Web.Http;
 using System.Web.Http.Description;
-using static SWP_API.Models.LeadsDto;
+using SWP_API.DAL;
+using SWP_API.EmailHub.ResponseObjects;
+using SWP_API.EmailHub.RequestObject;
+using System.Collections.Generic;
 
 namespace SWP_API.Controllers
 {
     public class BookingController : ApiController
     {
 
+        private string NetworkLocation { get; } = ConfigurationManager.AppSettings["NetworkLocation"];
+
+        [Authorize]
         [ResponseType(typeof(BookingResponse))]
         [HttpPost]
         public async Task<IHttpActionResult> MakeBooking([FromBody] BookingCreateRequest bookingCreateRequest)
@@ -33,6 +40,14 @@ namespace SWP_API.Controllers
             {
 
                 BookingResponse response = new BookingResponse();
+
+                var userID_Default = ConfigurationManager.AppSettings["userID_Default"]; //mianly used for email username and password , can be used for other things like adding a user that created the booking
+                var dealerID_Default = ConfigurationManager.AppSettings["dealerID_Default"];  //used to get email settings from params  
+
+                if (userID_Default.IsNullOrWhitespace())
+                {
+                    return BadRequest("userID_Default not found in web.config");
+                }
 
                 if (!ModelState.IsValid)
                 {
@@ -67,15 +82,32 @@ namespace SWP_API.Controllers
 
                 if (log?.ID > 0)
                 {
+                    int IntegrationID = Request.Headers.GetValues("IntegrationID").FirstOrDefault().ToInt();
+                    var integrationClient = AuthenticationLogic.GetIntegrationClient(IntegrationID);
 
                     //moving code from BL to controller, was doing it in BL to keep it clean but it was causing issues with the API
 
                     using (var vehicleLogic = new VB_VEHICLESLogic())
                     using (var vehicleModelLogic = new VB_VEHICLE_MODEL_MMLogic())
                     using (var bookinglogic = new VB_BookingLogic())
+                    using (var paramAPIlogic = new ParamsAPILogic())
                     using (var tasklogic = new TaskLogic())
+                    using (var userlogic = new UserLogic())
+                    using (var dealerlogic = new DealerLogic())
+                    using (var leadlogic = new LeadsLogic())
                     using (var contactlogiic = new ContactLogic())
                     {
+
+                        var user = await userlogic.GetByUserID(userID_Default.ToInt());
+                        var dealer = await dealerlogic.GetByDealerID(new DealerDto { DEALER_ID = bookingCreateRequest.DealerID });
+
+                        if (bookingCreateRequest.Title.Length == 0 || bookingCreateRequest.FirstName.Length == 0 || bookingCreateRequest.LastName.Length == 0 ||
+                            bookingCreateRequest.EmailAddress.Length == 0)
+                        { 
+                           response.Status = "Failed";
+                            response.Message = "Title, First Name , Last Name and Email are required fields.";
+                            return BadRequest(response.Message);                        
+                        }
 
                         //first validate booking dates
                         response = await bookinglogic.ValidateBookingDates(bookingCreateRequest);
@@ -108,7 +140,35 @@ namespace SWP_API.Controllers
 
                         };
 
-                        //check if contact exists
+                        //check if lead exists , if not create new lead
+                        #region lead
+                        LeadsRequest leadsRequest = new LeadsRequest()
+                        {
+                            Brand = vehiclemodel.BRAND,
+                            Model = vehiclemodel.MODEL_DESC,     
+                            EMAIL_ADDRESS = bookingCreateRequest.EmailAddress,  
+                            FIRST_NAME = bookingCreateRequest.FirstName,    
+                            LAST_NAME = bookingCreateRequest.LastName,
+                            MobileNr = bookingCreateRequest.PhoneNumber,
+                            TITLE = bookingCreateRequest.Title,
+                            SWP_DealerCode = dealer.DEALER_CODE,
+                            Integration_Company = integrationClient.INTEGRATION_COMPANY,
+                            LEAD_CategoryDescription = "Lead from website",
+                            ID_Number = "",
+                            Lead_Text = "New Contact Created"
+                        };
+
+                        var leadresponse = await leadlogic.CheckIfLeadExistsWithIDLastNameEmailMobile(leadsRequest);
+
+                        if (leadresponse.Status == "Failed")
+                        {
+                            log.FullResponse = $@"Lead could not be created";
+                            log = await SharedMethods.DoAPILog(log);
+                            return BadRequest($@"Error creating lead.");
+                        }
+
+                        #endregion
+                        //check if contact exists , if not create new contact
                         var contactresponse = await contactlogiic.CheckIfContactExistsWithIDLastNameEmailMobile(bookingCreateRequest);
 
                         // add if statment here tomorrow to check if contact exists, if not create new contact and add to booking
@@ -136,6 +196,7 @@ namespace SWP_API.Controllers
                             endDate = bookingCreateRequest.End,
                             startdate = bookingCreateRequest.Begin,
                             idContact = contact.ID,
+                            idUser_defualt = userID_Default.ToInt(),
                         };
                         var task = await tasklogic.CreateTask(taskRequest);
 
@@ -146,12 +207,101 @@ namespace SWP_API.Controllers
                             return BadRequest($@"Error creating task.");
                         }
 
+                        var authorize = await paramAPIlogic.GetDealerParamsByCategoryCode(bookingCreateRequest.DealerID, "AuthBooking", "Requires_Auth");
+
+                        bookingCreateRequest.Require_Authenticate = authorize?.PARAM_VALUE == "Y" ? true : false;
                         bookingCreateRequest.taskid = task.ID;
                         bookingCreateRequest.contactdto = contact;  
                         bookingCreateRequest.vehicleDetail = vehiclemodel;
                         bookingCreateRequest.vb_vehiclesdto = vehicle;
 
                         response = await bookinglogic.CreateBooking(bookingCreateRequest);
+
+                        if (response.Status == "Failed")
+                        {
+                            log.FullResponse = $@"Booking could not be created";
+                            log = await SharedMethods.DoAPILog(log);
+                            return BadRequest($@"Error creating booking.");
+                        }
+                        else
+                        {
+                            EmailHub.EmailHub emailHub = new EmailHub.EmailHub(userID_Default.ToInt());
+                            EmailResponse emailResponse = new EmailResponse();
+                            
+                            string emailBody = $@"<p>Dear {bookingCreateRequest.Title} {bookingCreateRequest.FirstName} {bookingCreateRequest.LastName},</p>
+                                                <p>Thank you for your booking request. We will be in touch shortly to confirm your booking.</p>
+                                                <p>Kind regards,</p>
+                                                <p>{dealer.DEALER_NAME}</p>";   
+
+                            if (bookingCreateRequest.Require_Authenticate)
+                            {
+                                 emailResponse = await emailHub.SendEmail(new EmailRequest
+                                {
+
+                                    Body = emailBody,
+                                    ToRecipients = new List<string>() { contact.EMAIL },
+                                    Subject = "Test drive booking confirmation",
+                                    LocalIdUser = userID_Default.ToInt(), 
+                                    LocalUsername = user.EMAIL_ADDRESS,
+                                    LocalPassword = user.PASSWORD,
+                                    HasAttachment = true,
+                                    ShouldSend = true,
+                                    LocalIdDealer = dealerID_Default.ToInt(),
+                                    RequiresAPIBase = true,
+                                    dealerID = bookingCreateRequest.DealerID
+                                 });
+
+                            }
+                            else 
+                            {
+
+                                emailBody = $@"<p>Dear {bookingCreateRequest.Title} {bookingCreateRequest.FirstName} {bookingCreateRequest.LastName},</p>
+                                                <p>A test drive booking has been scheduled for you on {bookingCreateRequest.Begin.Date} at {bookingCreateRequest.Begin.TimeOfDay}. We are excited to offer</p>
+                                                <p>you the opportunity to test drive the {vehiclemodel.BRAND} {vehiclemodel.MODEL_DESC}.</p>
+                                                <p>Kindly note that you will be required to bring along your valid driver’s license.</p>
+                                                <p>Should you have any queries, please do not hesitate to contact us.</p>
+                                                <p>Kind regards,</p>
+                                                <p>{dealer.DEALER_NAME}</p>
+                                                <p>{dealer.TEL1_CODE} {dealer.TEL1_NUMBER}</p>";   
+
+                                
+                                //calendar invite
+                                string calanderICSLocation = emailHub.GenerateICSInvitation(new EmailHub.RequestObject.CreateICSRequest ()
+                                {
+                                    StartDateTime = bookingCreateRequest.Begin,
+                                    EndDateTime = bookingCreateRequest.End,
+                                    Subject = $@"Scheduled Test Drive Booking Invitation",
+                                    Body = emailBody,
+                                    Location = dealer.DEALER_NAME,
+                                    From = user.EMAIL_ADDRESS,
+                                    To = contact.EMAIL,
+                                    PreferredFileName = $@"{response.Booking_ID}",
+                                    FilePath = await GetTestDriveInvitePath()
+                                });
+
+                                emailResponse = await emailHub.SendEmail(new EmailRequest
+                                {
+
+                                    Body = emailBody,
+                                    ToRecipients = new List<string>() { contact.EMAIL },
+                                    Subject = "Test drive booking confirmation",
+                                    LocalIdUser = userID_Default.ToInt(),
+                                    Attachments = new List<string>() { calanderICSLocation },
+                                    HasAttachment = true,
+                                    ShouldSend = true,
+                                    LocalUsername = user.EMAIL_ADDRESS,
+                                    LocalPassword = user.PASSWORD,
+                                    LocalIdDealer = dealerID_Default.ToInt(),
+                                    RequiresAPIBase = true,
+                                    dealerID = bookingCreateRequest.DealerID
+                                });
+
+                              
+                            }
+
+                            response.emailSent = emailResponse.IsSuccess;
+
+                        }
 
                         log.FullResponse = $@"Status:{response.Status}|Message:{response.Message}|SWP_Booking_ID:{response.Booking_ID}";
                         log = await SharedMethods.DoAPILog(log);
@@ -172,6 +322,11 @@ namespace SWP_API.Controllers
                 ErrorHandler.LogException(ex);
                 return InternalServerError(ex);
             }
+        }
+
+        public async Task<string> GetTestDriveInvitePath()
+        {
+            return Shared.Helpers.DirectoryHelper.CreateDirectory(System.IO.Path.Combine(NetworkLocation, "BookingInvitations"));
         }
 
         /*

@@ -23,7 +23,20 @@ namespace SWP_API.BL
                     TASK task = new TASK();
 
                     var lookups = await lookuplogic.GetAllByDealerIdAndCategory(0, "Tasks", false);
-                    var user = userlogic.GetByUserIDandDealerID("fduplessis", taskRequest.dealerId);
+                    var user = await userlogic.GetByUserIDandDealerID("fduplessis", taskRequest.dealerId);
+
+                    //if user not found, create user using default userID found in taskRequest set from web.config as "userID_default"
+                    if (user == null)
+                    {
+                        user = await userlogic.GetByUserID(taskRequest.idUser_defualt);
+
+                        if (user == null)
+                        {
+                            throw new Exception("User not found when creating task");
+                        }   
+
+                        user = await userlogic.CreateUser(user);    
+                    }
 
                     task.CONTACT_NO = taskRequest.Contact_No;
                     task.CREATED_BY = "fduplessis";
@@ -39,7 +52,7 @@ namespace SWP_API.BL
                     task.FOR_SALESMAN = "fduplessis";
                     task.TASK_FOR = "H"; 
                     task.IdContact = taskRequest.idContact;
-                    task.IdUser = user.Id;
+                    task.IdUser = user.ID;
                     task.SYSTEM_GEN_YN = "Y";
                     task.DEAL_NUMBER = 0;
                     task.SHOW_IN_DIARY_YN = "Y";

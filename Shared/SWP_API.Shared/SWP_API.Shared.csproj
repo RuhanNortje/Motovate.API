@@ -36,6 +36,12 @@
     <WarningLevel>4</WarningLevel>
   </PropertyGroup>
   <ItemGroup>
+    <Reference Include="EntityFramework, Version=6.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089, processorArchitecture=MSIL">
+      <HintPath>..\..\packages\EntityFramework.6.2.0\lib\net45\EntityFramework.dll</HintPath>
+    </Reference>
+    <Reference Include="EntityFramework.SqlServer, Version=6.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089, processorArchitecture=MSIL">
+      <HintPath>..\..\packages\EntityFramework.6.2.0\lib\net45\EntityFramework.SqlServer.dll</HintPath>
+    </Reference>
     <Reference Include="Newtonsoft.Json, Version=13.0.0.0, Culture=neutral, PublicKeyToken=30ad4fe6b2a6aeed, processorArchitecture=MSIL">
       <HintPath>..\..\packages\Newtonsoft.Json.13.0.3\lib\net45\Newtonsoft.Json.dll</HintPath>
     </Reference>
@@ -43,8 +49,14 @@
       <HintPath>..\..\packages\Serialize.Linq.2.0.0\lib\net45\Serialize.Linq.dll</HintPath>
     </Reference>
     <Reference Include="System" />
+    <Reference Include="System.ComponentModel.DataAnnotations" />
+    <Reference Include="System.Configuration" />
+    <Reference Include="System.Configuration.ConfigurationManager, Version=8.0.0.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>..\..\packages\System.Configuration.ConfigurationManager.8.0.0-rc.2.23479.6\lib\net462\System.Configuration.ConfigurationManager.dll</HintPath>
+    </Reference>
     <Reference Include="System.Core" />
     <Reference Include="System.Runtime.Serialization" />
+    <Reference Include="System.ServiceModel" />
     <Reference Include="System.Web" />
     <Reference Include="System.Xml.Linq" />
     <Reference Include="System.Data.DataSetExtensions" />
@@ -54,13 +66,19 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="Attributes\FriendlyErrorMessageAttribute.cs" />
+    <Compile Include="Attributes\HelpAttribute.cs" />
+    <Compile Include="BaseClasses\ApiBase.cs" />
     <Compile Include="BaseClasses\EncryptionBase.cs" />
     <Compile Include="BaseClasses\RequestBase.cs" />
     <Compile Include="BaseClasses\ResponseBase.cs" />
+    <Compile Include="Enums\MotovateErrorNums.cs" />
     <Compile Include="Extensions\EnumExtensions.cs" />
     <Compile Include="Extensions\StringExtensions.cs" />
     <Compile Include="Extensions\TypeExtensions.cs" />
     <Compile Include="Handlers\ErrorHandler.cs" />
+    <Compile Include="Helpers\DirectoryHelper.cs" />
+    <Compile Include="Interfaces\IMailClient.cs" />
     <Compile Include="Interfaces\IReceiver.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="RequestObjects\CreateRequest.cs" />
@@ -81,10 +99,13 @@
     <Compile Include="ResponseObjects\SearchFirstResponse.cs" />
     <Compile Include="ResponseObjects\SearchForResponse.cs" />
     <Compile Include="ResponseObjects\UpdateResponse.cs" />
+    <Compile Include="Utilities\ChannelFactoryManager.cs" />
     <Compile Include="Utilities\JsonPropertyValidator.cs" />
     <Compile Include="Utilities\PropertyCopier.cs" />
+    <Compile Include="Utilities\WcfProxy.cs" />
   </ItemGroup>
   <ItemGroup>
+    <None Include="App.config" />
     <None Include="packages.config" />
   </ItemGroup>
   <ItemGroup>

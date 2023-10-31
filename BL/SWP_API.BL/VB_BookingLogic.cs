@@ -44,7 +44,7 @@ namespace SWP_API.BL
                         booking.REASON = "TSTDRV";
                         booking.IdContact = bookingCreateRequest.contactdto.ID;
                         booking.IdStock = bookingCreateRequest.vb_vehiclesdto.ID;   
-                        booking.BOOKING_STATUS = authorize?.PARAM_VALUE == "Y" ? "authorization needed" : "Pending";
+                        booking.BOOKING_STATUS = authorize?.PARAM_VALUE == "Y" ? "Authorization" : "Pending";
                         booking.STATUS = "N";
                         booking.TASK_ID = bookingCreateRequest.taskid;
                         booking.CONTACT_NO = (int)bookingCreateRequest.contactdto.CONTACT_NO;
@@ -54,6 +54,7 @@ namespace SWP_API.BL
                         booking.ODOMETER_READING = bookingCreateRequest.vb_vehiclesdto.CURRENT_ODOMETER_READING;
                         booking.Needs_Auth = authorize?.PARAM_VALUE == "Y" ? true : false; //bookingCreateRequest.needsAUTH ? bookingCreateRequest.needsAUTH : false;
                         booking.Authenticated = false;
+                        booking.License_upload = bookingCreateRequest.License_upload;
 
                         data.VB_BOOKINGS.Add(booking);
                         await data.SaveChangesAsync();

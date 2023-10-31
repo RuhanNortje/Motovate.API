@@ -24,6 +24,7 @@ namespace SWP_API.Controllers
     public class DealersController : ApiController
     {
         // GET: Dealers  
+        [Authorize]
         [ResponseType(typeof(DealerResponse))]
         [HttpGet]
         public async Task<IHttpActionResult> GetDealers()

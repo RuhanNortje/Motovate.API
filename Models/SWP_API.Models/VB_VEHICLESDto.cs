@@ -40,6 +40,16 @@ namespace SWP_API.Models
 
     }
 
+    public class DealerBrandModelsResponse
+    {
+        public List<Dealerbandmodel> DealerBrandModel { get; set; }
+        public bool success { get; set; }
+
+        public string message { get; set; }
+
+
+    }
+
     public static class VB_VEHICLESDtoMapper
     {
         public static VB_VEHICLESDto MapToDto(VB_VEHICLES mod)

@@ -512,6 +512,54 @@ namespace SWP_API.BL
 
 
         }
+
+        //check if lead exists with Lastname, Email and Mobile , if not create a new lead
+        public async Task<LeadsResponse> CheckIfLeadExistsWithIDLastNameEmailMobile(LeadsRequest request)
+        {
+            LeadsResponse response = new LeadsResponse() { Status = "Failed", Message = "Failed to create lead.", SWP_Lead_ID = 0 };
+            try
+            {
+                using (var data = new SWPEntities())
+                {
+                   var existinglead = await data.LEADS.FirstOrDefaultAsync(x => x.LAST_NAME == request.LAST_NAME && x.EMAIL_ADDRESS == request.EMAIL_ADDRESS && x.MOBILE == request.MobileNr);
+                    if (existinglead != null)
+                    {
+                        response.Message = "Lead already exists";
+                        response.Status = "Success";
+                        response.SWP_Lead_ID = existinglead.ID;
+                    }
+                    else //we create a new lead
+                    {
+                        LEAD lEAD = new LEAD();
+                        lEAD = LeadsDtoMapper.MapRequestDtoToModel(request);
+                        lEAD = data.LEADS.Add(lEAD);
+                        await data.SaveChangesAsync();
+                        response.Message = "Lead created successfully.";
+                        response.Status = "Success";
+                        response.SWP_Lead_ID = lEAD.ID;
+                    }
+                    return response;    
+                }
+            }
+            catch (DbEntityValidationException dbx)
+            {
+                var ErrorMessage = dbx.EntityValidationErrors
+                                   .SelectMany(x => x.ValidationErrors)
+                                   .Select(x => x.ErrorMessage);
+
+                var fullErrorMessage = string.Join(";", ErrorMessage);
+
+                var exceptionMessage = string.Concat(dbx.Message, " The validation errors are: ", fullErrorMessage);
+
+                throw new Exception(exceptionMessage);
+            }
+            catch (Exception ex)
+            {
+                ErrorHandler.LogException(ex);
+                return new LeadsResponse() { Status = "Failed", Message = "Failed to create lead.", SWP_Lead_ID = 0 };
+            }
+        }
+
         private LeadStatusEnum DetermineCurrentLeadStatus(LEAD lead)
         {
             LeadStatusEnum status = LeadStatusEnum.Unallocated;

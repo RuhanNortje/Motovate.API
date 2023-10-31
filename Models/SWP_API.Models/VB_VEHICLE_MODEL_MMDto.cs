@@ -27,7 +27,7 @@ namespace SWP_API.Models
     {
         public string brandname { get; set; }
 
-        public int dealerID { get; set; }
+        public int? dealerID { get; set; }
     }
 
     public class DealerVehicleRequest
@@ -36,6 +36,8 @@ namespace SWP_API.Models
         public DateTime dateselect { get; set; }
 
     }
+
+    
 
     public class VehicleResponse
     {

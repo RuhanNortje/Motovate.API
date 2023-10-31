@@ -201,6 +201,10 @@ namespace SWP_API.DAL
         public Nullable<System.DateTime> UTC_LAST_DEAL_OFF_DATE { get; set; }
         public string CUSTOMERREFERENCEID { get; set; }
         public Nullable<bool> Is_Vehicle_Trader { get; set; }
+        public Nullable<bool> isOtpSentCell { get; set; }
+        public Nullable<bool> isOtpSentEmail { get; set; }
+        public Nullable<bool> isVerifiedCell { get; set; }
+        public Nullable<bool> isVerifiedEmail { get; set; }
     
         public virtual USER USER { get; set; }
         public virtual LOOKUP LOOKUP { get; set; }

@@ -12,6 +12,7 @@ using SWP_API.Shared.Handlers;
 using SWP_API.Shared.Utilities;
 using System;
 using System.Collections.Generic;
+using System.Drawing.Drawing2D;
 using System.Linq;
 using System.Net;
 using System.Net.Http;
@@ -24,8 +25,8 @@ namespace SWP_API.Controllers
 {
     public class VehiclesController : ApiController
     {
-    
 
+        [Authorize]
         [HttpGet]
         public async Task<IHttpActionResult> GetAvailableVehicles()
         {
@@ -72,6 +73,7 @@ namespace SWP_API.Controllers
 
         }
 
+        [Authorize]
         [ResponseType(typeof(VehicleResponse))]
         [HttpGet]
         public async Task<IHttpActionResult> GetVehicleModelByBrand(BrandRequest brand)
@@ -81,13 +83,30 @@ namespace SWP_API.Controllers
 
             try
             {
+                if(brand.brandname == null || brand.brandname == "")
+                {
+                    brandResponse.success = false;
+                    brandResponse.message = "Brand name cannot be null";
+
+                    return Ok(brandResponse);
+                }
+
+                if(brand.dealerID == null)
+                {
+                    brandResponse.success = false;
+                    brandResponse.message = "Dealer ID cannot be null";
+
+                    return Ok(brandResponse);
+                }   
+
+
                 List<VehicleDetail> vehicles = new List<VehicleDetail>();
                 DealerLogic dealerLogic = new DealerLogic();
                 VB_VEHICLESLogic vB_VEHICLESLogic = new VB_VEHICLESLogic();
                 VB_VEHICLE_MODEL_MMLogic vB_VEHICLE_MODEL_MMLogic = new VB_VEHICLE_MODEL_MMLogic();
                 { 
-                    var dealers = await dealerLogic.GetByDealerID(new DealerDto() { DEALER_ID = brand.dealerID });
-                    var all_dealerVehicles = await vB_VEHICLESLogic.GetAllVehiclesByDealerID(brand.dealerID);
+                    var dealers = await dealerLogic.GetByDealerID(new DealerDto() { DEALER_ID = (int)brand.dealerID });
+                    var all_dealerVehicles = await vB_VEHICLESLogic.GetAllVehiclesByDealerID((int)brand.dealerID);
                     var all_vehicleModels = await vB_VEHICLE_MODEL_MMLogic.GetAllVehicleModels();
 
                     foreach (var dealerVehicle in all_dealerVehicles)
@@ -124,6 +143,87 @@ namespace SWP_API.Controllers
             }
 
           
+        }
+
+        //get all vehicles without providing a dealer ID
+        [Authorize]
+        [ResponseType(typeof(DealerBrandModelsResponse))]
+        [HttpGet]
+        public async Task<IHttpActionResult> GetAllDealerBrandModels()
+        {
+            try
+            {
+                DealerBrandModelsResponse response = new DealerBrandModelsResponse()
+                {
+                    DealerBrandModel = new List<Dealerbandmodel>()
+                };
+
+                if (!ModelState.IsValid)
+                {
+                    return BadRequest(ModelState);
+                }
+
+                var log = await SharedMethods.DoAPILog(new SWP_API_LogDto()
+                {
+                    Controller_Name = "Vehicles",
+                    Controller_Function = "GetAllDealerBrandModels",
+                });
+
+                if (log?.ID > 0)
+                {
+                    DealerLogic logic = new DealerLogic();
+                    VB_VEHICLESLogic vB_VEHICLESLogic = new VB_VEHICLESLogic();
+                    using (VB_VEHICLE_MODEL_MMLogic vB_VEHICLE_MODEL_MMLogic = new VB_VEHICLE_MODEL_MMLogic())
+                    {
+                        var dealers = await logic.GetDealers();
+                     
+                        foreach (var dealer in dealers.Dealer)
+                        {
+                            Dealerbandmodel dealerbandmodel = new Dealerbandmodel();
+                            var all_dealerVehicles = await vB_VEHICLESLogic.GetAllVehiclesByDealerID(dealer.dealerID);
+                            var all_vehicleModels = await vB_VEHICLE_MODEL_MMLogic.GetAllVehicleModels();
+
+                            if (all_dealerVehicles != null)
+                            {
+                                var vehicles = all_dealerVehicles
+                               .Where(dv => all_vehicleModels.Any(vm => vm.ID == dv.MODEL_ID))
+                               .Select(dv => new VehicleBrand
+                               {
+                                   brand = all_vehicleModels.First(vm => vm.ID == dv.MODEL_ID).BRAND,
+                                   model = all_vehicleModels.First(vm => vm.ID == dv.MODEL_ID).MODEL_DESC
+                               })
+                               .ToList();
+
+                               dealerbandmodel.dealer = dealer;
+                               dealerbandmodel.vehicleDetail = vehicles;
+
+                                response.DealerBrandModel.Add(dealerbandmodel);
+                            }
+                          
+                        
+                        }
+                    }
+                    response.success = true;
+                    response.message = "Request was successfull";
+                    string status = response.success ? "Success" : "Failed";    
+                    log.FullResponse = $@"Status:{status}|Message:{response.message}| GetAllDealerBrandModels";
+
+                    log = await SharedMethods.DoAPILog(log);
+
+                    return Ok(response);
+                }
+                else
+                {
+                    return InternalServerError();
+
+
+                }
+            }
+            catch (Exception ex)
+            {
+                ErrorHandler.LogException(ex);
+                return InternalServerError(ex);
+            }
         }
 
 

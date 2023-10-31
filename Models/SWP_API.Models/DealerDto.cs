@@ -211,6 +211,12 @@ namespace SWP_API.Models
         public string TEL1_NUMBER { get; set; }
         [DataMember]
         public string BRAND { get; set; }
+    }
+
+    public class Dealerbandmodel
+    {
+      public DealerResponseObject dealer { get; set; }
+      public List<VehicleBrand> vehicleDetail { get; set; }
 
     }
 

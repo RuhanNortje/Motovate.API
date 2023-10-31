@@ -53,6 +53,7 @@
     <Compile Include="ContactDto.cs" />
     <Compile Include="LookupDto.cs" />
     <Compile Include="ParameterDto.cs" />
+    <Compile Include="RefreshTokenDto.cs" />
     <Compile Include="RegisterDto.cs" />
     <Compile Include="TaskDto.cs" />
     <Compile Include="TimePeriod_hours.cs" />

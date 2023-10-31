@@ -46,6 +46,7 @@ namespace SWP_API.Models
         [DataMember] public string IS_BackDated { get; set; }
         [DataMember] public bool? Needs_Auth { get; set; }
         [DataMember] public bool? Authenticated { get; set; }
+        [DataMember] public byte[] License_upload { get; set; }
 
     }
 
@@ -57,6 +58,9 @@ namespace SWP_API.Models
         public int Booking_ID { get; set; }
         [DataMember]
         public string Status { get; set; }
+
+        [DataMember]
+        public bool emailSent { get; set; }
 
     }
 
@@ -90,10 +94,13 @@ namespace SWP_API.Models
         [DataMember]
         [JsonRequired]
         public DateTime End { get; set; }
+        [DataMember]
+        [JsonRequired]
+        public byte[] License_upload { get; set; }
 
         [DataMember]
         [JsonIgnore]
-        public bool Authenticated { get; set; }
+        public bool Require_Authenticate { get; set; }
 
         [DataMember]
         [JsonIgnore]
@@ -184,7 +191,8 @@ namespace SWP_API.Models
                     ACTUAL_END = p.ACTUAL_END,
                     IS_BackDated = p.IS_BackDated,
                     Needs_Auth = p.Needs_Auth,
-                    Authenticated = p.Authenticated
+                    Authenticated = p.Authenticated,
+                    License_upload = p.License_upload
                 };
             
             }
@@ -225,7 +233,8 @@ namespace SWP_API.Models
                 ACTUAL_END = dto.ACTUAL_END,
                 IS_BackDated = dto.IS_BackDated,
                 Needs_Auth = dto.Needs_Auth,
-                Authenticated = dto.Authenticated
+                Authenticated = dto.Authenticated,
+                License_upload = dto.License_upload
             };
         }
 

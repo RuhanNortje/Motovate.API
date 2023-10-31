@@ -124,6 +124,8 @@ namespace SWP_API.Models
         public DateTime startdate { get; set; }
 
         public DateTime endDate { get; set; }
+
+        public int idUser_defualt { get; set; }
     
     }
 

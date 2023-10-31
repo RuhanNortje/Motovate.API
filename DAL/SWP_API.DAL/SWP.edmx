@@ -189,6 +189,10 @@
           <Property Name="UTC_LAST_DEAL_OFF_DATE" Type="datetime" />
           <Property Name="CUSTOMERREFERENCEID" Type="varchar" MaxLength="20" />
           <Property Name="Is_Vehicle_Trader" Type="bit" />
+          <Property Name="isOtpSentCell" Type="bit" />
+          <Property Name="isOtpSentEmail" Type="bit" />
+          <Property Name="isVerifiedCell" Type="bit" />
+          <Property Name="isVerifiedEmail" Type="bit" />
         </EntityType>
         <EntityType Name="DEALERS">
           <Key>
@@ -454,6 +458,17 @@
           <Property Name="SEQUENCE" Type="int" Nullable="false" />
           <Property Name="PARENT_ID" Type="int" />
         </EntityType>
+        <EntityType Name="RefreshToken">
+          <Key>
+            <PropertyRef Name="UserId" />
+          </Key>
+          <Property Name="UserId" Type="varchar" MaxLength="500" Nullable="false" />
+          <Property Name="UserName" Type="varchar" MaxLength="500" />
+          <Property Name="ClientID" Type="varchar" MaxLength="500" />
+          <Property Name="IssuedTime" Type="datetime" />
+          <Property Name="ExpiredTime" Type="datetime" />
+          <Property Name="ProtectedTicket" Type="varchar" MaxLength="500" />
+        </EntityType>
         <EntityType Name="REGISTER">
           <Key>
             <PropertyRef Name="IdRegister" />
@@ -644,6 +659,10 @@
           <Property Name="IS_BackDated" Type="varchar" MaxLength="5" />
           <Property Name="Needs_Auth" Type="bit" />
           <Property Name="Authenticated" Type="bit" />
+          <Property Name="IdVerifiedBy" Type="int" />
+          <Property Name="Date_Verified" Type="datetime" />
+          <Property Name="IdAssignedTo" Type="int" />
+          <Property Name="License_upload" Type="image" />
         </EntityType>
         <EntityType Name="VB_VEHICLE_MODEL_MM">
           <Key>
@@ -681,6 +700,30 @@
           <Property Name="RATE" Type="money" />
           <Property Name="IS_BILLABLE" Type="char" MaxLength="1" />
         </EntityType>
+        <Association Name="FK__VB_BOOKIN__IdAss__7A00CFEB">
+          <End Role="USERS" Type="Self.USERS" Multiplicity="0..1" />
+          <End Role="VB_BOOKINGS" Type="Self.VB_BOOKINGS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="USERS">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="VB_BOOKINGS">
+              <PropertyRef Name="IdAssignedTo" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__VB_BOOKIN__IdVer__790CABB2">
+          <End Role="USERS" Type="Self.USERS" Multiplicity="0..1" />
+          <End Role="VB_BOOKINGS" Type="Self.VB_BOOKINGS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="USERS">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="VB_BOOKINGS">
+              <PropertyRef Name="IdVerifiedBy" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
         <Association Name="FK__VB_BOOKIN__VB_VE__52E702CA">
           <End Role="VB_VEHICLES" Type="Self.VB_VEHICLES" Multiplicity="0..1" />
           <End Role="VB_BOOKINGS" Type="Self.VB_BOOKINGS" Multiplicity="*" />
@@ -779,6 +822,7 @@
           <EntitySet Name="LOOKUPS" EntityType="Self.LOOKUPS" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="PARAMS_API" EntityType="Self.PARAMS_API" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="PARAMS_PRO" EntityType="Self.PARAMS_PRO" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="RefreshToken" EntityType="Self.RefreshToken" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="REGISTER" EntityType="Self.REGISTER" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="SWP_API_Logs" EntityType="Self.SWP_API_Logs" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="TASKS" EntityType="Self.TASKS" Schema="dbo" store:Type="Tables" />
@@ -787,6 +831,14 @@
           <EntitySet Name="VB_BOOKINGS" EntityType="Self.VB_BOOKINGS" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="VB_VEHICLE_MODEL_MM" EntityType="Self.VB_VEHICLE_MODEL_MM" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="VB_VEHICLES" EntityType="Self.VB_VEHICLES" Schema="dbo" store:Type="Tables" />
+          <AssociationSet Name="FK__VB_BOOKIN__IdAss__7A00CFEB" Association="Self.FK__VB_BOOKIN__IdAss__7A00CFEB">
+            <End Role="USERS" EntitySet="USERS" />
+            <End Role="VB_BOOKINGS" EntitySet="VB_BOOKINGS" />
+          </AssociationSet>
+          <AssociationSet Name="FK__VB_BOOKIN__IdVer__790CABB2" Association="Self.FK__VB_BOOKIN__IdVer__790CABB2">
+            <End Role="USERS" EntitySet="USERS" />
+            <End Role="VB_BOOKINGS" EntitySet="VB_BOOKINGS" />
+          </AssociationSet>
           <AssociationSet Name="FK__VB_BOOKIN__VB_VE__52E702CA" Association="Self.FK__VB_BOOKIN__VB_VE__52E702CA">
             <End Role="VB_VEHICLES" EntitySet="VB_VEHICLES" />
             <End Role="VB_BOOKINGS" EntitySet="VB_BOOKINGS" />
@@ -1009,6 +1061,10 @@
           <NavigationProperty Name="Title1" Relationship="SWPModel.FK_CONTACTS_Titles" FromRole="CONTACT" ToRole="Title" />
           <NavigationProperty Name="VB_BOOKINGS" Relationship="SWPModel.FK_VbBookings_CONTACTS" FromRole="CONTACT" ToRole="VB_BOOKINGS" />
           <NavigationProperty Name="TASKS" Relationship="SWPModel.FK_TASKS_CONTACTS" FromRole="CONTACT" ToRole="TASK" />
+          <Property Name="isOtpSentCell" Type="Boolean" />
+          <Property Name="isOtpSentEmail" Type="Boolean" />
+          <Property Name="isVerifiedCell" Type="Boolean" />
+          <Property Name="isVerifiedEmail" Type="Boolean" />
         </EntityType>
         <EntityType Name="LEAD_CATEGORIES">
           <Key>
@@ -1098,6 +1154,8 @@
           <NavigationProperty Name="CONTACTS" Relationship="Self.FK_CONTACTS_USERS" FromRole="USERS" ToRole="CONTACTS" />
           <NavigationProperty Name="Title1" Relationship="SWPModel.FK_USERS_Titles" FromRole="USER" ToRole="Title" />
           <Property Name="HD_ID" Type="String" MaxLength="150" FixedLength="false" Unicode="false" />
+          <NavigationProperty Name="VB_BOOKINGS" Relationship="SWPModel.FK__VB_BOOKIN__IdAss__7A00CFEB" FromRole="USER" ToRole="VB_BOOKINGS" />
+          <NavigationProperty Name="VB_BOOKINGS1" Relationship="SWPModel.FK__VB_BOOKIN__IdVer__790CABB2" FromRole="USER" ToRole="VB_BOOKINGS" />
         </EntityType>
         <Association Name="FK_CONTACTS_USERS">
           <End Type="Self.USER" Multiplicity="0..1" Role="USERS" />
@@ -1164,6 +1222,15 @@
           <AssociationSet Name="FK__VB_VEHICL__MODEL__51F2DE91" Association="SWPModel.FK__VB_VEHICL__MODEL__51F2DE91">
             <End Role="VB_VEHICLE_MODEL_MM" EntitySet="VB_VEHICLE_MODEL_MM" />
             <End Role="VB_VEHICLES" EntitySet="VB_VEHICLES" />
+          </AssociationSet>
+          <EntitySet Name="RefreshTokens" EntityType="SWPModel.RefreshToken" />
+          <AssociationSet Name="FK__VB_BOOKIN__IdAss__7A00CFEB" Association="SWPModel.FK__VB_BOOKIN__IdAss__7A00CFEB">
+            <End Role="USER" EntitySet="USERS" />
+            <End Role="VB_BOOKINGS" EntitySet="VB_BOOKINGS" />
+          </AssociationSet>
+          <AssociationSet Name="FK__VB_BOOKIN__IdVer__790CABB2" Association="SWPModel.FK__VB_BOOKIN__IdVer__790CABB2">
+            <End Role="USER" EntitySet="USERS" />
+            <End Role="VB_BOOKINGS" EntitySet="VB_BOOKINGS" />
           </AssociationSet>
         </EntityContainer>
         <EntityType Name="INTEGRATION_CLIENTS">
@@ -1530,6 +1597,12 @@
           <Property Name="Needs_Auth" Type="Boolean" />
           <NavigationProperty Name="VB_VEHICLES" Relationship="SWPModel.FK__VB_BOOKIN__VB_VE__52E702CA" FromRole="VB_BOOKINGS" ToRole="VB_VEHICLES" />
           <Property Name="Authenticated" Type="Boolean" />
+          <Property Name="IdVerifiedBy" Type="Int32" />
+          <Property Name="Date_Verified" Type="DateTime" Precision="3" />
+          <Property Name="IdAssignedTo" Type="Int32" />
+          <Property Name="License_upload" Type="Binary" MaxLength="Max" FixedLength="false" />
+          <NavigationProperty Name="USER" Relationship="SWPModel.FK__VB_BOOKIN__IdAss__7A00CFEB" FromRole="VB_BOOKINGS" ToRole="USER" />
+          <NavigationProperty Name="USER1" Relationship="SWPModel.FK__VB_BOOKIN__IdVer__790CABB2" FromRole="VB_BOOKINGS" ToRole="USER" />
         </EntityType>
         <Association Name="FK_VbBookings_CONTACTS">
           <End Type="SWPModel.CONTACT" Role="CONTACT" Multiplicity="0..1" />
@@ -1689,6 +1762,41 @@
             </Dependent>
           </ReferentialConstraint>
         </Association>
+        <EntityType Name="RefreshToken">
+          <Key>
+            <PropertyRef Name="UserId" />
+          </Key>
+          <Property Name="UserId" Type="String" Nullable="false" MaxLength="500" FixedLength="false" Unicode="false" />
+          <Property Name="UserName" Type="String" MaxLength="500" FixedLength="false" Unicode="false" />
+          <Property Name="ClientID" Type="String" MaxLength="500" FixedLength="false" Unicode="false" />
+          <Property Name="IssuedTime" Type="DateTime" Precision="3" />
+          <Property Name="ExpiredTime" Type="DateTime" Precision="3" />
+          <Property Name="ProtectedTicket" Type="String" MaxLength="500" FixedLength="false" Unicode="false" />
+        </EntityType>
+        <Association Name="FK__VB_BOOKIN__IdAss__7A00CFEB">
+          <End Type="SWPModel.USER" Role="USER" Multiplicity="0..1" />
+          <End Type="SWPModel.VB_BOOKINGS" Role="VB_BOOKINGS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="USER">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="VB_BOOKINGS">
+              <PropertyRef Name="IdAssignedTo" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__VB_BOOKIN__IdVer__790CABB2">
+          <End Type="SWPModel.USER" Role="USER" Multiplicity="0..1" />
+          <End Type="SWPModel.VB_BOOKINGS" Role="VB_BOOKINGS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="USER">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="VB_BOOKINGS">
+              <PropertyRef Name="IdVerifiedBy" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
       </Schema>
     </edmx:ConceptualModels>
     <!-- C-S mapping content -->
@@ -1698,6 +1806,10 @@
           <EntitySetMapping Name="CONTACTS">
             <EntityTypeMapping TypeName="SWPModel.CONTACT">
               <MappingFragment StoreEntitySet="CONTACTS">
+                <ScalarProperty Name="isVerifiedEmail" ColumnName="isVerifiedEmail" />
+                <ScalarProperty Name="isVerifiedCell" ColumnName="isVerifiedCell" />
+                <ScalarProperty Name="isOtpSentEmail" ColumnName="isOtpSentEmail" />
+                <ScalarProperty Name="isOtpSentCell" ColumnName="isOtpSentCell" />
                 <ScalarProperty Name="ID" ColumnName="ID" />
                 <ScalarProperty Name="DEALER_ID" ColumnName="DEALER_ID" />
                 <ScalarProperty Name="CONTACT_NO" ColumnName="CONTACT_NO" />
@@ -2270,6 +2382,10 @@
           <EntitySetMapping Name="VB_BOOKINGS">
             <EntityTypeMapping TypeName="SWPModel.VB_BOOKINGS">
               <MappingFragment StoreEntitySet="VB_BOOKINGS">
+                <ScalarProperty Name="License_upload" ColumnName="License_upload" />
+                <ScalarProperty Name="IdAssignedTo" ColumnName="IdAssignedTo" />
+                <ScalarProperty Name="Date_Verified" ColumnName="Date_Verified" />
+                <ScalarProperty Name="IdVerifiedBy" ColumnName="IdVerifiedBy" />
                 <ScalarProperty Name="Authenticated" ColumnName="Authenticated" />
                 <ScalarProperty Name="Needs_Auth" ColumnName="Needs_Auth" />
                 <ScalarProperty Name="IS_BackDated" ColumnName="IS_BackDated" />
@@ -2418,6 +2534,18 @@
               </ComplexTypeMapping>
             </ResultMapping>
           </FunctionImportMapping>
+          <EntitySetMapping Name="RefreshTokens">
+            <EntityTypeMapping TypeName="SWPModel.RefreshToken">
+              <MappingFragment StoreEntitySet="RefreshToken">
+                <ScalarProperty Name="ProtectedTicket" ColumnName="ProtectedTicket" />
+                <ScalarProperty Name="ExpiredTime" ColumnName="ExpiredTime" />
+                <ScalarProperty Name="IssuedTime" ColumnName="IssuedTime" />
+                <ScalarProperty Name="ClientID" ColumnName="ClientID" />
+                <ScalarProperty Name="UserName" ColumnName="UserName" />
+                <ScalarProperty Name="UserId" ColumnName="UserId" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
         </EntityContainerMapping>
       </Mapping>
     </edmx:Mappings>
