@@ -9,6 +9,7 @@ using System.Data.Entity.Validation;
 using System.Linq;
 using System.Linq.Expressions;
 using System.Reflection;
+using System.Threading.Tasks;
 
 namespace SWP_API.DAL
 {
@@ -20,7 +21,6 @@ namespace SWP_API.DAL
 
         public Repository()
         {
-
             Context = new Context<TEntity>();
             Context.AuditDbContext.Database.CommandTimeout = 300;
             DbSet = Context.AuditDbContext.Set<TEntity>();
@@ -32,9 +32,9 @@ namespace SWP_API.DAL
             DbSet = context.AuditDbContext.Set<TEntity>();
         }
 
-        public virtual TEntity Get(object key)
+        public virtual async Task<TEntity> GetAsync(object key)
         {
-            return DbSet.Find(key);
+            return await DbSet.FindAsync(key);
         }
 
         public virtual IQueryable<TEntity> GetAll()
@@ -42,40 +42,35 @@ namespace SWP_API.DAL
             return DbSet;
         }
 
-        public TEntity SearchFirst(Expression<Func<TEntity, bool>> predicate)
+        public async Task<TEntity> SearchFirstAsync(Expression<Func<TEntity, bool>> predicate)
         {
-            return DbSet.FirstOrDefault(predicate);
+            return await DbSet.FirstOrDefaultAsync(predicate);
         }
 
-        public IQueryable<TEntity> SearchFor(Expression<Func<TEntity, bool>> predicate)
-        {
-            return DbSet.Where(predicate);
-        }
-
-        public virtual TEntity Add(TEntity item, RequestBase requestBase)
+        public virtual async Task<TEntity> AddAsync(TEntity item, RequestBase requestBase)
         {
             Context.DbSet.Add(item);
-            SaveChanges(requestBase);
+            await SaveChangesAsync(requestBase);
             return item;
         }
 
-        public virtual TEntity Remove(TEntity item, RequestBase requestBase)
+        public virtual async Task<TEntity> RemoveAsync(TEntity item, RequestBase requestBase)
         {
             Context.DbSet.Attach(item);
             Context.DbSet.Remove(item);
-            SaveChanges(requestBase);
+            await SaveChangesAsync(requestBase);
             return item;
         }
 
-        public virtual TEntity Update(object key, TEntity item, RequestBase requestBase)
+        public virtual async Task<TEntity> UpdateAsync(object key, TEntity item, RequestBase requestBase)
         {
-            var target = Get(key);
-            UpdateIfDifferent(target, item);
-            SaveChanges(requestBase);
+            var target = await GetAsync(key);
+            await UpdateIfDifferentAsync(target, item);
+            await SaveChangesAsync(requestBase);
             return item;
         }
 
-        public virtual void SaveChanges(RequestBase request)
+        public async Task SaveChangesAsync(RequestBase request)
         {
             try
             {
@@ -111,11 +106,11 @@ namespace SWP_API.DAL
             }
             catch (Exception ex)
             {
-               Shared.Handlers.ErrorHandler.LogException(ex);
+                Shared.Handlers.ErrorHandler.LogException(ex);
             }
         }
 
-        public void UpdateIfDifferent(TEntity target, TEntity source)
+        public async Task UpdateIfDifferentAsync(TEntity target, TEntity source)
         {
             PropertyInfo property = null;
             object targetValue = null;
@@ -131,14 +126,14 @@ namespace SWP_API.DAL
                     {
                         if (prop.IsNonStringEnumerable()) continue;
                     }
-                    targetValue = GetPropValue(target, prop.Name);
-                    sourceValue = GetPropValue(source, prop.Name);
+                    targetValue = GetPropValueAsync(target, prop.Name);
+                    sourceValue = GetPropValueAsync(source, prop.Name);
 
                     if (targetValue == null && sourceValue == null) continue;
 
                     if (targetValue == null || !targetValue.Equals(sourceValue))
                     {
-                        SetPropertyValue(target, prop.Name, sourceValue);
+                        SetPropertyValueAsync(target, prop.Name, sourceValue);
                         Context.AuditDbContext.Entry(target).Property(prop.Name).IsModified = true;
                     }
                 }
@@ -148,109 +143,46 @@ namespace SWP_API.DAL
                 var errorMessage = e.Message + e.InnerException + $@"Exception caught in UpdateIfDifferent, Repository.cs. Property name {property?.Name}, targetValue {targetValue?.ToString()}, sourceValue {sourceValue?.ToString()}";
                 Shared.Handlers.ErrorHandler.LogException(new Exception(errorMessage));
             }
-
         }
-
-        public static object GetPropValue(object src, string propName)
+        public static async Task<object> GetPropValueAsync(object src, string propName)
         {
             object result = null;
             try
             {
-                return result = src.GetType().GetProperty(propName)?.GetValue(src, null);
+                return result = await Task.Run(() => src.GetType().GetProperty(propName)?.GetValue(src, null));
             }
             catch (Exception e)
             {
-                var errorMessage = e.Message + $@"Exception caught in GetPropValue, In Repository.cs. Property name {propName}, Value is null {result}";
+                var errorMessage = e.Message + $@"Exception caught in GetPropValueAsync, In Repository.cs. Property name {propName}, Value is null {result}";
                 Shared.Handlers.ErrorHandler.LogException(new Exception(errorMessage));
                 return null;
             }
         }
-
-        public static void SetPropertyValue(object obj, string propName, object value)
+        public static async Task SetPropertyValueAsync(object obj, string propName, object value)
         {
             try
             {
-                obj.GetType().GetProperty(propName)?.SetValue(obj, value, null);
+                await Task.Run(() => obj.GetType().GetProperty(propName)?.SetValue(obj, value, null));
             }
             catch (Exception e)
             {
                 Shared.Handlers.ErrorHandler.LogException(e);
             }
         }
-
-
-        public Repository<TEntity> SaveAndContinue(RequestBase request)
-        {
-            try
-            {
-                SaveChanges(request);
-            }
-            catch (DbEntityValidationException dbEx)
-            {
-                var errorMessages = dbEx.EntityValidationErrors
-                    .SelectMany(x => x.ValidationErrors)
-                    .Select(x => x.ErrorMessage);
-
-                // Join the list to a single string.
-                var fullErrorMessage = string.Join("; ", errorMessages);
-
-                // Combine the original exception message with the new one.
-                var exceptionMessage = string.Concat(dbEx.Message, " The validation errors are: ", fullErrorMessage);
-
-                // Throw a new DbEntityValidationException with the improved exception message.
-                Shared.Handlers.ErrorHandler.LogException(new DbEntityValidationException(exceptionMessage, dbEx.EntityValidationErrors));
-            }
-            return this;
-        }
-
-
-
-        public Repository<TEntity> BeginTransaction()
-        {
-            Transaction = Context.AuditDbContext.Database.BeginTransaction();
-            return this;
-        }
-
-        public bool EndTransaction(RequestBase request)
-        {
-            SaveChanges(request);
-            Transaction.Commit();
-            return true;
-        }
-
-        public void RollBack()
-        {
-            Transaction.Rollback();
-            Dispose();
-        }
-
         public void Dispose()
         {
             Transaction?.Dispose();
             Context?.Dispose();
         }
 
-        /*
-     var status = BeginTransaction()
-                // First Part
-                .DoInsert(entity1)
-                .DoInsert(entity2)
-                .DoInsert(entity3)
-                .DoInsert(entity4)
-                .SaveAndContinue()
-                // Second Part
-                .DoInsert(statusMessage.SetPropertyValue(message => message.Message, $"Just got new message {entity1.Name}"))
-            .EndTransaction();
-         */
-
-        public virtual void SetValues(int id, TEntity newObject, RequestBase requestBase)
+        public Task<IQueryable<TEntity>> GetAllAsync()
         {
-            var existingObject = Get(new GetByIdRequest<TEntity>(id));
-            Context.AuditDbContext.Entry(existingObject).CurrentValues.SetValues(newObject);
-            SaveChanges(requestBase);
+            throw new NotImplementedException();
         }
 
-
+        public Task<IQueryable<TEntity>> SearchForAsync(Expression<Func<TEntity, bool>> predicate)
+        {
+            return (Task<IQueryable<TEntity>>)DbSet.Where(predicate);
+        }
     }
-
 }

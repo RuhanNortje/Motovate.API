@@ -14,6 +14,44 @@ namespace SWP_API.BL
 {
     public class ParameterLogic : LogicBase<ParameterDto, PARAMS_PRO>
     {
+        public async Task<List<ParameterDto>> GetAllByDealerId(int dealerId)
+        {
+            try
+            {
+                var dtos = new List<ParameterDto>();
+                var models = (await Repository.SearchForAsync(p => p.DEALER_ID == 0 || p.DEALER_ID == dealerId))
+                    .OrderByDescending(p => p.DEALER_ID)
+                    .GroupBy(p => p.CODE)
+                    .SelectMany(p => p)
+                    .ToList();
+                if (models.Any())
+                {
+                    dtos.AddRange(models.Select(model => MapToDto(model)));
+                }
+                return dtos;
+            }
+            catch (DbEntityValidationException dbx)
+            {
+                // Retrieve the error messages as a list of strings.
+                var errorMessages = dbx.EntityValidationErrors
+                    .SelectMany(x => x.ValidationErrors)
+                    .Select(x => x.ErrorMessage);
+
+                // Join the list to a single string.
+                var fullErrorMessage = string.Join("; ", errorMessages);
+
+                // Combine the original exception message with the new one.
+                var exceptionMessage = string.Concat(dbx.Message, " The validation errors are: ", fullErrorMessage);
+
+                // Throw a new DbEntityValidationException with the improved exception message.
+                throw new System.Exception(exceptionMessage);
+            }
+            catch (System.Exception ex)
+            {
+                ErrorHandler.LogException(ex);
+                return null;
+            }
+        }
         public async Task<List<ParameterDto>> GetAllByCategoryONLY(string Category, string Code)
         {
             try
@@ -59,18 +97,17 @@ namespace SWP_API.BL
                 if (searchDefaults)
                 {
 
-                    model = Repository.SearchFor(p => p.CATEGORY == category
+                    model = Repository.SearchForAsync(p => p.CATEGORY == category
                                                                && p.CODE == code
-                                                               && (p.DEALER_ID == 0 || p.DEALER_ID == dealerId))
+                                                               && (p.DEALER_ID == 0 || p.DEALER_ID == dealerId)).Result
                         .OrderByDescending(x => x.DEALER_ID)
                         .FirstOrDefault();
                 }
                 else
                 {
-                    model =
-                    Repository.SearchFor(p => p.CATEGORY == category
+                    model =     Repository.SearchFirstAsync(p => p.CATEGORY == category
                                              && p.CODE == code
-                                             && p.DEALER_ID == dealerId).FirstOrDefault();
+                                             && p.DEALER_ID == dealerId).Result;
                 }
 
                 return model != null ? MapToDto(model) : null;

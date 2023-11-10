@@ -1,4 +1,6 @@
-﻿using SWP_API.DAL;
+﻿using Newtonsoft.Json;
+using SWP_API.DAL;
+using SWP_API.Shared.Enums;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -358,6 +360,8 @@ namespace SWP_API.Models
 
         [DataMember]
         public bool? Is_Vehicle_Trader { get; set; }
+        [DataMember]
+        public string HD_ID { get; set; }
     }
 
     public class ContactRequest
@@ -555,11 +559,70 @@ namespace SWP_API.Models
                 Promotional_Info_Communication = model.Promotional_Info_Communication,
                 Category_Lookup_ID = model.Category_Lookup_ID,
                 CUSTOMERREFERENCEID = model.CUSTOMERREFERENCEID,
-                Is_Vehicle_Trader = model.Is_Vehicle_Trader
+                Is_Vehicle_Trader = model.Is_Vehicle_Trader,
+                HD_ID = model.HD_ID
             };
         }
 
 
     }
+    #region (Custom)
 
+    public class HashDashContactDto
+    {
+        [DataMember]
+        [JsonIgnore]
+        public int ID { get; set; }
+        [DataMember]
+        [JsonIgnore]
+        public Nullable<int> CONTACT_NO { get; set; }
+        [DataMember]
+        [JsonRequired]
+        public TitleEnums TITLE { get; set; }
+        [DataMember]
+        [JsonRequired]
+        public string FIRST_NAME { get; set; }
+        [DataMember]
+        [JsonRequired]
+        public string LAST_NAME { get; set; }
+        [DataMember]
+        public string EMAIL { get; set; }
+        [DataMember]
+        public string TELH { get; set; }
+        [DataMember]
+        public string TELW { get; set; }
+        [DataMember]
+        public string MOBILE { get; set; }
+        [DataMember]
+        public string ID_NUMBER { get; set; }
+        [DataMember]
+        public IDTypes ID_Type { get; set; }
+        [DataMember]
+        [JsonRequired]
+        public bool General_Info_Communication { get; set; }
+        [DataMember]
+        [JsonRequired]
+        public bool Promotional_Info_Communication { get; set; }
+        [DataMember]
+        public string POSTAL_ADDRESS_1 { get; set; }
+        [DataMember]
+        public string POSTAL_SUBURB { get; set; }
+        [DataMember]
+        public string POSTAL_CITY { get; set; }
+        [DataMember]
+        public string POSTAL_CODE { get; set; }
+        [DataMember]
+        public string STREET_ADDRESS_1 { get; set; }
+        [DataMember]
+        public string SUBURB { get; set; }
+        [DataMember]
+        public string CITY { get; set; }
+        [DataMember]
+        public string STREET_CODE { get; set; }
+        [DataMember]
+        [JsonRequired]
+        public string HD_Contact_ID { get; set; }
+
+    }
+    #endregion
 }

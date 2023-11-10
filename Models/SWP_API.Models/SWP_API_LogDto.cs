@@ -6,6 +6,7 @@ using System.Text;
 using System.Threading.Tasks;
 using Newtonsoft.Json;
 using SWP_API.DAL;
+using SWP_API.Shared.BaseClasses;
 
 namespace SWP_API.Models
 {
@@ -61,5 +62,11 @@ namespace SWP_API.Models
                 HadError = model.HadError
             };
         }
+
+    }
+    public class SWP_API_LOGControllerCreateResponse : ResponseBase
+    {
+        [DataMember]
+        public SWP_API_LogDto log { get; set; }
     }
 }

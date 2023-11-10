@@ -5,6 +5,17 @@
     <!-- SSDL content -->
     <edmx:StorageModels>
     <Schema Namespace="SWPModel.Store" Provider="System.Data.SqlClient" ProviderManifestToken="2012" Alias="Self" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm/ssdl">
+        <EntityType Name="CONTACT_USERS">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="DEALER_ID" Type="int" Nullable="false" />
+          <Property Name="CONTACT_NO" Type="int" Nullable="false" />
+          <Property Name="USER_ID" Type="nvarchar" MaxLength="15" Nullable="false" />
+          <Property Name="IdUser" Type="int" />
+          <Property Name="IdContact" Type="int" />
+        </EntityType>
         <EntityType Name="CONTACTS">
           <Key>
             <PropertyRef Name="ID" />
@@ -193,6 +204,7 @@
           <Property Name="isOtpSentEmail" Type="bit" />
           <Property Name="isVerifiedCell" Type="bit" />
           <Property Name="isVerifiedEmail" Type="bit" />
+          <Property Name="HD_ID" Type="varchar" MaxLength="150" />
         </EntityType>
         <EntityType Name="DEALERS">
           <Key>
@@ -457,6 +469,333 @@
           <Property Name="FORM_CATEGORY" Type="varchar" MaxLength="30" Nullable="false" />
           <Property Name="SEQUENCE" Type="int" Nullable="false" />
           <Property Name="PARENT_ID" Type="int" />
+        </EntityType>
+        <EntityType Name="QUOTE_OPTIONS">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="DEALER_ID" Type="int" Nullable="false" />
+          <Property Name="QUOTE_NO" Type="int" Nullable="false" />
+          <Property Name="CONTACT_NO" Type="int" />
+          <Property Name="COMPANY_NO" Type="int" />
+          <Property Name="MODEL_CODE" Type="varchar" MaxLength="50" />
+          <Property Name="OPTION_CODE" Type="varchar" MaxLength="30" Nullable="false" />
+          <Property Name="OPTION_DESC" Type="varchar" MaxLength="1000" Nullable="false" />
+          <Property Name="CATEGORY" Type="varchar" MaxLength="30" Nullable="false" />
+          <Property Name="PACKAGE_NAME" Type="varchar" MaxLength="30" />
+          <Property Name="OPTION_FLAG" Type="char" MaxLength="1" Nullable="false" />
+          <Property Name="OPTION_PRICE" Type="money" Nullable="false" />
+          <Property Name="MODEL_YEAR" Type="varchar" MaxLength="5" />
+          <Property Name="INCL_TAX_YN" Type="char" MaxLength="1" />
+          <Property Name="COST" Type="money" />
+          <Property Name="SUPPLIER" Type="varchar" MaxLength="50" />
+          <Property Name="NOTE" Type="varchar" MaxLength="250" />
+          <Property Name="IdQuote" Type="int" />
+        </EntityType>
+        <EntityType Name="QUOTES">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="DEALER_ID" Type="int" Nullable="false" />
+          <Property Name="QUOTE_NO" Type="int" Nullable="false" />
+          <Property Name="CONTACT_NO" Type="int" Nullable="false" />
+          <Property Name="COMPANY_NO" Type="int" />
+          <Property Name="REG_IN_COMPANYNAME_YN" Type="char" MaxLength="1" Nullable="false" />
+          <Property Name="VALID_UNTIL" Type="datetime" Nullable="false" />
+          <Property Name="DATE_CREATED" Type="datetime" Nullable="false" />
+          <Property Name="CREATED_BY" Type="varchar" MaxLength="15" Nullable="false" />
+          <Property Name="DATE_UPDATED" Type="datetime" />
+          <Property Name="UPDATED_BY" Type="varchar" MaxLength="15" />
+          <Property Name="DEAL_NUMBER" Type="int" Nullable="false" />
+          <Property Name="PRICE_DATE" Type="datetime" Nullable="false" />
+          <Property Name="PRICE_CATEGORY_ID" Type="int" Nullable="false" />
+          <Property Name="ORDER_TYPE_ID" Type="int" Nullable="false" />
+          <Property Name="BRAND" Type="varchar" MaxLength="50" />
+          <Property Name="SERIES_CODE" Type="varchar" MaxLength="30" />
+          <Property Name="SERIES_DESC" Type="varchar" MaxLength="100" />
+          <Property Name="BODY_CODE" Type="varchar" MaxLength="10" Nullable="false" />
+          <Property Name="MODEL_CODE" Type="varchar" MaxLength="100" />
+          <Property Name="MODEL_DESC" Type="varchar" MaxLength="250" />
+          <Property Name="CHASSIS_NO" Type="varchar" MaxLength="25" />
+          <Property Name="VIN_NO" Type="varchar" MaxLength="25" />
+          <Property Name="ENGINE_NO" Type="varchar" MaxLength="25" />
+          <Property Name="STOCK_NO" Type="varchar" MaxLength="25" />
+          <Property Name="REG_NO" Type="varchar" MaxLength="25" />
+          <Property Name="DATE_REG" Type="datetime" />
+          <Property Name="MODEL_YEAR" Type="int" Nullable="false" />
+          <Property Name="MILEAGE" Type="varchar" MaxLength="10" />
+          <Property Name="CUSTOMER_ORDER_NUMBER" Type="varchar" MaxLength="20" />
+          <Property Name="OUR_ORDER_NUMBER" Type="varchar" MaxLength="20" />
+          <Property Name="MANUF_JOB_NO" Type="varchar" MaxLength="25" />
+          <Property Name="LAST_TRACK_POINT" Type="varchar" MaxLength="20" />
+          <Property Name="EXT_LAC_CODE" Type="varchar" MaxLength="10" />
+          <Property Name="EXT_LAC_DESC" Type="varchar" MaxLength="50" />
+          <Property Name="EXT_COLOUR_CODE" Type="varchar" MaxLength="10" />
+          <Property Name="EXT_COLOUR_DESC" Type="varchar" MaxLength="100" />
+          <Property Name="INT_TRIMTYPE_CODE" Type="varchar" MaxLength="10" />
+          <Property Name="INT_TRIMTYPE_DESC" Type="varchar" MaxLength="50" />
+          <Property Name="INT_TRIM_CODE" Type="varchar" MaxLength="10" Nullable="false" />
+          <Property Name="INT_TRIM_DESC" Type="varchar" MaxLength="100" />
+          <Property Name="EXT_PICNAME" Type="varchar" MaxLength="2000" />
+          <Property Name="INT_PICNAME" Type="varchar" MaxLength="2000" />
+          <Property Name="PACKAGE_CODE" Type="varchar" MaxLength="10" />
+          <Property Name="PACKAGE_DESC" Type="varchar" MaxLength="50" />
+          <Property Name="VEHICLE_PRICE" Type="money" Nullable="false" />
+          <Property Name="EXT_COLOUR_PRICE" Type="money" Nullable="false" />
+          <Property Name="INT_TRIM_PRICE" Type="money" Nullable="false" />
+          <Property Name="PACKAGE_PRICE" Type="money" Nullable="false" />
+          <Property Name="SUNDRIES" Type="money" Nullable="false" />
+          <Property Name="LICENCE_AND_REG_FEE" Type="money" Nullable="false" />
+          <Property Name="MANUF_FITTED_OPTIONS" Type="money" Nullable="false" />
+          <Property Name="DEALER_ADDED_OPTIONS" Type="money" Nullable="false" />
+          <Property Name="VAP_OPTIONS" Type="money" Nullable="false" />
+          <Property Name="TOTAL_VEHICLE_COST" Type="money" Nullable="false" />
+          <Property Name="DEPOSIT_PERC" Type="decimal" Precision="13" Scale="10" Nullable="false" />
+          <Property Name="DISCOUNT_PERC" Type="decimal" Precision="13" Scale="10" Nullable="false" />
+          <Property Name="RESIDUAL_PERC" Type="decimal" Precision="12" Scale="10" Nullable="false" />
+          <Property Name="FUTURE_DEPOSIT_PERC" Type="decimal" Precision="12" Scale="10" Nullable="false" />
+          <Property Name="DEPOSIT_AMOUNT" Type="money" Nullable="false" />
+          <Property Name="DISCOUNT_AMOUNT" Type="money" Nullable="false" />
+          <Property Name="RESIDUAL_AMOUNT" Type="money" Nullable="false" />
+          <Property Name="FUTURE_DEPOSIT_AMOUNT" Type="money" Nullable="false" />
+          <Property Name="EXTRA_CASH_DEPOSIT" Type="money" Nullable="false" />
+          <Property Name="TRADEIN_EQUITY" Type="money" Nullable="false" />
+          <Property Name="TOTAL_DEPOSIT" Type="money" />
+          <Property Name="BALANCE_PAYABLE" Type="money" />
+          <Property Name="TOTAL_VAT_AMOUNT" Type="money" Nullable="false" />
+          <Property Name="PAY_IN_ADVANCE_YN" Type="char" MaxLength="1" />
+          <Property Name="INTEREST_RATE" Type="decimal" Precision="8" Scale="4" />
+          <Property Name="INSTALLMENT_MONTHS_1" Type="int" />
+          <Property Name="INSTALLMENT_1" Type="money" />
+          <Property Name="INSTALLMENT_MONTHS_2" Type="int" />
+          <Property Name="INSTALLMENT_2" Type="money" />
+          <Property Name="INSTALLMENT_MONTHS_3" Type="int" />
+          <Property Name="INSTALLMENT_3" Type="money" />
+          <Property Name="FINANCE_METHOD" Type="varchar" MaxLength="35" />
+          <Property Name="BANK_NAME" Type="varchar" MaxLength="50" />
+          <Property Name="BRANCH_NAME" Type="varchar" MaxLength="500" />
+          <Property Name="BRANCH_ADDRESS" Type="nvarchar" MaxLength="100" />
+          <Property Name="BRANCH_CONTACT_PERSON" Type="nvarchar" MaxLength="100" />
+          <Property Name="BRANCH_CONTACT_TELNO" Type="varchar" MaxLength="50" />
+          <Property Name="BRANCH_CONTACT_FAX" Type="varchar" MaxLength="50" />
+          <Property Name="DISC_AUTH_NEEDED_YN" Type="char" MaxLength="1" Nullable="false" />
+          <Property Name="DISC_AUTH_CODE" Type="varchar" MaxLength="10" />
+          <Property Name="DISC_AUTH_GRANTED_YN" Type="char" MaxLength="1" />
+          <Property Name="DISC_AUTH_GRANTED_BY" Type="varchar" MaxLength="15" />
+          <Property Name="QUOTE_AUTH_NEEDED_YN" Type="char" MaxLength="1" Nullable="false" />
+          <Property Name="QUOTE_AUTH_CODE" Type="varchar" MaxLength="10" />
+          <Property Name="QUOTE_AUTH_GRANTED_YN" Type="char" MaxLength="1" />
+          <Property Name="QUOTE_AUTH_GRANTED_BY" Type="varchar" MaxLength="15" />
+          <Property Name="OTP_AUTH_NEEDED_YN" Type="char" MaxLength="1" Nullable="false" />
+          <Property Name="OTP_AUTH_CODE" Type="varchar" MaxLength="10" />
+          <Property Name="OTP_AUTH_GRANTED_YN" Type="char" MaxLength="1" />
+          <Property Name="OTP_AUTH_GRANTED_BY" Type="varchar" MaxLength="15" />
+          <Property Name="CHASSISNO_LOOKEDUP_YN" Type="char" MaxLength="1" Nullable="false" />
+          <Property Name="STOCKNO_LOOKEDUP_YN" Type="char" MaxLength="1" Nullable="false" />
+          <Property Name="QUOTE_PRINT_COUNT" Type="int" Nullable="false" />
+          <Property Name="OTP_PRINT_COUNT" Type="int" Nullable="false" />
+          <Property Name="OTP_SIGNED_YN" Type="char" MaxLength="1" Nullable="false" />
+          <Property Name="OTP_SIGNED_WHEN" Type="datetime" />
+          <Property Name="OTP_SIGNED_BY" Type="varchar" MaxLength="15" />
+          <Property Name="CAR_SOLD_YN" Type="char" MaxLength="1" Nullable="false" />
+          <Property Name="CAR_SOLD_WHEN" Type="datetime" />
+          <Property Name="CAR_SOLD_BY" Type="varchar" MaxLength="15" />
+          <Property Name="CAR_DELIVERED_YN" Type="char" MaxLength="1" Nullable="false" />
+          <Property Name="CAR_DELIVERED_WHEN" Type="datetime" />
+          <Property Name="CAR_DELIVERED_BY" Type="varchar" MaxLength="15" />
+          <Property Name="LOST_SALE_YN" Type="char" MaxLength="1" />
+          <Property Name="LOST_SALE_WHEN" Type="datetime" />
+          <Property Name="LOST_SALE_BY" Type="varchar" MaxLength="15" />
+          <Property Name="STATUS" Type="varchar" MaxLength="40" />
+          <Property Name="DELETED_YN" Type="char" MaxLength="1" Nullable="false" />
+          <Property Name="DELETED_BY" Type="varchar" MaxLength="15" />
+          <Property Name="DATE_DELETED" Type="datetime" />
+          <Property Name="INSURANCE_YN" Type="char" MaxLength="1" />
+          <Property Name="CLAIM_FREE_YEARS" Type="int" />
+          <Property Name="COVER_TYPE" Type="varchar" MaxLength="30" />
+          <Property Name="INSURANCE_TOTAL_VALUE" Type="money" />
+          <Property Name="ANYONE_CAN_DRIVE_YN" Type="char" MaxLength="1" />
+          <Property Name="RISK_FLAG_1" Type="int" />
+          <Property Name="RISK_FLAG_2" Type="int" />
+          <Property Name="RISK_FLAG_3" Type="int" />
+          <Property Name="RIOT_PREM" Type="money" />
+          <Property Name="RENTAL_PREM" Type="money" />
+          <Property Name="INSURANCE_PREM" Type="money" />
+          <Property Name="VERSION" Type="varchar" MaxLength="10" />
+          <Property Name="LEAD_ID" Type="int" />
+          <Property Name="LEAD_ID1" Type="int" />
+          <Property Name="LEAD_ID2" Type="int" />
+          <Property Name="LEAD_ID3" Type="int" />
+          <Property Name="LEAD_ID4" Type="int" />
+          <Property Name="LEAD_ID5" Type="int" />
+          <Property Name="NOTES" Type="varchar" MaxLength="2048" />
+          <Property Name="TOTAL_VEHICLE_COST_EX_TAX" Type="money" Nullable="false" />
+          <Property Name="SELL_TO_COMPANY_YN" Type="char" MaxLength="1" Nullable="false" />
+          <Property Name="QUICK_QUOTE_YN" Type="char" MaxLength="1" Nullable="false" />
+          <Property Name="ORIGIN_ID" Type="varchar" MaxLength="20" />
+          <Property Name="SOLD_TO_NAME" Type="varchar" MaxLength="50" />
+          <Property Name="SOLD_TO_ADDRESS" Type="varchar" MaxLength="150" />
+          <Property Name="DELIVER_TO_NAME" Type="varchar" MaxLength="50" />
+          <Property Name="DELIVER_TO_ADDRESS" Type="varchar" MaxLength="150" />
+          <Property Name="REFERRED_BY" Type="int" />
+          <Property Name="DEMO_DONE_YN" Type="char" MaxLength="1" />
+          <Property Name="DMS_STATUS" Type="char" MaxLength="1" />
+          <Property Name="SUBMIT_COUNT" Type="int" />
+          <Property Name="PRE_DELIVERY_FEE" Type="money" />
+          <Property Name="FINANCE_SERVICE_PROV_FEE" Type="money" />
+          <Property Name="USER_NOTES" Type="varchar" MaxLength="1000" />
+          <Property Name="FINANCE_SUBMIT_COUNT" Type="char" MaxLength="1" />
+          <Property Name="FINANCE_STATUS" Type="char" MaxLength="1" />
+          <Property Name="FINANCE_REF_NO" Type="varchar" MaxLength="50" />
+          <Property Name="MC_POLICY_EXTENTION" Type="varchar" MaxLength="50" />
+          <Property Name="PNA_OPTIONS" Type="money" Nullable="false" />
+          <Property Name="LOCAL_PRICE" Type="money" Nullable="false" />
+          <Property Name="RATE_ON_QUOTE" Type="decimal" Precision="9" Scale="0" />
+          <Property Name="LOCAL_PRINCIPAL_DEBT" Type="money" Nullable="false" />
+          <Property Name="LOCAL_VAT_AMOUNT" Type="money" />
+          <Property Name="LOCAL_PRICE_EXCL" Type="money" />
+          <Property Name="VEHICLE_COST" Type="money" />
+          <Property Name="SCHEME" Type="money" />
+          <Property Name="CPS" Type="money" />
+          <Property Name="FINANCE_REBATE" Type="money" />
+          <Property Name="PDI_COST" Type="money" />
+          <Property Name="COMP_INSURANCE" Type="money" />
+          <Property Name="BANK_INSURANCE" Type="money" />
+          <Property Name="AD_COVER" Type="money" />
+          <Property Name="MOTOR_CLUB" Type="money" />
+          <Property Name="UNIT_PROFIT" Type="money" />
+          <Property Name="OTHER_ACCESSORIES" Type="money" />
+          <Property Name="BACKEND_PROFIT" Type="money" />
+          <Property Name="TOTAL_PROFIT" Type="money" />
+          <Property Name="REG_AUTHORITY" Type="varchar" MaxLength="50" />
+          <Property Name="SALES_TYPE" Type="varchar" MaxLength="50" />
+          <Property Name="FLEET_COMPANY" Type="varchar" MaxLength="50" />
+          <Property Name="FLEET_CODE" Type="varchar" MaxLength="50" />
+          <Property Name="CONDITION" Type="varchar" MaxLength="50" />
+          <Property Name="FREEDOM_OF_CHOICE" Type="char" MaxLength="10" />
+          <Property Name="MC_WARRANTY_EXTENSION" Type="varchar" MaxLength="50" />
+          <Property Name="MC_MECH_CHECK_NO" Type="varchar" MaxLength="50" />
+          <Property Name="MC_POLICY_SALES_DATE" Type="datetime" />
+          <Property Name="MC_POLICY_NO" Type="varchar" MaxLength="50" />
+          <Property Name="MC_POLICY_CODE" Type="varchar" MaxLength="50" />
+          <Property Name="PRE_OWNED_FREEWAY_PLAN_NO" Type="char" MaxLength="10" />
+          <Property Name="MM_CODE" Type="varchar" MaxLength="50" />
+          <Property Name="RETAIL_REG_REF_NO" Type="varchar" MaxLength="50" />
+          <Property Name="RETAIL_REG_STATUS" Type="varchar" MaxLength="20" />
+          <Property Name="EXTENDED_WARRANTY" Type="money" />
+          <Property Name="DFA_SELL_TOTAL" Type="money" />
+          <Property Name="DFA_COST_TOTAL" Type="money" />
+          <Property Name="VAP_PROFIT" Type="money" />
+          <Property Name="TOTAL_NC_OPTIONS" Type="money" />
+          <Property Name="RETAIL_OPTIONS_1" Type="nvarchar" MaxLength="50" />
+          <Property Name="RETAIL_OPTIONS_2" Type="nvarchar" MaxLength="50" />
+          <Property Name="RETAIL_OPTIONS_3" Type="nvarchar" MaxLength="50" />
+          <Property Name="RETAIL_OPTIONS_4" Type="nvarchar" MaxLength="50" />
+          <Property Name="RETAIL_OPTIONS_5" Type="nvarchar" MaxLength="50" />
+          <Property Name="SHOW_INSTALLMENT" Type="char" MaxLength="1" />
+          <Property Name="ON_THE_ROAD_FEE" Type="money" />
+          <Property Name="SHOW_THANK_YOU_MSG" Type="char" MaxLength="1" />
+          <Property Name="ORIGINAL_CONTACT" Type="varchar" MaxLength="30" />
+          <Property Name="DISPLAY_MODEL_YEAR" Type="int" />
+          <Property Name="MULTIPLIER" Type="int" />
+          <Property Name="CONTACTS_ADDED" Type="int" />
+          <Property Name="ORIGINAL_QUOTE_NUM" Type="int" />
+          <Property Name="FLEET_SALE_TYPE" Type="varchar" MaxLength="20" />
+          <Property Name="FLEET_SALE" Type="char" MaxLength="1" />
+          <Property Name="FFA_SELL_TOTAL" Type="money" />
+          <Property Name="FFA_COST_TOTAL" Type="money" />
+          <Property Name="FACTORY_ASSIST" Type="money" />
+          <Property Name="RETAIL_INCENTIVE" Type="money" />
+          <Property Name="MANUAL_FLEET_CLAIM" Type="money" />
+          <Property Name="GP" Type="varchar" MaxLength="10" />
+          <Property Name="SERITI_DEALER_CODE" Type="varchar" MaxLength="50" />
+          <Property Name="BRANCH_CLNT_ACCOUNT_NO" Type="varchar" MaxLength="15" />
+          <Property Name="BRANCH_CODE" Type="varchar" MaxLength="50" />
+          <Property Name="BRANCH_VAT_REG" Type="varchar" MaxLength="50" />
+          <Property Name="CLIENT_DETAILS_PRINTED" Type="char" MaxLength="1" />
+          <Property Name="CO2_TAX" Type="money" />
+          <Property Name="CONN_DRIVE_ATTACHED_IDNUM" Type="varchar" MaxLength="1" />
+          <Property Name="CONN_DRIVE_PRINTED_YN" Type="varchar" MaxLength="1" />
+          <Property Name="DATE_CONN_DRIVE_PRINTED" Type="datetime" />
+          <Property Name="DATE_SENT_TO_FS" Type="datetime" />
+          <Property Name="EMAIL_QUOTE_YN" Type="char" MaxLength="1" />
+          <Property Name="FACTORY_ASSISTANCE" Type="money" />
+          <Property Name="FAP" Type="money" />
+          <Property Name="FAP_PERC" Type="decimal" Precision="18" Scale="0" />
+          <Property Name="FIRST_REG_DATE" Type="datetime" />
+          <Property Name="FLEET_REBATE" Type="money" />
+          <Property Name="FS_APPROVED_YN" Type="char" MaxLength="1" />
+          <Property Name="INVOICE_DATE" Type="datetime" />
+          <Property Name="INVOICE_NO" Type="varchar" MaxLength="50" />
+          <Property Name="LETTER_APPROVAL_PRINTED" Type="char" MaxLength="1" />
+          <Property Name="LETTER_APPROVAL2_PRINTED" Type="char" MaxLength="1" />
+          <Property Name="LICENCE_AND_REG_COST" Type="money" />
+          <Property Name="LOST_SALE_MAKE" Type="varchar" MaxLength="25" />
+          <Property Name="LOST_SALE_MODEL" Type="varchar" MaxLength="25" />
+          <Property Name="LOST_SALE_REASON" Type="varchar(max)" />
+          <Property Name="LOST_SALE_SERIES" Type="varchar" MaxLength="25" />
+          <Property Name="LOST_SALE_TYPE" Type="char" MaxLength="1" />
+          <Property Name="MM_QUOTE_YN" Type="char" MaxLength="1" />
+          <Property Name="NOTE_TOP_YN" Type="char" MaxLength="1" Nullable="false" />
+          <Property Name="OTP_PRINT_WHEN" Type="datetime" />
+          <Property Name="PERF_INVOICE_DATE" Type="datetime" />
+          <Property Name="PERF_INVOICE_NO" Type="varchar" MaxLength="50" />
+          <Property Name="QUOTE_PRINT_WHEN" Type="datetime" />
+          <Property Name="REBATE_PERC" Type="decimal" Precision="18" Scale="0" />
+          <Property Name="SENT_TO_FS_YN" Type="char" MaxLength="1" />
+          <Property Name="SHOW_NEGATIVE_EQUITY" Type="char" MaxLength="1" />
+          <Property Name="TRADEIN_REFUND" Type="money" />
+          <Property Name="TRADEIN_TOTALOFFERED" Type="money" />
+          <Property Name="VEHICLE_TRADEIN_PRINTED" Type="char" MaxLength="1" />
+          <Property Name="VEHICLE_TRADEIN2_PRINTED" Type="char" MaxLength="1" />
+          <Property Name="IdContact" Type="int" />
+          <Property Name="IdUser" Type="int" />
+          <Property Name="ClientIsDriver" Type="bit" />
+          <Property Name="IdDriver" Type="int" />
+          <Property Name="IdCompany" Type="int" />
+          <Property Name="IsActuallyDelivered" Type="bit" />
+          <Property Name="ActualDeliveryDate" Type="date" />
+          <Property Name="IdInsuranceProvider" Type="int" />
+          <Property Name="IdFinanceHouse" Type="int" />
+          <Property Name="IdStock" Type="int" />
+          <Property Name="IsStockQuote" Type="bit" Nullable="false" />
+          <Property Name="IsVinQuote" Type="bit" Nullable="false" />
+          <Property Name="VinXml" Type="varchar(max)" />
+          <Property Name="OptionXml" Type="varchar(max)" />
+          <Property Name="DateVinLookedUp" Type="datetime" />
+          <Property Name="PricingYear" Type="int" />
+          <Property Name="RELEASE_FOR_INVOICE" Type="varchar" MaxLength="1" />
+          <Property Name="IsIXQuote" Type="bit" />
+          <Property Name="IX_DealerID" Type="int" />
+          <Property Name="Electronic_OTP" Type="bit" />
+          <Property Name="QuicklySignDocKey" Type="varchar(max)" />
+          <Property Name="Quoted_DealerID" Type="int" />
+          <Property Name="UTC_VALID_UNTIL" Type="datetime" />
+          <Property Name="UTC_DATE_CREATED" Type="datetime" />
+          <Property Name="UTC_DATE_UPDATED" Type="datetime" />
+          <Property Name="UTC_PRICE_DATE" Type="datetime" />
+          <Property Name="UTC_DATE_REG" Type="datetime" />
+          <Property Name="UTC_OTP_SIGNED_WHEN" Type="datetime" />
+          <Property Name="UTC_CAR_SOLD_WHEN" Type="datetime" />
+          <Property Name="UTC_CAR_DELIVERED_WHEN" Type="datetime" />
+          <Property Name="UTC_LOST_SALE_WHEN" Type="datetime" />
+          <Property Name="UTC_DATE_DELETED" Type="datetime" />
+          <Property Name="UTC_MC_POLICY_SALES_DATE" Type="datetime" />
+          <Property Name="UTC_DATE_CONN_DRIVE_PRINTED" Type="datetime" />
+          <Property Name="UTC_DATE_SENT_TO_FS" Type="datetime" />
+          <Property Name="UTC_FIRST_REG_DATE" Type="datetime" />
+          <Property Name="UTC_INVOICE_DATE" Type="datetime" />
+          <Property Name="UTC_OTP_PRINT_WHEN" Type="datetime" />
+          <Property Name="UTC_PERF_INVOICE_DATE" Type="datetime" />
+          <Property Name="UTC_QUOTE_PRINT_WHEN" Type="datetime" />
+          <Property Name="UTC_DateVinLookedUp" Type="datetime" />
+          <Property Name="UTC_ActualDeliveryDate" Type="datetime" />
+          <Property Name="CommissionNumber" Type="varchar" MaxLength="50" />
+          <Property Name="IsCommQuote" Type="bit" />
+          <Property Name="DSP_URL" Type="nvarchar(max)" />
+          <Property Name="Had_TestDrive" Type="bit" />
         </EntityType>
         <EntityType Name="RefreshToken">
           <Key>
@@ -748,6 +1087,30 @@
             </Dependent>
           </ReferentialConstraint>
         </Association>
+        <Association Name="FK_CONTACT_USERS_CONTACTS">
+          <End Role="CONTACTS" Type="Self.CONTACTS" Multiplicity="0..1" />
+          <End Role="CONTACT_USERS" Type="Self.CONTACT_USERS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="CONTACTS">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="CONTACT_USERS">
+              <PropertyRef Name="IdContact" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_CONTACTDRIVERS_QUOTES">
+          <End Role="CONTACTS" Type="Self.CONTACTS" Multiplicity="0..1" />
+          <End Role="QUOTES" Type="Self.QUOTES" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="CONTACTS">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="QUOTES">
+              <PropertyRef Name="IdDriver" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
         <Association Name="FK_CONTACTS_LOOKUPS_Category">
           <End Role="LOOKUPS" Type="Self.LOOKUPS" Multiplicity="0..1" />
           <End Role="CONTACTS" Type="Self.CONTACTS" Multiplicity="*" />
@@ -769,6 +1132,54 @@
             </Principal>
             <Dependent Role="CONTACTS">
               <PropertyRef Name="IdTitle" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_InsuranceProvider_Lookups">
+          <End Role="LOOKUPS" Type="Self.LOOKUPS" Multiplicity="0..1" />
+          <End Role="QUOTES" Type="Self.QUOTES" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="LOOKUPS">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="QUOTES">
+              <PropertyRef Name="IdInsuranceProvider" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_QUOTE_OPTIONS_QUOTES">
+          <End Role="QUOTES" Type="Self.QUOTES" Multiplicity="0..1" />
+          <End Role="QUOTE_OPTIONS" Type="Self.QUOTE_OPTIONS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="QUOTES">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="QUOTE_OPTIONS">
+              <PropertyRef Name="IdQuote" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_QUOTES_CONTACTS">
+          <End Role="CONTACTS" Type="Self.CONTACTS" Multiplicity="0..1" />
+          <End Role="QUOTES" Type="Self.QUOTES" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="CONTACTS">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="QUOTES">
+              <PropertyRef Name="IdContact" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_QUOTES_OrderType_LOOKUPS">
+          <End Role="LOOKUPS" Type="Self.LOOKUPS" Multiplicity="1" />
+          <End Role="QUOTES" Type="Self.QUOTES" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="LOOKUPS">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="QUOTES">
+              <PropertyRef Name="ORDER_TYPE_ID" />
             </Dependent>
           </ReferentialConstraint>
         </Association>
@@ -808,11 +1219,19 @@
             </Dependent>
           </ReferentialConstraint>
         </Association>
+        <Function Name="SP_DoContactTransfer" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="ContactNo" Type="int" Mode="In" />
+          <Parameter Name="DealerID" Type="int" Mode="In" />
+          <Parameter Name="TransferToUserID" Type="varchar" Mode="In" />
+          <Parameter Name="TransferFromUserID" Type="varchar" Mode="In" />
+          <Parameter Name="TransferredByUserID" Type="varchar" Mode="In" />
+        </Function>
         <Function Name="SP_GETVBVehicles" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
           <Parameter Name="DealerID" Type="int" Mode="In" />
           <Parameter Name="UserID" Type="varchar" Mode="In" />
         </Function>
         <EntityContainer Name="SWPModelStoreContainer">
+          <EntitySet Name="CONTACT_USERS" EntityType="Self.CONTACT_USERS" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="CONTACTS" EntityType="Self.CONTACTS" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="DEALERS" EntityType="Self.DEALERS" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="INTEGRATION_CLIENTS" EntityType="Self.INTEGRATION_CLIENTS" Schema="dbo" store:Type="Tables" />
@@ -822,6 +1241,8 @@
           <EntitySet Name="LOOKUPS" EntityType="Self.LOOKUPS" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="PARAMS_API" EntityType="Self.PARAMS_API" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="PARAMS_PRO" EntityType="Self.PARAMS_PRO" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="QUOTE_OPTIONS" EntityType="Self.QUOTE_OPTIONS" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="QUOTES" EntityType="Self.QUOTES" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="RefreshToken" EntityType="Self.RefreshToken" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="REGISTER" EntityType="Self.REGISTER" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="SWP_API_Logs" EntityType="Self.SWP_API_Logs" Schema="dbo" store:Type="Tables" />
@@ -847,6 +1268,14 @@
             <End Role="VB_VEHICLE_MODEL_MM" EntitySet="VB_VEHICLE_MODEL_MM" />
             <End Role="VB_VEHICLES" EntitySet="VB_VEHICLES" />
           </AssociationSet>
+          <AssociationSet Name="FK_CONTACT_USERS_CONTACTS" Association="Self.FK_CONTACT_USERS_CONTACTS">
+            <End Role="CONTACTS" EntitySet="CONTACTS" />
+            <End Role="CONTACT_USERS" EntitySet="CONTACT_USERS" />
+          </AssociationSet>
+          <AssociationSet Name="FK_CONTACTDRIVERS_QUOTES" Association="Self.FK_CONTACTDRIVERS_QUOTES">
+            <End Role="CONTACTS" EntitySet="CONTACTS" />
+            <End Role="QUOTES" EntitySet="QUOTES" />
+          </AssociationSet>
           <AssociationSet Name="FK_CONTACTS_LOOKUPS_Category" Association="Self.FK_CONTACTS_LOOKUPS_Category">
             <End Role="LOOKUPS" EntitySet="LOOKUPS" />
             <End Role="CONTACTS" EntitySet="CONTACTS" />
@@ -854,6 +1283,22 @@
           <AssociationSet Name="FK_CONTACTS_Titles" Association="Self.FK_CONTACTS_Titles">
             <End Role="Titles" EntitySet="Titles" />
             <End Role="CONTACTS" EntitySet="CONTACTS" />
+          </AssociationSet>
+          <AssociationSet Name="FK_InsuranceProvider_Lookups" Association="Self.FK_InsuranceProvider_Lookups">
+            <End Role="LOOKUPS" EntitySet="LOOKUPS" />
+            <End Role="QUOTES" EntitySet="QUOTES" />
+          </AssociationSet>
+          <AssociationSet Name="FK_QUOTE_OPTIONS_QUOTES" Association="Self.FK_QUOTE_OPTIONS_QUOTES">
+            <End Role="QUOTES" EntitySet="QUOTES" />
+            <End Role="QUOTE_OPTIONS" EntitySet="QUOTE_OPTIONS" />
+          </AssociationSet>
+          <AssociationSet Name="FK_QUOTES_CONTACTS" Association="Self.FK_QUOTES_CONTACTS">
+            <End Role="CONTACTS" EntitySet="CONTACTS" />
+            <End Role="QUOTES" EntitySet="QUOTES" />
+          </AssociationSet>
+          <AssociationSet Name="FK_QUOTES_OrderType_LOOKUPS" Association="Self.FK_QUOTES_OrderType_LOOKUPS">
+            <End Role="LOOKUPS" EntitySet="LOOKUPS" />
+            <End Role="QUOTES" EntitySet="QUOTES" />
           </AssociationSet>
           <AssociationSet Name="FK_TASKS_CONTACTS" Association="Self.FK_TASKS_CONTACTS">
             <End Role="CONTACTS" EntitySet="CONTACTS" />
@@ -1065,6 +1510,10 @@
           <Property Name="isOtpSentEmail" Type="Boolean" />
           <Property Name="isVerifiedCell" Type="Boolean" />
           <Property Name="isVerifiedEmail" Type="Boolean" />
+          <Property Name="HD_ID" Type="String" MaxLength="150" FixedLength="false" Unicode="false" />
+          <NavigationProperty Name="CONTACT_USERS" Relationship="SWPModel.FK_CONTACT_USERS_CONTACTS" FromRole="CONTACT" ToRole="CONTACT_USERS" />
+          <NavigationProperty Name="QUOTES" Relationship="SWPModel.FK_CONTACTDRIVERS_QUOTES" FromRole="CONTACT" ToRole="QUOTE" />
+          <NavigationProperty Name="QUOTES1" Relationship="SWPModel.FK_QUOTES_CONTACTS" FromRole="CONTACT" ToRole="QUOTE" />
         </EntityType>
         <EntityType Name="LEAD_CATEGORIES">
           <Key>
@@ -1232,6 +1681,40 @@
             <End Role="USER" EntitySet="USERS" />
             <End Role="VB_BOOKINGS" EntitySet="VB_BOOKINGS" />
           </AssociationSet>
+          <EntitySet Name="CONTACT_USERS" EntityType="SWPModel.CONTACT_USERS" />
+          <AssociationSet Name="FK_CONTACT_USERS_CONTACTS" Association="SWPModel.FK_CONTACT_USERS_CONTACTS">
+            <End Role="CONTACT" EntitySet="CONTACTS" />
+            <End Role="CONTACT_USERS" EntitySet="CONTACT_USERS" />
+          </AssociationSet>
+          <FunctionImport Name="SP_DoContactTransfer">
+            <Parameter Name="ContactNo" Mode="In" Type="Int32" />
+            <Parameter Name="DealerID" Mode="In" Type="Int32" />
+            <Parameter Name="TransferToUserID" Mode="In" Type="String" />
+            <Parameter Name="TransferFromUserID" Mode="In" Type="String" />
+            <Parameter Name="TransferredByUserID" Mode="In" Type="String" />
+          </FunctionImport>
+          <EntitySet Name="QUOTE_OPTIONS" EntityType="SWPModel.QUOTE_OPTIONS" />
+          <EntitySet Name="QUOTES" EntityType="SWPModel.QUOTE" />
+          <AssociationSet Name="FK_CONTACTDRIVERS_QUOTES" Association="SWPModel.FK_CONTACTDRIVERS_QUOTES">
+            <End Role="CONTACT" EntitySet="CONTACTS" />
+            <End Role="QUOTE" EntitySet="QUOTES" />
+          </AssociationSet>
+          <AssociationSet Name="FK_QUOTES_CONTACTS" Association="SWPModel.FK_QUOTES_CONTACTS">
+            <End Role="CONTACT" EntitySet="CONTACTS" />
+            <End Role="QUOTE" EntitySet="QUOTES" />
+          </AssociationSet>
+          <AssociationSet Name="FK_InsuranceProvider_Lookups" Association="SWPModel.FK_InsuranceProvider_Lookups">
+            <End Role="LOOKUP" EntitySet="LOOKUPS" />
+            <End Role="QUOTE" EntitySet="QUOTES" />
+          </AssociationSet>
+          <AssociationSet Name="FK_QUOTES_OrderType_LOOKUPS" Association="SWPModel.FK_QUOTES_OrderType_LOOKUPS">
+            <End Role="LOOKUP" EntitySet="LOOKUPS" />
+            <End Role="QUOTE" EntitySet="QUOTES" />
+          </AssociationSet>
+          <AssociationSet Name="FK_QUOTE_OPTIONS_QUOTES" Association="SWPModel.FK_QUOTE_OPTIONS_QUOTES">
+            <End Role="QUOTE" EntitySet="QUOTES" />
+            <End Role="QUOTE_OPTIONS" EntitySet="QUOTE_OPTIONS" />
+          </AssociationSet>
         </EntityContainer>
         <EntityType Name="INTEGRATION_CLIENTS">
           <Key>
@@ -1389,6 +1872,8 @@
           <Property Name="ACTIVE_YN" Type="String" MaxLength="1" FixedLength="true" Unicode="false" />
           <Property Name="DISPLAY_YN" Type="String" MaxLength="1" FixedLength="true" Unicode="false" />
           <NavigationProperty Name="CONTACTS" Relationship="SWPModel.FK_CONTACTS_LOOKUPS_Category" FromRole="LOOKUP" ToRole="CONTACT" />
+          <NavigationProperty Name="QUOTES" Relationship="SWPModel.FK_InsuranceProvider_Lookups" FromRole="LOOKUP" ToRole="QUOTE" />
+          <NavigationProperty Name="QUOTES1" Relationship="SWPModel.FK_QUOTES_OrderType_LOOKUPS" FromRole="LOOKUP" ToRole="QUOTE" />
         </EntityType>
         <EntityType Name="REGISTER">
           <Key>
@@ -1797,6 +2282,423 @@
             </Dependent>
           </ReferentialConstraint>
         </Association>
+        <EntityType Name="CONTACT_USERS">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="DEALER_ID" Type="Int32" Nullable="false" />
+          <Property Name="CONTACT_NO" Type="Int32" Nullable="false" />
+          <Property Name="USER_ID" Type="String" Nullable="false" MaxLength="15" FixedLength="false" Unicode="true" />
+          <Property Name="IdUser" Type="Int32" />
+          <Property Name="IdContact" Type="Int32" />
+          <NavigationProperty Name="CONTACT" Relationship="SWPModel.FK_CONTACT_USERS_CONTACTS" FromRole="CONTACT_USERS" ToRole="CONTACT" />
+        </EntityType>
+        <Association Name="FK_CONTACT_USERS_CONTACTS">
+          <End Type="SWPModel.CONTACT" Role="CONTACT" Multiplicity="0..1" />
+          <End Type="SWPModel.CONTACT_USERS" Role="CONTACT_USERS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="CONTACT">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="CONTACT_USERS">
+              <PropertyRef Name="IdContact" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityType Name="QUOTE_OPTIONS">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="DEALER_ID" Type="Int32" Nullable="false" />
+          <Property Name="QUOTE_NO" Type="Int32" Nullable="false" />
+          <Property Name="CONTACT_NO" Type="Int32" />
+          <Property Name="COMPANY_NO" Type="Int32" />
+          <Property Name="MODEL_CODE" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="OPTION_CODE" Type="String" Nullable="false" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Name="OPTION_DESC" Type="String" Nullable="false" MaxLength="1000" FixedLength="false" Unicode="false" />
+          <Property Name="CATEGORY" Type="String" Nullable="false" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Name="PACKAGE_NAME" Type="String" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Name="OPTION_FLAG" Type="String" Nullable="false" MaxLength="1" FixedLength="true" Unicode="false" />
+          <Property Name="OPTION_PRICE" Type="Decimal" Nullable="false" Precision="19" Scale="4" />
+          <Property Name="MODEL_YEAR" Type="String" MaxLength="5" FixedLength="false" Unicode="false" />
+          <Property Name="INCL_TAX_YN" Type="String" MaxLength="1" FixedLength="true" Unicode="false" />
+          <Property Name="COST" Type="Decimal" Precision="19" Scale="4" />
+          <Property Name="SUPPLIER" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="NOTE" Type="String" MaxLength="250" FixedLength="false" Unicode="false" />
+          <Property Name="IdQuote" Type="Int32" />
+          <NavigationProperty Name="QUOTE" Relationship="SWPModel.FK_QUOTE_OPTIONS_QUOTES" FromRole="QUOTE_OPTIONS" ToRole="QUOTE" />
+        </EntityType>
+        <EntityType Name="QUOTE">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="DEALER_ID" Type="Int32" Nullable="false" />
+          <Property Name="QUOTE_NO" Type="Int32" Nullable="false" />
+          <Property Name="CONTACT_NO" Type="Int32" Nullable="false" />
+          <Property Name="COMPANY_NO" Type="Int32" />
+          <Property Name="REG_IN_COMPANYNAME_YN" Type="String" Nullable="false" MaxLength="1" FixedLength="true" Unicode="false" />
+          <Property Name="VALID_UNTIL" Type="DateTime" Nullable="false" Precision="3" />
+          <Property Name="DATE_CREATED" Type="DateTime" Nullable="false" Precision="3" />
+          <Property Name="CREATED_BY" Type="String" Nullable="false" MaxLength="15" FixedLength="false" Unicode="false" />
+          <Property Name="DATE_UPDATED" Type="DateTime" Precision="3" />
+          <Property Name="UPDATED_BY" Type="String" MaxLength="15" FixedLength="false" Unicode="false" />
+          <Property Name="DEAL_NUMBER" Type="Int32" Nullable="false" />
+          <Property Name="PRICE_DATE" Type="DateTime" Nullable="false" Precision="3" />
+          <Property Name="PRICE_CATEGORY_ID" Type="Int32" Nullable="false" />
+          <Property Name="ORDER_TYPE_ID" Type="Int32" Nullable="false" />
+          <Property Name="BRAND" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="SERIES_CODE" Type="String" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Name="SERIES_DESC" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+          <Property Name="BODY_CODE" Type="String" Nullable="false" MaxLength="10" FixedLength="false" Unicode="false" />
+          <Property Name="MODEL_CODE" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+          <Property Name="MODEL_DESC" Type="String" MaxLength="250" FixedLength="false" Unicode="false" />
+          <Property Name="CHASSIS_NO" Type="String" MaxLength="25" FixedLength="false" Unicode="false" />
+          <Property Name="VIN_NO" Type="String" MaxLength="25" FixedLength="false" Unicode="false" />
+          <Property Name="ENGINE_NO" Type="String" MaxLength="25" FixedLength="false" Unicode="false" />
+          <Property Name="STOCK_NO" Type="String" MaxLength="25" FixedLength="false" Unicode="false" />
+          <Property Name="REG_NO" Type="String" MaxLength="25" FixedLength="false" Unicode="false" />
+          <Property Name="DATE_REG" Type="DateTime" Precision="3" />
+          <Property Name="MODEL_YEAR" Type="Int32" Nullable="false" />
+          <Property Name="MILEAGE" Type="String" MaxLength="10" FixedLength="false" Unicode="false" />
+          <Property Name="CUSTOMER_ORDER_NUMBER" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
+          <Property Name="OUR_ORDER_NUMBER" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
+          <Property Name="MANUF_JOB_NO" Type="String" MaxLength="25" FixedLength="false" Unicode="false" />
+          <Property Name="LAST_TRACK_POINT" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
+          <Property Name="EXT_LAC_CODE" Type="String" MaxLength="10" FixedLength="false" Unicode="false" />
+          <Property Name="EXT_LAC_DESC" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="EXT_COLOUR_CODE" Type="String" MaxLength="10" FixedLength="false" Unicode="false" />
+          <Property Name="EXT_COLOUR_DESC" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+          <Property Name="INT_TRIMTYPE_CODE" Type="String" MaxLength="10" FixedLength="false" Unicode="false" />
+          <Property Name="INT_TRIMTYPE_DESC" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="INT_TRIM_CODE" Type="String" Nullable="false" MaxLength="10" FixedLength="false" Unicode="false" />
+          <Property Name="INT_TRIM_DESC" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+          <Property Name="EXT_PICNAME" Type="String" MaxLength="2000" FixedLength="false" Unicode="false" />
+          <Property Name="INT_PICNAME" Type="String" MaxLength="2000" FixedLength="false" Unicode="false" />
+          <Property Name="PACKAGE_CODE" Type="String" MaxLength="10" FixedLength="false" Unicode="false" />
+          <Property Name="PACKAGE_DESC" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="VEHICLE_PRICE" Type="Decimal" Nullable="false" Precision="19" Scale="4" />
+          <Property Name="EXT_COLOUR_PRICE" Type="Decimal" Nullable="false" Precision="19" Scale="4" />
+          <Property Name="INT_TRIM_PRICE" Type="Decimal" Nullable="false" Precision="19" Scale="4" />
+          <Property Name="PACKAGE_PRICE" Type="Decimal" Nullable="false" Precision="19" Scale="4" />
+          <Property Name="SUNDRIES" Type="Decimal" Nullable="false" Precision="19" Scale="4" />
+          <Property Name="LICENCE_AND_REG_FEE" Type="Decimal" Nullable="false" Precision="19" Scale="4" />
+          <Property Name="MANUF_FITTED_OPTIONS" Type="Decimal" Nullable="false" Precision="19" Scale="4" />
+          <Property Name="DEALER_ADDED_OPTIONS" Type="Decimal" Nullable="false" Precision="19" Scale="4" />
+          <Property Name="VAP_OPTIONS" Type="Decimal" Nullable="false" Precision="19" Scale="4" />
+          <Property Name="TOTAL_VEHICLE_COST" Type="Decimal" Nullable="false" Precision="19" Scale="4" />
+          <Property Name="DEPOSIT_PERC" Type="Decimal" Nullable="false" Precision="13" Scale="10" />
+          <Property Name="DISCOUNT_PERC" Type="Decimal" Nullable="false" Precision="13" Scale="10" />
+          <Property Name="RESIDUAL_PERC" Type="Decimal" Nullable="false" Precision="12" Scale="10" />
+          <Property Name="FUTURE_DEPOSIT_PERC" Type="Decimal" Nullable="false" Precision="12" Scale="10" />
+          <Property Name="DEPOSIT_AMOUNT" Type="Decimal" Nullable="false" Precision="19" Scale="4" />
+          <Property Name="DISCOUNT_AMOUNT" Type="Decimal" Nullable="false" Precision="19" Scale="4" />
+          <Property Name="RESIDUAL_AMOUNT" Type="Decimal" Nullable="false" Precision="19" Scale="4" />
+          <Property Name="FUTURE_DEPOSIT_AMOUNT" Type="Decimal" Nullable="false" Precision="19" Scale="4" />
+          <Property Name="EXTRA_CASH_DEPOSIT" Type="Decimal" Nullable="false" Precision="19" Scale="4" />
+          <Property Name="TRADEIN_EQUITY" Type="Decimal" Nullable="false" Precision="19" Scale="4" />
+          <Property Name="TOTAL_DEPOSIT" Type="Decimal" Precision="19" Scale="4" />
+          <Property Name="BALANCE_PAYABLE" Type="Decimal" Precision="19" Scale="4" />
+          <Property Name="TOTAL_VAT_AMOUNT" Type="Decimal" Nullable="false" Precision="19" Scale="4" />
+          <Property Name="PAY_IN_ADVANCE_YN" Type="String" MaxLength="1" FixedLength="true" Unicode="false" />
+          <Property Name="INTEREST_RATE" Type="Decimal" Precision="8" Scale="4" />
+          <Property Name="INSTALLMENT_MONTHS_1" Type="Int32" />
+          <Property Name="INSTALLMENT_1" Type="Decimal" Precision="19" Scale="4" />
+          <Property Name="INSTALLMENT_MONTHS_2" Type="Int32" />
+          <Property Name="INSTALLMENT_2" Type="Decimal" Precision="19" Scale="4" />
+          <Property Name="INSTALLMENT_MONTHS_3" Type="Int32" />
+          <Property Name="INSTALLMENT_3" Type="Decimal" Precision="19" Scale="4" />
+          <Property Name="FINANCE_METHOD" Type="String" MaxLength="35" FixedLength="false" Unicode="false" />
+          <Property Name="BANK_NAME" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="BRANCH_NAME" Type="String" MaxLength="500" FixedLength="false" Unicode="false" />
+          <Property Name="BRANCH_ADDRESS" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="BRANCH_CONTACT_PERSON" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="BRANCH_CONTACT_TELNO" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="BRANCH_CONTACT_FAX" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="DISC_AUTH_NEEDED_YN" Type="String" Nullable="false" MaxLength="1" FixedLength="true" Unicode="false" />
+          <Property Name="DISC_AUTH_CODE" Type="String" MaxLength="10" FixedLength="false" Unicode="false" />
+          <Property Name="DISC_AUTH_GRANTED_YN" Type="String" MaxLength="1" FixedLength="true" Unicode="false" />
+          <Property Name="DISC_AUTH_GRANTED_BY" Type="String" MaxLength="15" FixedLength="false" Unicode="false" />
+          <Property Name="QUOTE_AUTH_NEEDED_YN" Type="String" Nullable="false" MaxLength="1" FixedLength="true" Unicode="false" />
+          <Property Name="QUOTE_AUTH_CODE" Type="String" MaxLength="10" FixedLength="false" Unicode="false" />
+          <Property Name="QUOTE_AUTH_GRANTED_YN" Type="String" MaxLength="1" FixedLength="true" Unicode="false" />
+          <Property Name="QUOTE_AUTH_GRANTED_BY" Type="String" MaxLength="15" FixedLength="false" Unicode="false" />
+          <Property Name="OTP_AUTH_NEEDED_YN" Type="String" Nullable="false" MaxLength="1" FixedLength="true" Unicode="false" />
+          <Property Name="OTP_AUTH_CODE" Type="String" MaxLength="10" FixedLength="false" Unicode="false" />
+          <Property Name="OTP_AUTH_GRANTED_YN" Type="String" MaxLength="1" FixedLength="true" Unicode="false" />
+          <Property Name="OTP_AUTH_GRANTED_BY" Type="String" MaxLength="15" FixedLength="false" Unicode="false" />
+          <Property Name="CHASSISNO_LOOKEDUP_YN" Type="String" Nullable="false" MaxLength="1" FixedLength="true" Unicode="false" />
+          <Property Name="STOCKNO_LOOKEDUP_YN" Type="String" Nullable="false" MaxLength="1" FixedLength="true" Unicode="false" />
+          <Property Name="QUOTE_PRINT_COUNT" Type="Int32" Nullable="false" />
+          <Property Name="OTP_PRINT_COUNT" Type="Int32" Nullable="false" />
+          <Property Name="OTP_SIGNED_YN" Type="String" Nullable="false" MaxLength="1" FixedLength="true" Unicode="false" />
+          <Property Name="OTP_SIGNED_WHEN" Type="DateTime" Precision="3" />
+          <Property Name="OTP_SIGNED_BY" Type="String" MaxLength="15" FixedLength="false" Unicode="false" />
+          <Property Name="CAR_SOLD_YN" Type="String" Nullable="false" MaxLength="1" FixedLength="true" Unicode="false" />
+          <Property Name="CAR_SOLD_WHEN" Type="DateTime" Precision="3" />
+          <Property Name="CAR_SOLD_BY" Type="String" MaxLength="15" FixedLength="false" Unicode="false" />
+          <Property Name="CAR_DELIVERED_YN" Type="String" Nullable="false" MaxLength="1" FixedLength="true" Unicode="false" />
+          <Property Name="CAR_DELIVERED_WHEN" Type="DateTime" Precision="3" />
+          <Property Name="CAR_DELIVERED_BY" Type="String" MaxLength="15" FixedLength="false" Unicode="false" />
+          <Property Name="LOST_SALE_YN" Type="String" MaxLength="1" FixedLength="true" Unicode="false" />
+          <Property Name="LOST_SALE_WHEN" Type="DateTime" Precision="3" />
+          <Property Name="LOST_SALE_BY" Type="String" MaxLength="15" FixedLength="false" Unicode="false" />
+          <Property Name="STATUS" Type="String" MaxLength="40" FixedLength="false" Unicode="false" />
+          <Property Name="DELETED_YN" Type="String" Nullable="false" MaxLength="1" FixedLength="true" Unicode="false" />
+          <Property Name="DELETED_BY" Type="String" MaxLength="15" FixedLength="false" Unicode="false" />
+          <Property Name="DATE_DELETED" Type="DateTime" Precision="3" />
+          <Property Name="INSURANCE_YN" Type="String" MaxLength="1" FixedLength="true" Unicode="false" />
+          <Property Name="CLAIM_FREE_YEARS" Type="Int32" />
+          <Property Name="COVER_TYPE" Type="String" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Name="INSURANCE_TOTAL_VALUE" Type="Decimal" Precision="19" Scale="4" />
+          <Property Name="ANYONE_CAN_DRIVE_YN" Type="String" MaxLength="1" FixedLength="true" Unicode="false" />
+          <Property Name="RISK_FLAG_1" Type="Int32" />
+          <Property Name="RISK_FLAG_2" Type="Int32" />
+          <Property Name="RISK_FLAG_3" Type="Int32" />
+          <Property Name="RIOT_PREM" Type="Decimal" Precision="19" Scale="4" />
+          <Property Name="RENTAL_PREM" Type="Decimal" Precision="19" Scale="4" />
+          <Property Name="INSURANCE_PREM" Type="Decimal" Precision="19" Scale="4" />
+          <Property Name="VERSION" Type="String" MaxLength="10" FixedLength="false" Unicode="false" />
+          <Property Name="LEAD_ID" Type="Int32" />
+          <Property Name="LEAD_ID1" Type="Int32" />
+          <Property Name="LEAD_ID2" Type="Int32" />
+          <Property Name="LEAD_ID3" Type="Int32" />
+          <Property Name="LEAD_ID4" Type="Int32" />
+          <Property Name="LEAD_ID5" Type="Int32" />
+          <Property Name="NOTES" Type="String" MaxLength="2048" FixedLength="false" Unicode="false" />
+          <Property Name="TOTAL_VEHICLE_COST_EX_TAX" Type="Decimal" Nullable="false" Precision="19" Scale="4" />
+          <Property Name="SELL_TO_COMPANY_YN" Type="String" Nullable="false" MaxLength="1" FixedLength="true" Unicode="false" />
+          <Property Name="QUICK_QUOTE_YN" Type="String" Nullable="false" MaxLength="1" FixedLength="true" Unicode="false" />
+          <Property Name="ORIGIN_ID" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
+          <Property Name="SOLD_TO_NAME" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="SOLD_TO_ADDRESS" Type="String" MaxLength="150" FixedLength="false" Unicode="false" />
+          <Property Name="DELIVER_TO_NAME" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="DELIVER_TO_ADDRESS" Type="String" MaxLength="150" FixedLength="false" Unicode="false" />
+          <Property Name="REFERRED_BY" Type="Int32" />
+          <Property Name="DEMO_DONE_YN" Type="String" MaxLength="1" FixedLength="true" Unicode="false" />
+          <Property Name="DMS_STATUS" Type="String" MaxLength="1" FixedLength="true" Unicode="false" />
+          <Property Name="SUBMIT_COUNT" Type="Int32" />
+          <Property Name="PRE_DELIVERY_FEE" Type="Decimal" Precision="19" Scale="4" />
+          <Property Name="FINANCE_SERVICE_PROV_FEE" Type="Decimal" Precision="19" Scale="4" />
+          <Property Name="USER_NOTES" Type="String" MaxLength="1000" FixedLength="false" Unicode="false" />
+          <Property Name="FINANCE_SUBMIT_COUNT" Type="String" MaxLength="1" FixedLength="true" Unicode="false" />
+          <Property Name="FINANCE_STATUS" Type="String" MaxLength="1" FixedLength="true" Unicode="false" />
+          <Property Name="FINANCE_REF_NO" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="MC_POLICY_EXTENTION" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="PNA_OPTIONS" Type="Decimal" Nullable="false" Precision="19" Scale="4" />
+          <Property Name="LOCAL_PRICE" Type="Decimal" Nullable="false" Precision="19" Scale="4" />
+          <Property Name="RATE_ON_QUOTE" Type="Decimal" Precision="9" Scale="0" />
+          <Property Name="LOCAL_PRINCIPAL_DEBT" Type="Decimal" Nullable="false" Precision="19" Scale="4" />
+          <Property Name="LOCAL_VAT_AMOUNT" Type="Decimal" Precision="19" Scale="4" />
+          <Property Name="LOCAL_PRICE_EXCL" Type="Decimal" Precision="19" Scale="4" />
+          <Property Name="VEHICLE_COST" Type="Decimal" Precision="19" Scale="4" />
+          <Property Name="SCHEME" Type="Decimal" Precision="19" Scale="4" />
+          <Property Name="CPS" Type="Decimal" Precision="19" Scale="4" />
+          <Property Name="FINANCE_REBATE" Type="Decimal" Precision="19" Scale="4" />
+          <Property Name="PDI_COST" Type="Decimal" Precision="19" Scale="4" />
+          <Property Name="COMP_INSURANCE" Type="Decimal" Precision="19" Scale="4" />
+          <Property Name="BANK_INSURANCE" Type="Decimal" Precision="19" Scale="4" />
+          <Property Name="AD_COVER" Type="Decimal" Precision="19" Scale="4" />
+          <Property Name="MOTOR_CLUB" Type="Decimal" Precision="19" Scale="4" />
+          <Property Name="UNIT_PROFIT" Type="Decimal" Precision="19" Scale="4" />
+          <Property Name="OTHER_ACCESSORIES" Type="Decimal" Precision="19" Scale="4" />
+          <Property Name="BACKEND_PROFIT" Type="Decimal" Precision="19" Scale="4" />
+          <Property Name="TOTAL_PROFIT" Type="Decimal" Precision="19" Scale="4" />
+          <Property Name="REG_AUTHORITY" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="SALES_TYPE" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="FLEET_COMPANY" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="FLEET_CODE" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="CONDITION" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="FREEDOM_OF_CHOICE" Type="String" MaxLength="10" FixedLength="true" Unicode="false" />
+          <Property Name="MC_WARRANTY_EXTENSION" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="MC_MECH_CHECK_NO" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="MC_POLICY_SALES_DATE" Type="DateTime" Precision="3" />
+          <Property Name="MC_POLICY_NO" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="MC_POLICY_CODE" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="PRE_OWNED_FREEWAY_PLAN_NO" Type="String" MaxLength="10" FixedLength="true" Unicode="false" />
+          <Property Name="MM_CODE" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="RETAIL_REG_REF_NO" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="RETAIL_REG_STATUS" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
+          <Property Name="EXTENDED_WARRANTY" Type="Decimal" Precision="19" Scale="4" />
+          <Property Name="DFA_SELL_TOTAL" Type="Decimal" Precision="19" Scale="4" />
+          <Property Name="DFA_COST_TOTAL" Type="Decimal" Precision="19" Scale="4" />
+          <Property Name="VAP_PROFIT" Type="Decimal" Precision="19" Scale="4" />
+          <Property Name="TOTAL_NC_OPTIONS" Type="Decimal" Precision="19" Scale="4" />
+          <Property Name="RETAIL_OPTIONS_1" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="RETAIL_OPTIONS_2" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="RETAIL_OPTIONS_3" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="RETAIL_OPTIONS_4" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="RETAIL_OPTIONS_5" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="SHOW_INSTALLMENT" Type="String" MaxLength="1" FixedLength="true" Unicode="false" />
+          <Property Name="ON_THE_ROAD_FEE" Type="Decimal" Precision="19" Scale="4" />
+          <Property Name="SHOW_THANK_YOU_MSG" Type="String" MaxLength="1" FixedLength="true" Unicode="false" />
+          <Property Name="ORIGINAL_CONTACT" Type="String" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Name="DISPLAY_MODEL_YEAR" Type="Int32" />
+          <Property Name="MULTIPLIER" Type="Int32" />
+          <Property Name="CONTACTS_ADDED" Type="Int32" />
+          <Property Name="ORIGINAL_QUOTE_NUM" Type="Int32" />
+          <Property Name="FLEET_SALE_TYPE" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
+          <Property Name="FLEET_SALE" Type="String" MaxLength="1" FixedLength="true" Unicode="false" />
+          <Property Name="FFA_SELL_TOTAL" Type="Decimal" Precision="19" Scale="4" />
+          <Property Name="FFA_COST_TOTAL" Type="Decimal" Precision="19" Scale="4" />
+          <Property Name="FACTORY_ASSIST" Type="Decimal" Precision="19" Scale="4" />
+          <Property Name="RETAIL_INCENTIVE" Type="Decimal" Precision="19" Scale="4" />
+          <Property Name="MANUAL_FLEET_CLAIM" Type="Decimal" Precision="19" Scale="4" />
+          <Property Name="GP" Type="String" MaxLength="10" FixedLength="false" Unicode="false" />
+          <Property Name="SERITI_DEALER_CODE" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="BRANCH_CLNT_ACCOUNT_NO" Type="String" MaxLength="15" FixedLength="false" Unicode="false" />
+          <Property Name="BRANCH_CODE" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="BRANCH_VAT_REG" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="CLIENT_DETAILS_PRINTED" Type="String" MaxLength="1" FixedLength="true" Unicode="false" />
+          <Property Name="CO2_TAX" Type="Decimal" Precision="19" Scale="4" />
+          <Property Name="CONN_DRIVE_ATTACHED_IDNUM" Type="String" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Name="CONN_DRIVE_PRINTED_YN" Type="String" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Name="DATE_CONN_DRIVE_PRINTED" Type="DateTime" Precision="3" />
+          <Property Name="DATE_SENT_TO_FS" Type="DateTime" Precision="3" />
+          <Property Name="EMAIL_QUOTE_YN" Type="String" MaxLength="1" FixedLength="true" Unicode="false" />
+          <Property Name="FACTORY_ASSISTANCE" Type="Decimal" Precision="19" Scale="4" />
+          <Property Name="FAP" Type="Decimal" Precision="19" Scale="4" />
+          <Property Name="FAP_PERC" Type="Decimal" Precision="18" Scale="0" />
+          <Property Name="FIRST_REG_DATE" Type="DateTime" Precision="3" />
+          <Property Name="FLEET_REBATE" Type="Decimal" Precision="19" Scale="4" />
+          <Property Name="FS_APPROVED_YN" Type="String" MaxLength="1" FixedLength="true" Unicode="false" />
+          <Property Name="INVOICE_DATE" Type="DateTime" Precision="3" />
+          <Property Name="INVOICE_NO" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="LETTER_APPROVAL_PRINTED" Type="String" MaxLength="1" FixedLength="true" Unicode="false" />
+          <Property Name="LETTER_APPROVAL2_PRINTED" Type="String" MaxLength="1" FixedLength="true" Unicode="false" />
+          <Property Name="LICENCE_AND_REG_COST" Type="Decimal" Precision="19" Scale="4" />
+          <Property Name="LOST_SALE_MAKE" Type="String" MaxLength="25" FixedLength="false" Unicode="false" />
+          <Property Name="LOST_SALE_MODEL" Type="String" MaxLength="25" FixedLength="false" Unicode="false" />
+          <Property Name="LOST_SALE_REASON" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+          <Property Name="LOST_SALE_SERIES" Type="String" MaxLength="25" FixedLength="false" Unicode="false" />
+          <Property Name="LOST_SALE_TYPE" Type="String" MaxLength="1" FixedLength="true" Unicode="false" />
+          <Property Name="MM_QUOTE_YN" Type="String" MaxLength="1" FixedLength="true" Unicode="false" />
+          <Property Name="NOTE_TOP_YN" Type="String" Nullable="false" MaxLength="1" FixedLength="true" Unicode="false" />
+          <Property Name="OTP_PRINT_WHEN" Type="DateTime" Precision="3" />
+          <Property Name="PERF_INVOICE_DATE" Type="DateTime" Precision="3" />
+          <Property Name="PERF_INVOICE_NO" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="QUOTE_PRINT_WHEN" Type="DateTime" Precision="3" />
+          <Property Name="REBATE_PERC" Type="Decimal" Precision="18" Scale="0" />
+          <Property Name="SENT_TO_FS_YN" Type="String" MaxLength="1" FixedLength="true" Unicode="false" />
+          <Property Name="SHOW_NEGATIVE_EQUITY" Type="String" MaxLength="1" FixedLength="true" Unicode="false" />
+          <Property Name="TRADEIN_REFUND" Type="Decimal" Precision="19" Scale="4" />
+          <Property Name="TRADEIN_TOTALOFFERED" Type="Decimal" Precision="19" Scale="4" />
+          <Property Name="VEHICLE_TRADEIN_PRINTED" Type="String" MaxLength="1" FixedLength="true" Unicode="false" />
+          <Property Name="VEHICLE_TRADEIN2_PRINTED" Type="String" MaxLength="1" FixedLength="true" Unicode="false" />
+          <Property Name="IdContact" Type="Int32" />
+          <Property Name="IdUser" Type="Int32" />
+          <Property Name="ClientIsDriver" Type="Boolean" />
+          <Property Name="IdDriver" Type="Int32" />
+          <Property Name="IdCompany" Type="Int32" />
+          <Property Name="IsActuallyDelivered" Type="Boolean" />
+          <Property Name="ActualDeliveryDate" Type="DateTime" Precision="0" />
+          <Property Name="IdInsuranceProvider" Type="Int32" />
+          <Property Name="IdFinanceHouse" Type="Int32" />
+          <Property Name="IdStock" Type="Int32" />
+          <Property Name="IsStockQuote" Type="Boolean" Nullable="false" />
+          <Property Name="IsVinQuote" Type="Boolean" Nullable="false" />
+          <Property Name="VinXml" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+          <Property Name="OptionXml" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+          <Property Name="DateVinLookedUp" Type="DateTime" Precision="3" />
+          <Property Name="PricingYear" Type="Int32" />
+          <Property Name="RELEASE_FOR_INVOICE" Type="String" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Name="IsIXQuote" Type="Boolean" />
+          <Property Name="IX_DealerID" Type="Int32" />
+          <Property Name="Electronic_OTP" Type="Boolean" />
+          <Property Name="QuicklySignDocKey" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+          <Property Name="Quoted_DealerID" Type="Int32" />
+          <Property Name="UTC_VALID_UNTIL" Type="DateTime" Precision="3" />
+          <Property Name="UTC_DATE_CREATED" Type="DateTime" Precision="3" />
+          <Property Name="UTC_DATE_UPDATED" Type="DateTime" Precision="3" />
+          <Property Name="UTC_PRICE_DATE" Type="DateTime" Precision="3" />
+          <Property Name="UTC_DATE_REG" Type="DateTime" Precision="3" />
+          <Property Name="UTC_OTP_SIGNED_WHEN" Type="DateTime" Precision="3" />
+          <Property Name="UTC_CAR_SOLD_WHEN" Type="DateTime" Precision="3" />
+          <Property Name="UTC_CAR_DELIVERED_WHEN" Type="DateTime" Precision="3" />
+          <Property Name="UTC_LOST_SALE_WHEN" Type="DateTime" Precision="3" />
+          <Property Name="UTC_DATE_DELETED" Type="DateTime" Precision="3" />
+          <Property Name="UTC_MC_POLICY_SALES_DATE" Type="DateTime" Precision="3" />
+          <Property Name="UTC_DATE_CONN_DRIVE_PRINTED" Type="DateTime" Precision="3" />
+          <Property Name="UTC_DATE_SENT_TO_FS" Type="DateTime" Precision="3" />
+          <Property Name="UTC_FIRST_REG_DATE" Type="DateTime" Precision="3" />
+          <Property Name="UTC_INVOICE_DATE" Type="DateTime" Precision="3" />
+          <Property Name="UTC_OTP_PRINT_WHEN" Type="DateTime" Precision="3" />
+          <Property Name="UTC_PERF_INVOICE_DATE" Type="DateTime" Precision="3" />
+          <Property Name="UTC_QUOTE_PRINT_WHEN" Type="DateTime" Precision="3" />
+          <Property Name="UTC_DateVinLookedUp" Type="DateTime" Precision="3" />
+          <Property Name="UTC_ActualDeliveryDate" Type="DateTime" Precision="3" />
+          <Property Name="CommissionNumber" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="IsCommQuote" Type="Boolean" />
+          <Property Name="DSP_URL" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <Property Name="Had_TestDrive" Type="Boolean" />
+          <NavigationProperty Name="CONTACT" Relationship="SWPModel.FK_CONTACTDRIVERS_QUOTES" FromRole="QUOTE" ToRole="CONTACT" />
+          <NavigationProperty Name="CONTACT1" Relationship="SWPModel.FK_QUOTES_CONTACTS" FromRole="QUOTE" ToRole="CONTACT" />
+          <NavigationProperty Name="LOOKUP" Relationship="SWPModel.FK_InsuranceProvider_Lookups" FromRole="QUOTE" ToRole="LOOKUP" />
+          <NavigationProperty Name="LOOKUP1" Relationship="SWPModel.FK_QUOTES_OrderType_LOOKUPS" FromRole="QUOTE" ToRole="LOOKUP" />
+          <NavigationProperty Name="QUOTE_OPTIONS" Relationship="SWPModel.FK_QUOTE_OPTIONS_QUOTES" FromRole="QUOTE" ToRole="QUOTE_OPTIONS" />
+        </EntityType>
+        <Association Name="FK_CONTACTDRIVERS_QUOTES">
+          <End Type="SWPModel.CONTACT" Role="CONTACT" Multiplicity="0..1" />
+          <End Type="SWPModel.QUOTE" Role="QUOTE" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="CONTACT">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="QUOTE">
+              <PropertyRef Name="IdDriver" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_QUOTES_CONTACTS">
+          <End Type="SWPModel.CONTACT" Role="CONTACT" Multiplicity="0..1" />
+          <End Type="SWPModel.QUOTE" Role="QUOTE" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="CONTACT">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="QUOTE">
+              <PropertyRef Name="IdContact" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_InsuranceProvider_Lookups">
+          <End Type="SWPModel.LOOKUP" Role="LOOKUP" Multiplicity="0..1" />
+          <End Type="SWPModel.QUOTE" Role="QUOTE" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="LOOKUP">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="QUOTE">
+              <PropertyRef Name="IdInsuranceProvider" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_QUOTES_OrderType_LOOKUPS">
+          <End Type="SWPModel.LOOKUP" Role="LOOKUP" Multiplicity="1" />
+          <End Type="SWPModel.QUOTE" Role="QUOTE" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="LOOKUP">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="QUOTE">
+              <PropertyRef Name="ORDER_TYPE_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_QUOTE_OPTIONS_QUOTES">
+          <End Type="SWPModel.QUOTE" Role="QUOTE" Multiplicity="0..1" />
+          <End Type="SWPModel.QUOTE_OPTIONS" Role="QUOTE_OPTIONS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="QUOTE">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="QUOTE_OPTIONS">
+              <PropertyRef Name="IdQuote" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
       </Schema>
     </edmx:ConceptualModels>
     <!-- C-S mapping content -->
@@ -1806,6 +2708,7 @@
           <EntitySetMapping Name="CONTACTS">
             <EntityTypeMapping TypeName="SWPModel.CONTACT">
               <MappingFragment StoreEntitySet="CONTACTS">
+                <ScalarProperty Name="HD_ID" ColumnName="HD_ID" />
                 <ScalarProperty Name="isVerifiedEmail" ColumnName="isVerifiedEmail" />
                 <ScalarProperty Name="isVerifiedCell" ColumnName="isVerifiedCell" />
                 <ScalarProperty Name="isOtpSentEmail" ColumnName="isOtpSentEmail" />
@@ -2543,6 +3446,348 @@
                 <ScalarProperty Name="ClientID" ColumnName="ClientID" />
                 <ScalarProperty Name="UserName" ColumnName="UserName" />
                 <ScalarProperty Name="UserId" ColumnName="UserId" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="CONTACT_USERS">
+            <EntityTypeMapping TypeName="SWPModel.CONTACT_USERS">
+              <MappingFragment StoreEntitySet="CONTACT_USERS">
+                <ScalarProperty Name="IdContact" ColumnName="IdContact" />
+                <ScalarProperty Name="IdUser" ColumnName="IdUser" />
+                <ScalarProperty Name="USER_ID" ColumnName="USER_ID" />
+                <ScalarProperty Name="CONTACT_NO" ColumnName="CONTACT_NO" />
+                <ScalarProperty Name="DEALER_ID" ColumnName="DEALER_ID" />
+                <ScalarProperty Name="ID" ColumnName="ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <FunctionImportMapping FunctionImportName="SP_DoContactTransfer" FunctionName="SWPModel.Store.SP_DoContactTransfer" />
+          <EntitySetMapping Name="QUOTE_OPTIONS">
+            <EntityTypeMapping TypeName="SWPModel.QUOTE_OPTIONS">
+              <MappingFragment StoreEntitySet="QUOTE_OPTIONS">
+                <ScalarProperty Name="IdQuote" ColumnName="IdQuote" />
+                <ScalarProperty Name="NOTE" ColumnName="NOTE" />
+                <ScalarProperty Name="SUPPLIER" ColumnName="SUPPLIER" />
+                <ScalarProperty Name="COST" ColumnName="COST" />
+                <ScalarProperty Name="INCL_TAX_YN" ColumnName="INCL_TAX_YN" />
+                <ScalarProperty Name="MODEL_YEAR" ColumnName="MODEL_YEAR" />
+                <ScalarProperty Name="OPTION_PRICE" ColumnName="OPTION_PRICE" />
+                <ScalarProperty Name="OPTION_FLAG" ColumnName="OPTION_FLAG" />
+                <ScalarProperty Name="PACKAGE_NAME" ColumnName="PACKAGE_NAME" />
+                <ScalarProperty Name="CATEGORY" ColumnName="CATEGORY" />
+                <ScalarProperty Name="OPTION_DESC" ColumnName="OPTION_DESC" />
+                <ScalarProperty Name="OPTION_CODE" ColumnName="OPTION_CODE" />
+                <ScalarProperty Name="MODEL_CODE" ColumnName="MODEL_CODE" />
+                <ScalarProperty Name="COMPANY_NO" ColumnName="COMPANY_NO" />
+                <ScalarProperty Name="CONTACT_NO" ColumnName="CONTACT_NO" />
+                <ScalarProperty Name="QUOTE_NO" ColumnName="QUOTE_NO" />
+                <ScalarProperty Name="DEALER_ID" ColumnName="DEALER_ID" />
+                <ScalarProperty Name="ID" ColumnName="ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="QUOTES">
+            <EntityTypeMapping TypeName="SWPModel.QUOTE">
+              <MappingFragment StoreEntitySet="QUOTES">
+                <ScalarProperty Name="Had_TestDrive" ColumnName="Had_TestDrive" />
+                <ScalarProperty Name="DSP_URL" ColumnName="DSP_URL" />
+                <ScalarProperty Name="IsCommQuote" ColumnName="IsCommQuote" />
+                <ScalarProperty Name="CommissionNumber" ColumnName="CommissionNumber" />
+                <ScalarProperty Name="UTC_ActualDeliveryDate" ColumnName="UTC_ActualDeliveryDate" />
+                <ScalarProperty Name="UTC_DateVinLookedUp" ColumnName="UTC_DateVinLookedUp" />
+                <ScalarProperty Name="UTC_QUOTE_PRINT_WHEN" ColumnName="UTC_QUOTE_PRINT_WHEN" />
+                <ScalarProperty Name="UTC_PERF_INVOICE_DATE" ColumnName="UTC_PERF_INVOICE_DATE" />
+                <ScalarProperty Name="UTC_OTP_PRINT_WHEN" ColumnName="UTC_OTP_PRINT_WHEN" />
+                <ScalarProperty Name="UTC_INVOICE_DATE" ColumnName="UTC_INVOICE_DATE" />
+                <ScalarProperty Name="UTC_FIRST_REG_DATE" ColumnName="UTC_FIRST_REG_DATE" />
+                <ScalarProperty Name="UTC_DATE_SENT_TO_FS" ColumnName="UTC_DATE_SENT_TO_FS" />
+                <ScalarProperty Name="UTC_DATE_CONN_DRIVE_PRINTED" ColumnName="UTC_DATE_CONN_DRIVE_PRINTED" />
+                <ScalarProperty Name="UTC_MC_POLICY_SALES_DATE" ColumnName="UTC_MC_POLICY_SALES_DATE" />
+                <ScalarProperty Name="UTC_DATE_DELETED" ColumnName="UTC_DATE_DELETED" />
+                <ScalarProperty Name="UTC_LOST_SALE_WHEN" ColumnName="UTC_LOST_SALE_WHEN" />
+                <ScalarProperty Name="UTC_CAR_DELIVERED_WHEN" ColumnName="UTC_CAR_DELIVERED_WHEN" />
+                <ScalarProperty Name="UTC_CAR_SOLD_WHEN" ColumnName="UTC_CAR_SOLD_WHEN" />
+                <ScalarProperty Name="UTC_OTP_SIGNED_WHEN" ColumnName="UTC_OTP_SIGNED_WHEN" />
+                <ScalarProperty Name="UTC_DATE_REG" ColumnName="UTC_DATE_REG" />
+                <ScalarProperty Name="UTC_PRICE_DATE" ColumnName="UTC_PRICE_DATE" />
+                <ScalarProperty Name="UTC_DATE_UPDATED" ColumnName="UTC_DATE_UPDATED" />
+                <ScalarProperty Name="UTC_DATE_CREATED" ColumnName="UTC_DATE_CREATED" />
+                <ScalarProperty Name="UTC_VALID_UNTIL" ColumnName="UTC_VALID_UNTIL" />
+                <ScalarProperty Name="Quoted_DealerID" ColumnName="Quoted_DealerID" />
+                <ScalarProperty Name="QuicklySignDocKey" ColumnName="QuicklySignDocKey" />
+                <ScalarProperty Name="Electronic_OTP" ColumnName="Electronic_OTP" />
+                <ScalarProperty Name="IX_DealerID" ColumnName="IX_DealerID" />
+                <ScalarProperty Name="IsIXQuote" ColumnName="IsIXQuote" />
+                <ScalarProperty Name="RELEASE_FOR_INVOICE" ColumnName="RELEASE_FOR_INVOICE" />
+                <ScalarProperty Name="PricingYear" ColumnName="PricingYear" />
+                <ScalarProperty Name="DateVinLookedUp" ColumnName="DateVinLookedUp" />
+                <ScalarProperty Name="OptionXml" ColumnName="OptionXml" />
+                <ScalarProperty Name="VinXml" ColumnName="VinXml" />
+                <ScalarProperty Name="IsVinQuote" ColumnName="IsVinQuote" />
+                <ScalarProperty Name="IsStockQuote" ColumnName="IsStockQuote" />
+                <ScalarProperty Name="IdStock" ColumnName="IdStock" />
+                <ScalarProperty Name="IdFinanceHouse" ColumnName="IdFinanceHouse" />
+                <ScalarProperty Name="IdInsuranceProvider" ColumnName="IdInsuranceProvider" />
+                <ScalarProperty Name="ActualDeliveryDate" ColumnName="ActualDeliveryDate" />
+                <ScalarProperty Name="IsActuallyDelivered" ColumnName="IsActuallyDelivered" />
+                <ScalarProperty Name="IdCompany" ColumnName="IdCompany" />
+                <ScalarProperty Name="IdDriver" ColumnName="IdDriver" />
+                <ScalarProperty Name="ClientIsDriver" ColumnName="ClientIsDriver" />
+                <ScalarProperty Name="IdUser" ColumnName="IdUser" />
+                <ScalarProperty Name="IdContact" ColumnName="IdContact" />
+                <ScalarProperty Name="VEHICLE_TRADEIN2_PRINTED" ColumnName="VEHICLE_TRADEIN2_PRINTED" />
+                <ScalarProperty Name="VEHICLE_TRADEIN_PRINTED" ColumnName="VEHICLE_TRADEIN_PRINTED" />
+                <ScalarProperty Name="TRADEIN_TOTALOFFERED" ColumnName="TRADEIN_TOTALOFFERED" />
+                <ScalarProperty Name="TRADEIN_REFUND" ColumnName="TRADEIN_REFUND" />
+                <ScalarProperty Name="SHOW_NEGATIVE_EQUITY" ColumnName="SHOW_NEGATIVE_EQUITY" />
+                <ScalarProperty Name="SENT_TO_FS_YN" ColumnName="SENT_TO_FS_YN" />
+                <ScalarProperty Name="REBATE_PERC" ColumnName="REBATE_PERC" />
+                <ScalarProperty Name="QUOTE_PRINT_WHEN" ColumnName="QUOTE_PRINT_WHEN" />
+                <ScalarProperty Name="PERF_INVOICE_NO" ColumnName="PERF_INVOICE_NO" />
+                <ScalarProperty Name="PERF_INVOICE_DATE" ColumnName="PERF_INVOICE_DATE" />
+                <ScalarProperty Name="OTP_PRINT_WHEN" ColumnName="OTP_PRINT_WHEN" />
+                <ScalarProperty Name="NOTE_TOP_YN" ColumnName="NOTE_TOP_YN" />
+                <ScalarProperty Name="MM_QUOTE_YN" ColumnName="MM_QUOTE_YN" />
+                <ScalarProperty Name="LOST_SALE_TYPE" ColumnName="LOST_SALE_TYPE" />
+                <ScalarProperty Name="LOST_SALE_SERIES" ColumnName="LOST_SALE_SERIES" />
+                <ScalarProperty Name="LOST_SALE_REASON" ColumnName="LOST_SALE_REASON" />
+                <ScalarProperty Name="LOST_SALE_MODEL" ColumnName="LOST_SALE_MODEL" />
+                <ScalarProperty Name="LOST_SALE_MAKE" ColumnName="LOST_SALE_MAKE" />
+                <ScalarProperty Name="LICENCE_AND_REG_COST" ColumnName="LICENCE_AND_REG_COST" />
+                <ScalarProperty Name="LETTER_APPROVAL2_PRINTED" ColumnName="LETTER_APPROVAL2_PRINTED" />
+                <ScalarProperty Name="LETTER_APPROVAL_PRINTED" ColumnName="LETTER_APPROVAL_PRINTED" />
+                <ScalarProperty Name="INVOICE_NO" ColumnName="INVOICE_NO" />
+                <ScalarProperty Name="INVOICE_DATE" ColumnName="INVOICE_DATE" />
+                <ScalarProperty Name="FS_APPROVED_YN" ColumnName="FS_APPROVED_YN" />
+                <ScalarProperty Name="FLEET_REBATE" ColumnName="FLEET_REBATE" />
+                <ScalarProperty Name="FIRST_REG_DATE" ColumnName="FIRST_REG_DATE" />
+                <ScalarProperty Name="FAP_PERC" ColumnName="FAP_PERC" />
+                <ScalarProperty Name="FAP" ColumnName="FAP" />
+                <ScalarProperty Name="FACTORY_ASSISTANCE" ColumnName="FACTORY_ASSISTANCE" />
+                <ScalarProperty Name="EMAIL_QUOTE_YN" ColumnName="EMAIL_QUOTE_YN" />
+                <ScalarProperty Name="DATE_SENT_TO_FS" ColumnName="DATE_SENT_TO_FS" />
+                <ScalarProperty Name="DATE_CONN_DRIVE_PRINTED" ColumnName="DATE_CONN_DRIVE_PRINTED" />
+                <ScalarProperty Name="CONN_DRIVE_PRINTED_YN" ColumnName="CONN_DRIVE_PRINTED_YN" />
+                <ScalarProperty Name="CONN_DRIVE_ATTACHED_IDNUM" ColumnName="CONN_DRIVE_ATTACHED_IDNUM" />
+                <ScalarProperty Name="CO2_TAX" ColumnName="CO2_TAX" />
+                <ScalarProperty Name="CLIENT_DETAILS_PRINTED" ColumnName="CLIENT_DETAILS_PRINTED" />
+                <ScalarProperty Name="BRANCH_VAT_REG" ColumnName="BRANCH_VAT_REG" />
+                <ScalarProperty Name="BRANCH_CODE" ColumnName="BRANCH_CODE" />
+                <ScalarProperty Name="BRANCH_CLNT_ACCOUNT_NO" ColumnName="BRANCH_CLNT_ACCOUNT_NO" />
+                <ScalarProperty Name="SERITI_DEALER_CODE" ColumnName="SERITI_DEALER_CODE" />
+                <ScalarProperty Name="GP" ColumnName="GP" />
+                <ScalarProperty Name="MANUAL_FLEET_CLAIM" ColumnName="MANUAL_FLEET_CLAIM" />
+                <ScalarProperty Name="RETAIL_INCENTIVE" ColumnName="RETAIL_INCENTIVE" />
+                <ScalarProperty Name="FACTORY_ASSIST" ColumnName="FACTORY_ASSIST" />
+                <ScalarProperty Name="FFA_COST_TOTAL" ColumnName="FFA_COST_TOTAL" />
+                <ScalarProperty Name="FFA_SELL_TOTAL" ColumnName="FFA_SELL_TOTAL" />
+                <ScalarProperty Name="FLEET_SALE" ColumnName="FLEET_SALE" />
+                <ScalarProperty Name="FLEET_SALE_TYPE" ColumnName="FLEET_SALE_TYPE" />
+                <ScalarProperty Name="ORIGINAL_QUOTE_NUM" ColumnName="ORIGINAL_QUOTE_NUM" />
+                <ScalarProperty Name="CONTACTS_ADDED" ColumnName="CONTACTS_ADDED" />
+                <ScalarProperty Name="MULTIPLIER" ColumnName="MULTIPLIER" />
+                <ScalarProperty Name="DISPLAY_MODEL_YEAR" ColumnName="DISPLAY_MODEL_YEAR" />
+                <ScalarProperty Name="ORIGINAL_CONTACT" ColumnName="ORIGINAL_CONTACT" />
+                <ScalarProperty Name="SHOW_THANK_YOU_MSG" ColumnName="SHOW_THANK_YOU_MSG" />
+                <ScalarProperty Name="ON_THE_ROAD_FEE" ColumnName="ON_THE_ROAD_FEE" />
+                <ScalarProperty Name="SHOW_INSTALLMENT" ColumnName="SHOW_INSTALLMENT" />
+                <ScalarProperty Name="RETAIL_OPTIONS_5" ColumnName="RETAIL_OPTIONS_5" />
+                <ScalarProperty Name="RETAIL_OPTIONS_4" ColumnName="RETAIL_OPTIONS_4" />
+                <ScalarProperty Name="RETAIL_OPTIONS_3" ColumnName="RETAIL_OPTIONS_3" />
+                <ScalarProperty Name="RETAIL_OPTIONS_2" ColumnName="RETAIL_OPTIONS_2" />
+                <ScalarProperty Name="RETAIL_OPTIONS_1" ColumnName="RETAIL_OPTIONS_1" />
+                <ScalarProperty Name="TOTAL_NC_OPTIONS" ColumnName="TOTAL_NC_OPTIONS" />
+                <ScalarProperty Name="VAP_PROFIT" ColumnName="VAP_PROFIT" />
+                <ScalarProperty Name="DFA_COST_TOTAL" ColumnName="DFA_COST_TOTAL" />
+                <ScalarProperty Name="DFA_SELL_TOTAL" ColumnName="DFA_SELL_TOTAL" />
+                <ScalarProperty Name="EXTENDED_WARRANTY" ColumnName="EXTENDED_WARRANTY" />
+                <ScalarProperty Name="RETAIL_REG_STATUS" ColumnName="RETAIL_REG_STATUS" />
+                <ScalarProperty Name="RETAIL_REG_REF_NO" ColumnName="RETAIL_REG_REF_NO" />
+                <ScalarProperty Name="MM_CODE" ColumnName="MM_CODE" />
+                <ScalarProperty Name="PRE_OWNED_FREEWAY_PLAN_NO" ColumnName="PRE_OWNED_FREEWAY_PLAN_NO" />
+                <ScalarProperty Name="MC_POLICY_CODE" ColumnName="MC_POLICY_CODE" />
+                <ScalarProperty Name="MC_POLICY_NO" ColumnName="MC_POLICY_NO" />
+                <ScalarProperty Name="MC_POLICY_SALES_DATE" ColumnName="MC_POLICY_SALES_DATE" />
+                <ScalarProperty Name="MC_MECH_CHECK_NO" ColumnName="MC_MECH_CHECK_NO" />
+                <ScalarProperty Name="MC_WARRANTY_EXTENSION" ColumnName="MC_WARRANTY_EXTENSION" />
+                <ScalarProperty Name="FREEDOM_OF_CHOICE" ColumnName="FREEDOM_OF_CHOICE" />
+                <ScalarProperty Name="CONDITION" ColumnName="CONDITION" />
+                <ScalarProperty Name="FLEET_CODE" ColumnName="FLEET_CODE" />
+                <ScalarProperty Name="FLEET_COMPANY" ColumnName="FLEET_COMPANY" />
+                <ScalarProperty Name="SALES_TYPE" ColumnName="SALES_TYPE" />
+                <ScalarProperty Name="REG_AUTHORITY" ColumnName="REG_AUTHORITY" />
+                <ScalarProperty Name="TOTAL_PROFIT" ColumnName="TOTAL_PROFIT" />
+                <ScalarProperty Name="BACKEND_PROFIT" ColumnName="BACKEND_PROFIT" />
+                <ScalarProperty Name="OTHER_ACCESSORIES" ColumnName="OTHER_ACCESSORIES" />
+                <ScalarProperty Name="UNIT_PROFIT" ColumnName="UNIT_PROFIT" />
+                <ScalarProperty Name="MOTOR_CLUB" ColumnName="MOTOR_CLUB" />
+                <ScalarProperty Name="AD_COVER" ColumnName="AD_COVER" />
+                <ScalarProperty Name="BANK_INSURANCE" ColumnName="BANK_INSURANCE" />
+                <ScalarProperty Name="COMP_INSURANCE" ColumnName="COMP_INSURANCE" />
+                <ScalarProperty Name="PDI_COST" ColumnName="PDI_COST" />
+                <ScalarProperty Name="FINANCE_REBATE" ColumnName="FINANCE_REBATE" />
+                <ScalarProperty Name="CPS" ColumnName="CPS" />
+                <ScalarProperty Name="SCHEME" ColumnName="SCHEME" />
+                <ScalarProperty Name="VEHICLE_COST" ColumnName="VEHICLE_COST" />
+                <ScalarProperty Name="LOCAL_PRICE_EXCL" ColumnName="LOCAL_PRICE_EXCL" />
+                <ScalarProperty Name="LOCAL_VAT_AMOUNT" ColumnName="LOCAL_VAT_AMOUNT" />
+                <ScalarProperty Name="LOCAL_PRINCIPAL_DEBT" ColumnName="LOCAL_PRINCIPAL_DEBT" />
+                <ScalarProperty Name="RATE_ON_QUOTE" ColumnName="RATE_ON_QUOTE" />
+                <ScalarProperty Name="LOCAL_PRICE" ColumnName="LOCAL_PRICE" />
+                <ScalarProperty Name="PNA_OPTIONS" ColumnName="PNA_OPTIONS" />
+                <ScalarProperty Name="MC_POLICY_EXTENTION" ColumnName="MC_POLICY_EXTENTION" />
+                <ScalarProperty Name="FINANCE_REF_NO" ColumnName="FINANCE_REF_NO" />
+                <ScalarProperty Name="FINANCE_STATUS" ColumnName="FINANCE_STATUS" />
+                <ScalarProperty Name="FINANCE_SUBMIT_COUNT" ColumnName="FINANCE_SUBMIT_COUNT" />
+                <ScalarProperty Name="USER_NOTES" ColumnName="USER_NOTES" />
+                <ScalarProperty Name="FINANCE_SERVICE_PROV_FEE" ColumnName="FINANCE_SERVICE_PROV_FEE" />
+                <ScalarProperty Name="PRE_DELIVERY_FEE" ColumnName="PRE_DELIVERY_FEE" />
+                <ScalarProperty Name="SUBMIT_COUNT" ColumnName="SUBMIT_COUNT" />
+                <ScalarProperty Name="DMS_STATUS" ColumnName="DMS_STATUS" />
+                <ScalarProperty Name="DEMO_DONE_YN" ColumnName="DEMO_DONE_YN" />
+                <ScalarProperty Name="REFERRED_BY" ColumnName="REFERRED_BY" />
+                <ScalarProperty Name="DELIVER_TO_ADDRESS" ColumnName="DELIVER_TO_ADDRESS" />
+                <ScalarProperty Name="DELIVER_TO_NAME" ColumnName="DELIVER_TO_NAME" />
+                <ScalarProperty Name="SOLD_TO_ADDRESS" ColumnName="SOLD_TO_ADDRESS" />
+                <ScalarProperty Name="SOLD_TO_NAME" ColumnName="SOLD_TO_NAME" />
+                <ScalarProperty Name="ORIGIN_ID" ColumnName="ORIGIN_ID" />
+                <ScalarProperty Name="QUICK_QUOTE_YN" ColumnName="QUICK_QUOTE_YN" />
+                <ScalarProperty Name="SELL_TO_COMPANY_YN" ColumnName="SELL_TO_COMPANY_YN" />
+                <ScalarProperty Name="TOTAL_VEHICLE_COST_EX_TAX" ColumnName="TOTAL_VEHICLE_COST_EX_TAX" />
+                <ScalarProperty Name="NOTES" ColumnName="NOTES" />
+                <ScalarProperty Name="LEAD_ID5" ColumnName="LEAD_ID5" />
+                <ScalarProperty Name="LEAD_ID4" ColumnName="LEAD_ID4" />
+                <ScalarProperty Name="LEAD_ID3" ColumnName="LEAD_ID3" />
+                <ScalarProperty Name="LEAD_ID2" ColumnName="LEAD_ID2" />
+                <ScalarProperty Name="LEAD_ID1" ColumnName="LEAD_ID1" />
+                <ScalarProperty Name="LEAD_ID" ColumnName="LEAD_ID" />
+                <ScalarProperty Name="VERSION" ColumnName="VERSION" />
+                <ScalarProperty Name="INSURANCE_PREM" ColumnName="INSURANCE_PREM" />
+                <ScalarProperty Name="RENTAL_PREM" ColumnName="RENTAL_PREM" />
+                <ScalarProperty Name="RIOT_PREM" ColumnName="RIOT_PREM" />
+                <ScalarProperty Name="RISK_FLAG_3" ColumnName="RISK_FLAG_3" />
+                <ScalarProperty Name="RISK_FLAG_2" ColumnName="RISK_FLAG_2" />
+                <ScalarProperty Name="RISK_FLAG_1" ColumnName="RISK_FLAG_1" />
+                <ScalarProperty Name="ANYONE_CAN_DRIVE_YN" ColumnName="ANYONE_CAN_DRIVE_YN" />
+                <ScalarProperty Name="INSURANCE_TOTAL_VALUE" ColumnName="INSURANCE_TOTAL_VALUE" />
+                <ScalarProperty Name="COVER_TYPE" ColumnName="COVER_TYPE" />
+                <ScalarProperty Name="CLAIM_FREE_YEARS" ColumnName="CLAIM_FREE_YEARS" />
+                <ScalarProperty Name="INSURANCE_YN" ColumnName="INSURANCE_YN" />
+                <ScalarProperty Name="DATE_DELETED" ColumnName="DATE_DELETED" />
+                <ScalarProperty Name="DELETED_BY" ColumnName="DELETED_BY" />
+                <ScalarProperty Name="DELETED_YN" ColumnName="DELETED_YN" />
+                <ScalarProperty Name="STATUS" ColumnName="STATUS" />
+                <ScalarProperty Name="LOST_SALE_BY" ColumnName="LOST_SALE_BY" />
+                <ScalarProperty Name="LOST_SALE_WHEN" ColumnName="LOST_SALE_WHEN" />
+                <ScalarProperty Name="LOST_SALE_YN" ColumnName="LOST_SALE_YN" />
+                <ScalarProperty Name="CAR_DELIVERED_BY" ColumnName="CAR_DELIVERED_BY" />
+                <ScalarProperty Name="CAR_DELIVERED_WHEN" ColumnName="CAR_DELIVERED_WHEN" />
+                <ScalarProperty Name="CAR_DELIVERED_YN" ColumnName="CAR_DELIVERED_YN" />
+                <ScalarProperty Name="CAR_SOLD_BY" ColumnName="CAR_SOLD_BY" />
+                <ScalarProperty Name="CAR_SOLD_WHEN" ColumnName="CAR_SOLD_WHEN" />
+                <ScalarProperty Name="CAR_SOLD_YN" ColumnName="CAR_SOLD_YN" />
+                <ScalarProperty Name="OTP_SIGNED_BY" ColumnName="OTP_SIGNED_BY" />
+                <ScalarProperty Name="OTP_SIGNED_WHEN" ColumnName="OTP_SIGNED_WHEN" />
+                <ScalarProperty Name="OTP_SIGNED_YN" ColumnName="OTP_SIGNED_YN" />
+                <ScalarProperty Name="OTP_PRINT_COUNT" ColumnName="OTP_PRINT_COUNT" />
+                <ScalarProperty Name="QUOTE_PRINT_COUNT" ColumnName="QUOTE_PRINT_COUNT" />
+                <ScalarProperty Name="STOCKNO_LOOKEDUP_YN" ColumnName="STOCKNO_LOOKEDUP_YN" />
+                <ScalarProperty Name="CHASSISNO_LOOKEDUP_YN" ColumnName="CHASSISNO_LOOKEDUP_YN" />
+                <ScalarProperty Name="OTP_AUTH_GRANTED_BY" ColumnName="OTP_AUTH_GRANTED_BY" />
+                <ScalarProperty Name="OTP_AUTH_GRANTED_YN" ColumnName="OTP_AUTH_GRANTED_YN" />
+                <ScalarProperty Name="OTP_AUTH_CODE" ColumnName="OTP_AUTH_CODE" />
+                <ScalarProperty Name="OTP_AUTH_NEEDED_YN" ColumnName="OTP_AUTH_NEEDED_YN" />
+                <ScalarProperty Name="QUOTE_AUTH_GRANTED_BY" ColumnName="QUOTE_AUTH_GRANTED_BY" />
+                <ScalarProperty Name="QUOTE_AUTH_GRANTED_YN" ColumnName="QUOTE_AUTH_GRANTED_YN" />
+                <ScalarProperty Name="QUOTE_AUTH_CODE" ColumnName="QUOTE_AUTH_CODE" />
+                <ScalarProperty Name="QUOTE_AUTH_NEEDED_YN" ColumnName="QUOTE_AUTH_NEEDED_YN" />
+                <ScalarProperty Name="DISC_AUTH_GRANTED_BY" ColumnName="DISC_AUTH_GRANTED_BY" />
+                <ScalarProperty Name="DISC_AUTH_GRANTED_YN" ColumnName="DISC_AUTH_GRANTED_YN" />
+                <ScalarProperty Name="DISC_AUTH_CODE" ColumnName="DISC_AUTH_CODE" />
+                <ScalarProperty Name="DISC_AUTH_NEEDED_YN" ColumnName="DISC_AUTH_NEEDED_YN" />
+                <ScalarProperty Name="BRANCH_CONTACT_FAX" ColumnName="BRANCH_CONTACT_FAX" />
+                <ScalarProperty Name="BRANCH_CONTACT_TELNO" ColumnName="BRANCH_CONTACT_TELNO" />
+                <ScalarProperty Name="BRANCH_CONTACT_PERSON" ColumnName="BRANCH_CONTACT_PERSON" />
+                <ScalarProperty Name="BRANCH_ADDRESS" ColumnName="BRANCH_ADDRESS" />
+                <ScalarProperty Name="BRANCH_NAME" ColumnName="BRANCH_NAME" />
+                <ScalarProperty Name="BANK_NAME" ColumnName="BANK_NAME" />
+                <ScalarProperty Name="FINANCE_METHOD" ColumnName="FINANCE_METHOD" />
+                <ScalarProperty Name="INSTALLMENT_3" ColumnName="INSTALLMENT_3" />
+                <ScalarProperty Name="INSTALLMENT_MONTHS_3" ColumnName="INSTALLMENT_MONTHS_3" />
+                <ScalarProperty Name="INSTALLMENT_2" ColumnName="INSTALLMENT_2" />
+                <ScalarProperty Name="INSTALLMENT_MONTHS_2" ColumnName="INSTALLMENT_MONTHS_2" />
+                <ScalarProperty Name="INSTALLMENT_1" ColumnName="INSTALLMENT_1" />
+                <ScalarProperty Name="INSTALLMENT_MONTHS_1" ColumnName="INSTALLMENT_MONTHS_1" />
+                <ScalarProperty Name="INTEREST_RATE" ColumnName="INTEREST_RATE" />
+                <ScalarProperty Name="PAY_IN_ADVANCE_YN" ColumnName="PAY_IN_ADVANCE_YN" />
+                <ScalarProperty Name="TOTAL_VAT_AMOUNT" ColumnName="TOTAL_VAT_AMOUNT" />
+                <ScalarProperty Name="BALANCE_PAYABLE" ColumnName="BALANCE_PAYABLE" />
+                <ScalarProperty Name="TOTAL_DEPOSIT" ColumnName="TOTAL_DEPOSIT" />
+                <ScalarProperty Name="TRADEIN_EQUITY" ColumnName="TRADEIN_EQUITY" />
+                <ScalarProperty Name="EXTRA_CASH_DEPOSIT" ColumnName="EXTRA_CASH_DEPOSIT" />
+                <ScalarProperty Name="FUTURE_DEPOSIT_AMOUNT" ColumnName="FUTURE_DEPOSIT_AMOUNT" />
+                <ScalarProperty Name="RESIDUAL_AMOUNT" ColumnName="RESIDUAL_AMOUNT" />
+                <ScalarProperty Name="DISCOUNT_AMOUNT" ColumnName="DISCOUNT_AMOUNT" />
+                <ScalarProperty Name="DEPOSIT_AMOUNT" ColumnName="DEPOSIT_AMOUNT" />
+                <ScalarProperty Name="FUTURE_DEPOSIT_PERC" ColumnName="FUTURE_DEPOSIT_PERC" />
+                <ScalarProperty Name="RESIDUAL_PERC" ColumnName="RESIDUAL_PERC" />
+                <ScalarProperty Name="DISCOUNT_PERC" ColumnName="DISCOUNT_PERC" />
+                <ScalarProperty Name="DEPOSIT_PERC" ColumnName="DEPOSIT_PERC" />
+                <ScalarProperty Name="TOTAL_VEHICLE_COST" ColumnName="TOTAL_VEHICLE_COST" />
+                <ScalarProperty Name="VAP_OPTIONS" ColumnName="VAP_OPTIONS" />
+                <ScalarProperty Name="DEALER_ADDED_OPTIONS" ColumnName="DEALER_ADDED_OPTIONS" />
+                <ScalarProperty Name="MANUF_FITTED_OPTIONS" ColumnName="MANUF_FITTED_OPTIONS" />
+                <ScalarProperty Name="LICENCE_AND_REG_FEE" ColumnName="LICENCE_AND_REG_FEE" />
+                <ScalarProperty Name="SUNDRIES" ColumnName="SUNDRIES" />
+                <ScalarProperty Name="PACKAGE_PRICE" ColumnName="PACKAGE_PRICE" />
+                <ScalarProperty Name="INT_TRIM_PRICE" ColumnName="INT_TRIM_PRICE" />
+                <ScalarProperty Name="EXT_COLOUR_PRICE" ColumnName="EXT_COLOUR_PRICE" />
+                <ScalarProperty Name="VEHICLE_PRICE" ColumnName="VEHICLE_PRICE" />
+                <ScalarProperty Name="PACKAGE_DESC" ColumnName="PACKAGE_DESC" />
+                <ScalarProperty Name="PACKAGE_CODE" ColumnName="PACKAGE_CODE" />
+                <ScalarProperty Name="INT_PICNAME" ColumnName="INT_PICNAME" />
+                <ScalarProperty Name="EXT_PICNAME" ColumnName="EXT_PICNAME" />
+                <ScalarProperty Name="INT_TRIM_DESC" ColumnName="INT_TRIM_DESC" />
+                <ScalarProperty Name="INT_TRIM_CODE" ColumnName="INT_TRIM_CODE" />
+                <ScalarProperty Name="INT_TRIMTYPE_DESC" ColumnName="INT_TRIMTYPE_DESC" />
+                <ScalarProperty Name="INT_TRIMTYPE_CODE" ColumnName="INT_TRIMTYPE_CODE" />
+                <ScalarProperty Name="EXT_COLOUR_DESC" ColumnName="EXT_COLOUR_DESC" />
+                <ScalarProperty Name="EXT_COLOUR_CODE" ColumnName="EXT_COLOUR_CODE" />
+                <ScalarProperty Name="EXT_LAC_DESC" ColumnName="EXT_LAC_DESC" />
+                <ScalarProperty Name="EXT_LAC_CODE" ColumnName="EXT_LAC_CODE" />
+                <ScalarProperty Name="LAST_TRACK_POINT" ColumnName="LAST_TRACK_POINT" />
+                <ScalarProperty Name="MANUF_JOB_NO" ColumnName="MANUF_JOB_NO" />
+                <ScalarProperty Name="OUR_ORDER_NUMBER" ColumnName="OUR_ORDER_NUMBER" />
+                <ScalarProperty Name="CUSTOMER_ORDER_NUMBER" ColumnName="CUSTOMER_ORDER_NUMBER" />
+                <ScalarProperty Name="MILEAGE" ColumnName="MILEAGE" />
+                <ScalarProperty Name="MODEL_YEAR" ColumnName="MODEL_YEAR" />
+                <ScalarProperty Name="DATE_REG" ColumnName="DATE_REG" />
+                <ScalarProperty Name="REG_NO" ColumnName="REG_NO" />
+                <ScalarProperty Name="STOCK_NO" ColumnName="STOCK_NO" />
+                <ScalarProperty Name="ENGINE_NO" ColumnName="ENGINE_NO" />
+                <ScalarProperty Name="VIN_NO" ColumnName="VIN_NO" />
+                <ScalarProperty Name="CHASSIS_NO" ColumnName="CHASSIS_NO" />
+                <ScalarProperty Name="MODEL_DESC" ColumnName="MODEL_DESC" />
+                <ScalarProperty Name="MODEL_CODE" ColumnName="MODEL_CODE" />
+                <ScalarProperty Name="BODY_CODE" ColumnName="BODY_CODE" />
+                <ScalarProperty Name="SERIES_DESC" ColumnName="SERIES_DESC" />
+                <ScalarProperty Name="SERIES_CODE" ColumnName="SERIES_CODE" />
+                <ScalarProperty Name="BRAND" ColumnName="BRAND" />
+                <ScalarProperty Name="ORDER_TYPE_ID" ColumnName="ORDER_TYPE_ID" />
+                <ScalarProperty Name="PRICE_CATEGORY_ID" ColumnName="PRICE_CATEGORY_ID" />
+                <ScalarProperty Name="PRICE_DATE" ColumnName="PRICE_DATE" />
+                <ScalarProperty Name="DEAL_NUMBER" ColumnName="DEAL_NUMBER" />
+                <ScalarProperty Name="UPDATED_BY" ColumnName="UPDATED_BY" />
+                <ScalarProperty Name="DATE_UPDATED" ColumnName="DATE_UPDATED" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="DATE_CREATED" ColumnName="DATE_CREATED" />
+                <ScalarProperty Name="VALID_UNTIL" ColumnName="VALID_UNTIL" />
+                <ScalarProperty Name="REG_IN_COMPANYNAME_YN" ColumnName="REG_IN_COMPANYNAME_YN" />
+                <ScalarProperty Name="COMPANY_NO" ColumnName="COMPANY_NO" />
+                <ScalarProperty Name="CONTACT_NO" ColumnName="CONTACT_NO" />
+                <ScalarProperty Name="QUOTE_NO" ColumnName="QUOTE_NO" />
+                <ScalarProperty Name="DEALER_ID" ColumnName="DEALER_ID" />
+                <ScalarProperty Name="ID" ColumnName="ID" />
               </MappingFragment>
             </EntityTypeMapping>
           </EntitySetMapping>

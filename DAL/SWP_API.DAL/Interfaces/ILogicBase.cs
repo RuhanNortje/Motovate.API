@@ -1,6 +1,7 @@
 ﻿using System;
 using SWP_API.Shared.RequestObjects;
 using SWP_API.Shared.ResponseObjects;
+using System.Threading.Tasks; // Added for asynchronous support
 
 namespace SWP_API.DAL.Interfaces
 {
@@ -8,23 +9,13 @@ namespace SWP_API.DAL.Interfaces
     {
         IRepository<TEntity> Repository { get; set; }
 
-        CreateResponse<TDto> Create(CreateRequest<TDto> request);
-
-        DeleteResponse<TDto> Delete(DeleteRequest<TDto> request);
-
-        UpdateResponse<TDto> Update(UpdateRequest<TDto> request);
-
-        GetAllResponse<TDto> GetAll(GetAllRequest<TDto> request);
-
-        GetByIdResponse<TDto> GetById(GetByIdRequest<TDto> request);
-
-        SearchFirstResponse<TDto> SearchFirst(SearchFirstRequest<TEntity> request);
-
-        SearchForResponse<TDto> SearchFor(SearchForRequest<TEntity> request);
-
-        GetAllPagedResponse<TDto> GetAllPaged(GetAllPagedRequest<TDto> request);
-
-        GetAllPagedAndFilteredResponse<TDto> GetAllPagedAndFiltered(GetAllPagedAndFilteredRequest<TDto> request);
+        Task<CreateResponse<TDto>> CreateAsync(CreateRequest<TDto> request);
+        Task<DeleteResponse<TDto>> DeleteAsync(DeleteRequest<TDto> request);
+        Task<UpdateResponse<TDto>> UpdateAsync(UpdateRequest<TDto> request);
+        Task<GetAllResponse<TDto>> GetAllAsync(GetAllRequest<TDto> request);
+        Task<GetByIdResponse<TDto>> GetByIdAsync(GetByIdRequest<TDto> request);
+        Task<SearchFirstResponse<TDto>> SearchFirstAsync(SearchFirstRequest<TEntity> request);
+        Task<SearchForResponse<TDto>> SearchForAsync(SearchForRequest<TEntity> request);
 
         TEntity MapToModel(TDto dto);
         TDto MapToDto(TEntity model);

@@ -18,6 +18,8 @@ namespace SWP_API.DAL
         public LOOKUP()
         {
             this.CONTACTS = new HashSet<CONTACT>();
+            this.QUOTES = new HashSet<QUOTE>();
+            this.QUOTES1 = new HashSet<QUOTE>();
         }
     
         public int ID { get; set; }
@@ -36,5 +38,9 @@ namespace SWP_API.DAL
     
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<CONTACT> CONTACTS { get; set; }
+        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
+        public virtual ICollection<QUOTE> QUOTES { get; set; }
+        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
+        public virtual ICollection<QUOTE> QUOTES1 { get; set; }
     }
 }

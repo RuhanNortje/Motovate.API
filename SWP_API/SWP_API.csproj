@@ -272,6 +272,7 @@
     <Compile Include="Controllers\DataController.cs" />
     <Compile Include="Controllers\DealersController.cs" />
     <Compile Include="Controllers\HomeController.cs" />
+    <Compile Include="Controllers\QuotesController.cs" />
     <Compile Include="Controllers\LeadsController.cs" />
     <Compile Include="Controllers\UsersController.cs" />
     <Compile Include="Controllers\TokenController.cs" />
@@ -385,6 +386,10 @@
     <ProjectReference Include="..\DAL\SWP_API.DAL\SWP_API.DAL.csproj">
       <Project>{56AB3DC2-898C-4157-A7DA-F08236B13F9D}</Project>
       <Name>SWP_API.DAL</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\IXApi\SWP_API.IXApi\SWP_API.IXApi.csproj">
+      <Project>{E68C1F46-9364-4A45-9465-2A3E104BA0D2}</Project>
+      <Name>SWP_API.IXApi</Name>
     </ProjectReference>
     <ProjectReference Include="..\Models\SWP_API.Models\SWP_API.Models.csproj">
       <Project>{73C0C07A-4AE7-43C7-AB42-D48A7F0E14D8}</Project>

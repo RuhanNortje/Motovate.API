@@ -45,6 +45,9 @@ namespace SWP_API.DAL
         public virtual DbSet<PARAMS_PRO> PARAMS_PRO { get; set; }
         public virtual DbSet<TASK> TASKS { get; set; }
         public virtual DbSet<RefreshToken> RefreshTokens { get; set; }
+        public virtual DbSet<CONTACT_USERS> CONTACT_USERS { get; set; }
+        public virtual DbSet<QUOTE_OPTIONS> QUOTE_OPTIONS { get; set; }
+        public virtual DbSet<QUOTE> QUOTES { get; set; }
     
         public virtual ObjectResult<SP_GETVBVehicles_Result> SP_GETVBVehicles(Nullable<int> dealerID, string userID)
         {
@@ -57,6 +60,31 @@ namespace SWP_API.DAL
                 new ObjectParameter("UserID", typeof(string));
     
             return ((IObjectContextAdapter)this).ObjectContext.ExecuteFunction<SP_GETVBVehicles_Result>("SP_GETVBVehicles", dealerIDParameter, userIDParameter);
+        }
+    
+        public virtual int SP_DoContactTransfer(Nullable<int> contactNo, Nullable<int> dealerID, string transferToUserID, string transferFromUserID, string transferredByUserID)
+        {
+            var contactNoParameter = contactNo.HasValue ?
+                new ObjectParameter("ContactNo", contactNo) :
+                new ObjectParameter("ContactNo", typeof(int));
+    
+            var dealerIDParameter = dealerID.HasValue ?
+                new ObjectParameter("DealerID", dealerID) :
+                new ObjectParameter("DealerID", typeof(int));
+    
+            var transferToUserIDParameter = transferToUserID != null ?
+                new ObjectParameter("TransferToUserID", transferToUserID) :
+                new ObjectParameter("TransferToUserID", typeof(string));
+    
+            var transferFromUserIDParameter = transferFromUserID != null ?
+                new ObjectParameter("TransferFromUserID", transferFromUserID) :
+                new ObjectParameter("TransferFromUserID", typeof(string));
+    
+            var transferredByUserIDParameter = transferredByUserID != null ?
+                new ObjectParameter("TransferredByUserID", transferredByUserID) :
+                new ObjectParameter("TransferredByUserID", typeof(string));
+    
+            return ((IObjectContextAdapter)this).ObjectContext.ExecuteFunction("SP_DoContactTransfer", contactNoParameter, dealerIDParameter, transferToUserIDParameter, transferFromUserIDParameter, transferredByUserIDParameter);
         }
     }
 }

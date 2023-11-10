@@ -110,44 +110,44 @@ namespace SWP_API.BL
 
 
         }
-        public async Task<UserHashDashResponse> GetUserDetails(UserHashDashRequest request)
-        {
-            UserHashDashResponse response = new UserHashDashResponse() { Status = "Failed", Message = "Failed to retrieve users." };
-            try
-            {
-                using (var data = new SWPEntities())
-                {
-                    var users = await data.USERS.Where(x => x.HD_ID == request.HashDash_USER_ID).ToListAsync();
-                    if (users.Any())
-                    {
-                        response.Status = "Success";
-                        response.Users = users.Select(x => UserDtoMapper.MapToHashDashUser(x)).ToList();
-                    }
+        //public async Task<UserHashDashResponse> GetUserDetails(UserHashDashRequest request)
+        //{
+        //    UserHashDashResponse response = new UserHashDashResponse() { Status = "Failed", Message = "Failed to retrieve users." };
+        //    try
+        //    {
+        //        using (var data = new SWPEntities())
+        //        {
+        //            var users = await data.USERS.Where(x => x.HD_ID == request.HashDash_USER_ID).ToListAsync();
+        //            if (users.Any())
+        //            {
+        //                response.Status = "Success";
+        //                response.Users = users.Select(x => UserDtoMapper.MapToHashDashUser(x)).ToList();
+        //            }
 
-                    return response;
+        //            return response;
 
-                }
-            }
-            catch (DbEntityValidationException dbx)
-            {
-                var ErrorMessage = dbx.EntityValidationErrors
-                                   .SelectMany(x => x.ValidationErrors)
-                                   .Select(x => x.ErrorMessage);
+        //        }
+        //    }
+        //    catch (DbEntityValidationException dbx)
+        //    {
+        //        var ErrorMessage = dbx.EntityValidationErrors
+        //                           .SelectMany(x => x.ValidationErrors)
+        //                           .Select(x => x.ErrorMessage);
 
-                var fullErrorMessage = string.Join(";", ErrorMessage);
+        //        var fullErrorMessage = string.Join(";", ErrorMessage);
 
-                var exceptionMessage = string.Concat(dbx.Message, " The validation errors are: ", fullErrorMessage);
+        //        var exceptionMessage = string.Concat(dbx.Message, " The validation errors are: ", fullErrorMessage);
 
-                throw new Exception(exceptionMessage);
-            }
-            catch (Exception ex)
-            {
-                ErrorHandler.LogException(ex);
-                return response;
-            }
+        //        throw new Exception(exceptionMessage);
+        //    }
+        //    catch (Exception ex)
+        //    {
+        //        ErrorHandler.LogException(ex);
+        //        return response;
+        //    }
 
 
-        }
+        //}
 
         public async Task<UserDto> GetByUserID(int ID)
         {

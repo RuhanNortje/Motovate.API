@@ -1,6 +1,7 @@
 ﻿using SWP_API.DAL;
 using SWP_API.Models;
 using SWP_API.Shared.BaseClasses;
+using SWP_API.Shared.Enums;
 using SWP_API.Shared.Extensions;
 using SWP_API.Shared.Handlers;
 using System;

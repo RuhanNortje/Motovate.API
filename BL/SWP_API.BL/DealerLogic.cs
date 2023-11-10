@@ -14,6 +14,38 @@ namespace SWP_API.BL
 {
     public class DealerLogic : LogicBase<DealerDto, DEALER>
     {
+        public async Task<DealerDto> GetByDealerCode(int dealerCode)
+        {
+            try
+            {
+               using (var data = new SWPEntities())
+                {
+                    var dealer = await data.DEALERS.FirstOrDefaultAsync(x => x.DEALER_CODE == dealerCode);
+                    return dealer != null ? MapToDto(dealer) : null;
+                }
+            }   
+            catch (DbEntityValidationException dbx)
+            {
+                // Retrieve the error messages as a list of strings.
+                var errorMessages = dbx.EntityValidationErrors
+                    .SelectMany(x => x.ValidationErrors)
+                    .Select(x => x.ErrorMessage);
+
+                // Join the list to a single string.
+                var fullErrorMessage = string.Join("; ", errorMessages);
+
+                // Combine the original exception message with the new one.
+                var exceptionMessage = string.Concat(dbx.Message, " The validation errors are: ", fullErrorMessage);
+
+                // Throw a new DbEntityValidationException with the improved exception message.
+                throw new System.Exception(exceptionMessage);
+            }
+            catch (System.Exception ex)
+            {
+                ErrorHandler.LogException(ex);
+                return null;
+            }
+        }
         public async Task<DealerDto> GetWithDealerCode(DealerDto request)
         {
 

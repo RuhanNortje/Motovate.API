@@ -35,6 +35,10 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SWP_API.EmailClients.Smtp",
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SWP_API.EmailHub", "SWP.EmailHub\SWP_API.EmailHub.csproj", "{6E1E4615-240F-4432-9FD3-8ABE0279ECDB}"
 EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "IXApi", "IXApi", "{6E4D95C1-BFCD-442E-9182-8791AB3DAC48}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SWP_API.IXApi", "IXApi\SWP_API.IXApi\SWP_API.IXApi.csproj", "{E68C1F46-9364-4A45-9465-2A3E104BA0D2}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -77,6 +81,10 @@ Global
 		{6E1E4615-240F-4432-9FD3-8ABE0279ECDB}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{6E1E4615-240F-4432-9FD3-8ABE0279ECDB}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{6E1E4615-240F-4432-9FD3-8ABE0279ECDB}.Release|Any CPU.Build.0 = Release|Any CPU
+		{E68C1F46-9364-4A45-9465-2A3E104BA0D2}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{E68C1F46-9364-4A45-9465-2A3E104BA0D2}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{E68C1F46-9364-4A45-9465-2A3E104BA0D2}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{E68C1F46-9364-4A45-9465-2A3E104BA0D2}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
@@ -90,12 +98,13 @@ Global
 		{F3D7C15C-B19F-48A1-B974-8A2C3BC55679} = {EFE6364C-09D3-48B8-B196-095D010C039E}
 		{5A2E5D63-B541-4AAA-98E8-6073BF683053} = {4CB33914-968D-449E-9062-9E44A5946883}
 		{6E1E4615-240F-4432-9FD3-8ABE0279ECDB} = {4CB33914-968D-449E-9062-9E44A5946883}
+		{E68C1F46-9364-4A45-9465-2A3E104BA0D2} = {6E4D95C1-BFCD-442E-9182-8791AB3DAC48}
 	EndGlobalSection
 	GlobalSection(ExtensibilityGlobals) = postSolution
 		SolutionGuid = {4680B2D6-62ED-433B-8594-928BD9B7937B}
 	EndGlobalSection
 	GlobalSection(TeamFoundationVersionControl) = preSolution
-		SccNumberOfProjects = 10
+		SccNumberOfProjects = 11
 		SccEnterpriseProvider = {4CA58AB2-18FA-4F8D-95D4-32DDF27D184C}
 		SccTeamFoundationServer = https://avantedge.visualstudio.com/
 		SccLocalPath0 = .
@@ -134,5 +143,9 @@ Global
 		SccProjectTopLevelParentUniqueName9 = SWP_API.sln
 		SccProjectName9 = SWP.EmailClients.Smtp
 		SccLocalPath9 = SWP.EmailClients.Smtp
+		SccProjectUniqueName10 = IXApi\\SWP_API.IXApi\\SWP_API.IXApi.csproj
+		SccProjectTopLevelParentUniqueName10 = SWP_API.sln
+		SccProjectName10 = IXApi/SWP_API.IXApi
+		SccLocalPath10 = IXApi\\SWP_API.IXApi
 	EndGlobalSection
 EndGlobal

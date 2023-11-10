@@ -220,3 +220,227 @@
 2023-09-06 13:41:49.9171 Debug EventLogTarget(Name=eventlog): Closed.
 2023-09-06 13:41:49.9171 Debug Finished closing logging configuration.
 2023-09-06 13:41:49.9171 Info LogFactory has been closed.
+2023-11-01 14:04:18.5577 Info Message Template Auto Format enabled
+2023-11-01 14:04:18.6544 Debug Adding target NLog.Targets.ColoredConsoleTarget(Name=consolelog)
+2023-11-01 14:04:18.6544 Info Registered target NLog.Targets.ColoredConsoleTarget(Name=consolelog)
+2023-11-01 14:04:18.6644 Debug Adding target NLog.Targets.FileTarget(Name=filelog)
+2023-11-01 14:04:18.6644 Info Registered target NLog.Targets.FileTarget(Name=filelog)
+2023-11-01 14:04:18.6804 Debug Adding target NLog.Targets.EventLogTarget(Name=eventlog)
+2023-11-01 14:04:18.6804 Info Registered target NLog.Targets.EventLogTarget(Name=eventlog)
+2023-11-01 14:04:18.6804 Debug Object reflection needed to resolve type: NLog.Targets.DatabaseTarget, NLog.Database
+2023-11-01 14:04:18.6804 Debug Object reflection needed to configure instance of type: NLog.Targets.DatabaseTarget
+2023-11-01 14:04:18.6804 Debug Object reflection needed to create instance of type: NLog.Targets.DatabaseParameterInfo
+2023-11-01 14:04:18.7166 Debug Adding target NLog.Targets.DatabaseTarget(Name=databaselog)
+2023-11-01 14:04:18.7166 Info Registered target NLog.Targets.DatabaseTarget(Name=databaselog)
+2023-11-01 14:04:18.7356 Debug Watching file-filter 'NLog.config' in directory: C:\Ebam VS\SWP_API\SWP_API
+2023-11-01 14:04:18.7356 Debug --- NLog configuration dump ---
+2023-11-01 14:04:18.7356 Debug Targets:
+2023-11-01 14:04:18.7356 Debug ColoredConsoleTarget(Name=consolelog)
+2023-11-01 14:04:18.7356 Debug FileTarget(Name=filelog)
+2023-11-01 14:04:18.7356 Debug EventLogTarget(Name=eventlog)
+2023-11-01 14:04:18.7356 Debug DatabaseTarget(Name=databaselog)
+2023-11-01 14:04:18.7356 Debug Rules:
+2023-11-01 14:04:18.7416 Debug logNamePattern: (:All) levels: [ Info Warn Error Fatal ] writeTo: [ filelog ]
+2023-11-01 14:04:18.7416 Debug logNamePattern: (:All) levels: [ Info Warn Error Fatal ] writeTo: [ databaselog ]
+2023-11-01 14:04:18.7416 Debug --- End of NLog configuration dump ---
+2023-11-01 14:04:18.7416 Info LogManager.ThrowExceptions = true can crash the application! Use only for unit-testing and last resort troubleshooting.
+2023-11-01 14:04:18.7416 Info Validating config: TargetNames=filelog, databaselog, ConfigItems=62, FilePath=C:\Ebam VS\SWP_API\SWP_API\NLog.config
+2023-11-01 14:04:18.7416 Debug Unused target checking is started... Rule Count: 2, Target Count: 4
+2023-11-01 14:04:18.7616 Warn Unused target detected. Add a rule for this target to the configuration. TargetName: consolelog
+2023-11-01 14:04:18.7616 Warn Unused target detected. Add a rule for this target to the configuration. TargetName: eventlog
+2023-11-01 14:04:18.7616 Debug Unused target checking is completed. Total Rule Count: 2, Total Target Count: 4, Unused Target Count: 2
+2023-11-01 14:04:18.7998 Info Configuration initialized.
+2023-11-01 14:04:18.8068 Info NLog, Version=5.0.0.0, Culture=neutral, PublicKeyToken=5120e14c03d0593c. File version: 5.2.2.1914. Product version: 5.2.2+51cc02a2dd780a9a01eb6747de52071d78e2f506. GlobalAssemblyCache: False
+2023-11-01 14:04:18.8068 Debug Targets configured when LogLevel >= Info for Logger: SWP_API.ErrorHandler.Services.Logging.NLog.NLogLogger
+2023-11-01 14:04:18.8068 Debug Logger SWP_API.ErrorHandler.Services.Logging.NLog.NLogLogger [Info] => filelog databaselog
+2023-11-01 14:04:18.8068 Debug Logger SWP_API.ErrorHandler.Services.Logging.NLog.NLogLogger [Warn] => filelog databaselog
+2023-11-01 14:04:18.8068 Debug Logger SWP_API.ErrorHandler.Services.Logging.NLog.NLogLogger [Error] => filelog databaselog
+2023-11-01 14:04:18.8068 Debug Logger SWP_API.ErrorHandler.Services.Logging.NLog.NLogLogger [Fatal] => filelog databaselog
+2023-11-01 14:04:18.8528 Debug FileTarget(Name=filelog): Preparing for new file: 'C:\Ebam VS\SWP_API\SWP_API\/App_Data/Logs/Site.log'
+2023-11-01 14:04:18.8528 Debug FileTarget(Name=filelog): Creating file appender: 'C:\Ebam VS\SWP_API\SWP_API\/App_Data/Logs/Site.log'
+2023-11-01 14:04:18.8688 Debug Watching file-filter 'Site.log' in directory: C:\Ebam VS\SWP_API\SWP_API\App_Data\Logs
+2023-11-01 14:21:49.7329 Info AppDomain Shutting down. LogFactory closing...
+2023-11-01 14:21:49.7379 Debug Stopping file watching for path 'C:\Ebam VS\SWP_API\SWP_API' filter 'NLog.config'
+2023-11-01 14:21:49.7379 Debug Flush completed
+2023-11-01 14:21:49.7379 Debug Targets not configured for Logger: SWP_API.ErrorHandler.Services.Logging.NLog.NLogLogger
+2023-11-01 14:21:49.7379 Debug Closing logging configuration...
+2023-11-01 14:21:49.7379 Debug FileTarget(Name=filelog): Closing...
+2023-11-01 14:21:49.7549 Debug FileTarget(Name=filelog): FileAppender Invalidate Closing File: 'C:\Ebam VS\SWP_API\SWP_API\/App_Data/Logs/Site.log'
+2023-11-01 14:21:49.7549 Debug Stopping file watching for path 'C:\Ebam VS\SWP_API\SWP_API\App_Data\Logs' filter 'Site.log'
+2023-11-01 14:21:49.7549 Debug FileTarget(Name=filelog): Closed.
+2023-11-01 14:21:49.7549 Debug DatabaseTarget(Name=databaselog): Closing...
+2023-11-01 14:21:49.7549 Debug DatabaseTarget(Name=databaselog): Closed.
+2023-11-01 14:21:49.7549 Debug ColoredConsoleTarget(Name=consolelog): Closing...
+2023-11-01 14:21:49.7549 Debug ColoredConsoleTarget(Name=consolelog): Closed.
+2023-11-01 14:21:49.7549 Debug EventLogTarget(Name=eventlog): Closing...
+2023-11-01 14:21:49.7549 Debug EventLogTarget(Name=eventlog): Closed.
+2023-11-01 14:21:49.7549 Debug Finished closing logging configuration.
+2023-11-01 14:21:49.7549 Info LogFactory has been closed.
+2023-11-01 14:38:51.0346 Info Message Template Auto Format enabled
+2023-11-01 14:38:51.1226 Debug Adding target NLog.Targets.ColoredConsoleTarget(Name=consolelog)
+2023-11-01 14:38:51.1226 Info Registered target NLog.Targets.ColoredConsoleTarget(Name=consolelog)
+2023-11-01 14:38:51.1326 Debug Adding target NLog.Targets.FileTarget(Name=filelog)
+2023-11-01 14:38:51.1326 Info Registered target NLog.Targets.FileTarget(Name=filelog)
+2023-11-01 14:38:51.1326 Debug Adding target NLog.Targets.EventLogTarget(Name=eventlog)
+2023-11-01 14:38:51.1326 Info Registered target NLog.Targets.EventLogTarget(Name=eventlog)
+2023-11-01 14:38:51.1326 Debug Object reflection needed to resolve type: NLog.Targets.DatabaseTarget, NLog.Database
+2023-11-01 14:38:51.1326 Debug Object reflection needed to configure instance of type: NLog.Targets.DatabaseTarget
+2023-11-01 14:38:51.1326 Debug Object reflection needed to create instance of type: NLog.Targets.DatabaseParameterInfo
+2023-11-01 14:38:51.1656 Debug Adding target NLog.Targets.DatabaseTarget(Name=databaselog)
+2023-11-01 14:38:51.1656 Info Registered target NLog.Targets.DatabaseTarget(Name=databaselog)
+2023-11-01 14:38:51.1816 Debug Watching file-filter 'NLog.config' in directory: C:\Ebam VS\SWP_API\SWP_API
+2023-11-01 14:38:51.1816 Debug --- NLog configuration dump ---
+2023-11-01 14:38:51.1816 Debug Targets:
+2023-11-01 14:38:51.1816 Debug ColoredConsoleTarget(Name=consolelog)
+2023-11-01 14:38:51.1816 Debug FileTarget(Name=filelog)
+2023-11-01 14:38:51.1816 Debug EventLogTarget(Name=eventlog)
+2023-11-01 14:38:51.1816 Debug DatabaseTarget(Name=databaselog)
+2023-11-01 14:38:51.1816 Debug Rules:
+2023-11-01 14:38:51.1816 Debug logNamePattern: (:All) levels: [ Info Warn Error Fatal ] writeTo: [ filelog ]
+2023-11-01 14:38:51.1816 Debug logNamePattern: (:All) levels: [ Info Warn Error Fatal ] writeTo: [ databaselog ]
+2023-11-01 14:38:51.1816 Debug --- End of NLog configuration dump ---
+2023-11-01 14:38:51.1956 Info LogManager.ThrowExceptions = true can crash the application! Use only for unit-testing and last resort troubleshooting.
+2023-11-01 14:38:51.1956 Info Validating config: TargetNames=filelog, databaselog, ConfigItems=62, FilePath=C:\Ebam VS\SWP_API\SWP_API\NLog.config
+2023-11-01 14:38:51.1956 Debug Unused target checking is started... Rule Count: 2, Target Count: 4
+2023-11-01 14:38:51.1956 Warn Unused target detected. Add a rule for this target to the configuration. TargetName: consolelog
+2023-11-01 14:38:51.1956 Warn Unused target detected. Add a rule for this target to the configuration. TargetName: eventlog
+2023-11-01 14:38:51.1956 Debug Unused target checking is completed. Total Rule Count: 2, Total Target Count: 4, Unused Target Count: 2
+2023-11-01 14:38:51.2336 Info Configuration initialized.
+2023-11-01 14:38:51.2336 Info NLog, Version=5.0.0.0, Culture=neutral, PublicKeyToken=5120e14c03d0593c. File version: 5.2.2.1914. Product version: 5.2.2+51cc02a2dd780a9a01eb6747de52071d78e2f506. GlobalAssemblyCache: False
+2023-11-01 14:38:51.2336 Debug Targets configured when LogLevel >= Info for Logger: SWP_API.ErrorHandler.Services.Logging.NLog.NLogLogger
+2023-11-01 14:38:51.2336 Debug Logger SWP_API.ErrorHandler.Services.Logging.NLog.NLogLogger [Info] => filelog databaselog
+2023-11-01 14:38:51.2336 Debug Logger SWP_API.ErrorHandler.Services.Logging.NLog.NLogLogger [Warn] => filelog databaselog
+2023-11-01 14:38:51.2336 Debug Logger SWP_API.ErrorHandler.Services.Logging.NLog.NLogLogger [Error] => filelog databaselog
+2023-11-01 14:38:51.2336 Debug Logger SWP_API.ErrorHandler.Services.Logging.NLog.NLogLogger [Fatal] => filelog databaselog
+2023-11-01 14:38:51.2756 Debug FileTarget(Name=filelog): Preparing for new file: 'C:\Ebam VS\SWP_API\SWP_API\/App_Data/Logs/Site.log'
+2023-11-01 14:38:51.2756 Debug FileTarget(Name=filelog): Creating file appender: 'C:\Ebam VS\SWP_API\SWP_API\/App_Data/Logs/Site.log'
+2023-11-01 14:38:51.2906 Debug Watching file-filter 'Site.log' in directory: C:\Ebam VS\SWP_API\SWP_API\App_Data\Logs
+2023-11-01 14:39:19.5092 Info AppDomain Shutting down. LogFactory closing...
+2023-11-01 14:39:19.5092 Debug Stopping file watching for path 'C:\Ebam VS\SWP_API\SWP_API' filter 'NLog.config'
+2023-11-01 14:39:19.5222 Debug Flush completed
+2023-11-01 14:39:19.5222 Debug Targets not configured for Logger: SWP_API.ErrorHandler.Services.Logging.NLog.NLogLogger
+2023-11-01 14:39:19.5222 Debug Closing logging configuration...
+2023-11-01 14:39:19.5222 Debug FileTarget(Name=filelog): Closing...
+2023-11-01 14:39:19.5222 Debug FileTarget(Name=filelog): FileAppender Invalidate Closing File: 'C:\Ebam VS\SWP_API\SWP_API\/App_Data/Logs/Site.log'
+2023-11-01 14:39:19.5222 Debug Stopping file watching for path 'C:\Ebam VS\SWP_API\SWP_API\App_Data\Logs' filter 'Site.log'
+2023-11-01 14:39:19.5222 Debug FileTarget(Name=filelog): Closed.
+2023-11-01 14:39:19.5222 Debug DatabaseTarget(Name=databaselog): Closing...
+2023-11-01 14:39:19.5222 Debug DatabaseTarget(Name=databaselog): Closed.
+2023-11-01 14:39:19.5222 Debug ColoredConsoleTarget(Name=consolelog): Closing...
+2023-11-01 14:39:19.5222 Debug ColoredConsoleTarget(Name=consolelog): Closed.
+2023-11-01 14:39:19.5222 Debug EventLogTarget(Name=eventlog): Closing...
+2023-11-01 14:39:19.5222 Debug EventLogTarget(Name=eventlog): Closed.
+2023-11-01 14:39:19.5222 Debug Finished closing logging configuration.
+2023-11-01 14:39:19.5222 Info LogFactory has been closed.
+2023-11-01 14:41:23.6980 Info Message Template Auto Format enabled
+2023-11-01 14:41:23.8023 Debug Adding target NLog.Targets.ColoredConsoleTarget(Name=consolelog)
+2023-11-01 14:41:23.8043 Info Registered target NLog.Targets.ColoredConsoleTarget(Name=consolelog)
+2023-11-01 14:41:23.8043 Debug Adding target NLog.Targets.FileTarget(Name=filelog)
+2023-11-01 14:41:23.8043 Info Registered target NLog.Targets.FileTarget(Name=filelog)
+2023-11-01 14:41:23.8203 Debug Adding target NLog.Targets.EventLogTarget(Name=eventlog)
+2023-11-01 14:41:23.8203 Info Registered target NLog.Targets.EventLogTarget(Name=eventlog)
+2023-11-01 14:41:23.8203 Debug Object reflection needed to resolve type: NLog.Targets.DatabaseTarget, NLog.Database
+2023-11-01 14:41:23.8203 Debug Object reflection needed to configure instance of type: NLog.Targets.DatabaseTarget
+2023-11-01 14:41:23.8203 Debug Object reflection needed to create instance of type: NLog.Targets.DatabaseParameterInfo
+2023-11-01 14:41:23.8537 Debug Adding target NLog.Targets.DatabaseTarget(Name=databaselog)
+2023-11-01 14:41:23.8537 Info Registered target NLog.Targets.DatabaseTarget(Name=databaselog)
+2023-11-01 14:41:23.8707 Debug Watching file-filter 'NLog.config' in directory: C:\Ebam VS\SWP_API\SWP_API
+2023-11-01 14:41:23.8707 Debug --- NLog configuration dump ---
+2023-11-01 14:41:23.8707 Debug Targets:
+2023-11-01 14:41:23.8707 Debug ColoredConsoleTarget(Name=consolelog)
+2023-11-01 14:41:23.8707 Debug FileTarget(Name=filelog)
+2023-11-01 14:41:23.8707 Debug EventLogTarget(Name=eventlog)
+2023-11-01 14:41:23.8707 Debug DatabaseTarget(Name=databaselog)
+2023-11-01 14:41:23.8707 Debug Rules:
+2023-11-01 14:41:23.8707 Debug logNamePattern: (:All) levels: [ Info Warn Error Fatal ] writeTo: [ filelog ]
+2023-11-01 14:41:23.8707 Debug logNamePattern: (:All) levels: [ Info Warn Error Fatal ] writeTo: [ databaselog ]
+2023-11-01 14:41:23.8707 Debug --- End of NLog configuration dump ---
+2023-11-01 14:41:23.8707 Info LogManager.ThrowExceptions = true can crash the application! Use only for unit-testing and last resort troubleshooting.
+2023-11-01 14:41:23.8887 Info Validating config: TargetNames=filelog, databaselog, ConfigItems=62, FilePath=C:\Ebam VS\SWP_API\SWP_API\NLog.config
+2023-11-01 14:41:23.8887 Debug Unused target checking is started... Rule Count: 2, Target Count: 4
+2023-11-01 14:41:23.8887 Warn Unused target detected. Add a rule for this target to the configuration. TargetName: consolelog
+2023-11-01 14:41:23.8887 Warn Unused target detected. Add a rule for this target to the configuration. TargetName: eventlog
+2023-11-01 14:41:23.8887 Debug Unused target checking is completed. Total Rule Count: 2, Total Target Count: 4, Unused Target Count: 2
+2023-11-01 14:41:23.9220 Info Configuration initialized.
+2023-11-01 14:41:23.9220 Info NLog, Version=5.0.0.0, Culture=neutral, PublicKeyToken=5120e14c03d0593c. File version: 5.2.2.1914. Product version: 5.2.2+51cc02a2dd780a9a01eb6747de52071d78e2f506. GlobalAssemblyCache: False
+2023-11-01 14:41:23.9290 Debug Targets configured when LogLevel >= Info for Logger: SWP_API.ErrorHandler.Services.Logging.NLog.NLogLogger
+2023-11-01 14:41:23.9290 Debug Logger SWP_API.ErrorHandler.Services.Logging.NLog.NLogLogger [Info] => filelog databaselog
+2023-11-01 14:41:23.9290 Debug Logger SWP_API.ErrorHandler.Services.Logging.NLog.NLogLogger [Warn] => filelog databaselog
+2023-11-01 14:41:23.9290 Debug Logger SWP_API.ErrorHandler.Services.Logging.NLog.NLogLogger [Error] => filelog databaselog
+2023-11-01 14:41:23.9290 Debug Logger SWP_API.ErrorHandler.Services.Logging.NLog.NLogLogger [Fatal] => filelog databaselog
+2023-11-01 14:41:23.9550 Debug FileTarget(Name=filelog): Preparing for new file: 'C:\Ebam VS\SWP_API\SWP_API\/App_Data/Logs/Site.log'
+2023-11-01 14:41:23.9640 Debug FileTarget(Name=filelog): Creating file appender: 'C:\Ebam VS\SWP_API\SWP_API\/App_Data/Logs/Site.log'
+2023-11-01 14:41:23.9640 Debug Watching file-filter 'Site.log' in directory: C:\Ebam VS\SWP_API\SWP_API\App_Data\Logs
+2023-11-01 14:43:54.0347 Info AppDomain Shutting down. LogFactory closing...
+2023-11-01 14:43:54.0387 Debug Stopping file watching for path 'C:\Ebam VS\SWP_API\SWP_API' filter 'NLog.config'
+2023-11-01 14:43:54.0387 Debug Flush completed
+2023-11-01 14:43:54.0387 Debug Targets not configured for Logger: SWP_API.ErrorHandler.Services.Logging.NLog.NLogLogger
+2023-11-01 14:43:54.0387 Debug Closing logging configuration...
+2023-11-01 14:43:54.0387 Debug FileTarget(Name=filelog): Closing...
+2023-11-01 14:43:54.0567 Debug FileTarget(Name=filelog): FileAppender Invalidate Closing File: 'C:\Ebam VS\SWP_API\SWP_API\/App_Data/Logs/Site.log'
+2023-11-01 14:43:54.0567 Debug Stopping file watching for path 'C:\Ebam VS\SWP_API\SWP_API\App_Data\Logs' filter 'Site.log'
+2023-11-01 14:43:54.0567 Debug FileTarget(Name=filelog): Closed.
+2023-11-01 14:43:54.0567 Debug DatabaseTarget(Name=databaselog): Closing...
+2023-11-01 14:43:54.0567 Debug DatabaseTarget(Name=databaselog): Closed.
+2023-11-01 14:43:54.0567 Debug ColoredConsoleTarget(Name=consolelog): Closing...
+2023-11-01 14:43:54.0567 Debug ColoredConsoleTarget(Name=consolelog): Closed.
+2023-11-01 14:43:54.0567 Debug EventLogTarget(Name=eventlog): Closing...
+2023-11-01 14:43:54.0567 Debug EventLogTarget(Name=eventlog): Closed.
+2023-11-01 14:43:54.0567 Debug Finished closing logging configuration.
+2023-11-01 14:43:54.0567 Info LogFactory has been closed.
+2023-11-01 14:57:03.9488 Info Message Template Auto Format enabled
+2023-11-01 14:57:04.0730 Debug Adding target NLog.Targets.ColoredConsoleTarget(Name=consolelog)
+2023-11-01 14:57:04.0790 Info Registered target NLog.Targets.ColoredConsoleTarget(Name=consolelog)
+2023-11-01 14:57:04.0790 Debug Adding target NLog.Targets.FileTarget(Name=filelog)
+2023-11-01 14:57:04.0910 Info Registered target NLog.Targets.FileTarget(Name=filelog)
+2023-11-01 14:57:04.0910 Debug Adding target NLog.Targets.EventLogTarget(Name=eventlog)
+2023-11-01 14:57:04.0910 Info Registered target NLog.Targets.EventLogTarget(Name=eventlog)
+2023-11-01 14:57:04.0910 Debug Object reflection needed to resolve type: NLog.Targets.DatabaseTarget, NLog.Database
+2023-11-01 14:57:04.0910 Debug Object reflection needed to configure instance of type: NLog.Targets.DatabaseTarget
+2023-11-01 14:57:04.0910 Debug Object reflection needed to create instance of type: NLog.Targets.DatabaseParameterInfo
+2023-11-01 14:57:04.1323 Debug Adding target NLog.Targets.DatabaseTarget(Name=databaselog)
+2023-11-01 14:57:04.1323 Info Registered target NLog.Targets.DatabaseTarget(Name=databaselog)
+2023-11-01 14:57:04.1493 Debug Watching file-filter 'NLog.config' in directory: C:\Ebam VS\SWP_API\SWP_API
+2023-11-01 14:57:04.1493 Debug --- NLog configuration dump ---
+2023-11-01 14:57:04.1493 Debug Targets:
+2023-11-01 14:57:04.1493 Debug ColoredConsoleTarget(Name=consolelog)
+2023-11-01 14:57:04.1493 Debug FileTarget(Name=filelog)
+2023-11-01 14:57:04.1493 Debug EventLogTarget(Name=eventlog)
+2023-11-01 14:57:04.1493 Debug DatabaseTarget(Name=databaselog)
+2023-11-01 14:57:04.1543 Debug Rules:
+2023-11-01 14:57:04.1543 Debug logNamePattern: (:All) levels: [ Info Warn Error Fatal ] writeTo: [ filelog ]
+2023-11-01 14:57:04.1543 Debug logNamePattern: (:All) levels: [ Info Warn Error Fatal ] writeTo: [ databaselog ]
+2023-11-01 14:57:04.1543 Debug --- End of NLog configuration dump ---
+2023-11-01 14:57:04.1543 Info LogManager.ThrowExceptions = true can crash the application! Use only for unit-testing and last resort troubleshooting.
+2023-11-01 14:57:04.1543 Info Validating config: TargetNames=filelog, databaselog, ConfigItems=62, FilePath=C:\Ebam VS\SWP_API\SWP_API\NLog.config
+2023-11-01 14:57:04.1543 Debug Unused target checking is started... Rule Count: 2, Target Count: 4
+2023-11-01 14:57:04.1713 Warn Unused target detected. Add a rule for this target to the configuration. TargetName: consolelog
+2023-11-01 14:57:04.1713 Warn Unused target detected. Add a rule for this target to the configuration. TargetName: eventlog
+2023-11-01 14:57:04.1713 Debug Unused target checking is completed. Total Rule Count: 2, Total Target Count: 4, Unused Target Count: 2
+2023-11-01 14:57:04.1893 Info Configuration initialized.
+2023-11-01 14:57:04.2023 Info NLog, Version=5.0.0.0, Culture=neutral, PublicKeyToken=5120e14c03d0593c. File version: 5.2.2.1914. Product version: 5.2.2+51cc02a2dd780a9a01eb6747de52071d78e2f506. GlobalAssemblyCache: False
+2023-11-01 14:57:04.2023 Debug Targets configured when LogLevel >= Info for Logger: SWP_API.ErrorHandler.Services.Logging.NLog.NLogLogger
+2023-11-01 14:57:04.2023 Debug Logger SWP_API.ErrorHandler.Services.Logging.NLog.NLogLogger [Info] => filelog databaselog
+2023-11-01 14:57:04.2023 Debug Logger SWP_API.ErrorHandler.Services.Logging.NLog.NLogLogger [Warn] => filelog databaselog
+2023-11-01 14:57:04.2023 Debug Logger SWP_API.ErrorHandler.Services.Logging.NLog.NLogLogger [Error] => filelog databaselog
+2023-11-01 14:57:04.2023 Debug Logger SWP_API.ErrorHandler.Services.Logging.NLog.NLogLogger [Fatal] => filelog databaselog
+2023-11-01 14:57:04.2393 Debug FileTarget(Name=filelog): Preparing for new file: 'C:\Ebam VS\SWP_API\SWP_API\/App_Data/Logs/Site.log'
+2023-11-01 14:57:04.2473 Debug FileTarget(Name=filelog): Creating file appender: 'C:\Ebam VS\SWP_API\SWP_API\/App_Data/Logs/Site.log'
+2023-11-01 14:57:04.2473 Debug Watching file-filter 'Site.log' in directory: C:\Ebam VS\SWP_API\SWP_API\App_Data\Logs
+2023-11-01 15:18:36.8966 Info AppDomain Shutting down. LogFactory closing...
+2023-11-01 15:18:36.8966 Debug Stopping file watching for path 'C:\Ebam VS\SWP_API\SWP_API' filter 'NLog.config'
+2023-11-01 15:18:36.9106 Debug Flush completed
+2023-11-01 15:18:36.9106 Debug Targets not configured for Logger: SWP_API.ErrorHandler.Services.Logging.NLog.NLogLogger
+2023-11-01 15:18:36.9106 Debug Closing logging configuration...
+2023-11-01 15:18:36.9106 Debug FileTarget(Name=filelog): Closing...
+2023-11-01 15:18:36.9106 Debug FileTarget(Name=filelog): FileAppender Invalidate Closing File: 'C:\Ebam VS\SWP_API\SWP_API\/App_Data/Logs/Site.log'
+2023-11-01 15:18:36.9106 Debug Stopping file watching for path 'C:\Ebam VS\SWP_API\SWP_API\App_Data\Logs' filter 'Site.log'
+2023-11-01 15:18:36.9106 Debug FileTarget(Name=filelog): Closed.
+2023-11-01 15:18:36.9106 Debug DatabaseTarget(Name=databaselog): Closing...
+2023-11-01 15:18:36.9106 Debug DatabaseTarget(Name=databaselog): Closed.
+2023-11-01 15:18:36.9106 Debug ColoredConsoleTarget(Name=consolelog): Closing...
+2023-11-01 15:18:36.9106 Debug ColoredConsoleTarget(Name=consolelog): Closed.
+2023-11-01 15:18:36.9106 Debug EventLogTarget(Name=eventlog): Closing...
+2023-11-01 15:18:36.9106 Debug EventLogTarget(Name=eventlog): Closed.
+2023-11-01 15:18:36.9106 Debug Finished closing logging configuration.
+2023-11-01 15:18:36.9106 Info LogFactory has been closed.

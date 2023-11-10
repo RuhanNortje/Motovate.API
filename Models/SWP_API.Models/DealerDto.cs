@@ -423,5 +423,23 @@ namespace SWP_API.Models
             };
         }
     }
-   
+    
+
+
+    #region (Custom)
+
+    public class HashDashDealerDto
+    {
+        [DataMember]
+        [JsonIgnore]
+        public int dealerID { get; set; }
+        [DataMember]
+        [JsonIgnore]
+        public string dealerName { get; set; }
+        [DataMember]
+        [JsonRequired]
+        public int? dealerCode { get; set; }
+    }
+    #endregion
+
 }

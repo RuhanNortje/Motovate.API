@@ -51,10 +51,15 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="ContactDto.cs" />
+    <Compile Include="ContactUserDto.cs" />
+    <Compile Include="CustomeDto\HashDashCusDto.cs" />
     <Compile Include="LookupDto.cs" />
     <Compile Include="ParameterDto.cs" />
+    <Compile Include="QuoteDto.cs" />
     <Compile Include="RefreshTokenDto.cs" />
     <Compile Include="RegisterDto.cs" />
+    <Compile Include="RequestObjects\PdfRequest.cs" />
+    <Compile Include="ResponseObjects\PdfResopnse.cs" />
     <Compile Include="TaskDto.cs" />
     <Compile Include="TimePeriod_hours.cs" />
     <Compile Include="TitleDto.cs" />
@@ -79,6 +84,14 @@
     <ProjectReference Include="..\..\DAL\SWP_API.DAL\SWP_API.DAL.csproj">
       <Project>{56ab3dc2-898c-4157-a7da-f08236b13f9d}</Project>
       <Name>SWP_API.DAL</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\IXApi\SWP_API.IXApi\SWP_API.IXApi.csproj">
+      <Project>{e68c1f46-9364-4a45-9465-2a3e104ba0d2}</Project>
+      <Name>SWP_API.IXApi</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\Shared\SWP_API.Shared\SWP_API.Shared.csproj">
+      <Project>{05102E50-B7A0-47E3-9898-70CB0A240B63}</Project>
+      <Name>SWP_API.Shared</Name>
     </ProjectReference>
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />

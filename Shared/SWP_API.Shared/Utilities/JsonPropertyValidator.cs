@@ -53,6 +53,13 @@ namespace SWP_API.Shared.Utilities
                             }
                             continue;
                         }
+                        if (prop.PropertyType.IsClass)
+                        {
+                            if(!JsonPropertyValidator<object>.ValidateObj(propertyValue, out var childErrorMsg))
+                            {
+                                errorMsg += childErrorMsg;
+                            }
+                        }
                     }
                 }
 

@@ -7,6 +7,7 @@ using System.Threading;
 using System.Threading.Tasks;
 using Newtonsoft.Json;
 using SWP_API.DAL;
+using SWP_API.Shared.Enums;
 using static SWP_API.Models.LeadsDto;
 
 namespace SWP_API.Models
@@ -154,6 +155,8 @@ namespace SWP_API.Models
         [DataMember]
         public string UserPasswordUpdated { get; set; }
         [DataMember]
+        public string HD_ID { get; set; }
+        [DataMember]
         public string FullNameWithUserID
         {
             get
@@ -235,8 +238,8 @@ namespace SWP_API.Models
                     AUTOHUB_EXPORT_DATE = model.AUTOHUB_EXPORT_DATE,
                     IdTitle = model.IdTitle,
                     ExchangePassword = model.ExchangePassword,
-                    DEALERDEALER_CODE = dealerRepo.Get(model.DEALER_ID)?.DEALER_CODE ?? default(int),
-                    DEALERDEALER_NAME = dealerRepo.Get(model.DEALER_ID)?.DEALER_NAME ?? "",
+                    //DEALERDEALER_CODE = dealerRepo.Get(model.DEALER_ID)?.DEALER_CODE ?? default(int),
+                    //DEALERDEALER_NAME = dealerRepo.Get(model.DEALER_ID)?.DEALER_NAME ?? "",
                     DealersOnlineUsername = model.DealersOnlineUsername,
                     DealersOnlinePassword = model.DealersOnlinePassword,
                     UseAsLeadEscalation1_YN = model.UseAsLeadEscalation1_YN,
@@ -244,32 +247,12 @@ namespace SWP_API.Models
                     UseAsLeadEscalation3_YN = model.UseAsLeadEscalation3_YN,
                     UseAsLeadEscalation4_YN = model.UseAsLeadEscalation4_YN,
                     UseDefaultNewVehicleLeads = model.UseDefaultNewVehicleLeads,
-                    UseDefaultMasterCarPreOwnedVehicleLeads = model.UseDefaultMasterCarPreOwnedVehicleLeads
+                    UseDefaultMasterCarPreOwnedVehicleLeads = model.UseDefaultMasterCarPreOwnedVehicleLeads,
+                    HD_ID = model.HD_ID
                 };
             }
         }
-        public static HashDashUsers MapToHashDashUser(USER model)
-        {
-            using (var dealerRepo = new Repository<DEALER>())
-            {
-                var dealer = dealerRepo.Get(model.DEALER_ID);
-                return new HashDashUsers
-                {
-                    
-                    USER_ID = model.USER_ID,
-                    TITLE = model.TITLE,
-                    FIRST_NAME = model.FIRST_NAME,
-                    LAST_NAME = model.LAST_NAME,
-                    CELLPHONE = model.CELLPHONE,
-                    EMAIL_ADDRESS = model.EMAIL_ADDRESS,
-                    IDNUMBER = model.IDNUMBER,
-                    ACTIVE_YN = model.ACTIVE_YN,
-                    DEALER_CODE = dealer.DEALER_CODE.ToString(),
-                    DEALER_NAME = dealer.DEALER_NAME,
-                    SWP_ID = model.ID,
-                };
-            }
-        }
+      
 
         public static USER MapToModel(UserDto dto)
         {
@@ -339,37 +322,14 @@ namespace SWP_API.Models
                 UseAsLeadEscalation3_YN = dto.UseAsLeadEscalation3_YN,
                 UseAsLeadEscalation4_YN = dto.UseAsLeadEscalation4_YN,
                 UseDefaultNewVehicleLeads = dto.UseDefaultNewVehicleLeads,
-                UseDefaultMasterCarPreOwnedVehicleLeads = dto.UseDefaultMasterCarPreOwnedVehicleLeads
+                UseDefaultMasterCarPreOwnedVehicleLeads = dto.UseDefaultMasterCarPreOwnedVehicleLeads,
+                HD_ID = dto.HD_ID
             };
         }
     }
 
     #region(Custom Classes)
-    public class HashDashUsers
-    {
-        [DataMember]
-        public int SWP_ID { get; set; }
-        [DataMember]
-        public string DEALER_CODE { get; set; }
-        [DataMember]
-        public string DEALER_NAME { get; set; }
-        [DataMember]
-        public string USER_ID { get; set; }
-        [DataMember]
-        public string TITLE { get; set; }
-        [DataMember]
-        public string FIRST_NAME { get; set; }
-        [DataMember]
-        public string LAST_NAME { get; set; }
-        [DataMember]
-        public string CELLPHONE { get; set; }
-        [DataMember]
-        public string EMAIL_ADDRESS { get; set; }
-        [DataMember]
-        public string IDNUMBER { get; set; }
-        [DataMember]
-        public string ACTIVE_YN { get; set; }
-    }
+
     #region(Responses)
     public class UserResponse
     {
@@ -403,19 +363,7 @@ namespace SWP_API.Models
 
 
     }
-    public class UserHashDashResponse
-    {
-        [DataMember]
-        public string Message { get; set; }
-        
-        [DataMember]
-        public string Status { get; set; }
-
-        [DataMember]
-        public List<HashDashUsers> Users { get; set; }
-
-
-    }
+    
     #endregion
     #region(Requests)
     public class UserRequest
@@ -440,6 +388,50 @@ namespace SWP_API.Models
         public string HashDash_USER_ID { get; set; }
     }
 
+    #endregion
+
+
+
+
+
+    #region (Custom)
+
+    public class HashDashUserDto
+    {
+
+        [DataMember]
+        [JsonIgnore]
+        public int ID { get; set; }
+        [DataMember]
+        [JsonRequired]
+        public string USER_ID { get; set; }
+        [DataMember]
+        [JsonRequired]
+        public TitleEnums TITLE { get; set; }
+        [DataMember]
+        [JsonRequired]
+        public string FIRST_NAME { get; set; }
+        [DataMember]
+        [JsonRequired]
+        public string LAST_NAME { get; set; }
+        [DataMember]
+        public string CELLPHONE { get; set; }
+        [DataMember]
+        public string EMAIL_ADDRESS { get; set; }
+        [DataMember]
+        [JsonRequired]
+        public string IDNUMBER { get; set; }
+        [DataMember]
+        [JsonRequired]
+        public UserRoles UserRole { get; set; }
+        [DataMember]
+        [JsonRequired]
+        public string HD_User_ID { get; set; }
+        [DataMember]
+        [JsonRequired]
+        public UserDepartment Department { get; set; }
+
+    }
     #endregion
     #endregion
 

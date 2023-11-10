@@ -56,4 +56,119 @@ namespace SWP_API.Shared.Enums
         #endregion
 
     }
+    public enum LeadStatusEnum
+    {
+        Unallocated = 0,
+        Allocated = 1,
+        Contacted = 2,
+        Converted = 3,
+        Cancelled = 4,
+    }
+    public enum UserRoles
+    {
+        CRMCOR = 1,
+        DEAPRI = 2,
+        FNIMEM = 3,
+        SALEXE = 4,
+        SALMAN = 5,
+        STOCON = 6,
+    }
+    public enum UserDepartment
+    {
+        Used = 1,
+        New = 2,
+        ALL = 3
+    }
+    public enum IDTypes
+    {
+        [Description("RSA ID No.")]
+        IL = 1,
+        [Description("Passport")]
+        P = 2,
+        [Description("Non-RSA ID")]
+        IF = 3,
+
+    }
+    public enum TitleEnums
+    {
+        Mr = 0,
+        Mej = 1,
+        Mnr = 2,
+        Mrs = 3,
+        Miss = 4,
+        Mev = 5,
+        Dr = 6,
+        Eerw = 7,
+        Prof = 8,
+        Hon = 9,
+        Me = 10,
+        Rev = 11,
+        Adv = 12,
+        Bp = 13,
+        Amb = 14,
+        AO = 15,
+        Brig = 16,
+        Capt = 17,
+        Col = 18,
+        Lt = 19,
+        Ds = 20,
+        Sgt = 21,
+        Supt = 22,
+        Unk = 23,
+        Comm = 24,
+        Ms = 25,
+    }
+    public enum PricingCategoryEnum
+    {
+        Retail = 272,
+        CO2Excluded = 23243
+    }
+    public enum OrderTypeEnum
+    {
+        NEW = 1,
+        DEMO = 2,
+        USED = 3,
+        MASTERCARS = 4,
+        PREOWNED = 5
+    }
+    public enum QuoteStatusEnum
+    {
+        [Description("DRAFT"), EnumMember(Value = "Draft")]
+        Draft = 0,
+        [Description("QUOTE SAVED"), EnumMember(Value = "QuoteSaved")]
+        QuoteSaved = 1,
+        [Description("QUOTE PRINTED"), EnumMember(Value = "QuotePrinted")]
+        QuotePrinted = 2,
+        [Description("FIN MANAGER APPROVAL"), EnumMember(Value = "FAndIApprovalRequired")]
+        FAndIApprovalRequired = 3,
+        [Description("APPLIED FOR FINANCE"), EnumMember(Value = "AppliedForFinance")]
+        AppliedForFinance = 4,
+        [Description("OTP PRINTED"), EnumMember(Value = "OtpPrinted")]
+        OtpPrinted = 5,
+        [Description("OTP SIGNED"), EnumMember(Value = "OtpSigned")]
+        OtpSigned = 6,
+        [Description("INVOICED"), EnumMember(Value = "Invoiced")]
+        Invoiced = 7,
+        [Description("DELIVERED"), EnumMember(Value = "VehicleDelivered")]
+        VehicleDelivered = 8,
+        [Description("ACTUALLY DELIVERED"), EnumMember(Value = "ActuallyDelivered")]
+        ActuallyDelivered = 9,
+        [Description("CANCELLED"), EnumMember(Value = "DealCancelled")]
+        DealCancelled = 10,
+        [Description("OTP ACCEPTED"), EnumMember(Value = "OtpAccepted")]
+        OtpAccepted = 11,
+        [Description("SENT FOR INVOICING"), EnumMember(Value = "SentForInvoicing")]
+        SentForInvoicing = 12,
+        [Description("SEND FOR INVOICING REJECTED"), EnumMember(Value = "SendForInvoicingRejected")]
+        SendForInvoicingRejected = 13,
+        [Description("SEND FOR INVOICING APPROVED"), EnumMember(Value = "SendForInvoicingApproved")]
+        SendForInvoicingApproved = 14
+    }
+    public enum DocumentTypeEnum
+    {
+        [Description("Quote"), EnumMember(Value = "Quote")]
+        Quote = 0,
+        [Description("Offer to Purchase"),EnumMember(Value = "Otp")]
+        Otp = 1
+    }
 }

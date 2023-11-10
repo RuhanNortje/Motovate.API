@@ -1,4 +1,5 @@
-﻿using System.Runtime.Serialization;
+﻿using System.Net;
+using System.Runtime.Serialization;
 
 namespace SWP_API.Shared.BaseClasses
 {
@@ -17,6 +18,8 @@ namespace SWP_API.Shared.BaseClasses
 
         [DataMember]
         public string FriendlyErrorMessage { get; set; }
+        [DataMember]
+        public HttpStatusCode HttpStatusCode { get; set; }
 
     }
 }

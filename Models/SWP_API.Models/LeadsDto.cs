@@ -7,6 +7,7 @@ using System.Text;
 using System.Threading.Tasks;
 using Newtonsoft.Json;
 using SWP_API.DAL;
+using SWP_API.Shared.Enums;
 using static SWP_API.Models.LeadsDto;
 
 namespace SWP_API.Models
@@ -17,43 +18,7 @@ namespace SWP_API.Models
     public class LeadsDto
     {
         #region(DataMember & Enums)
-        public enum LeadStatusEnum
-        {
-            Unallocated = 0,
-            Allocated = 1,
-            Contacted = 2,
-            Converted = 3,
-            Cancelled = 4,
-        }
-        public enum TitleEnums
-        {
-            Mr = 0,
-            Mej = 1,
-            Mnr = 2,
-            Mrs = 3,
-            Miss = 4,
-            Mev = 5,
-            Dr = 6,
-            Eerw = 7,
-            Prof = 8,
-            Hon = 9,
-            Me = 10,
-            Rev = 11,
-            Adv = 12,
-            Bp = 13,
-            Amb = 14,
-            AO = 15,
-            Brig = 16,
-            Capt = 17,
-            Col = 18,
-            Lt = 19,
-            Ds = 20,
-            Sgt = 21,
-            Supt = 22,
-            Unk = 23,
-            Comm = 24,
-            Ms = 25,
-        }
+        
 
         [DataMember]
         public int ID { get; set; }

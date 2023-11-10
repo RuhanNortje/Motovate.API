@@ -19,6 +19,9 @@ namespace SWP_API.DAL
         {
             this.VB_BOOKINGS = new HashSet<VB_BOOKINGS>();
             this.TASKS = new HashSet<TASK>();
+            this.CONTACT_USERS = new HashSet<CONTACT_USERS>();
+            this.QUOTES = new HashSet<QUOTE>();
+            this.QUOTES1 = new HashSet<QUOTE>();
         }
     
         public int ID { get; set; }
@@ -205,6 +208,7 @@ namespace SWP_API.DAL
         public Nullable<bool> isOtpSentEmail { get; set; }
         public Nullable<bool> isVerifiedCell { get; set; }
         public Nullable<bool> isVerifiedEmail { get; set; }
+        public string HD_ID { get; set; }
     
         public virtual USER USER { get; set; }
         public virtual LOOKUP LOOKUP { get; set; }
@@ -213,5 +217,11 @@ namespace SWP_API.DAL
         public virtual ICollection<VB_BOOKINGS> VB_BOOKINGS { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<TASK> TASKS { get; set; }
+        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
+        public virtual ICollection<CONTACT_USERS> CONTACT_USERS { get; set; }
+        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
+        public virtual ICollection<QUOTE> QUOTES { get; set; }
+        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
+        public virtual ICollection<QUOTE> QUOTES1 { get; set; }
     }
 }

@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Data.Entity.Validation;
 using System.Linq;
 using System.Linq.Expressions;
+using System.Threading.Tasks;
 using SWP_API.DAL.Interfaces;
 using SWP_API.Shared.RequestObjects;
 using SWP_API.Shared.ResponseObjects;
@@ -14,7 +15,7 @@ namespace SWP_API.DAL
     {
         public IRepository<TEntity> Repository { get; set; } = new Repository<TEntity>();
 
-        public virtual CreateResponse<TDto> Create(CreateRequest<TDto> request)
+        public virtual async Task<CreateResponse<TDto>> CreateAsync(CreateRequest<TDto> request)
         {
             using (Repository = new Repository<TEntity>())
             {
@@ -22,7 +23,7 @@ namespace SWP_API.DAL
                 try
                 {
                     var model = MapToModel(request.Item);
-                    var result = Repository.Add(model, request.RequestBase);
+                    var result = await Repository.AddAsync(model, request.RequestBase);
                     if (result != null)
                     {
                         response.Item = MapToDto(result);
@@ -52,23 +53,23 @@ namespace SWP_API.DAL
                 }
                 catch (Exception ex)
                 {
-                   Shared.Handlers.ErrorHandler.LogException(ex);
-                  
+                    Shared.Handlers.ErrorHandler.LogException(ex);
+
                     response.IsSuccess = false;
-           
+
                     return response;
                 }
             }
         }
 
-        public virtual DeleteResponse<TDto> Delete(DeleteRequest<TDto> request)
+        public virtual async Task<DeleteResponse<TDto>> DeleteAsync(DeleteRequest<TDto> request)
         {
             using (Repository = new Repository<TEntity>())
             {
                 var response = new DeleteResponse<TDto>();
                 try
                 {
-                    var result = Repository.Remove(MapToModel(request.Item), request.RequestBase);
+                    var result = await Repository.RemoveAsync(MapToModel(request.Item), request.RequestBase);
                     if (result != null)
                     {
                         response.Item = MapToDto(result);
@@ -94,27 +95,27 @@ namespace SWP_API.DAL
                     var exceptionMessage = string.Concat(dbx.Message, " The validation errors are: ", fullErrorMessage);
 
                     // Throw a new DbEntityValidationException with the improved exception message.
-                    throw new System.Exception(exceptionMessage);
+                    throw new Exception(exceptionMessage);
                 }
-                catch (System.Exception ex)
+                catch (Exception ex)
                 {
-                   Shared.Handlers.ErrorHandler.LogException(ex);
-                    
+                    Shared.Handlers.ErrorHandler.LogException(ex);
+
                     response.IsSuccess = false;
-           
+
                     return response;
                 }
             }
         }
 
-        public virtual UpdateResponse<TDto> Update(UpdateRequest<TDto> request)
+        public virtual async Task<UpdateResponse<TDto>> UpdateAsync(UpdateRequest<TDto> request)
         {
             using (Repository = new Repository<TEntity>())
             {
                 var response = new UpdateResponse<TDto>();
                 try
                 {
-                    var result = Repository.Update(request.Key, MapToModel(request.Item), request.RequestBase);
+                    var result = await Repository.UpdateAsync(request.Key, MapToModel(request.Item), request.RequestBase);
                     if (result != null)
                     {
                         response.Item = MapToDto(result);
@@ -140,20 +141,20 @@ namespace SWP_API.DAL
                     var exceptionMessage = string.Concat(dbx.Message, " The validation errors are: ", fullErrorMessage);
 
                     // Throw a new DbEntityValidationException with the improved exception message.
-                    throw new System.Exception(exceptionMessage);
+                    throw new Exception(exceptionMessage);
                 }
-                catch (System.Exception ex)
+                catch (Exception ex)
                 {
-                   Shared.Handlers.ErrorHandler.LogException(ex);
-                   
+                    Shared.Handlers.ErrorHandler.LogException(ex);
+
                     response.IsSuccess = false;
-                
+
                     return response;
                 }
             }
         }
 
-        public virtual GetAllResponse<TDto> GetAll(GetAllRequest<TDto> request)
+        public virtual async Task<GetAllResponse<TDto>> GetAllAsync(GetAllRequest<TDto> request)
         {
             using (Repository = new Repository<TEntity>())
             {
@@ -161,7 +162,7 @@ namespace SWP_API.DAL
                 try
                 {
                     var results = new List<TDto>();
-                    var models = Repository.GetAll().ToList();
+                    var models = await Repository.GetAllAsync();
                     if (models.Any())
                     {
                         results.AddRange(models.Select(model => MapToDto(model)));
@@ -187,27 +188,27 @@ namespace SWP_API.DAL
                     var exceptionMessage = string.Concat(dbx.Message, " The validation errors are: ", fullErrorMessage);
 
                     // Throw a new DbEntityValidationException with the improved exception message.
-                    throw new System.Exception(exceptionMessage);
+                    throw new Exception(exceptionMessage);
                 }
-                catch (System.Exception ex)
+                catch (Exception ex)
                 {
-                   Shared.Handlers.ErrorHandler.LogException(ex);
-                  
+                    Shared.Handlers.ErrorHandler.LogException(ex);
+
                     response.IsSuccess = false;
-    
+
                     return response;
                 }
             }
         }
 
-        public GetByIdResponse<TDto> GetById(GetByIdRequest<TDto> request)
+        public virtual async Task<GetByIdResponse<TDto>> GetByIdAsync(GetByIdRequest<TDto> request)
         {
             using (Repository = new Repository<TEntity>())
             {
                 var response = new GetByIdResponse<TDto>();
                 try
                 {
-                    var result = Repository.Get(request.Key);
+                    var result = await Repository.GetAsync(request.Key);
                     if (result != null)
                     {
                         response.Item = MapToDto(result);
@@ -233,12 +234,12 @@ namespace SWP_API.DAL
                     var exceptionMessage = string.Concat(dbx.Message, " The validation errors are: ", fullErrorMessage);
 
                     // Throw a new DbEntityValidationException with the improved exception message.
-                    throw new System.Exception(exceptionMessage);
+                    throw new Exception(exceptionMessage);
                 }
-                catch (System.Exception ex)
+                catch (Exception ex)
                 {
-                   Shared.Handlers.ErrorHandler.LogException(ex);
-                  
+                    Shared.Handlers.ErrorHandler.LogException(ex);
+
                     response.IsSuccess = false;
 
                     return response;
@@ -246,7 +247,7 @@ namespace SWP_API.DAL
             }
         }
 
-        public virtual SearchFirstResponse<TDto> SearchFirst(SearchFirstRequest<TEntity> request)
+        public virtual async Task<SearchFirstResponse<TDto>> SearchFirstAsync(SearchFirstRequest<TEntity> request)
         {
             using (Repository = new Repository<TEntity>())
             {
@@ -255,7 +256,7 @@ namespace SWP_API.DAL
                 {
                     if (Repository != null)
                     {
-                        response.Item = MapToDto(Repository.SearchFirst(request.Predicate.ToExpression<Func<TEntity, bool>>()));
+                        response.Item = MapToDto(await Repository.SearchFirstAsync(request.Predicate.ToExpression<Func<TEntity, bool>>()));
                         response.IsSuccess = true;
                         return response;
                     }
@@ -278,28 +279,28 @@ namespace SWP_API.DAL
                     var exceptionMessage = string.Concat(dbx.Message, " The validation errors are: ", fullErrorMessage);
 
                     // Throw a new DbEntityValidationException with the improved exception message.
-                    throw new System.Exception(exceptionMessage);
+                    throw new Exception(exceptionMessage);
                 }
-                catch (System.Exception ex)
+                catch (Exception ex)
                 {
-                   Shared.Handlers.ErrorHandler.LogException(ex);
-                 
+                    Shared.Handlers.ErrorHandler.LogException(ex);
+
                     response.IsSuccess = false;
-   
+
                     return response;
                 }
             }
         }
 
-        public virtual SearchForResponse<TDto> SearchFor(SearchForRequest<TEntity> request)
+        public virtual async Task<SearchForResponse<TDto>> SearchForAsync(SearchForRequest<TEntity> request)
         {
             using (Repository = new Repository<TEntity>())
             {
-                var response = new SearchForResponse<TDto> {IsSuccess = false, ItemList = null};
+                var response = new SearchForResponse<TDto> { IsSuccess = false, ItemList = null };
                 try
                 {
                     var results = new List<TDto>();
-                    var models = Repository.SearchFor(request.Predicate.ToExpression<Func<TEntity, bool>>()).ToList();
+                    var models = await Repository.SearchForAsync(request.Predicate.ToExpression<Func<TEntity, bool>>());
                     if (models.Any())
                     {
                         results.AddRange(models.Select(model => MapToDto(model)));
@@ -326,26 +327,25 @@ namespace SWP_API.DAL
                     // Throw a new DbEntityValidationException with the improved exception message.
                     throw new Exception(exceptionMessage);
                 }
-                catch (System.Exception ex)
+                catch (Exception ex)
                 {
-                   Shared.Handlers.ErrorHandler.LogException(ex);
-                    //response.FriendlyErrorMessage = MotovateErrorsEnum.ExceptionEncountered.FriendlyErrorMessage();
+                    Shared.Handlers.ErrorHandler.LogException(ex);
+
                     response.IsSuccess = false;
-                    //response.LocalErrorCode = (int) MotovateErrorsEnum.ExceptionEncountered;
-                    response.ItemList = null;
+
                     return response;
                 }
             }
         }
 
-        public virtual List<TDto> SearchFor(Expression<Func<TEntity, bool>> predicate)
+        public virtual async Task<List<TDto>> SearchForAsync(Expression<Func<TEntity, bool>> predicate)
         {
             using (Repository = new Repository<TEntity>())
             {
                 var response = new List<TDto>();
                 try
                 {
-                    var models = Repository.SearchFor(predicate).ToList();
+                    var models = await Repository.SearchForAsync(predicate);
                     if (models.Any())
                     {
                         response.AddRange(models.Select(model => MapToDto(model)));
@@ -369,58 +369,35 @@ namespace SWP_API.DAL
                     // Throw a new DbEntityValidationException with the improved exception message.
                     throw new Exception(exceptionMessage);
                 }
-                catch (System.Exception ex)
+                catch (Exception ex)
                 {
-                   Shared.Handlers.ErrorHandler.LogException(ex);
+                    Shared.Handlers.ErrorHandler.LogException(ex);
                     return null;
                 }
-            }
-        }
-
-        public virtual GetAllPagedResponse<TDto> GetAllPaged(GetAllPagedRequest<TDto> request)
-        {
-            using (Repository = new Repository<TEntity>())
-            {
-                throw new NotImplementedException();
-            }
-        }
-
-        public virtual GetAllPagedAndFilteredResponse<TDto> GetAllPagedAndFiltered(GetAllPagedAndFilteredRequest<TDto> request)
-        {
-            using (Repository = new Repository<TEntity>())
-            {
-                throw new NotImplementedException();
             }
         }
 
         public TEntity MapToModel(TDto dto) => PropertyCopier<TDto, TEntity>.MapToModel(dto);
         public TDto MapToDto(TEntity model) => PropertyCopier<TDto, TEntity>.MapToDto(model);
 
-
-
         protected virtual void Dispose(bool disposing)
         {
-            ReleaseUnmanagedResources();
             if (disposing)
             {
                 Repository?.Dispose();
             }
         }
-
-        private void ReleaseUnmanagedResources()
+        public async Task DisposeAsync()
         {
-            // TODO release unmanaged resources here
+            if (Repository != null)
+            {
+                Repository.Dispose();
+            }
         }
 
         public void Dispose()
         {
-            Dispose(true);
-            GC.SuppressFinalize(this);
-        }
-
-        ~LogicBase()
-        {
-            Dispose(false);
+            throw new NotImplementedException();
         }
     }
 }
