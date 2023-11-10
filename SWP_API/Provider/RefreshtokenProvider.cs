@@ -1,12 +1,16 @@
 ﻿using Microsoft.AspNet.Identity;
+using Microsoft.Owin.Security;
 using Microsoft.Owin.Security.Infrastructure;
+using Microsoft.Owin.Security.OAuth;
 using SWP_API.ApiClasses;
 using SWP_API.BL;
 using SWP_API.Models;
 using System;
+using System.Collections.Concurrent;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
+using System.Security.Claims;
 using System.Security.Cryptography;
 using System.Text;
 using System.Threading.Tasks;
@@ -16,6 +20,8 @@ namespace SWP_API.Provider
 {
     public class RefreshtokenProvider : IAuthenticationTokenProvider
     {
+        private static ConcurrentDictionary<string, AuthenticationTicket> _refreshTokens = new ConcurrentDictionary<string, AuthenticationTicket>();
+
         public void Create(AuthenticationTokenCreateContext context)
         {
             // Generate a refresh token
@@ -82,9 +88,19 @@ namespace SWP_API.Provider
             throw new NotImplementedException();
         }
 
-        Task IAuthenticationTokenProvider.ReceiveAsync(AuthenticationTokenReceiveContext context)
+        public async Task ReceiveAsync(AuthenticationTokenReceiveContext context)
         {
-            throw new NotImplementedException();
+            Guid token;
+
+            if (Guid.TryParse(context.Token, out token))
+            {
+                AuthenticationTicket ticket;
+
+                if (_refreshTokens.TryRemove(ComputeHash(token), out ticket))
+                {
+                    context.SetTicket(ticket);
+                }
+            }
         }
 
         public async Task<string> Readbody()
@@ -119,6 +135,15 @@ namespace SWP_API.Provider
             return value;
         }
 
+        private string ComputeHash(Guid input)
+        {
+            byte[] source = input.ToByteArray();
+
+            var encoder = new SHA256Managed();
+            byte[] encoded = encoder.ComputeHash(source);
+
+            return Convert.ToBase64String(encoded);
+        }
 
         public async Task<string> HashRefreshToken(string refreshToken)
         {
@@ -128,6 +153,34 @@ namespace SWP_API.Provider
                 return BitConverter.ToString(hashBytes).Replace("-", string.Empty);
             }
         }
+
+        public void ReceiveRefreshToken(AuthenticationTokenReceiveContext context)
+        {
+            // Get the refresh token from the request body
+            var refreshToken = context.Token;
+
+            // Retrieve the refresh token from your data store
+           /* using (var refreshTokenLogic = new RefreshTokenLogic())
+            {
+                var storedRefreshToken = refreshTokenLogic.GetRefreshToken(refreshToken);
+
+                // Check if the refresh token exists and is valid
+                if (storedRefreshToken != null && storedRefreshToken.ExpiredTime > DateTime.UtcNow)
+                {
+                    // Create a new ClaimsIdentity for the user
+                    var identity = new ClaimsIdentity(context.Ticket.Identity);
+
+                    // Set the new ClaimsIdentity as the current user
+                    context.SetTicket(new AuthenticationTicket(identity, context.Ticket.Properties));
+                }
+            }  */
+        }
+
+        public Task ReceiveRefreshTokenAsync(AuthenticationTokenReceiveContext context)
+        {
+            throw new NotImplementedException();
+        }
+
 
     }
 }

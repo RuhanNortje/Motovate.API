@@ -53,6 +53,7 @@
     <Compile Include="ContactDto.cs" />
     <Compile Include="ContactUserDto.cs" />
     <Compile Include="CustomeDto\HashDashCusDto.cs" />
+    <Compile Include="DealerGroupsDto.cs" />
     <Compile Include="LookupDto.cs" />
     <Compile Include="ParameterDto.cs" />
     <Compile Include="QuoteDto.cs" />
@@ -71,6 +72,7 @@
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="LeadsDto.cs" />
     <Compile Include="SWP_API_LogDto.cs" />
+    <Compile Include="USER_LEADS_ASSIGNDto.cs" />
     <Compile Include="VB_BOOKINGSDto.cs" />
     <Compile Include="VB_VEHICLESDto.cs" />
     <Compile Include="VB_VEHICLESPDto.cs" />

@@ -4,6 +4,7 @@ using SWP_API.Shared.BaseClasses;
 using SWP_API.Shared.Enums;
 using SWP_API.Shared.Extensions;
 using SWP_API.Shared.Handlers;
+using SWP_API.Shared.RequestObjects;
 using System;
 using System.CodeDom.Compiler;
 using System.Collections.Generic;
@@ -514,6 +515,105 @@ namespace SWP_API.BL
 
         }
 
+        public async Task<LeadsResponse> SubmitLead(LeadCarsRequest request)
+        {
+            LeadsResponse response = new LeadsResponse() { Status = "Failed", Message = "Failed to create lead.", SWP_Lead_ID = 0 };
+            try
+            {
+                using (var data = new SWPEntities())
+                {
+                    using (var dealerLogic = new DealerLogic())
+                    using (var leadCategoryLogic = new LeadCategoryLogic())
+                    using (var leadSourceLogic = new LeadSourceLogic())
+                    {
+
+                        //Need to get the dealer from dealercode as well as lead category
+                        DealerDto dealer = await dealerLogic.GetByDealerID(new DealerDto() { DEALER_ID = request.Dealer_ID });
+                        if (dealer == null)
+                        {
+                            response.Message = $@"Failed to retrieve a dealer with ID {request.Dealer_ID}";
+                        }
+                        else
+                        {
+                            LeadCategoryDto leadCategory = new LeadCategoryDto() { DEALER_ID = dealer.DEALER_ID, DESCRIPTION = request.LEAD_CategoryDescription };
+                            leadCategory = await leadCategoryLogic.CreateOrUpdateWithCheck(leadCategory);
+                            if (leadCategory == null)
+                            {
+                                response.Message = "Failed to process lead category";
+                            }
+                            else
+                            {
+                                //Need to get the lead source, based on the Integration_Company doing the request
+                                LeadSourceDto leadSource = await leadSourceLogic.GetByLeadSourceName(request.Integration_Company);
+                                if (leadSource == null)
+                                {
+                                    response.Message = "Failed to get lead source by name";
+                                }
+                                else
+                                {
+                                    LEAD result = new LEAD();
+                                    var modelMap = LeadsDtoMapper.MapRequestDtoToModel(request);
+                                    modelMap.LEAD_CATEGORY_ID = leadCategory.ID;
+                                    modelMap.DEALER_ID = dealer.DEALER_ID;
+                                    modelMap.IdLeadSource = leadSource.ID;
+                                    modelMap.LEAD_TEXT = request.LEAD_TEXT;
+
+                                    //Validate if we already received this lead...And only in unallocated state can we update the lead information.
+                                    var existingLead = await GetAllLeadsByDealerId(dealer.DEALER_ID,request.MobileNr,request.FIRST_NAME,request.LAST_NAME);
+                                    if (existingLead == null)
+                                    { 
+                                        result = data.LEADS.Add(modelMap);
+
+                                        await data.SaveChangesAsync();
+                                    }                                   
+                                    else
+                                    { 
+                                        response.Message = $@"Lead with number {existingLead.ID} has been found in an uneditable state. No action or information updated on this lead.";
+                                        response.Status = "Failed";
+                                    }
+
+                                    if (result?.ID > 0)
+                                    {
+                                        response.Status = "Success";
+                                        response.Message = $@"Lead with number {result.ID} has been found in an unallocated state and information updated successfully.";
+                                        response.SWP_Lead_ID = result.ID;
+                                    }
+                                    else
+                                    {
+                                        response.Message = "Failed to create lead";
+                                        response.Status = "Failed";
+                                    }
+                                }
+
+                            }
+                        }
+
+
+                        return response;
+                    }
+                }
+            }
+            catch (DbEntityValidationException dbx)
+            {
+                var ErrorMessage = dbx.EntityValidationErrors
+                                   .SelectMany(x => x.ValidationErrors)
+                                   .Select(x => x.ErrorMessage);
+
+                var fullErrorMessage = string.Join(";", ErrorMessage);
+
+                var exceptionMessage = string.Concat(dbx.Message, " The validation errors are: ", fullErrorMessage);
+
+                throw new Exception(exceptionMessage);
+            }
+            catch (Exception ex)
+            {
+                ErrorHandler.LogException(ex);
+                return response;
+            }
+
+
+        }
+
         //check if lead exists with Lastname, Email and Mobile , if not create a new lead
         public async Task<LeadsResponse> CheckIfLeadExistsWithIDLastNameEmailMobile(LeadsRequest request)
         {
@@ -560,6 +660,220 @@ namespace SWP_API.BL
                 return new LeadsResponse() { Status = "Failed", Message = "Failed to create lead.", SWP_Lead_ID = 0 };
             }
         }
+
+        public async Task<LeadsDto> GetAllLeadsByDealerId(int dealerId, string cellno, string name, string lastname)
+        {
+            try
+            {
+                using (var data = new SWPEntities())
+                {
+                    var result = data.LEADS.Where(p =>
+                     p.DEALER_ID == dealerId && p.MOBILE == cellno && p.FIRST_NAME == name && p.LAST_NAME == lastname
+                     && p.DELETED_YN == "N").OrderByDescending(x => x.ID).FirstOrDefault();
+
+                    return result != null ? MapToDto(result) : null;
+                }
+
+            }
+            catch (DbEntityValidationException dbx)
+            {
+                // Retrieve the error messages as a list of strings.
+                var errorMessages = dbx.EntityValidationErrors
+                    .SelectMany(x => x.ValidationErrors)
+                    .Select(x => x.ErrorMessage);
+
+                // Join the list to a single string.
+                var fullErrorMessage = string.Join("; ", errorMessages);
+
+                // Combine the original exception message with the new one.
+                var exceptionMessage = string.Concat(dbx.Message, " The validation errors are: ", fullErrorMessage);
+
+                // Throw a new DbEntityValidationException with the improved exception message.
+                throw new System.Exception(exceptionMessage);
+            }
+            catch (System.Exception ex)
+            {
+                ErrorHandler.LogException(ex);
+                return null;
+            }
+        }
+
+
+        public async Task<LeadsResponse> AutoAllocateLeads(LeadsDto lead)
+        {
+            LeadsResponse response = new LeadsResponse() { Status = "Failed", Message = "Failed to allocate lead.", SWP_Lead_ID = 0 };
+            try
+            {
+                using(var uSER_LEADS_ASSIGNLogic = new USER_LEADS_ASSIGNLogic())
+                using (var userLogic = new UserLogic())
+                {
+                    var newused = lead.LEAD_TEXT;
+                    var dealerid = lead.DEALER_ID;
+
+                    if (lead.sent_to_Dealer != null)
+                    {
+                        int ID = 0;
+                        if (int.TryParse(lead.sent_to_Dealer.ToString(), out ID))
+                            dealerid = ID;
+
+                    }
+                    var all_userleadlist = await uSER_LEADS_ASSIGNLogic.GetAllSalereps(dealerid);
+
+                    var userleadassign = all_userleadlist.Where(x => x.Department.ToUpper() == newused.ToUpper() && x.Assign_next == "Y").FirstOrDefault();//get lead assignee
+
+                    if (userleadassign == null)
+                        userleadassign = all_userleadlist.Where(x => x.Department == "NEW & USED" && x.Assign_next == "Y").FirstOrDefault();//get lead assignee
+
+
+                    if (userleadassign.Department != "NEW & USED" && userleadassign.Department != newused.ToUpper())
+                    {
+                        //if no user with specified department(new/used) is found, we need to update next assignee to be one with specified department(new/used)
+
+                        if (!await UpdateNextAssign(dealerid, userleadassign.ID, newused.ToUpper()))
+                        {
+                            //if no user exists in the list to be updated , save lead as unassigned
+                            lead.LEAD_TEXT = lead.LEAD_TEXT + "\n" + " lead auto allocation failed";
+                        }
+
+                        userleadassign = await uSER_LEADS_ASSIGNLogic.GetNextAssignee(dealerid); //get lead assignee
+
+                    }
+                    else if (userleadassign != null)
+                    {
+                        var user = userLogic.GetById(new GetByIdRequest<UserDto>(userleadassign.User_ID)).Item; //userLogic.GetActiveUsersByDealerId((int)userleadassign.User_ID,true);   
+                        lead.ALLOCATED_YN = "Y";
+                        lead.IdUser = userleadassign.User_ID;
+                        lead.USER_ID = user.USER_ID;
+                        lead.DATE_MODIFIED = DateTime.Now;
+                        lead.DATE_ALLOCATED = DateTime.Now;
+                        lead.ALLOCATED_BY_FULLNAME = "System Auto Allocate";
+                        lead.ALLOCATED_BY_USERID = "Auto_Allocate";
+
+
+                        if (lead.ID > 0)
+                        {
+                            Update(new UpdateRequest<LeadsDto>(lead.ID, lead));
+                        }
+                        else
+                        {
+                            Create(new CreateRequest<LeadsDto>(lead));
+                        }
+
+                        if (all_userleadlist.Count() > 1)
+                        {
+                            var assign = await UpdateNextAssign(dealerid, userleadassign.ID, newused);
+                        }
+                    }
+
+                    response.Message = "Lead allocated successfully.";
+                    response.Status = "Success";
+                    response.SWP_Lead_ID = lead.ID;
+                    return response;
+
+                }
+               
+            }
+            catch (DbEntityValidationException dbx)
+            {
+                var ErrorMessage = dbx.EntityValidationErrors
+                                   .SelectMany(x => x.ValidationErrors)
+                                   .Select(x => x.ErrorMessage);
+
+                var fullErrorMessage = string.Join(";", ErrorMessage);
+
+                var exceptionMessage = string.Concat(dbx.Message, " The validation errors are: ", fullErrorMessage);
+
+                throw new Exception(exceptionMessage);
+            }
+            catch (Exception ex)
+            {
+                ErrorHandler.LogException(ex);
+                return response;
+            }
+        }
+        public async Task<bool> UpdateNextAssign(int dealerID, int userID, string department)
+        {
+
+
+            try
+            {
+                using (var uSER_LEADS_ASSIGNLogic = new USER_LEADS_ASSIGNLogic())
+                {
+
+                    var all_userleadlist = await uSER_LEADS_ASSIGNLogic.GetAllSalereps(dealerID);
+
+                    var userleadlist = all_userleadlist.Where(x => x.Department == "NEW & USED" || x.Department.ToUpper() == department.ToUpper())
+                        .OrderBy(x => x.ID);
+
+
+                    #region update user lead assign
+                    if (userleadlist.Any())
+                    {
+
+                        int minID = userleadlist.Select(x => x.ID).FirstOrDefault();
+                        int maxID = userleadlist.Select(x => x.ID).LastOrDefault();
+
+                        var current = all_userleadlist.Where(x => x.ID == userID).FirstOrDefault();
+
+                        //set the first user to be assigned a lead
+                        var newuser = userleadlist.Where(x => x.Assign_next == "Y").FirstOrDefault(); //first try to get user who works with both new and used
+
+                        if (newuser == null)
+                        {
+                            newuser = userleadlist.Where(x => x.ID == minID).FirstOrDefault(); //if no user found who works with both new and used, get user who works with specified department(new/used)
+
+                        }
+                        else if (newuser.ID == maxID)
+                        {
+                            newuser = userleadlist.Where(x => x.ID == minID).FirstOrDefault();
+                        }
+                        else
+                        {
+                            newuser = userleadlist.Where(x => x.ID > newuser.ID).FirstOrDefault(); //if no user found who works with both new and used, get user who works with specified department(new/used) and is after current user in the list
+
+                        }
+
+                        current.Assign_next = "N";
+                        uSER_LEADS_ASSIGNLogic.Update(new UpdateRequest<USER_LEADS_ASSIGNDto>(current.ID, current));
+
+                        newuser.Assign_next = "Y";
+                        uSER_LEADS_ASSIGNLogic.Update(new UpdateRequest<USER_LEADS_ASSIGNDto>(newuser.ID, newuser));
+
+                    
+                        return true;
+                    }
+                    else
+                    { 
+                        return false;
+
+                    }
+                    #endregion
+
+
+                }
+
+
+            }
+            catch (DbEntityValidationException dbx)
+            {
+                var ErrorMessage = dbx.EntityValidationErrors
+                                   .SelectMany(x => x.ValidationErrors)
+                                   .Select(x => x.ErrorMessage);
+
+                var fullErrorMessage = string.Join(";", ErrorMessage);
+
+                var exceptionMessage = string.Concat(dbx.Message, " The validation errors are: ", fullErrorMessage);
+
+                throw new Exception(exceptionMessage);
+            }
+            catch (Exception ex)
+            {
+                ErrorHandler.LogException(ex); 
+                return false;
+            }
+
+        }
+
 
         private LeadStatusEnum DetermineCurrentLeadStatus(LEAD lead)
         {

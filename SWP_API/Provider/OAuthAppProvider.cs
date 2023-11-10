@@ -18,34 +18,72 @@ namespace SWP_API.Provider
 {
     public class OAuthAppProvider : OAuthAuthorizationServerProvider
     {
+        public override Task GrantRefreshToken(OAuthGrantRefreshTokenContext context)
+        {
+            var newRefreshToken = Guid.NewGuid().ToString("n");
+
+            // Implement the logic to validate the refresh token and generate a new access token
+            var newIdentity = new ClaimsIdentity(context.Ticket.Identity);
+            var newTicket = new AuthenticationTicket(newIdentity, context.Ticket.Properties);
+
+
+            context.Ticket.Properties.Dictionary.Add("refresh_token", newRefreshToken);
+
+            context.Validated(newTicket);
+            return Task.FromResult<object>(null);
+        }
+
+
         public override async Task ValidateClientAuthentication(OAuthValidateClientAuthenticationContext context)
         {
-          context.Validated();
+            string clientId;
+            string clientSecret;
+
+            if (context.TryGetBasicCredentials(out clientId, out clientSecret) ||
+                context.TryGetFormCredentials(out clientId, out clientSecret))
+            {
+                // Validate the client credentials
+                if (IsClientValid(clientId, clientSecret))
+                {
+                    context.Validated();
+                }
+                else
+                {
+                    context.SetError("unauthorized_client", "Client credentials are invalid.");
+                    return;
+                }
+            }
+            else
+            {
+                // Client credentials are missing
+                context.SetError("unauthorized_client", "Client credentials are missing.");
+                return;
+            }
         }
 
         public override async Task GrantResourceOwnerCredentials(OAuthGrantResourceOwnerCredentialsContext context)
         {
             var headers = context.Request.Headers;
 
-            if (headers["Authorization"] == null)
+            if (headers["Username"] == null  && headers["Password"] == null)
             {
                 context.SetError("invalid_client", "No auth header supplied.");
             }
 
-            var auth64Token = headers["Authorization"];
+             //var auth64Token = headers["Authorization"];
 
-            string decoded64Token = "";
+            //string decoded64Token = "";
             try
             {
-                auth64Token = auth64Token.Contains("Basic ") ? auth64Token.Replace("Basic ", "") : auth64Token;
+                //auth64Token = auth64Token.Contains("Basic ") ? auth64Token.Replace("Basic ", "") : auth64Token;
 
-                decoded64Token = Encoding.UTF8.GetString(Convert.FromBase64String(auth64Token));
-                string[] userPass = decoded64Token.Split(':');
+                //decoded64Token = Encoding.UTF8.GetString(Convert.FromBase64String(auth64Token));
+                //string[] userPass = decoded64Token.Split(':');
 
-                if (userPass.Length == 2) //Validate that we have both the username and the password here
+                if (headers["Username"].Length > 0 && headers["Password"].Length > 0) //Validate that we have both the username and the password here
                 {
-                    string username = userPass[0];
-                    string password = userPass[1];
+                    string username = headers["Username"].ToString();
+                    string password = headers["Password"].ToString();
 
                     if (username.IsNullOrWhiteSpace() || password.IsNullOrWhiteSpace())
                     {
@@ -98,6 +136,14 @@ namespace SWP_API.Provider
             {
                 context.SetError("invalid_client", "Error parsing Auth Token");
             }
+        }
+
+        private bool IsClientValid(string clientId, string clientSecret)
+        {
+            // Implement the logic to validate the client credentials
+            // This can include checking the client ID and client secret against a data store or other storage mechanism
+            // Return true if the client is valid; otherwise, return false
+            return true;
         }
 
         public override Task TokenEndpoint(OAuthTokenEndpointContext context)

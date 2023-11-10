@@ -69,6 +69,9 @@
     <Compile Include="DEALER.cs">
       <DependentUpon>SWP.tt</DependentUpon>
     </Compile>
+    <Compile Include="DEALER_GROUPS.cs">
+      <DependentUpon>SWP.tt</DependentUpon>
+    </Compile>
     <Compile Include="INTEGRATION_CLIENTS.cs">
       <DependentUpon>SWP.tt</DependentUpon>
     </Compile>
@@ -137,6 +140,9 @@
       <DependentUpon>SWP.tt</DependentUpon>
     </Compile>
     <Compile Include="USER.cs">
+      <DependentUpon>SWP.tt</DependentUpon>
+    </Compile>
+    <Compile Include="USER_LEADS_ASSIGN.cs">
       <DependentUpon>SWP.tt</DependentUpon>
     </Compile>
     <Compile Include="VB_BOOKINGS.cs">

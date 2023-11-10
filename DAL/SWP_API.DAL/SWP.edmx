@@ -206,6 +206,15 @@
           <Property Name="isVerifiedEmail" Type="bit" />
           <Property Name="HD_ID" Type="varchar" MaxLength="150" />
         </EntityType>
+        <EntityType Name="DEALER_GROUPS">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="GROUP_ID" Type="int" Nullable="false" />
+          <Property Name="PARENT_ID" Type="int" Nullable="false" />
+          <Property Name="DEALER_ID" Type="int" Nullable="false" />
+        </EntityType>
         <EntityType Name="DEALERS">
           <Key>
             <PropertyRef Name="DEALER_ID" />
@@ -892,6 +901,17 @@
           <Property Name="TitleDescription" Type="varchar" MaxLength="30" Nullable="false" />
           <Property Name="IdGender" Type="int" Nullable="false" />
         </EntityType>
+        <EntityType Name="USER_LEADS_ASSIGN">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="User_ID" Type="int" />
+          <Property Name="Dealer_ID" Type="int" />
+          <Property Name="Assign_next" Type="varchar" MaxLength="5" />
+          <Property Name="Main_Dealer" Type="int" />
+          <Property Name="Department" Type="varchar" MaxLength="20" />
+        </EntityType>
         <EntityType Name="USERS">
           <Key>
             <PropertyRef Name="ID" />
@@ -1039,6 +1059,18 @@
           <Property Name="RATE" Type="money" />
           <Property Name="IS_BILLABLE" Type="char" MaxLength="1" />
         </EntityType>
+        <Association Name="FK__USER_LEAD__Deale__0E3CD2C2">
+          <End Role="DEALERS" Type="Self.DEALERS" Multiplicity="0..1" />
+          <End Role="USER_LEADS_ASSIGN" Type="Self.USER_LEADS_ASSIGN" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="DEALERS">
+              <PropertyRef Name="DEALER_ID" />
+            </Principal>
+            <Dependent Role="USER_LEADS_ASSIGN">
+              <PropertyRef Name="Dealer_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
         <Association Name="FK__VB_BOOKIN__IdAss__7A00CFEB">
           <End Role="USERS" Type="Self.USERS" Multiplicity="0..1" />
           <End Role="VB_BOOKINGS" Type="Self.VB_BOOKINGS" Multiplicity="*" />
@@ -1233,6 +1265,7 @@
         <EntityContainer Name="SWPModelStoreContainer">
           <EntitySet Name="CONTACT_USERS" EntityType="Self.CONTACT_USERS" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="CONTACTS" EntityType="Self.CONTACTS" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="DEALER_GROUPS" EntityType="Self.DEALER_GROUPS" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="DEALERS" EntityType="Self.DEALERS" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="INTEGRATION_CLIENTS" EntityType="Self.INTEGRATION_CLIENTS" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="LEAD_CATEGORIES" EntityType="Self.LEAD_CATEGORIES" Schema="dbo" store:Type="Tables" />
@@ -1248,10 +1281,15 @@
           <EntitySet Name="SWP_API_Logs" EntityType="Self.SWP_API_Logs" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="TASKS" EntityType="Self.TASKS" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="Titles" EntityType="Self.Titles" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="USER_LEADS_ASSIGN" EntityType="Self.USER_LEADS_ASSIGN" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="USERS" EntityType="Self.USERS" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="VB_BOOKINGS" EntityType="Self.VB_BOOKINGS" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="VB_VEHICLE_MODEL_MM" EntityType="Self.VB_VEHICLE_MODEL_MM" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="VB_VEHICLES" EntityType="Self.VB_VEHICLES" Schema="dbo" store:Type="Tables" />
+          <AssociationSet Name="FK__USER_LEAD__Deale__0E3CD2C2" Association="Self.FK__USER_LEAD__Deale__0E3CD2C2">
+            <End Role="DEALERS" EntitySet="DEALERS" />
+            <End Role="USER_LEADS_ASSIGN" EntitySet="USER_LEADS_ASSIGN" />
+          </AssociationSet>
           <AssociationSet Name="FK__VB_BOOKIN__IdAss__7A00CFEB" Association="Self.FK__VB_BOOKIN__IdAss__7A00CFEB">
             <End Role="USERS" EntitySet="USERS" />
             <End Role="VB_BOOKINGS" EntitySet="VB_BOOKINGS" />
@@ -1715,6 +1753,12 @@
             <End Role="QUOTE" EntitySet="QUOTES" />
             <End Role="QUOTE_OPTIONS" EntitySet="QUOTE_OPTIONS" />
           </AssociationSet>
+          <EntitySet Name="DEALER_GROUPS" EntityType="SWPModel.DEALER_GROUPS" />
+          <EntitySet Name="USER_LEADS_ASSIGN" EntityType="SWPModel.USER_LEADS_ASSIGN" />
+          <AssociationSet Name="FK__USER_LEAD__Deale__0E3CD2C2" Association="SWPModel.FK__USER_LEAD__Deale__0E3CD2C2">
+            <End Role="DEALER" EntitySet="DEALERS" />
+            <End Role="USER_LEADS_ASSIGN" EntitySet="USER_LEADS_ASSIGN" />
+          </AssociationSet>
         </EntityContainer>
         <EntityType Name="INTEGRATION_CLIENTS">
           <Key>
@@ -1841,6 +1885,7 @@
           <Property Name="DefaultServiceProviderFee" Type="Decimal" Precision="19" Scale="4" />
           <Property Name="TimeZone" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
           <Property Name="TimeZoneId" Type="String" MaxLength="250" FixedLength="false" Unicode="false" />
+          <NavigationProperty Name="USER_LEADS_ASSIGN" Relationship="SWPModel.FK__USER_LEAD__Deale__0E3CD2C2" FromRole="DEALER" ToRole="USER_LEADS_ASSIGN" />
         </EntityType>
         <EntityType Name="PARAMS_API">
           <Key>
@@ -2696,6 +2741,39 @@
             </Principal>
             <Dependent Role="QUOTE_OPTIONS">
               <PropertyRef Name="IdQuote" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityType Name="DEALER_GROUPS">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="GROUP_ID" Type="Int32" Nullable="false" />
+          <Property Name="PARENT_ID" Type="Int32" Nullable="false" />
+          <Property Name="DEALER_ID" Type="Int32" Nullable="false" />
+        </EntityType>
+        <EntityType Name="USER_LEADS_ASSIGN">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="User_ID" Type="Int32" />
+          <Property Name="Dealer_ID" Type="Int32" />
+          <Property Name="Assign_next" Type="String" MaxLength="5" FixedLength="false" Unicode="false" />
+          <Property Name="Main_Dealer" Type="Int32" />
+          <Property Name="Department" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
+          <NavigationProperty Name="DEALER" Relationship="SWPModel.FK__USER_LEAD__Deale__0E3CD2C2" FromRole="USER_LEADS_ASSIGN" ToRole="DEALER" />
+        </EntityType>
+        <Association Name="FK__USER_LEAD__Deale__0E3CD2C2">
+          <End Type="SWPModel.DEALER" Role="DEALER" Multiplicity="0..1" />
+          <End Type="SWPModel.USER_LEADS_ASSIGN" Role="USER_LEADS_ASSIGN" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="DEALER">
+              <PropertyRef Name="DEALER_ID" />
+            </Principal>
+            <Dependent Role="USER_LEADS_ASSIGN">
+              <PropertyRef Name="Dealer_ID" />
             </Dependent>
           </ReferentialConstraint>
         </Association>
@@ -3787,6 +3865,28 @@
                 <ScalarProperty Name="CONTACT_NO" ColumnName="CONTACT_NO" />
                 <ScalarProperty Name="QUOTE_NO" ColumnName="QUOTE_NO" />
                 <ScalarProperty Name="DEALER_ID" ColumnName="DEALER_ID" />
+                <ScalarProperty Name="ID" ColumnName="ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="DEALER_GROUPS">
+            <EntityTypeMapping TypeName="SWPModel.DEALER_GROUPS">
+              <MappingFragment StoreEntitySet="DEALER_GROUPS">
+                <ScalarProperty Name="DEALER_ID" ColumnName="DEALER_ID" />
+                <ScalarProperty Name="PARENT_ID" ColumnName="PARENT_ID" />
+                <ScalarProperty Name="GROUP_ID" ColumnName="GROUP_ID" />
+                <ScalarProperty Name="ID" ColumnName="ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="USER_LEADS_ASSIGN">
+            <EntityTypeMapping TypeName="SWPModel.USER_LEADS_ASSIGN">
+              <MappingFragment StoreEntitySet="USER_LEADS_ASSIGN">
+                <ScalarProperty Name="Department" ColumnName="Department" />
+                <ScalarProperty Name="Main_Dealer" ColumnName="Main_Dealer" />
+                <ScalarProperty Name="Assign_next" ColumnName="Assign_next" />
+                <ScalarProperty Name="Dealer_ID" ColumnName="Dealer_ID" />
+                <ScalarProperty Name="User_ID" ColumnName="User_ID" />
                 <ScalarProperty Name="ID" ColumnName="ID" />
               </MappingFragment>
             </EntityTypeMapping>

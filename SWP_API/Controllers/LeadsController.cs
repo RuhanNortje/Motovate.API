@@ -1,6 +1,7 @@
 ﻿using Newtonsoft.Json;
 using Swashbuckle.Swagger;
 using SWP_API.BL;
+using SWP_API.DAL;
 using SWP_API.Methods;
 using SWP_API.Models;
 using SWP_API.MuleSoft;
@@ -225,6 +226,134 @@ namespace SWP_API.Controllers
             }
 
         }
+
+        [ResponseType(typeof(LeadsResponse))]
+        [HttpPost]
+        public async Task<IHttpActionResult> SubmitCarsLead([FromBody] LeadCarsRequest request)
+        {
+            try
+            {
+                int IntegrationID = Request.Headers.GetValues("IntegrationID").FirstOrDefault().ToInt();
+                var integrationClient = AuthenticationLogic.GetIntegrationClient(IntegrationID);
+
+                if (integrationClient == null)
+                {
+                    return BadRequest("Could not retrieve a valid integration client.");
+                }
+
+                request.Integration_Company = integrationClient.INTEGRATION_COMPANY;
+
+                string requestString = "";
+                try
+                {
+
+                    string ErrorMessage = "";
+                    if (JsonPropertyValidator<LeadCarsRequest>.ValidateObj(request, out ErrorMessage))
+                    {
+                        requestString = JsonConvert.SerializeObject(request);
+                    }
+                    else
+                    {
+                        return BadRequest($@"Json object validation failed. {ErrorMessage}");
+                    }
+                }
+                catch (Exception ex)
+                {
+                    return BadRequest($@"Unable to serialize json object. {ex.Message}");
+                }
+
+                var log = await SharedMethods.DoAPILog(new SWP_API_LogDto()
+                {
+                    Controller_Name = "Leads",
+                    Controller_Function = "SubmitLead",
+                    From_IdIntegration = IntegrationID, //RequestContext.Principal.Identity.Name.ToInt(),
+                    FullRequest = requestString,
+                });
+
+                if (log?.ID > 0)
+                {
+                    using (var dealerLogic = new DealerLogic())
+                    using (var paramAPIlogic = new ParamsAPILogic())
+                    using (var logic = new LeadsLogic())
+                    {
+
+                        var param = await paramAPIlogic.GetDealerParamsByCategoryCode(request.Dealer_ID, "Cars.co.za", "USE_CARS_CO_ZA");
+
+                        var use_service = param?.PARAM_VALUE == "Y" ? true : false;
+
+                        param = await paramAPIlogic.GetDealerParamsByCategoryCode(request.Dealer_ID, "Cars.co.za", "USE_AUTOALLOCATE_LEADS");
+
+                        var use_autoallocate = param?.PARAM_VALUE == "Y" ? true : false;
+
+                        if(!use_service)
+                        {
+                            log.FullResponse = $@"Status:False|Message:Service not enabled for this dealer";
+                            log = await SharedMethods.DoAPILog(log);
+
+                            return Ok(new LeadsResponse() { Status = "Failed", Message = "Service not enabled for this dealer" });
+                        }   
+
+                        //check if dealer exists
+                        var dealer = await dealerLogic.GetByDealerID(new DealerDto() { DEALER_ID = request.Dealer_ID });
+                        if (dealer == null)
+                        {
+                            log.FullResponse = $@"Status:False|Message:Service not enabled for this dealer";
+                            log = await SharedMethods.DoAPILog(log);
+
+                            return Ok(new LeadsResponse() { Status = "Failed", Message = "Provided dealer not found" });
+
+                        }
+
+                        if (request.NEW_OR_USED.ToLower() != "new" && request.NEW_OR_USED.ToLower() != "used")
+                        {
+                            log.FullResponse = $@"Status:False|Message:NEW_OR_USED did not match condition";
+                            log = await SharedMethods.DoAPILog(log);
+
+                            return Ok(new LeadsResponse() { Status = "Failed", Message = "Vehicle not stated if NEW or USED " });
+
+                        }
+                        request.LEAD_TEXT = request.NEW_OR_USED;
+
+                        var dealergroups = dealerLogic.GetDealerGroups(request.Dealer_ID);
+                        //swap dealer id with parent id if we have a dealer group
+                        if (dealergroups.Any())
+                        {
+                            request.sent_to_Dealer = request.Dealer_ID.ToString();
+
+                            request.Dealer_ID = dealergroups.FirstOrDefault().PARENT_ID;
+
+                        }
+                        request.LEAD_CategoryDescription = param.CATEGORY + "Lead";
+
+                        LeadsResponse response = await logic.SubmitLead(request);
+
+                        if (response.Status.ToLower() == "success" && use_autoallocate)
+                        {
+                            var lead = await logic.GetByLeadID(response.SWP_Lead_ID);
+                            await logic.AutoAllocateLeads(lead); 
+                        }
+
+                        log.FullResponse = $@"Status:{response.Status}|Message:{response.Message}|SWP_Lead_ID:{response.SWP_Lead_ID}";
+                        log = await SharedMethods.DoAPILog(log);
+
+                        return Ok(response);
+
+                    }
+                   
+                }
+                else
+                {
+                    return InternalServerError();
+                }
+            }
+            catch (Exception ex)
+            {
+                ErrorHandler.LogException(ex);
+                return InternalServerError(ex);
+            }
+
+        }
+
 
         [ResponseType(typeof(UpdateLeadResponse))]
         [HttpPost]

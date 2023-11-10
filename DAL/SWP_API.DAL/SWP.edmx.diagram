@@ -42,6 +42,9 @@
         <AssociationConnector Association="SWPModel.FK_InsuranceProvider_Lookups" />
         <AssociationConnector Association="SWPModel.FK_QUOTES_OrderType_LOOKUPS" />
         <AssociationConnector Association="SWPModel.FK_QUOTE_OPTIONS_QUOTES" />
+        <EntityTypeShape EntityType="SWPModel.DEALER_GROUPS" Width="1.5" PointX="15.375" PointY="7.75" />
+        <EntityTypeShape EntityType="SWPModel.USER_LEADS_ASSIGN" Width="1.5" PointX="12.625" PointY="23.625" />
+        <AssociationConnector Association="SWPModel.FK__USER_LEAD__Deale__0E3CD2C2" />
       </Diagram>
     </edmx:Diagrams>
   </edmx:Designer>

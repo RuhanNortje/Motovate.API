@@ -14,6 +14,12 @@ namespace SWP_API.DAL
     
     public partial class DEALER
     {
+        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2214:DoNotCallOverridableMethodsInConstructors")]
+        public DEALER()
+        {
+            this.USER_LEADS_ASSIGN = new HashSet<USER_LEADS_ASSIGN>();
+        }
+    
         public int DEALER_ID { get; set; }
         public int DEALER_CODE { get; set; }
         public string DEALER_NAME { get; set; }
@@ -102,5 +108,8 @@ namespace SWP_API.DAL
         public Nullable<decimal> DefaultServiceProviderFee { get; set; }
         public string TimeZone { get; set; }
         public string TimeZoneId { get; set; }
+    
+        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
+        public virtual ICollection<USER_LEADS_ASSIGN> USER_LEADS_ASSIGN { get; set; }
     }
 }

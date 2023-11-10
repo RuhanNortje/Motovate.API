@@ -173,5 +173,58 @@ namespace SWP_API.BL
             }   
 
         }
+
+        public List<DealerGroupsDto> GetDealerGroups(int DealerID)
+        {
+            try
+            {
+                DealerGroupsDtoMapper Mapper = new DealerGroupsDtoMapper();
+                List<DealerGroupsDto> lst = new List<DealerGroupsDto>();
+                using (var data = new SWPEntities())
+                {
+                    int ParentID = data.DEALER_GROUPS.Where(x => x.DEALER_ID == DealerID).Select(x => x.PARENT_ID).FirstOrDefault();
+                    if (ParentID > 0)
+                    {
+                        var result = (from d in data.DEALERS
+                                      join dg in data.DEALER_GROUPS on d.DEALER_ID equals dg.DEALER_ID
+                                      where dg.PARENT_ID == ParentID && dg.DEALER_ID != DealerID
+                                      select new { dg, d.DEALER_CODE }).ToList();
+
+                        if (result.Any())
+                        {
+                            foreach (var item in result)
+                            {
+                                lst.Add(Mapper.MapToDto(item.dg, item.DEALER_CODE));
+                            }
+                        }
+                    }
+
+                    return lst != null ? lst : null;
+                }
+
+            }
+            catch (DbEntityValidationException dbx)
+            {
+                // Retrieve the error messages as a list of strings.
+                var errorMessages = dbx.EntityValidationErrors
+                    .SelectMany(x => x.ValidationErrors)
+                    .Select(x => x.ErrorMessage);
+
+                // Join the list to a single string.
+                var fullErrorMessage = string.Join("; ", errorMessages);
+
+                // Combine the original exception message with the new one.
+                var exceptionMessage = string.Concat(dbx.Message, " The validation errors are: ", fullErrorMessage);
+
+                // Throw a new DbEntityValidationException with the improved exception message.
+                throw new System.Exception(exceptionMessage);
+            }
+            catch (System.Exception ex)
+            {
+                ErrorHandler.LogException(ex);
+                return null;
+            }
+        }
+
     }
 }

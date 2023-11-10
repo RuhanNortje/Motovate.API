@@ -264,7 +264,7 @@ namespace SWP_API.Controllers
                             VehicleDetail vehicleDetail = new VehicleDetail();
                             vehicleDetail.Vehicle_ID = dealerVehicle.ID;
                             vehicleDetail.DealerID = dealerVehicle.DEALER_ID;
-                            vehicleDetail.dealer_name = dealers.Dealer.FirstOrDefault(x => x.dealerID == dealerVehicle.DEALER_ID).dealerName;  
+                            vehicleDetail.dealer_name = dealers.Dealer[0].dealerName; //dealers.Dealer.FirstOrDefault(x => x.dealerID == dealerVehicle.DEALER_ID).dealerName;  
                             vehicleDetail.REGISTRATION = dealerVehicle.REG_NR;
                             vehicleDetail.MAKE = vehicleModel.BRAND;
                             vehicleDetail.MODEL = vehicleModel.MODEL_DESC;

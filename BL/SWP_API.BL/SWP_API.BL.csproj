@@ -81,6 +81,7 @@
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="LeadsLogic.cs" />
     <Compile Include="SWP_API_LogLogic.cs" />
+    <Compile Include="USER_LEADS_ASSIGNLogic.cs" />
     <Compile Include="VB_BookingLogic.cs" />
     <Compile Include="VB_VEHICLESLogic.cs" />
     <Compile Include="VB_VEHICLE_MODEL_MMLogic.cs" />
