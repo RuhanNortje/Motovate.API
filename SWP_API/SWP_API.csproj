@@ -387,6 +387,10 @@
       <Project>{56AB3DC2-898C-4157-A7DA-F08236B13F9D}</Project>
       <Name>SWP_API.DAL</Name>
     </ProjectReference>
+    <ProjectReference Include="..\HashDashApi\SWP_API.HashDashApi\SWP_API.HashDashApi.csproj">
+      <Project>{00885af5-2026-4b12-abaf-0c04342b658a}</Project>
+      <Name>SWP_API.HashDashApi</Name>
+    </ProjectReference>
     <ProjectReference Include="..\IXApi\SWP_API.IXApi\SWP_API.IXApi.csproj">
       <Project>{E68C1F46-9364-4A45-9465-2A3E104BA0D2}</Project>
       <Name>SWP_API.IXApi</Name>

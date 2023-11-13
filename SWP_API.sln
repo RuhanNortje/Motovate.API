@@ -39,6 +39,10 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "IXApi", "IXApi", "{6E4D95C1
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SWP_API.IXApi", "IXApi\SWP_API.IXApi\SWP_API.IXApi.csproj", "{E68C1F46-9364-4A45-9465-2A3E104BA0D2}"
 EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "HashDashApi", "HashDashApi", "{C7A29DF8-AE88-4EF2-B97D-4789708008C2}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SWP_API.HashDashApi", "HashDashApi\SWP_API.HashDashApi\SWP_API.HashDashApi.csproj", "{00885AF5-2026-4B12-ABAF-0C04342B658A}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -85,6 +89,10 @@ Global
 		{E68C1F46-9364-4A45-9465-2A3E104BA0D2}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{E68C1F46-9364-4A45-9465-2A3E104BA0D2}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{E68C1F46-9364-4A45-9465-2A3E104BA0D2}.Release|Any CPU.Build.0 = Release|Any CPU
+		{00885AF5-2026-4B12-ABAF-0C04342B658A}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{00885AF5-2026-4B12-ABAF-0C04342B658A}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{00885AF5-2026-4B12-ABAF-0C04342B658A}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{00885AF5-2026-4B12-ABAF-0C04342B658A}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
@@ -99,12 +107,13 @@ Global
 		{5A2E5D63-B541-4AAA-98E8-6073BF683053} = {4CB33914-968D-449E-9062-9E44A5946883}
 		{6E1E4615-240F-4432-9FD3-8ABE0279ECDB} = {4CB33914-968D-449E-9062-9E44A5946883}
 		{E68C1F46-9364-4A45-9465-2A3E104BA0D2} = {6E4D95C1-BFCD-442E-9182-8791AB3DAC48}
+		{00885AF5-2026-4B12-ABAF-0C04342B658A} = {C7A29DF8-AE88-4EF2-B97D-4789708008C2}
 	EndGlobalSection
 	GlobalSection(ExtensibilityGlobals) = postSolution
 		SolutionGuid = {4680B2D6-62ED-433B-8594-928BD9B7937B}
 	EndGlobalSection
 	GlobalSection(TeamFoundationVersionControl) = preSolution
-		SccNumberOfProjects = 11
+		SccNumberOfProjects = 12
 		SccEnterpriseProvider = {4CA58AB2-18FA-4F8D-95D4-32DDF27D184C}
 		SccTeamFoundationServer = https://avantedge.visualstudio.com/
 		SccLocalPath0 = .
@@ -147,5 +156,9 @@ Global
 		SccProjectTopLevelParentUniqueName10 = SWP_API.sln
 		SccProjectName10 = IXApi/SWP_API.IXApi
 		SccLocalPath10 = IXApi\\SWP_API.IXApi
+		SccProjectUniqueName11 = HashDashApi\\SWP_API.HashDashApi\\SWP_API.HashDashApi.csproj
+		SccProjectTopLevelParentUniqueName11 = SWP_API.sln
+		SccProjectName11 = HashDashApi/SWP_API.HashDashApi
+		SccLocalPath11 = HashDashApi\\SWP_API.HashDashApi
 	EndGlobalSection
 EndGlobal

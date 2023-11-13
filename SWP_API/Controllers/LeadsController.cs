@@ -20,6 +20,7 @@ using System.Threading.Tasks;
 using System.Web.Http;
 using System.Web.Http.Description;
 using static SWP_API.Models.LeadsDto;
+using SWP_API.HashDashApi;
 
 namespace SWP_API.Controllers
 {
@@ -493,6 +494,56 @@ namespace SWP_API.Controllers
                             return Ok(response);
 
                         }
+                        //else if (leadSource.Source_Name == "HashDash")
+                        //{
+                        //    HashDashSubmitter submitter = new HashDashSubmitter();
+                        //    UpdateLeadRequest updateLeadRequest = new UpdateLeadRequest();
+
+                        //    string formattedDealerCode = "";
+                        //    var dealer = await dealerLogic.GetByDealerID(new DealerDto() { DEALER_ID = lead.DEALER_ID });
+                        //    if (dealer == null)
+                        //    {
+                        //        log.FullResponse = $@"Could not retrieve dealer with ID:{lead.DEALER_ID}";
+                        //        log = await SharedMethods.DoAPILog(log);
+                        //        return BadRequest($@"Could not retrieve dealer with ID.");
+                        //    }
+                        //    else
+                        //    {
+                        //        //0000001621
+                        //        int requiredLen = 10;
+                        //        StringBuilder dealerCodeBuilder = new StringBuilder();
+                        //        if (dealer.DEALER_CODE.ToString().Length < requiredLen)
+                        //        {
+                        //            dealerCodeBuilder.Append('0', requiredLen - dealer.DEALER_CODE.ToString().Length);
+                        //        }
+                        //        dealerCodeBuilder.Append(dealer.DEALER_CODE);
+                        //        formattedDealerCode = dealerCodeBuilder.ToString();
+                        //    }
+
+                        //    response = await submitter.UpdateLead(new MuleSoft.RequestObjects.UpdateLeadRequest()
+                        //    {
+                        //        DealerID = lead.DEALER_ID,
+                        //        updateLead = new MuleSoft.APIClasses.UpdateLead()
+                        //        {
+                        //            id = lead.SF_ID,
+                        //            status = request.Status,
+                        //            statusreason = request.Reason,
+                        //            dealercomment = request.Remark,
+                        //            dealer = formattedDealerCode,
+                        //            contacteddatetime = lead.DATE_CONTACTED,
+                        //            allocateddatetime = lead.DATE_ALLOCATED,
+                        //            orderid = request.Retail_Reg_Reference,
+                        //            leadnumber = lead.SAP_LEADS_NUMBER
+                        //        }
+                        //    });
+
+
+                        //    log.FullResponse = $@"success:{response.success}|Message:{response.FriendlyErrorMessage}|ErrorList:{(response.errorDetails?.Any() == true ? JsonConvert.SerializeObject(response.errorDetails) : response.FriendlyErrorMessage)}";
+                        //    log.HadError = response.hadError;
+                        //    log = await SharedMethods.DoAPILog(log);
+                        //    return Ok(response);
+
+                        //}
                         else
                         {
                             return BadRequest("Lead source to update not found in database.");
