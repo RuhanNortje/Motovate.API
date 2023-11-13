@@ -18,71 +18,206 @@ namespace SWP_API.Controllers
 {
     public class UsersController : ApiController
     {
-        //[ResponseType(typeof(UserHashDashResponse))]
-        //[HttpPost]
+        [ResponseType(typeof(UserResponse))]
+        [HttpPost]
 
-        //public async Task<IHttpActionResult> GetUserDetails([FromBody] UserHashDashRequest request)
-        //{
-        //    try
-        //    {
-        //        int IntegrationID = Request.Headers.GetValues("IntegrationID").FirstOrDefault().ToInt();
-        //        var integrationClient = AuthenticationLogic.GetIntegrationClient(IntegrationID);
+        public async Task<IHttpActionResult> GetUserDetails([FromBody] UserRequest request)
+        {
+            try
+            {
+                #region(Controller Request Default)
+                int IntegrationID = Request.Headers.GetValues("IntegrationID").FirstOrDefault().ToInt();
 
-        //        if (integrationClient == null)
-        //        {
-        //            return BadRequest("Could not retrieve a valid integration client.");
-        //        }
+                SWP_API_LOGControllerCreateResponse logResponse = await SharedMethods.DoControllerCallAPILog("Users", "GetUserDetails", IntegrationID, request);
 
-        //        request.Integration_Company = integrationClient.INTEGRATION_COMPANY;
+                if (!logResponse.IsSuccess)
+                {
+                    switch (logResponse.HttpStatusCode)
+                    {
+                        case HttpStatusCode.BadRequest:
+                            return BadRequest(logResponse.FriendlyErrorMessage);
+                        case HttpStatusCode.InternalServerError:
+                            return InternalServerError();
+                        default:
+                            return InternalServerError();
+                    }
+                }
 
-        //        string requestString = "";
-        //        try
-        //        {
-
-        //            string ErrorMessage = "";
-        //            if (JsonPropertyValidator<UserHashDashRequest>.ValidateObj(request, out ErrorMessage))
-        //            {
-        //                requestString = JsonConvert.SerializeObject(request);
-        //            }
-        //            else
-        //            {
-        //                return BadRequest($@"Json object validation failed. {ErrorMessage}");
-        //            }
-        //        }
-        //        catch (Exception ex)
-        //        {
-        //            return BadRequest($@"Unable to serialize json object. {ex.Message}");
-        //        }
-
-        //        var log = await SharedMethods.DoAPILog(new SWP_API_LogDto()
-        //        {
-        //            Controller_Name = "Users",
-        //            Controller_Function = "GetUserDetails",
-        //            From_IdIntegration = IntegrationID, //RequestContext.Principal.Identity.Name.ToInt(),
-        //            FullRequest = requestString,
-        //        });
-
-        //        if (log?.ID > 0)
-        //        {
-        //            UserLogic logic = new UserLogic();
-        //            UserHashDashResponse response = await logic.GetUserDetails(request);
+                var log = logResponse.log;
+                #endregion
+                if (log?.ID > 0)
+                {
+                    UserLogic logic = new UserLogic();
+                    UserResponse response = await logic.GetUserDetails(request);
 
 
-        //            log.FullResponse = $@"Status:{response.Status}|Message:{response.Message}|Users:{JsonConvert.SerializeObject(response.Users)}";
-        //            log = await SharedMethods.DoAPILog(log);
+                    log.FullResponse = $@"Status:{response.IsSuccess}|Message:{response.FriendlyErrorMessage}{response.SuccessMessage}|User:{JsonConvert.SerializeObject(response)}";
+                    log = await SharedMethods.DoAPILog(log);
 
-        //            return Ok(response);
-        //        }
-        //        else
-        //        {
-        //            return InternalServerError();
-        //        }
-        //    }
-        //    catch (Exception ex)
-        //    {
-        //        ErrorHandler.LogException(ex);
-        //        return InternalServerError(ex);
-        //    }
-        //}
+                    return Ok(response);
+                }
+                else
+                {
+                    return InternalServerError();
+                }
+            }
+            catch (Exception ex)
+            {
+                ErrorHandler.LogException(ex);
+                return InternalServerError(ex);
+            }
+        }
+
+        #region(HashDash)
+
+        [ResponseType(typeof(HashDashUserResponse))]
+        [HttpPost]
+
+        public async Task<IHttpActionResult> GetHashDashUserDetails([FromBody] HashDashUserRequest request)
+        {
+            try
+            {
+                #region(Controller Request Default)
+                int IntegrationID = Request.Headers.GetValues("IntegrationID").FirstOrDefault().ToInt();
+
+                SWP_API_LOGControllerCreateResponse logResponse = await SharedMethods.DoControllerCallAPILog("Users", "GetHashDashUserDetails", IntegrationID, request);
+
+                if (!logResponse.IsSuccess)
+                {
+                    switch (logResponse.HttpStatusCode)
+                    {
+                        case HttpStatusCode.BadRequest:
+                            return BadRequest(logResponse.FriendlyErrorMessage);
+                        case HttpStatusCode.InternalServerError:
+                            return InternalServerError();
+                        default:
+                            return InternalServerError();
+                    }
+                }
+
+                var log = logResponse.log;
+                #endregion
+                if (log?.ID > 0)
+                {
+                    UserLogic logic = new UserLogic();
+                    HashDashUserResponse response = await logic.GetUserDetails(request);
+
+
+                    log.FullResponse = $@"Status:{response.IsSuccess}|Message:{response.FriendlyErrorMessage}{response.SuccessMessage}|User:{JsonConvert.SerializeObject(response)}";
+                    log = await SharedMethods.DoAPILog(log);
+
+                    return Ok(response);
+                }
+                else
+                {
+                    return InternalServerError();
+                }
+            }
+            catch (Exception ex)
+            {
+                ErrorHandler.LogException(ex);
+                return InternalServerError(ex);
+            }
+        }
+
+        [ResponseType(typeof(HashDashUserResponse))]
+        [HttpPost]
+
+        public async Task<IHttpActionResult> SubmitHashDashUser([FromBody] HashDashUserDto request)
+        {
+            try
+            {
+                #region(Controller Request Default)
+                int IntegrationID = Request.Headers.GetValues("IntegrationID").FirstOrDefault().ToInt();
+
+                SWP_API_LOGControllerCreateResponse logResponse = await SharedMethods.DoControllerCallAPILog("Users", "SubmitHashDashUser", IntegrationID, request);
+
+                if (!logResponse.IsSuccess)
+                {
+                    switch (logResponse.HttpStatusCode)
+                    {
+                        case HttpStatusCode.BadRequest:
+                            return BadRequest(logResponse.FriendlyErrorMessage);
+                        case HttpStatusCode.InternalServerError:
+                            return InternalServerError();
+                        default:
+                            return InternalServerError();
+                    }
+                }
+
+                var log = logResponse.log;
+                #endregion
+                if (log?.ID > 0)
+                {
+                    UserLogic logic = new UserLogic();
+                    HashDashUserResponse response = await logic.SubmitHashDashUser(request);
+
+
+                    log.FullResponse = $@"Status:{response.IsSuccess}|Message:{response.FriendlyErrorMessage}{response.SuccessMessage}|User:{JsonConvert.SerializeObject(response)}";
+                    log = await SharedMethods.DoAPILog(log);
+
+                    return Ok(response);
+                }
+                else
+                {
+                    return InternalServerError();
+                }
+            }
+            catch (Exception ex)
+            {
+                ErrorHandler.LogException(ex);
+                return InternalServerError(ex);
+            }
+        }
+        [ResponseType(typeof(HashDashUserResponse))]
+        [HttpPost]
+
+        public async Task<IHttpActionResult> UpdateHashDashUser([FromBody] HashDashUserDto request)
+        {
+            try
+            {
+                #region(Controller Request Default)
+                int IntegrationID = Request.Headers.GetValues("IntegrationID").FirstOrDefault().ToInt();
+
+                SWP_API_LOGControllerCreateResponse logResponse = await SharedMethods.DoControllerCallAPILog("Users", "UpdateHashDashUser", IntegrationID, request);
+
+                if (!logResponse.IsSuccess)
+                {
+                    switch (logResponse.HttpStatusCode)
+                    {
+                        case HttpStatusCode.BadRequest:
+                            return BadRequest(logResponse.FriendlyErrorMessage);
+                        case HttpStatusCode.InternalServerError:
+                            return InternalServerError();
+                        default:
+                            return InternalServerError();
+                    }
+                }
+
+                var log = logResponse.log;
+                #endregion
+                if (log?.ID > 0)
+                {
+                    UserLogic logic = new UserLogic();
+                    HashDashUserResponse response = await logic.UpdateHashDashUser(request);
+
+
+                    log.FullResponse = $@"Status:{response.IsSuccess}|Message:{response.FriendlyErrorMessage}{response.SuccessMessage}|User:{JsonConvert.SerializeObject(response)}";
+                    log = await SharedMethods.DoAPILog(log);
+
+                    return Ok(response);
+                }
+                else
+                {
+                    return InternalServerError();
+                }
+            }
+            catch (Exception ex)
+            {
+                ErrorHandler.LogException(ex);
+                return InternalServerError(ex);
+            }
+        }
+        #endregion
     }
 }

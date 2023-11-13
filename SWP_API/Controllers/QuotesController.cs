@@ -116,24 +116,7 @@ namespace SWP_API.Controllers
                                     PASSWORD = PasswordGenerator.GenerateRandomPassword(6)
                                 };
 
-                                switch (userDto.ROLE_CODE)
-                                {
-                                    case "SALEXE":
-                                        userDto.SALES_EXEC_YN = "Y";
-                                        break;
-                                    case "SALMAN":
-                                        userDto.SALES_MANAGER_YN = "Y";
-                                        break;
-                                    case "DEAPRI":
-                                        userDto.DP_YN = "Y";
-                                        break;
-                                    case "STOCON":
-                                        userDto.STOCK_CONTROLLER_YN = "Y";
-                                        break;
-                                    default:
-                                        userDto.DP_YN = "Y";
-                                        break;
-                                }
+                                userDto = userLogic.SetUserPropertiesFromRole(userDto);
                                 userDto = (await userLogic.CreateAsync(new Shared.RequestObjects.CreateRequest<UserDto>(userDto))).Item;
 
                                 if (userDto?.ID > 0)

@@ -740,7 +740,7 @@ namespace SWP_API.BL
                     }
                     else if (userleadassign != null)
                     {
-                        var user = userLogic.GetById(new GetByIdRequest<UserDto>(userleadassign.User_ID)).Item; //userLogic.GetActiveUsersByDealerId((int)userleadassign.User_ID,true);   
+                        var user = (await userLogic.GetByIdAsync(new GetByIdRequest<UserDto>(userleadassign.User_ID))).Item; //userLogic.GetActiveUsersByDealerId((int)userleadassign.User_ID,true);   
                         lead.ALLOCATED_YN = "Y";
                         lead.IdUser = userleadassign.User_ID;
                         lead.USER_ID = user.USER_ID;
@@ -752,11 +752,11 @@ namespace SWP_API.BL
 
                         if (lead.ID > 0)
                         {
-                            Update(new UpdateRequest<LeadsDto>(lead.ID, lead));
+                            await UpdateAsync(new UpdateRequest<LeadsDto>(lead.ID, lead));
                         }
                         else
                         {
-                            Create(new CreateRequest<LeadsDto>(lead));
+                            await CreateAsync(new CreateRequest<LeadsDto>(lead));
                         }
 
                         if (all_userleadlist.Count() > 1)
@@ -834,10 +834,10 @@ namespace SWP_API.BL
                         }
 
                         current.Assign_next = "N";
-                        uSER_LEADS_ASSIGNLogic.Update(new UpdateRequest<USER_LEADS_ASSIGNDto>(current.ID, current));
+                        await uSER_LEADS_ASSIGNLogic.UpdateAsync(new UpdateRequest<USER_LEADS_ASSIGNDto>(current.ID, current));
 
                         newuser.Assign_next = "Y";
-                        uSER_LEADS_ASSIGNLogic.Update(new UpdateRequest<USER_LEADS_ASSIGNDto>(newuser.ID, newuser));
+                        await uSER_LEADS_ASSIGNLogic.UpdateAsync(new UpdateRequest<USER_LEADS_ASSIGNDto>(newuser.ID, newuser));
 
                     
                         return true;

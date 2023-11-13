@@ -7,6 +7,7 @@ using System.Threading;
 using System.Threading.Tasks;
 using Newtonsoft.Json;
 using SWP_API.DAL;
+using SWP_API.Shared.BaseClasses;
 using SWP_API.Shared.Enums;
 using static SWP_API.Models.LeadsDto;
 
@@ -331,15 +332,10 @@ namespace SWP_API.Models
     #region(Custom Classes)
 
     #region(Responses)
-    public class UserResponse
+    public class UserResponse : ResponseBase
     {
         [DataMember]
-        public string Message { get; set; }
-        [DataMember]
         public int SWP_ID { get; set; }
-        [DataMember]
-        public string Status { get; set; }
-
         [DataMember]
         public string DEALER_CODE { get; set; }
         [DataMember]
@@ -347,7 +343,7 @@ namespace SWP_API.Models
         [DataMember]
         public string USER_ID { get; set; }
         [DataMember]
-        public string TITLE { get; set; }
+        public TitleEnums TITLE { get; set; }
         [DataMember]
         public string FIRST_NAME { get; set; }
         [DataMember]
@@ -360,10 +356,49 @@ namespace SWP_API.Models
         public string IDNUMBER { get; set; }
         [DataMember]
         public string ACTIVE_YN { get; set; }
+        [DataMember]
+        public UserDepartment Department { get; set; }
+        [DataMember]
+        public UserRoles UserRole { get; set; }
 
 
     }
-    
+
+    public class HashDashUserResponse : ResponseBase
+    {
+        [DataMember]
+        public int SWP_ID { get; set; }
+        
+        [DataMember]
+        public string DEALER_CODE { get; set; }
+        [DataMember]
+        public string DEALER_NAME { get; set; }
+        [DataMember]
+        public string USER_ID { get; set; }
+        [DataMember]
+        public TitleEnums TITLE { get; set; }
+        [DataMember]
+        public string FIRST_NAME { get; set; }
+        [DataMember]
+        public string LAST_NAME { get; set; }
+        [DataMember]
+        public string CELLPHONE { get; set; }
+        [DataMember]
+        public string EMAIL_ADDRESS { get; set; }
+        [DataMember]
+        public string IDNUMBER { get; set; }
+        [DataMember]
+        public string ACTIVE_YN { get; set; }
+        [DataMember]
+        public UserDepartment Department { get; set; }
+        [DataMember]
+        public UserRoles UserRole { get; set; }
+        [DataMember]
+        public string HD_User_ID { get; set; }
+
+
+    }
+
     #endregion
     #region(Requests)
     public class UserRequest
@@ -375,7 +410,7 @@ namespace SWP_API.Models
         [JsonRequired]
         public string SWP_USER_ID { get; set; }
     }
-    public class UserHashDashRequest
+    public class HashDashUserRequest
     {
         [DataMember]
         [JsonIgnore]
@@ -383,6 +418,12 @@ namespace SWP_API.Models
         [DataMember]
         [JsonIgnore]
         public string Integration_Company { get; set; }
+        [DataMember]
+        [JsonRequired]
+        public int SWP_DealerCode { get; set; }
+        [DataMember]
+        [JsonRequired]
+        public string SWP_USER_ID { get; set; }
         [DataMember]
         [JsonRequired]
         public string HashDash_USER_ID { get; set; }
@@ -396,7 +437,7 @@ namespace SWP_API.Models
 
     #region (Custom)
 
-    public class HashDashUserDto
+    public class HashDashUserDto 
     {
 
         [DataMember]
@@ -405,6 +446,9 @@ namespace SWP_API.Models
         [DataMember]
         [JsonRequired]
         public string USER_ID { get; set; }
+        [DataMember]
+        [JsonRequired]
+        public int Dealer_Code { get; set; }
         [DataMember]
         [JsonRequired]
         public TitleEnums TITLE { get; set; }
