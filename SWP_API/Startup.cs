@@ -1,7 +1,11 @@
-﻿using Microsoft.Owin;
+﻿using Microsoft.AspNet.Identity;
+using Microsoft.Owin;
+using Microsoft.Owin.Security.Cookies;
 using Microsoft.Owin.Security.Infrastructure;
 using Microsoft.Owin.Security.OAuth;
 using Owin;
+using SWP_API.App_Start;
+using SWP_API.Models;
 using SWP_API.Provider;
 using System;
 using System.Threading.Tasks;
@@ -14,62 +18,60 @@ namespace SWP_API
     public class Startup
     {
 
+        public static OAuthAuthorizationServerOptions OAuthOptions { get; private set; }
+
+        public static string PublicClientId { get; private set; }
         public void Configuration(IAppBuilder app)
         {
-            ConfigureOAuth(app);
+            ConfigureAuth(app);
         }
 
-        public void ConfigureOAuth(IAppBuilder app)
+        // For more information on configuring authentication, please visit https://go.microsoft.com/fwlink/?LinkId=301864
+        public void ConfigureAuth(IAppBuilder app)
         {
+            // Configure the db context and user manager to use a single instance per request
+            app.CreatePerOwinContext(ApplicationDbContext.Create);
+            app.CreatePerOwinContext<ApplicationUserManager>(ApplicationUserManager.Create);
 
+            // Enable the application to use a cookie to store information for the signed in user
+            // and to use a cookie to temporarily store information about a user logging in with a third party login provider
+            app.UseCookieAuthentication(new CookieAuthenticationOptions());
+            app.UseExternalSignInCookie(DefaultAuthenticationTypes.ExternalCookie);
 
-            var OAuthOptions = new OAuthAuthorizationServerOptions
+            // Configure the application for OAuth based flow
+            PublicClientId = "self";
+            OAuthOptions = new OAuthAuthorizationServerOptions
             {
-                TokenEndpointPath = new PathString("/token"),
-                Provider = new OAuthAppProvider(),
-                // Provider = new ApplicationOAuthProvider(PublicClientId, UserManagerFactory),
-                AccessTokenExpireTimeSpan = TimeSpan.FromMinutes(30), 
-                AllowInsecureHttp = true, // This should be false in production
-                // Add support for other grant types such as refresh token, client credentials, etc.
-                //OAuthOptions.RefreshTokenProvider = new RefreshtokenProvider();
-                AccessTokenProvider = new AuthenticationTokenProvider
-                {
-                    OnCreate = CreateAccessToken,
-                    OnReceive = ReceiveAccessToken
-                },
-                RefreshTokenProvider = new AuthenticationTokenProvider
-                {
-                    OnCreate = CreateRefreshToken,
-                    OnReceive = ReceiveRefreshToken
-                }
+                TokenEndpointPath = new PathString("/Token"),
+                Provider = new ApplicationOAuthProvider(PublicClientId),
+                AuthorizeEndpointPath = new PathString("/api/Account/ExternalLogin"),
+                AccessTokenExpireTimeSpan = TimeSpan.FromDays(14),
+                // In production mode set AllowInsecureHttp = false
+                RefreshTokenProvider = new RefreshtokenProvider(),
+                AllowInsecureHttp = true
             };
 
-            app.UseOAuthAuthorizationServer(OAuthOptions);
-            app.UseOAuthBearerAuthentication(new OAuthBearerAuthenticationOptions());
+            // Enable the application to use bearer tokens to authenticate users
+            app.UseOAuthBearerTokens(OAuthOptions);
 
-            HttpConfiguration config = new HttpConfiguration();
-            WebApiConfig.Register(config);
+            // Uncomment the following lines to enable logging in with third party login providers
+            //app.UseMicrosoftAccountAuthentication(
+            //    clientId: "",
+            //    clientSecret: "");
 
-        }
+            //app.UseTwitterAuthentication(
+            //    consumerKey: "",
+            //    consumerSecret: "");
 
-        private void CreateAccessToken(AuthenticationTokenCreateContext context)
-        {
-            context.SetToken(context.SerializeTicket());
-        }
+            //app.UseFacebookAuthentication(
+            //    appId: "",
+            //    appSecret: "");
 
-        private void ReceiveAccessToken(AuthenticationTokenReceiveContext context)
-        {
-            context.DeserializeTicket(context.Token);
-        }
-
-        private void CreateRefreshToken(AuthenticationTokenCreateContext context)
-        {
-            context.SetToken(context.SerializeTicket());
-        }
-
-        private void ReceiveRefreshToken(AuthenticationTokenReceiveContext context)
-        {
-            context.DeserializeTicket(context.Token);
+            //app.UseGoogleAuthentication(new GoogleOAuth2AuthenticationOptions()
+            //{
+            //    ClientId = "",
+            //    ClientSecret = ""
+            //});
         }
 
     }
