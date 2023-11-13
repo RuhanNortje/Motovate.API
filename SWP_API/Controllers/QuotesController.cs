@@ -33,7 +33,7 @@ namespace SWP_API.Controllers
 {
     public class QuotesController : ApiController
     {
-
+        #region(HashDash)
         [ResponseType(typeof(HashDashCreateQuoteResponse))]
         [HttpPost]
         public async Task<IHttpActionResult> GenerateQuoteForHashDash([FromBody] HashDashCreateQuoteRequest request)
@@ -319,7 +319,7 @@ namespace SWP_API.Controllers
                         response.Quote = new QuoteReponseDetail();
                         Vehicles ixStockVehicle = new Vehicles();
                         //Check if we have a stock ix quote or normal quote
-                        if (!request.IxStock.vehicleStockID.IsNullOrWhitespace() && !request.IxStock.stockCode.IsNullOrWhitespace())
+                        if (!request.IxStock.vin.IsNullOrWhitespace() && !request.IxStock.stockCode.IsNullOrWhitespace())
                         {
 
                             //Get Params for the integration
@@ -337,14 +337,14 @@ namespace SWP_API.Controllers
                                 ixRequest.URL = URL;
                                 ixRequest.Username = Username;
                                 ixRequest.Password = Password;
-                                ixRequest.VehicleStockID = request.IxStock.vehicleStockID;
+                                ixRequest.vin = request.IxStock.vin;
                                 ixRequest.StockNo = request.IxStock.stockCode;
 
                                 ixStockVehicle = await ixSubmitter.GetVehicleFromFeed(ixRequest);
                                 if (ixStockVehicle == null)
                                 {
                                     response.IxStock.Action = HashDashCusDto.ActionTaken.error;
-                                    response.IxStock.errorMessage = $@"Failed to retrieve IX vehicle from stock feed using vehicleStockID:{ixRequest.VehicleStockID} - stock no: {ixRequest.StockNo}.";
+                                    response.IxStock.errorMessage = $@"Failed to retrieve IX vehicle from stock feed using vin:{ixRequest.vin} - stock no: {ixRequest.StockNo}.";
                                 }
                                 else
                                 {
@@ -378,31 +378,31 @@ namespace SWP_API.Controllers
                                 DATE_UPDATED = DateTime.Now,
                                 UPDATED_BY = userDto.USER_ID,
                                 PRICE_DATE = DateTime.Now,
-                                PRICE_CATEGORY_ID = (int)request.Quote.PricingCategory,
-                                ORDER_TYPE_ID = (int)request.Quote.OrderType,
-                                BRAND = request.Quote.BRAND,
-                                MODEL_CODE = request.Quote.MODEL_CODE,
-                                SERIES_CODE = request.Quote.SERIES_CODE,
-                                MODEL_YEAR = request.Quote.MODEL_YEAR.ToInt(),
-                                MODEL_DESC = request.Quote.MODEL_DESC,
-                                SERIES_DESC = request.Quote.SERIES_DESC,
-                                VIN_NO = request.Quote.VIN_NO,
-                                ENGINE_NO = request.Quote.ENG_NO,
-                                EXT_COLOUR_CODE = request.Quote.COLOUR_CODE,
-                                EXT_COLOUR_DESC = request.Quote.COLOUR_DESC,
-                                INT_TRIM_CODE = request.Quote.TRIM_CODE,
-                                INT_TRIM_DESC = request.Quote.TRIM_DESC,
-                                STOCK_NO = request.Quote.STOCK_NO,
-                                REG_NO = request.Quote.REG_NO,
+                                PRICE_CATEGORY_ID = 0,//(int)request.Quote.PricingCategory,
+                                //ORDER_TYPE_ID = (int)request.Quote.OrderType,
+                                //BRAND = request.Quote.BRAND,
+                                //MODEL_CODE = request.Quote.MODEL_CODE,
+                                //SERIES_CODE = request.Quote.SERIES_CODE,
+                                //MODEL_YEAR = request.Quote.MODEL_YEAR.ToInt(),
+                                //MODEL_DESC = request.Quote.MODEL_DESC,
+                                //SERIES_DESC = request.Quote.SERIES_DESC,
+                                //VIN_NO = request.Quote.VIN_NO,
+                                //ENGINE_NO = request.Quote.ENG_NO,
+                                //EXT_COLOUR_CODE = request.Quote.COLOUR_CODE,
+                                //EXT_COLOUR_DESC = request.Quote.COLOUR_DESC,
+                                //INT_TRIM_CODE = request.Quote.TRIM_CODE,
+                                //INT_TRIM_DESC = request.Quote.TRIM_DESC,
+                                //STOCK_NO = request.Quote.STOCK_NO,
+                                //REG_NO = request.Quote.REG_NO,
                                 IdContact = contactDto.ID,
                                 IdDriver = contactDto.ID,
                                 IdUser = userDto.ID,
                                 DELETED_YN = "N",
-                                VEHICLE_PRICE = request.Quote.BasePrice,
-                                DISCOUNT_AMOUNT = request.Quote.Discount,
-                                DEPOSIT_AMOUNT = request.Quote.Deposit,
-                                VEHICLE_COST = request.Quote.TotalCost,
-                                NOTES = request.Quote.Comment,
+                                VEHICLE_PRICE = 0,// request.Quote.BasePrice,
+                                DISCOUNT_AMOUNT = 0,// request.Quote.Discount,
+                                DEPOSIT_AMOUNT = 0,// request.Quote.Deposit,
+                                VEHICLE_COST = 0,// request.Quote.TotalCost,
+                                NOTES = "Created from hashdash",// request.Quote.Comment,
                                 STATUS = QuoteStatusEnum.QuoteSaved.Description(),
                                 DEAL_NUMBER = 0,
                                 BODY_CODE = "",
@@ -569,7 +569,7 @@ namespace SWP_API.Controllers
                 return Quote;
             }
         }
-
+        #endregion
 
     }
 }

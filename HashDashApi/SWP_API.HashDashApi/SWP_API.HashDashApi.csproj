@@ -81,17 +81,34 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="ApiClasses\HashDashUpdateLead.cs" />
     <Compile Include="ApiClasses\HashDashSubmission.cs" />
+    <Compile Include="RequestObjects\HashDashCreateLeadRequest.cs" />
+    <Compile Include="RequestObjects\HashDashUpdateLeadRequest.cs" />
     <Compile Include="RequestObjects\HashDashSubmissionRequest.cs" />
     <Compile Include="ResponseObjects\HashDashSubmissionResponse.cs" />
     <Compile Include="HashDashSubmitter.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="ResponseObjects\HashDashCreateLeadResponse.cs" />
+    <Compile Include="ResponseObjects\HashDashUpdateLeadResponse.cs" />
   </ItemGroup>
   <ItemGroup>
     <None Include="app.config" />
     <None Include="packages.config" />
   </ItemGroup>
   <ItemGroup>
+    <ProjectReference Include="..\..\BL\SWP_API.BL\SWP_API.BL.csproj">
+      <Project>{E5260072-F751-4916-A5F0-531F47995ECE}</Project>
+      <Name>SWP_API.BL</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\DAL\SWP_API.DAL\SWP_API.DAL.csproj">
+      <Project>{56AB3DC2-898C-4157-A7DA-F08236B13F9D}</Project>
+      <Name>SWP_API.DAL</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\Models\SWP_API.Models\SWP_API.Models.csproj">
+      <Project>{73C0C07A-4AE7-43C7-AB42-D48A7F0E14D8}</Project>
+      <Name>SWP_API.Models</Name>
+    </ProjectReference>
     <ProjectReference Include="..\..\Shared\SWP_API.Shared\SWP_API.Shared.csproj">
       <Project>{05102E50-B7A0-47E3-9898-70CB0A240B63}</Project>
       <Name>SWP_API.Shared</Name>

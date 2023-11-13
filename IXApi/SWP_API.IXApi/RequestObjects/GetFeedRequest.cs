@@ -26,7 +26,7 @@ namespace SWP_API.IXApi.RequestObjects
         [DataMember] public string Password { get; set; }
         [DataMember] public FeedType feedType { get; set; }
         [DataMember] public int DealerID { get; set; }
-        [DataMember] public string VehicleStockID { get; set; }
+        [DataMember] public string vin { get; set; }
         [DataMember] public string StockNo { get; set; }
 
 

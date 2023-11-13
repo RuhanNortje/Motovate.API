@@ -57,7 +57,7 @@ namespace SWP_API.IXApi.APIClasses
     }
     public class HashDashIXStock
     {
-        [DataMember] public string vehicleStockID { get; set; }
+        [DataMember] public string vin { get; set; }
         [DataMember] public string stockCode { get; set; }
     }
 }

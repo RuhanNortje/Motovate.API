@@ -169,9 +169,9 @@ namespace SWP_API.Models.CustomeDto
         [DataMember]
         [JsonRequired]
         public HashDashIXStock IxStock { get; set; }
-        [DataMember]
-        [JsonRequired]
-        public HashDashQuoteDto Quote { get; set; }
+        //[DataMember]
+        //[JsonRequired]
+        //public HashDashQuoteDto Quote { get; set; }
 
     }
 

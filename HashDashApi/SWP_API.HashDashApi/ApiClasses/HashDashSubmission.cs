@@ -41,6 +41,10 @@ namespace SWP_API.HashDashApi.ApiClasses.RequestObjects
         public DateTime LastUpdate { get; set; }
         [DataMember]
         public decimal TotalCost { get; set; }
+        [DataMember]
+        public byte[] PhysicalDocument { get; set; }
+        [DataMember] 
+        public string ReferralLink { get; set; }
 
 
     }

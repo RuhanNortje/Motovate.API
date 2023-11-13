@@ -21,12 +21,15 @@ using System.Web.Http;
 using System.Web.Http.Description;
 using static SWP_API.Models.LeadsDto;
 using SWP_API.HashDashApi;
+using SWP_API.HashDashApi.ApiClasses.RequestObjects;
+using SWP_API.Shared.Enums;
+using SWP_API.HashDashApi.ResponseObjects;
 
 namespace SWP_API.Controllers
 {
     public class LeadsController : ApiController
     {
-       [ResponseType(typeof(LeadsResponse))]
+        [ResponseType(typeof(LeadsResponse))]
         [HttpPost]
         public async Task<IHttpActionResult> SubmitLead([FromBody] LeadsRequest request)
         {
@@ -286,13 +289,13 @@ namespace SWP_API.Controllers
 
                         var use_autoallocate = param?.PARAM_VALUE == "Y" ? true : false;
 
-                        if(!use_service)
+                        if (!use_service)
                         {
                             log.FullResponse = $@"Status:False|Message:Service not enabled for this dealer";
                             log = await SharedMethods.DoAPILog(log);
 
                             return Ok(new LeadsResponse() { Status = "Failed", Message = "Service not enabled for this dealer" });
-                        }   
+                        }
 
                         //check if dealer exists
                         var dealer = await dealerLogic.GetByDealerID(new DealerDto() { DEALER_ID = request.Dealer_ID });
@@ -331,7 +334,7 @@ namespace SWP_API.Controllers
                         if (response.Status.ToLower() == "success" && use_autoallocate)
                         {
                             var lead = await logic.GetByLeadID(response.SWP_Lead_ID);
-                            await logic.AutoAllocateLeads(lead); 
+                            await logic.AutoAllocateLeads(lead);
                         }
 
                         log.FullResponse = $@"Status:{response.Status}|Message:{response.Message}|SWP_Lead_ID:{response.SWP_Lead_ID}";
@@ -340,7 +343,7 @@ namespace SWP_API.Controllers
                         return Ok(response);
 
                     }
-                   
+
                 }
                 else
                 {
@@ -494,56 +497,61 @@ namespace SWP_API.Controllers
                             return Ok(response);
 
                         }
-                        //else if (leadSource.Source_Name == "HashDash")
-                        //{
-                        //    HashDashSubmitter submitter = new HashDashSubmitter();
-                        //    UpdateLeadRequest updateLeadRequest = new UpdateLeadRequest();
+                        else if (leadSource.Source_Name == "HashDash")
+                        {
+                            HashDashSubmitter submitter = new HashDashSubmitter(lead.DEALER_ID);
+                            UpdateLeadRequest updateLeadRequest = new UpdateLeadRequest();
 
-                        //    string formattedDealerCode = "";
-                        //    var dealer = await dealerLogic.GetByDealerID(new DealerDto() { DEALER_ID = lead.DEALER_ID });
-                        //    if (dealer == null)
-                        //    {
-                        //        log.FullResponse = $@"Could not retrieve dealer with ID:{lead.DEALER_ID}";
-                        //        log = await SharedMethods.DoAPILog(log);
-                        //        return BadRequest($@"Could not retrieve dealer with ID.");
-                        //    }
-                        //    else
-                        //    {
-                        //        //0000001621
-                        //        int requiredLen = 10;
-                        //        StringBuilder dealerCodeBuilder = new StringBuilder();
-                        //        if (dealer.DEALER_CODE.ToString().Length < requiredLen)
-                        //        {
-                        //            dealerCodeBuilder.Append('0', requiredLen - dealer.DEALER_CODE.ToString().Length);
-                        //        }
-                        //        dealerCodeBuilder.Append(dealer.DEALER_CODE);
-                        //        formattedDealerCode = dealerCodeBuilder.ToString();
-                        //    }
+                            var dealer = await dealerLogic.GetByDealerID(new DealerDto() { DEALER_ID = lead.DEALER_ID });
+                            if (dealer == null)
+                            {
+                                log.FullResponse = $@"Could not retrieve dealer with ID:{lead.DEALER_ID}";
+                                log = await SharedMethods.DoAPILog(log);
+                                return BadRequest($@"Could not retrieve dealer with ID.");
+                            }
+                          
 
-                        //    response = await submitter.UpdateLead(new MuleSoft.RequestObjects.UpdateLeadRequest()
-                        //    {
-                        //        DealerID = lead.DEALER_ID,
-                        //        updateLead = new MuleSoft.APIClasses.UpdateLead()
-                        //        {
-                        //            id = lead.SF_ID,
-                        //            status = request.Status,
-                        //            statusreason = request.Reason,
-                        //            dealercomment = request.Remark,
-                        //            dealer = formattedDealerCode,
-                        //            contacteddatetime = lead.DATE_CONTACTED,
-                        //            allocateddatetime = lead.DATE_ALLOCATED,
-                        //            orderid = request.Retail_Reg_Reference,
-                        //            leadnumber = lead.SAP_LEADS_NUMBER
-                        //        }
-                        //    });
+                            var hashDashResponse = await submitter.UpdateLead(new HashDashUpdateLeadRequest()
+                            {
+                                HashDashUpdateLead = new HashDashUpdateLead()
+                                {
+                                    SWP_DealerCode = dealer.DEALER_CODE,
+                                    TITLE = (TitleEnums)Enum.Parse(typeof(TitleEnums), lead.TITLE),
+                                    FIRST_NAME = lead.FIRST_NAME,
+                                    LAST_NAME = lead.LAST_NAME,
+                                    EMAIL_ADDRESS = lead.EMAIL_ADDRESS,
+                                    LEAD_CategoryDescription = lead.LEAD_CATEGORIESDESCRIPTION,
+                                    LEAD_NUMBER = lead.SAP_LEADS_NUMBER,
+                                    HD_ID = lead.HD_ID,
+                                    SWP_UserID = lead.USER_ID,
+                                    ID_Number = lead.ID_NUMBER,
+                                    MobileNr = lead.MOBILE,
+                                    WorkTelNr = lead.TELW,
+                                    HomeTelNr = lead.TELH,
+                                    Brand = lead.BRAND,
+                                    Series_Code = lead.SERIES_CODE,
+                                    Series = lead.SERIES_DESC,
+                                    Lead_Status_Enum = 0,// request.Status,
+                                    Cancel_Reason = request.Reason,
+                                    Date_Allocated = lead.DATE_ALLOCATED,
+                                }
+
+                            });
+
+                            if(hashDashResponse.IsSuccess)
+                            {
+                                response.success = true;
+                                response.message = hashDashResponse.SuccessMessage;
+                                response.FriendlyErrorMessage = hashDashResponse.FriendlyErrorMessage;
+                            }
 
 
-                        //    log.FullResponse = $@"success:{response.success}|Message:{response.FriendlyErrorMessage}|ErrorList:{(response.errorDetails?.Any() == true ? JsonConvert.SerializeObject(response.errorDetails) : response.FriendlyErrorMessage)}";
-                        //    log.HadError = response.hadError;
-                        //    log = await SharedMethods.DoAPILog(log);
-                        //    return Ok(response);
+                            log.FullResponse = $@"success:{response.success}|Message:{response.FriendlyErrorMessage}|ErrorList:{(response.errorDetails?.Any() == true ? JsonConvert.SerializeObject(response.errorDetails) : response.FriendlyErrorMessage)}";
+                            log.HadError = response.hadError;
+                            log = await SharedMethods.DoAPILog(log);
+                            return Ok(response);
 
-                        //}
+                        }
                         else
                         {
                             return BadRequest("Lead source to update not found in database.");
@@ -551,6 +559,68 @@ namespace SWP_API.Controllers
 
 
                     }
+                }
+                else
+                {
+                    ErrorHandler.LogMessage("Failed to save log for mulesoft.");
+                    return InternalServerError();
+
+                }
+            }
+            catch (Exception ex)
+            {
+                ErrorHandler.LogException(ex);
+                return InternalServerError(ex);
+            }
+
+        }
+
+        [ResponseType(typeof(HashDashCreateLeadResponse))]
+        [HttpPost]
+        public async Task<IHttpActionResult> PushExternalLeadHashDash([FromBody] HashDashCreateLeadRequest request)
+        {
+            try
+            {
+              #region(Controller Request Default)
+                int IntegrationID = Request.Headers.GetValues("IntegrationID").FirstOrDefault().ToInt();
+
+                SWP_API_LOGControllerCreateResponse logResponse = await SharedMethods.DoControllerCallAPILog("Leads", "PushExternalLeadHashDash", IntegrationID, request);
+
+                if (!logResponse.IsSuccess)
+                {
+                    switch (logResponse.HttpStatusCode)
+                    {
+                        case HttpStatusCode.BadRequest:
+                            return BadRequest(logResponse.FriendlyErrorMessage);
+                        case HttpStatusCode.InternalServerError:
+                            return InternalServerError();
+                        default:
+                            return InternalServerError();
+                    }
+                }
+
+                var log = logResponse.log;
+                #endregion
+                if (log?.ID > 0)
+                {
+                    HashDashCreateLeadResponse response = new HashDashCreateLeadResponse() { success = false };
+
+                    HashDashSubmitter submitter = new HashDashSubmitter(request.HashDashUpdateLead.SWP_DealerID);
+                   
+                    var hashDashResponse = await submitter.CreateLead(request);
+
+                    if (hashDashResponse.IsSuccess)
+                    {
+                        response.success = true;
+                        response.message = hashDashResponse.SuccessMessage;
+                        response.FriendlyErrorMessage = hashDashResponse.FriendlyErrorMessage;
+                    }
+
+
+                    log.FullResponse = $@"success:{response.success}|Message:{response.FriendlyErrorMessage}";
+                    log.HadError = response.hadError;
+                    log = await SharedMethods.DoAPILog(log);
+                    return Ok(response);
                 }
                 else
                 {

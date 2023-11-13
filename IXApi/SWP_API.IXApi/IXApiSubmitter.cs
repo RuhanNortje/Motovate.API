@@ -55,7 +55,7 @@ namespace SWP_API.IXApi
             if (webResponse.IsSuccessful)
             {
                 var feedResponse = JsonConvert.DeserializeObject<GetFeedResonse>(webResponse.Content);
-                return  feedResponse.result.FirstOrDefault(x => x.vehicleStockID == Request.VehicleStockID && x.stockCode == Request.StockNo);
+                return  feedResponse.result.FirstOrDefault(x => x.vin == Request.vin && x.stockCode == Request.StockNo);
 
             }
 
@@ -67,7 +67,7 @@ namespace SWP_API.IXApi
             if (webResponse.IsSuccessful)
             {
                 var feedResponse = JsonConvert.DeserializeObject<GetFeedResonse>(invalidWebResponse.Content);
-                return feedResponse.result.FirstOrDefault(x => x.vehicleStockID == Request.VehicleStockID && x.stockCode == Request.StockNo);
+                return feedResponse.result.FirstOrDefault(x => x.vin == Request.vin && x.stockCode == Request.StockNo);
 
             }
 
@@ -79,7 +79,7 @@ namespace SWP_API.IXApi
             if (webResponse.IsSuccessful)
             {
                 var feedResponse = JsonConvert.DeserializeObject<GetFeedResonse>(ExcludedWebResponse.Content);
-                return feedResponse.result.FirstOrDefault(x => x.vehicleStockID == Request.VehicleStockID && x.stockCode == Request.StockNo);
+                return feedResponse.result.FirstOrDefault(x => x.vin == Request.vin && x.stockCode == Request.StockNo);
 
             }
 
