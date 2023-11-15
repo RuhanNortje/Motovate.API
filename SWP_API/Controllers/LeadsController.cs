@@ -27,6 +27,8 @@ using SWP_API.HashDashApi.ResponseObjects;
 
 namespace SWP_API.Controllers
 {
+    [Authorize]
+    [RoutePrefix("api/Leads")]
     public class LeadsController : ApiController
     {
         [ResponseType(typeof(LeadsResponse))]

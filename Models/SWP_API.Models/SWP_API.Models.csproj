@@ -59,6 +59,7 @@
     <Compile Include="QuoteDto.cs" />
     <Compile Include="RefreshTokenDto.cs" />
     <Compile Include="RegisterDto.cs" />
+    <Compile Include="RequestObjects\EmptyRequest.cs" />
     <Compile Include="RequestObjects\PdfRequest.cs" />
     <Compile Include="ResponseObjects\PdfResopnse.cs" />
     <Compile Include="TaskDto.cs" />

@@ -58,7 +58,7 @@ namespace SWP_API.Controllers
         // GET api/Account/UserInfo
         [HostAuthentication(DefaultAuthenticationTypes.ExternalBearer)]
         [Route("UserInfo")]
-        public UserInfoViewModel GetUserInfo()
+        public async Task<UserInfoViewModel> GetUserInfo()
         {
             ExternalLoginData externalLogin = ExternalLoginData.FromIdentity(User.Identity as ClaimsIdentity);
 
@@ -72,7 +72,7 @@ namespace SWP_API.Controllers
 
         // POST api/Account/Logout
         [Route("Logout")]
-        public IHttpActionResult Logout()
+        public async Task<IHttpActionResult> Logout()
         {
             Authentication.SignOut(CookieAuthenticationDefaults.AuthenticationType);
             return Ok();
@@ -114,7 +114,7 @@ namespace SWP_API.Controllers
                 LocalLoginProvider = LocalLoginProvider,
                 Email = user.UserName,
                 Logins = logins,
-                ExternalLoginProviders = GetExternalLogins(returnUrl, generateState)
+                ExternalLoginProviders = await GetExternalLogins(returnUrl, generateState)
             };
         }
 
@@ -132,7 +132,7 @@ namespace SWP_API.Controllers
 
             if (!result.Succeeded)
             {
-                return GetErrorResult(result);
+                return await GetErrorResult(result);
             }
 
             return Ok();
@@ -151,7 +151,7 @@ namespace SWP_API.Controllers
 
             if (!result.Succeeded)
             {
-                return GetErrorResult(result);
+                return await GetErrorResult(result);
             }
 
             return Ok();
@@ -189,7 +189,7 @@ namespace SWP_API.Controllers
 
             if (!result.Succeeded)
             {
-                return GetErrorResult(result);
+                return await GetErrorResult(result);
             }
 
             return Ok();
@@ -218,7 +218,7 @@ namespace SWP_API.Controllers
 
             if (!result.Succeeded)
             {
-                return GetErrorResult(result);
+                return await GetErrorResult(result);
             }
 
             return Ok();
@@ -284,7 +284,7 @@ namespace SWP_API.Controllers
         // GET api/Account/ExternalLogins?returnUrl=%2F&generateState=true
         [AllowAnonymous]
         [Route("ExternalLogins")]
-        public IEnumerable<ExternalLoginViewModel> GetExternalLogins(string returnUrl, bool generateState = false)
+        public async Task<IEnumerable<ExternalLoginViewModel>> GetExternalLogins(string returnUrl, bool generateState = false)
         {
             IEnumerable<AuthenticationDescription> descriptions = Authentication.GetExternalAuthenticationTypes();
             List<ExternalLoginViewModel> logins = new List<ExternalLoginViewModel>();
@@ -338,7 +338,7 @@ namespace SWP_API.Controllers
 
             if (!result.Succeeded)
             {
-                return GetErrorResult(result);
+                return await GetErrorResult(result);
             }
 
             return Ok();
@@ -366,13 +366,13 @@ namespace SWP_API.Controllers
             IdentityResult result = await UserManager.CreateAsync(user);
             if (!result.Succeeded)
             {
-                return GetErrorResult(result);
+                return await GetErrorResult(result);
             }
 
             result = await UserManager.AddLoginAsync(user.Id, info.Login);
             if (!result.Succeeded)
             {
-                return GetErrorResult(result);
+                return await GetErrorResult(result);
             }
             return Ok();
         }
@@ -395,7 +395,7 @@ namespace SWP_API.Controllers
             get { return Request.GetOwinContext().Authentication; }
         }
 
-        private IHttpActionResult GetErrorResult(IdentityResult result)
+        private async Task<IHttpActionResult> GetErrorResult(IdentityResult result)
         {
             if (result == null)
             {

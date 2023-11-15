@@ -60,7 +60,7 @@ namespace SWP_API.BL
 
                 using (var data = new SWPEntities())
                 {
-                    dtos = await data.PARAMS_PRO.Where(p => p.CATEGORY == Category && p.CODE == Code && p.DEALER_ID > 0 && p.PARAM_VALUE == "Y").ToListAsync();                   
+                    dtos = await data.PARAMS_PRO.Where(p => p.CATEGORY.ToLower() == Category.ToLower() && p.CODE.ToLower() == Code.ToLower() && p.DEALER_ID > 0 && p.PARAM_VALUE == "Y").ToListAsync();                   
                 }               
 
                 return dtos.Any() ? dtos.Select(x => MapToDto(x)).ToList() : null;

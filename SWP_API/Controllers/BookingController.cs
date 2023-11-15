@@ -26,12 +26,13 @@ using System.Collections.Generic;
 
 namespace SWP_API.Controllers
 {
+    [Authorize]
+    [RoutePrefix("api/Booking")]
     public class BookingController : ApiController
     {
 
         private string NetworkLocation { get; } = ConfigurationManager.AppSettings["NetworkLocation"];
-
-        [Authorize]
+               
         [ResponseType(typeof(BookingResponse))]
         [HttpPost]
         public async Task<IHttpActionResult> MakeBooking([FromBody] BookingCreateRequest bookingCreateRequest)
@@ -73,16 +74,29 @@ namespace SWP_API.Controllers
                     return BadRequest($@"Unable to serialize json object. {ex.Message}");
                 }
 
-                var log = await SharedMethods.DoAPILog(new SWP_API_LogDto()
+                #region(Controller Request Default)
+                int IntegrationID = Request.Headers.GetValues("IntegrationID").FirstOrDefault().ToInt();
+
+                SWP_API_LOGControllerCreateResponse logResponse = await SharedMethods.DoControllerCallAPILog("Quotes", "GenerateQuoteForHashDash", IntegrationID, bookingCreateRequest);
+
+                if (!logResponse.IsSuccess)
                 {
-                    Controller_Name = "Bookings",
-                    Controller_Function = "MakeBooking",
-                    FullRequest = requestString,
-                });
+                    switch (logResponse.HttpStatusCode)
+                    {
+                        case HttpStatusCode.BadRequest:
+                            return BadRequest(logResponse.FriendlyErrorMessage);
+                        case HttpStatusCode.InternalServerError:
+                            return InternalServerError();
+                        default:
+                            return InternalServerError();
+                    }
+                }
+
+                var log = logResponse.log;
+                #endregion
 
                 if (log?.ID > 0)
-                {
-                    int IntegrationID = Request.Headers.GetValues("IntegrationID").FirstOrDefault().ToInt();
+                { 
                     var integrationClient = AuthenticationLogic.GetIntegrationClient(IntegrationID);
 
                     //moving code from BL to controller, was doing it in BL to keep it clean but it was causing issues with the API

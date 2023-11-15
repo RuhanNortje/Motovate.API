@@ -4,6 +4,7 @@ using SWP_API.BL;
 using SWP_API.DAL;
 using SWP_API.Methods;
 using SWP_API.Models;
+using SWP_API.Models.RequestObjects;
 using SWP_API.MuleSoft;
 using SWP_API.MuleSoft.RequestObjects;
 using SWP_API.MuleSoft.ResponseObjects;
@@ -23,45 +24,84 @@ using System.Web.Http.Description;
 
 namespace SWP_API.Controllers
 {
+    [Authorize]
+    [RoutePrefix("api/Vehicles")]
     public class VehiclesController : ApiController
     {
-
-        [Authorize]
+         
         [HttpGet]
         public async Task<IHttpActionResult> GetAvailableVehicles()
         {
 
             try
             {
-                List<VehicleDetail> vehicles = new List<VehicleDetail>();
 
-                VB_VEHICLESLogic vB_VEHICLESLogic = new VB_VEHICLESLogic();
-                VB_VEHICLE_MODEL_MMLogic vB_VEHICLE_MODEL_MMLogic = new VB_VEHICLE_MODEL_MMLogic();
+                #region(Controller Request Default)
+                int IntegrationID = Request.Headers.GetValues("IntegrationID").FirstOrDefault().ToInt();
+
+                SWP_API_LOGControllerCreateResponse logResponse = await SharedMethods.DoControllerCallAPILog("Vehicles", "GetAvailableVehicles", IntegrationID, new EmptyRequest() { Empty = "No_Request_Needed" });
+
+                if (!logResponse.IsSuccess)
                 {
-                    var all_dealerVehicles = await vB_VEHICLESLogic.GetVEHICLESByModel();
-                    var all_vehicleModels = await vB_VEHICLE_MODEL_MMLogic.GetAllVehicleModels();
-
-                    foreach (var dealerVehicle in all_dealerVehicles)
+                    switch (logResponse.HttpStatusCode)
                     {
-                        var vehicleModel = all_vehicleModels.FirstOrDefault(x => x.ID == dealerVehicle.MODEL_ID);
-
-                        if (vehicleModel != null)
-                        {
-                            VehicleDetail vehicleDetail = new VehicleDetail();
-                            vehicleDetail.Vehicle_ID = dealerVehicle.ID;
-                            vehicleDetail.DealerID = dealerVehicle.DEALER_ID;
-                            vehicleDetail.REGISTRATION = dealerVehicle.REG_NR;
-                            vehicleDetail.MAKE = vehicleModel.BRAND;
-                            vehicleDetail.MODEL = vehicleModel.MODEL_DESC;
-                            vehicleDetail.modelId = vehicleModel.ID;
-
-                            vehicles.Add(vehicleDetail);
-                        }
+                        case HttpStatusCode.BadRequest:
+                            return BadRequest(logResponse.FriendlyErrorMessage);
+                        case HttpStatusCode.InternalServerError:
+                            return InternalServerError();
+                        default:
+                            return InternalServerError();
                     }
+                }
+
+                var log = logResponse.log;
+                #endregion
+
+                if (log?.ID > 0)
+                {
+                    List<VehicleDetail> vehicles = new List<VehicleDetail>();
+
+                    VB_VEHICLESLogic vB_VEHICLESLogic = new VB_VEHICLESLogic();
+                    DealerLogic dealerLogic = new DealerLogic();
+                    VB_VEHICLE_MODEL_MMLogic vB_VEHICLE_MODEL_MMLogic = new VB_VEHICLE_MODEL_MMLogic();
+                    {
+                        var dealers = await dealerLogic.GetDealers();
+                        var all_dealerVehicles = await vB_VEHICLESLogic.GetVEHICLESByModel();
+                        var all_vehicleModels = await vB_VEHICLE_MODEL_MMLogic.GetAllVehicleModels();
+
+                        foreach (var dealerVehicle in all_dealerVehicles)
+                        {
+                            var vehicleModel = all_vehicleModels.FirstOrDefault(x => x.ID == dealerVehicle.MODEL_ID);
+                            int index = dealers.Dealer.FindIndex(x => x.dealerID == dealerVehicle.DEALER_ID);
+
+                            if (vehicleModel != null && index >= 0)
+                            {
+                                VehicleDetail vehicleDetail = new VehicleDetail();
+                                vehicleDetail.Vehicle_ID = dealerVehicle.ID;
+                                vehicleDetail.DealerID = dealerVehicle.DEALER_ID;
+                                vehicleDetail.REGISTRATION = dealerVehicle.REG_NR;
+                                vehicleDetail.dealer_name = dealers.Dealer[index].dealerName;
+                                vehicleDetail.MAKE = vehicleModel.BRAND;
+                                vehicleDetail.MODEL = vehicleModel.MODEL_DESC;
+                                vehicleDetail.modelId = vehicleModel.ID;
+
+                                vehicles.Add(vehicleDetail);
+                            }
+                        }
+
+                    }
+
+                    return Ok(vehicles);
+
+                }
+                else
+                {
+                    return InternalServerError();
+
 
                 }
 
-                return Ok(vehicles);
+
             }
             catch (Exception)
             {
@@ -72,8 +112,7 @@ namespace SWP_API.Controllers
           
 
         }
-
-        [Authorize]
+         
         [ResponseType(typeof(VehicleResponse))]
         [HttpGet]
         public async Task<IHttpActionResult> GetVehicleModelByBrand(BrandRequest brand)
@@ -83,7 +122,28 @@ namespace SWP_API.Controllers
 
             try
             {
-                if(brand.brandname == null || brand.brandname == "")
+                #region(Controller Request Default)
+                int IntegrationID = Request.Headers.GetValues("IntegrationID").FirstOrDefault().ToInt();
+
+                SWP_API_LOGControllerCreateResponse logResponse = await SharedMethods.DoControllerCallAPILog("Vehicles", "GetVehicleModelByBrand", IntegrationID, brand);
+
+                if (!logResponse.IsSuccess)
+                {
+                    switch (logResponse.HttpStatusCode)
+                    {
+                        case HttpStatusCode.BadRequest:
+                            return BadRequest(logResponse.FriendlyErrorMessage);
+                        case HttpStatusCode.InternalServerError:
+                            return InternalServerError();
+                        default:
+                            return InternalServerError();
+                    }
+                }
+
+                var log = logResponse.log;
+                #endregion
+
+                if (brand.brandname == null || brand.brandname == "")
                 {
                     brandResponse.success = false;
                     brandResponse.message = "Brand name cannot be null";
@@ -97,43 +157,55 @@ namespace SWP_API.Controllers
                     brandResponse.message = "Dealer ID cannot be null";
 
                     return Ok(brandResponse);
-                }   
+                }
 
 
-                List<VehicleDetail> vehicles = new List<VehicleDetail>();
-                DealerLogic dealerLogic = new DealerLogic();
-                VB_VEHICLESLogic vB_VEHICLESLogic = new VB_VEHICLESLogic();
-                VB_VEHICLE_MODEL_MMLogic vB_VEHICLE_MODEL_MMLogic = new VB_VEHICLE_MODEL_MMLogic();
-                { 
-                    var dealers = await dealerLogic.GetByDealerID(new DealerDto() { DEALER_ID = (int)brand.dealerID });
-                    var all_dealerVehicles = await vB_VEHICLESLogic.GetAllVehiclesByDealerID((int)brand.dealerID);
-                    var all_vehicleModels = await vB_VEHICLE_MODEL_MMLogic.GetAllVehicleModels();
-
-                    foreach (var dealerVehicle in all_dealerVehicles)
+                if (log?.ID > 0)
+                {
+                    List<VehicleDetail> vehicles = new List<VehicleDetail>();
+                    DealerLogic dealerLogic = new DealerLogic();
+                    VB_VEHICLESLogic vB_VEHICLESLogic = new VB_VEHICLESLogic();
+                    VB_VEHICLE_MODEL_MMLogic vB_VEHICLE_MODEL_MMLogic = new VB_VEHICLE_MODEL_MMLogic();
                     {
-                        var vehicleModel = all_vehicleModels.FirstOrDefault(x => x.ID == dealerVehicle.MODEL_ID && x.BRAND.ToLower() == brand.brandname.ToLower());
+                        var dealers = await dealerLogic.GetByDealerID(new DealerDto() { DEALER_ID = (int)brand.dealerID });
+                        var all_dealerVehicles = await vB_VEHICLESLogic.GetAllVehiclesByDealerID((int)brand.dealerID);
+                        var all_vehicleModels = await vB_VEHICLE_MODEL_MMLogic.GetAllVehicleModels();
 
-                        if (vehicleModel != null)
+                        foreach (var dealerVehicle in all_dealerVehicles)
                         {
-                            VehicleDetail vehicleDetail = new VehicleDetail();
-                            vehicleDetail.Vehicle_ID = dealerVehicle.ID;
-                            vehicleDetail.DealerID = dealerVehicle.DEALER_ID;
-                            vehicleDetail.REGISTRATION = dealerVehicle.REG_NR;
-                            vehicleDetail.dealer_name = dealers.DEALER_NAME;
-                            vehicleDetail.MAKE = vehicleModel.BRAND;
-                            vehicleDetail.MODEL = vehicleModel.MODEL_DESC; 
-                            vehicleDetail.modelId = vehicleModel.ID;
+                            var vehicleModel = all_vehicleModels.FirstOrDefault(x => x.ID == dealerVehicle.MODEL_ID && x.BRAND.ToLower() == brand.brandname.ToLower());
 
-                            vehicles.Add(vehicleDetail);
+                            if (vehicleModel != null)
+                            {
+                                VehicleDetail vehicleDetail = new VehicleDetail();
+                                vehicleDetail.Vehicle_ID = dealerVehicle.ID;
+                                vehicleDetail.DealerID = dealerVehicle.DEALER_ID;
+                                vehicleDetail.REGISTRATION = dealerVehicle.REG_NR;
+                                vehicleDetail.dealer_name = dealers.DEALER_NAME;
+                                vehicleDetail.MAKE = vehicleModel.BRAND;
+                                vehicleDetail.MODEL = vehicleModel.MODEL_DESC;
+                                vehicleDetail.modelId = vehicleModel.ID;
+
+                                vehicles.Add(vehicleDetail);
+                            }
                         }
+
                     }
+
+                    brandResponse.vehicleDetail = vehicles;
+                    brandResponse.success = true;
+
+                    return Json(brandResponse);
+
+                }
+                else
+                {
+                    return InternalServerError();
+
 
                 }
 
-                brandResponse.vehicleDetail = vehicles;
-                brandResponse.success = true;
 
-                return Json(brandResponse);
             }
             catch (Exception ex)
             {
@@ -145,14 +217,34 @@ namespace SWP_API.Controllers
           
         }
 
-        //get all vehicles without providing a dealer ID
-        [Authorize]
+        //get all vehicles without providing a dealer ID 
         [ResponseType(typeof(DealerBrandModelsResponse))]
         [HttpGet]
         public async Task<IHttpActionResult> GetAllDealerBrandModels()
         {
             try
             {
+                #region(Controller Request Default)
+                int IntegrationID = Request.Headers.GetValues("IntegrationID").FirstOrDefault().ToInt();
+
+                SWP_API_LOGControllerCreateResponse logResponse = await SharedMethods.DoControllerCallAPILog("Vehicles", "GetAllDealerBrandModels", IntegrationID, new EmptyRequest() { Empty = "No_Request_Needed" });
+
+                if (!logResponse.IsSuccess)
+                {
+                    switch (logResponse.HttpStatusCode)
+                    {
+                        case HttpStatusCode.BadRequest:
+                            return BadRequest(logResponse.FriendlyErrorMessage);
+                        case HttpStatusCode.InternalServerError:
+                            return InternalServerError();
+                        default:
+                            return InternalServerError();
+                    }
+                }
+
+                var log = logResponse.log;
+                #endregion
+
                 DealerBrandModelsResponse response = new DealerBrandModelsResponse()
                 {
                     DealerBrandModel = new List<Dealerbandmodel>()
@@ -162,12 +254,6 @@ namespace SWP_API.Controllers
                 {
                     return BadRequest(ModelState);
                 }
-
-                var log = await SharedMethods.DoAPILog(new SWP_API_LogDto()
-                {
-                    Controller_Name = "Vehicles",
-                    Controller_Function = "GetAllDealerBrandModels",
-                });
 
                 if (log?.ID > 0)
                 {
@@ -236,50 +322,80 @@ namespace SWP_API.Controllers
 
             try
             {
+                #region(Controller Request Default)
+                int IntegrationID = Request.Headers.GetValues("IntegrationID").FirstOrDefault().ToInt();
 
-                if (dealerVehicleRequest.dateselect.Date < DateTime.UtcNow.Date)
+                SWP_API_LOGControllerCreateResponse logResponse = await SharedMethods.DoControllerCallAPILog("Vehicle", "GetDealerAvailableVehicles", IntegrationID, dealerVehicleRequest);
+
+                if (!logResponse.IsSuccess)
                 {
-                    brandResponse.success = false;
-                    brandResponse.message = "Start date or End date cannot be in the past";
+                    switch (logResponse.HttpStatusCode)
+                    {
+                        case HttpStatusCode.BadRequest:
+                            return BadRequest(logResponse.FriendlyErrorMessage);
+                        case HttpStatusCode.InternalServerError:
+                            return InternalServerError();
+                        default:
+                            return InternalServerError();
+                    }
+                }
+
+                var log = logResponse.log;
+                #endregion
+
+                if (log?.ID > 0)
+                {
+                    if (dealerVehicleRequest.dateselect.Date < DateTime.UtcNow.Date)
+                    {
+                        brandResponse.success = false;
+                        brandResponse.message = "Start date or End date cannot be in the past";
+
+                        return Ok(brandResponse);
+                    }
+
+                    List<VehicleDetail> vehicles = new List<VehicleDetail>();
+
+                    VB_VEHICLESLogic vB_VEHICLESLogic = new VB_VEHICLESLogic();
+                    DealerLogic dealerLogic = new DealerLogic();
+                    VB_VEHICLE_MODEL_MMLogic vB_VEHICLE_MODEL_MMLogic = new VB_VEHICLE_MODEL_MMLogic();
+                    {
+                        var dealers = await dealerLogic.GetDealers();
+                        var all_dealerVehicles = await vB_VEHICLESLogic.GetAvailableVehiclesByDate(dealerVehicleRequest.dateselect, dealerVehicleRequest.dealerID);
+                        var all_vehicleModels = await vB_VEHICLE_MODEL_MMLogic.GetAllVehicleModels();
+
+                        foreach (var dealerVehicle in all_dealerVehicles)
+                        {
+                            var vehicleModel = all_vehicleModels.FirstOrDefault(x => x.ID == dealerVehicle.MODEL_ID);
+
+                            if (vehicleModel != null)
+                            {
+                                VehicleDetail vehicleDetail = new VehicleDetail();
+                                vehicleDetail.Vehicle_ID = dealerVehicle.ID;
+                                vehicleDetail.DealerID = dealerVehicle.DEALER_ID;
+                                vehicleDetail.dealer_name = dealers.Dealer[0].dealerName; //dealers.Dealer.FirstOrDefault(x => x.dealerID == dealerVehicle.DEALER_ID).dealerName;  
+                                vehicleDetail.REGISTRATION = dealerVehicle.REG_NR;
+                                vehicleDetail.MAKE = vehicleModel.BRAND;
+                                vehicleDetail.MODEL = vehicleModel.MODEL_DESC;
+                                vehicleDetail.modelId = vehicleModel.ID;
+
+                                vehicles.Add(vehicleDetail);
+                            }
+                        }
+
+                    }
+
+                    brandResponse.vehicleDetail = vehicles;
+                    brandResponse.success = true;
 
                     return Ok(brandResponse);
                 }
-
-                List<VehicleDetail> vehicles = new List<VehicleDetail>();
-
-                VB_VEHICLESLogic vB_VEHICLESLogic = new VB_VEHICLESLogic();   
-                DealerLogic dealerLogic = new DealerLogic();
-                VB_VEHICLE_MODEL_MMLogic vB_VEHICLE_MODEL_MMLogic = new VB_VEHICLE_MODEL_MMLogic();
+                else
                 {
-                    var dealers = await dealerLogic.GetDealers();
-                    var all_dealerVehicles = await vB_VEHICLESLogic.GetAvailableVehiclesByDate(dealerVehicleRequest.dateselect, dealerVehicleRequest.dealerID);
-                    var all_vehicleModels = await vB_VEHICLE_MODEL_MMLogic.GetAllVehicleModels();
+                    return InternalServerError();
 
-                    foreach (var dealerVehicle in all_dealerVehicles)
-                    {
-                        var vehicleModel = all_vehicleModels.FirstOrDefault(x => x.ID == dealerVehicle.MODEL_ID);
-
-                        if (vehicleModel != null)
-                        {
-                            VehicleDetail vehicleDetail = new VehicleDetail();
-                            vehicleDetail.Vehicle_ID = dealerVehicle.ID;
-                            vehicleDetail.DealerID = dealerVehicle.DEALER_ID;
-                            vehicleDetail.dealer_name = dealers.Dealer[0].dealerName; //dealers.Dealer.FirstOrDefault(x => x.dealerID == dealerVehicle.DEALER_ID).dealerName;  
-                            vehicleDetail.REGISTRATION = dealerVehicle.REG_NR;
-                            vehicleDetail.MAKE = vehicleModel.BRAND;
-                            vehicleDetail.MODEL = vehicleModel.MODEL_DESC;
-                            vehicleDetail.modelId = vehicleModel.ID;
-
-                            vehicles.Add(vehicleDetail);
-                        }
-                    }
 
                 }
 
-                brandResponse.vehicleDetail = vehicles;
-                brandResponse.success = true;
-
-                return Ok(brandResponse);
             }
             catch (Exception ex)
             {
@@ -298,33 +414,56 @@ namespace SWP_API.Controllers
             VehicleTimeResponse vehicleTimeResponses = new VehicleTimeResponse();
             try
             {
-                //should be current date or future date
-                if(vehicleTimeRequest.selectDate < DateTime.UtcNow.Date)
-                {
-                    vehicleTimeResponses.message = "Past date not applicable";
-                    vehicleTimeResponses.success = false;
 
-                    return NotFound();
+                #region(Controller Request Default)
+                int IntegrationID = Request.Headers.GetValues("IntegrationID").FirstOrDefault().ToInt();
+
+                SWP_API_LOGControllerCreateResponse logResponse = await SharedMethods.DoControllerCallAPILog("Vehicles", "GetVehicleTimeSlot", IntegrationID, vehicleTimeRequest);
+
+                if (!logResponse.IsSuccess)
+                {
+                    switch (logResponse.HttpStatusCode)
+                    {
+                        case HttpStatusCode.BadRequest:
+                            return BadRequest(logResponse.FriendlyErrorMessage);
+                        case HttpStatusCode.InternalServerError:
+                            return InternalServerError();
+                        default:
+                            return InternalServerError();
+                    }
                 }
 
-                
-                List<TimePeriod_hours> timePeriod_HoursList = new List<TimePeriod_hours>();
-                VehicleDetail vehicleDetail = new VehicleDetail();
+                var log = logResponse.log;
+                #endregion
 
-                VB_VEHICLE_MODEL_MMLogic vehicleModelLogic = new VB_VEHICLE_MODEL_MMLogic();
-                VB_BookingLogic bookingLogic = new VB_BookingLogic();
-                DealerLogic dealerLogic = new DealerLogic();
-                VB_VEHICLESLogic vehicleLogic = new VB_VEHICLESLogic();
+                if (log?.ID > 0)
                 {
-
-                    VB_VEHICLESDto vehicle = await vehicleLogic.GetVehicleByID(vehicleTimeRequest.vehicleID);
-
-                    if (vehicle != null)
+                    if (vehicleTimeRequest.selectDate < DateTime.UtcNow.Date)
                     {
-                        DealerDto dealer = await dealerLogic.GetByDealerID(new DealerDto() { DEALER_ID = vehicle.DEALER_ID });   
-                        VB_VEHICLE_MODEL_MMDto vehicleModel = await vehicleModelLogic.GetVehicleModelByID(vehicle.MODEL_ID);
-                        if (vehicleModel != null) 
+                        vehicleTimeResponses.message = "Past date not applicable";
+                        vehicleTimeResponses.success = false;
+
+                        return NotFound();
+                    }
+
+
+                    List<TimePeriod_hours> timePeriod_HoursList = new List<TimePeriod_hours>();
+                    VehicleDetail vehicleDetail = new VehicleDetail();
+
+                    VB_VEHICLE_MODEL_MMLogic vehicleModelLogic = new VB_VEHICLE_MODEL_MMLogic();
+                    VB_BookingLogic bookingLogic = new VB_BookingLogic();
+                    DealerLogic dealerLogic = new DealerLogic();
+                    VB_VEHICLESLogic vehicleLogic = new VB_VEHICLESLogic();
+                    {
+
+                        VB_VEHICLESDto vehicle = await vehicleLogic.GetVehicleByID(vehicleTimeRequest.vehicleID);
+
+                        if (vehicle != null)
                         {
+                            DealerDto dealer = await dealerLogic.GetByDealerID(new DealerDto() { DEALER_ID = vehicle.DEALER_ID });
+                            VB_VEHICLE_MODEL_MMDto vehicleModel = await vehicleModelLogic.GetVehicleModelByID(vehicle.MODEL_ID);
+                            if (vehicleModel != null)
+                            {
                                 vehicleDetail.Vehicle_ID = vehicle.ID;
                                 vehicleDetail.DealerID = vehicle.DEALER_ID;
                                 vehicleDetail.dealer_name = dealer.DEALER_NAME;
@@ -333,74 +472,85 @@ namespace SWP_API.Controllers
                                 vehicleDetail.MODEL = vehicleModel.MODEL_DESC;
                                 vehicleDetail.modelId = vehicleModel.ID;
 
-                                vehicleTimeResponses.Vehicle = vehicleDetail;   
-                            
-                            #region Get Time Slots
+                                vehicleTimeResponses.Vehicle = vehicleDetail;
 
-                            //get all booking for selected date for vehicle
-                            List<VB_BOOKINGSDto> vB_BOOKINGSDtos = await bookingLogic.GetVehicleBooking(vehicle.ID , vehicle.DEALER_ID, vehicleTimeRequest.selectDate);
+                                #region Get Time Slots
 
-                            //if selected date is today, remove all bookings that have already passed
-                            if(vehicleTimeRequest.selectDate.Date == DateTime.UtcNow.Date)
-                            {
-                                if(vB_BOOKINGSDtos != null)
-                                vB_BOOKINGSDtos.Remove(vB_BOOKINGSDtos.FirstOrDefault(x => x.END_DATE.TimeOfDay < DateTime.Now.TimeOfDay));
+                                //get all booking for selected date for vehicle
+                                List<VB_BOOKINGSDto> vB_BOOKINGSDtos = await bookingLogic.GetVehicleBooking(vehicle.ID, vehicle.DEALER_ID, vehicleTimeRequest.selectDate);
 
-                            }
-
-                            if (vB_BOOKINGSDtos != null)
-                            {
-                                
-
-                                foreach (var item in vB_BOOKINGSDtos)
+                                //if selected date is today, remove all bookings that have already passed
+                                if (vehicleTimeRequest.selectDate.Date == DateTime.UtcNow.Date)
                                 {
-                                    TimePeriod_hours timePeriod_ = new TimePeriod_hours() { 
-                                       Begin = item.START_DATE.TimeOfDay,
-                                       End = item.END_DATE.TimeOfDay
-                                    };
-                                  
+                                    if (vB_BOOKINGSDtos != null)
+                                        vB_BOOKINGSDtos.Remove(vB_BOOKINGSDtos.FirstOrDefault(x => x.END_DATE.TimeOfDay < DateTime.Now.TimeOfDay));
 
-                                    timePeriod_HoursList.Add(timePeriod_);
                                 }
 
-                                vehicleTimeResponses.Timeslots = await bookingLogic.GetAvailableHours(timePeriod_HoursList, vehicleTimeRequest.selectDate.Date);   
-
-                            }
-                            else
-                            {
-                                //if no bookings for selected date, but date is today, return current time as end time
-                                if (timePeriod_HoursList != null)
+                                if (vB_BOOKINGSDtos != null)
                                 {
+
+
+                                    foreach (var item in vB_BOOKINGSDtos)
+                                    {
+                                        TimePeriod_hours timePeriod_ = new TimePeriod_hours()
+                                        {
+                                            Begin = item.START_DATE.TimeOfDay,
+                                            End = item.END_DATE.TimeOfDay
+                                        };
+
+
+                                        timePeriod_HoursList.Add(timePeriod_);
+                                    }
+
                                     vehicleTimeResponses.Timeslots = await bookingLogic.GetAvailableHours(timePeriod_HoursList, vehicleTimeRequest.selectDate.Date);
-                                }
-                                else //if no bookings for selected date, and date is not today, return all hours
-                                {
-                                    vehicleTimeResponses.Timeslots = await bookingLogic.GetAvailableHours(null, vehicleTimeRequest.selectDate.Date);
 
                                 }
-                                
+                                else
+                                {
+                                    //if no bookings for selected date, but date is today, return current time as end time
+                                    if (timePeriod_HoursList != null)
+                                    {
+                                        vehicleTimeResponses.Timeslots = await bookingLogic.GetAvailableHours(timePeriod_HoursList, vehicleTimeRequest.selectDate.Date);
+                                    }
+                                    else //if no bookings for selected date, and date is not today, return all hours
+                                    {
+                                        vehicleTimeResponses.Timeslots = await bookingLogic.GetAvailableHours(null, vehicleTimeRequest.selectDate.Date);
+
+                                    }
+
+                                }
+
+
+                                #endregion
+
                             }
 
+                        }
+                        else
+                        {
+                            vehicleTimeResponses.message = "Vehicle not found";
+                            vehicleTimeResponses.success = false;
 
-                            #endregion
+                            return NotFound();
 
                         }
 
-                    }
-                    else
-                    {
-                        vehicleTimeResponses.message = "Vehicle not found";
-                        vehicleTimeResponses.success = false;
+                        vehicleTimeResponses.success = true;
+                        return Ok(vehicleTimeResponses);
 
-                        return NotFound();
 
                     }
 
-                    vehicleTimeResponses.success = true;
-                    return Ok(vehicleTimeResponses);
+                }
+                else
+                {
+                    return InternalServerError();
 
 
                 }
+                //should be current date or future date
+
 
             }
             catch (Exception ex)
