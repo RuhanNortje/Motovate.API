@@ -5,11 +5,11 @@ using Newtonsoft.Json;
 namespace SWP_API.HashDashApi.ApiClasses.RequestObjects
 {
     [DataContract]
-    public class HashDashSubmissionRequest
+    public class HashDashUpdateQuoteRequest
     {
 
         [DataMember]
-        public HashDashSubmission HashDashSubmission { get; set; }
+        public HashDashUpdateQuote HashDashUpdateQuote { get; set; }
 
     }
 }

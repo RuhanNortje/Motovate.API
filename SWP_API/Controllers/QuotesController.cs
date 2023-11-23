@@ -2,15 +2,15 @@
 using Swashbuckle.Swagger;
 using SWP_API.BL;
 using SWP_API.BL.Features;
+using SWP_API.HashDashApi;
+using SWP_API.HashDashApi.ApiClasses.RequestObjects;
+using SWP_API.HashDashApi.ApiClasses.ResponseObjects;
 using SWP_API.IXApi;
 using SWP_API.IXApi.APIClasses;
 using SWP_API.IXApi.RequestObjects;
 using SWP_API.Methods;
 using SWP_API.Models;
 using SWP_API.Models.CustomeDto;
-using SWP_API.MuleSoft;
-using SWP_API.MuleSoft.RequestObjects;
-using SWP_API.MuleSoft.ResponseObjects;
 using SWP_API.Shared.Enums;
 using SWP_API.Shared.Extensions;
 using SWP_API.Shared.Handlers;
@@ -34,6 +34,94 @@ namespace SWP_API.Controllers
     public class QuotesController : ApiController
     {
         #region(HashDash)
+        [ResponseType(typeof(HashDashUpdateQuoteResponse))]
+        [HttpPost]
+        [Authorize]
+        public async Task<IHttpActionResult> SendQuoteUpdateToHashDash([FromBody] HashDashUpdateQuoteRequest request)
+        {
+            try
+            {
+                #region(Controller Request Default)
+                int IntegrationID = Request.Headers.GetValues("IntegrationID").FirstOrDefault().ToInt();
+
+                SWP_API_LOGControllerCreateResponse logResponse = await SharedMethods.DoControllerCallAPILog("Quotes", "SendQuoteUpdateToHashDash", IntegrationID, request);
+
+                if (!logResponse.IsSuccess)
+                {
+                    switch (logResponse.HttpStatusCode)
+                    {
+                        case HttpStatusCode.BadRequest:
+                            return BadRequest(logResponse.FriendlyErrorMessage);
+                        case HttpStatusCode.InternalServerError:
+                            return InternalServerError();
+                        default:
+                            return InternalServerError();
+                    }
+                }
+
+                var log = logResponse.log;
+                #endregion
+                if (log?.ID > 0)
+                {
+                    HashDashUpdateQuoteResponse response = new HashDashUpdateQuoteResponse() { IsSuccess = false };
+                    DealerDto dealerDto;
+                    using (var dealerLogic = new DealerLogic())
+                    using (var swpapilogLogic = new SWP_API_LogLogic())
+                    {
+                        dealerDto = await dealerLogic.GetByDealerCode(request.HashDashUpdateQuote.DealerCode.ToInt());
+                        if (dealerDto?.DEALER_ID <= 0)
+                        {
+                            response.HttpStatusCode = HttpStatusCode.BadRequest;
+                            response.FriendlyErrorMessage = $@"Dealer with code {request.HashDashUpdateQuote.DealerCode} not found.";
+
+                            log.FullResponse = JsonConvert.SerializeObject(response);
+                            log.HadError = true;
+                            log = (await swpapilogLogic.UpdateAsync(new Shared.RequestObjects.UpdateRequest<SWP_API_LogDto>(log.ID, log))).Item;
+
+                            return BadRequest(log.FullResponse);
+                        }
+
+
+                        HashDashSubmitter submitter = new HashDashSubmitter(dealerDto.DEALER_ID);
+                        HashDashUpdateQuoteResponse hashdashResponse = await submitter.SubmitQuoteUpdateToHashDash(request);
+
+                        if (hashdashResponse.IsSuccess && hashdashResponse.success)
+                        {
+                            response.IsSuccess = true;
+                            response.SuccessMessage = $@"Successfully updated quote {request.HashDashUpdateQuote.QuoteNo} for client {request.HashDashUpdateQuote.ClientID} on HashDash.";
+                            log.HadError = false;
+                        }
+                        else
+                        {
+                            log.HadError = true;
+                            response.FriendlyErrorMessage = hashdashResponse.message;
+                        }
+
+                        log.FullResponse = JsonConvert.SerializeObject(hashdashResponse);
+                        log = (await swpapilogLogic.UpdateAsync(new Shared.RequestObjects.UpdateRequest<SWP_API_LogDto>(log.ID, log))).Item;
+
+
+                    }
+
+                    return Ok(response);
+                }
+                else
+                {
+                    ErrorHandler.LogMessage("Failed to save log for generateQuoteForHashDash.");
+                    return InternalServerError();
+
+                }
+
+            }
+            catch (Exception ex)
+            {
+                ErrorHandler.LogException(ex);
+                return InternalServerError(ex);
+            }
+
+        }
+
+
         [ResponseType(typeof(HashDashCreateQuoteResponse))]
         [HttpPost]
         public async Task<IHttpActionResult> GenerateQuoteForHashDash([FromBody] HashDashCreateQuoteRequest request)

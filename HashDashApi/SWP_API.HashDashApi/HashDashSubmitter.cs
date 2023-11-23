@@ -1,6 +1,7 @@
 ﻿using Newtonsoft.Json.Linq;
 using RestSharp;
 using SWP_API.BL;
+using SWP_API.DAL;
 using SWP_API.HashDashApi.ApiClasses.RequestObjects;
 using SWP_API.HashDashApi.ApiClasses.ResponseObjects;
 using SWP_API.HashDashApi.ResponseObjects;
@@ -14,6 +15,7 @@ using System.ComponentModel;
 using System.Linq;
 using System.Runtime.Serialization;
 using System.Threading.Tasks;
+using System.Text;
 
 namespace SWP_API.HashDashApi
 {
@@ -21,44 +23,49 @@ namespace SWP_API.HashDashApi
     {
         public enum ResouceCalls
         {
-            [Description("/Quotes"), EnumMember(Value = "/Quotes")]
+            [Description("/Quotations/"), EnumMember(Value = "/Quotations/")]
             quotes = 0,
-            [Description("/Leads"), EnumMember(Value = "/Leads")]
+            [Description("/Leads/"), EnumMember(Value = "/Leads/")]
             leads = 1,
+            [Description("/Motovate/"), EnumMember(Value = "/Motovate/")]
+            Motovate = 2,
         }
         public bool UseHashDash { get; set; }  
         public string URL { get; set; } 
         public string APIKey { get; set; }
+        public int DealerID { get; set; }
 
-        public HashDashSubmitter(int DealerID)
+        public HashDashSubmitter(int dealerid)
         {
-            using (var paramLogic = new ParamsAPILogic())
-            {
-                //Get Params for the integration
-                List<ParamsApiDto> paramsLst = paramLogic.GetAllParamsForDealerByCategory(DealerID, "HashDash").Result;
-                UseHashDash = paramsLst.FirstOrDefault(x => x.CODE == "IsHashDashIntegrated")?.PARAM_VALUE == "Y" ? true : false;
-                URL = paramsLst.FirstOrDefault(x => x.CODE == "Url")?.PARAM_VALUE ?? "";
-                APIKey = paramsLst.FirstOrDefault(x => x.CODE == "APIKey")?.PARAM_VALUE ?? "";
-                
-            }
+            DealerID = dealerid;
         }
-        public async Task<HashDashSubmissionResponse> SubmitQuoteUpdateToHashDash(HashDashSubmissionRequest request)
+        public async Task<HashDashUpdateQuoteResponse> SubmitQuoteUpdateToHashDash(HashDashUpdateQuoteRequest request)
         {
-            var response = new HashDashSubmissionResponse
+            var response = new HashDashUpdateQuoteResponse
             {
                 IsSuccess = false
             };
             try
             {
 
-                if (UseHashDash && !URL.IsNullOrWhitespace() && !APIKey.IsNullOrWhitespace())
+                using (var paramLogic = new ParamsAPILogic())
+                {
+                    //Get Params for the integration
+                    List<ParamsApiDto> paramsLst = await paramLogic.GetAllParamsForDealerByCategory(DealerID, "HashDash");
+                    UseHashDash = paramsLst.FirstOrDefault(x => x.CODE == "IsHashDashIntegrated")?.PARAM_VALUE == "Y" ? true : false;
+                    URL = paramsLst.FirstOrDefault(x => x.CODE == "Url")?.PARAM_VALUE ?? "";
+                    APIKey = paramsLst.FirstOrDefault(x => x.CODE == "APIKey")?.PARAM_VALUE ?? "";
+
+                }
+
+                if (UseHashDash && URL.IsNullOrWhitespace() && APIKey.IsNullOrWhitespace())
                 {
                     response.FriendlyErrorMessage = $@"HashDash integration is not configured for this dealer";
                     return response;
                 }
 
-                var SerializedObject = Newtonsoft.Json.JsonConvert.SerializeObject(request.HashDashSubmission);
-                var restResponse = await DoWebRequest(URL, APIKey, ResouceCalls.quotes.Description(), RestSharp.Method.Post, SerializedObject);
+                var SerializedObject = Newtonsoft.Json.JsonConvert.SerializeObject(request.HashDashUpdateQuote);
+                var restResponse = await DoWebRequest(URL, APIKey, ResouceCalls.Motovate.Description(), RestSharp.Method.Post, SerializedObject, "InputQuote");
                 if (!restResponse.IsSuccessful)
                 {
                     response.IsSuccess = false;
@@ -69,10 +76,10 @@ namespace SWP_API.HashDashApi
                 }
                 else
                 {
-                    response = Newtonsoft.Json.JsonConvert.DeserializeObject<HashDashSubmissionResponse>(restResponse.Content);
+                    response = Newtonsoft.Json.JsonConvert.DeserializeObject<HashDashUpdateQuoteResponse>(restResponse.Content);
                 }
 
-                response.SuccessMessage = restResponse.Content;
+
                 response.IsSuccess = true;
                 return response;
             }
@@ -101,7 +108,7 @@ namespace SWP_API.HashDashApi
                 }
 
                 var SerializedObject = Newtonsoft.Json.JsonConvert.SerializeObject(request.HashDashUpdateLead);
-                var restResponse = await DoWebRequest(URL, APIKey, ResouceCalls.leads.Description(), RestSharp.Method.Post, SerializedObject);
+                var restResponse = await DoWebRequest(URL, APIKey, ResouceCalls.leads.Description(), RestSharp.Method.Post, SerializedObject, "UpdateLeads");
                 if (!restResponse.IsSuccessful)
                 {
                     response.IsSuccess = false;
@@ -143,7 +150,7 @@ namespace SWP_API.HashDashApi
                 }
 
                 var SerializedObject = Newtonsoft.Json.JsonConvert.SerializeObject(request.HashDashUpdateLead);
-                var restResponse = await DoWebRequest(URL, APIKey, ResouceCalls.leads.Description(), RestSharp.Method.Post, SerializedObject);
+                var restResponse = await DoWebRequest(URL, APIKey, ResouceCalls.leads.Description(), RestSharp.Method.Post, SerializedObject, "CreateLeads");
                 if (!restResponse.IsSuccessful)
                 {
                     response.IsSuccess = false;
@@ -171,7 +178,7 @@ namespace SWP_API.HashDashApi
             }
         }
 
-        private async Task<RestResponse> DoWebRequest(string url, string APIKey, string resource, RestSharp.Method method, string POSTdata)
+        private async Task<RestResponse> DoWebRequest(string url, string APIKey, string resource, RestSharp.Method method, string POSTdata, string action)
         {
             try
             {
@@ -179,7 +186,7 @@ namespace SWP_API.HashDashApi
                 System.Net.ServicePointManager.ServerCertificateValidationCallback = delegate { return true; };
 
                 RestResponse response = new RestResponse();
-                var client = new RestClient(url + resource);
+                var client = new RestClient(url + resource + action);
                 var request = new RestRequest();
                 request.Method = method;
                 request.AddHeader("ApiKey", APIKey);
