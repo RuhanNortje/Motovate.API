@@ -126,14 +126,14 @@ namespace SWP_API.DAL
                     {
                         if (prop.IsNonStringEnumerable()) continue;
                     }
-                    targetValue = GetPropValueAsync(target, prop.Name);
-                    sourceValue = GetPropValueAsync(source, prop.Name);
+                    targetValue = await GetPropValueAsync(target, prop.Name);
+                    sourceValue = await GetPropValueAsync(source, prop.Name);
 
                     if (targetValue == null && sourceValue == null) continue;
 
                     if (targetValue == null || !targetValue.Equals(sourceValue))
                     {
-                        SetPropertyValueAsync(target, prop.Name, sourceValue);
+                        await SetPropertyValueAsync(target, prop.Name, sourceValue);
                         Context.AuditDbContext.Entry(target).Property(prop.Name).IsModified = true;
                     }
                 }
