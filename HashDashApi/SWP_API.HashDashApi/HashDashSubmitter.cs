@@ -43,7 +43,7 @@ namespace SWP_API.HashDashApi
         {
             var response = new HashDashUpdateQuoteResponse
             {
-                IsSuccess = false
+                IsWebCallSuccess = false, success = false
             };
             try
             {
@@ -68,8 +68,7 @@ namespace SWP_API.HashDashApi
                 var restResponse = await DoWebRequest(URL, APIKey, ResouceCalls.Motovate.Description(), RestSharp.Method.Post, SerializedObject, "InputQuote");
                 if (!restResponse.IsSuccessful)
                 {
-                    response.IsSuccess = false;
-                    response.LocalErrorCode = (int)restResponse.StatusCode;
+                    response.IsWebCallSuccess = false;
                     response.FriendlyErrorMessage = restResponse.ErrorMessage + $@" - Contact: {restResponse.Content}";
                     //ErrorHandler.LogMessage($@"Hash Dash Error: - " + restResponse.ErrorMessage + $@" - Contact: {restResponse.Content}");
                     return response;
@@ -80,14 +79,13 @@ namespace SWP_API.HashDashApi
                 }
 
 
-                response.IsSuccess = true;
+                response.IsWebCallSuccess = true;
                 return response;
             }
             catch (Exception ex)
             {
                 ErrorHandler.LogException(ex);
-                response.IsSuccess = false;
-                response.LocalErrorCode = (int)MotovateErrorsEnum.ExceptionEncountered;
+                response.IsWebCallSuccess = false;
                 response.FriendlyErrorMessage = MotovateErrorsEnum.ExceptionEncountered.FriendlyErrorMessage();
                 return response;
             }
@@ -97,7 +95,7 @@ namespace SWP_API.HashDashApi
         {
             var response = new HashDashUpdateLeadResponse
             {
-                IsSuccess = false
+                IsWebCallSuccess = false
             };
             try
             {
@@ -111,8 +109,7 @@ namespace SWP_API.HashDashApi
                 var restResponse = await DoWebRequest(URL, APIKey, ResouceCalls.leads.Description(), RestSharp.Method.Post, SerializedObject, "UpdateLeads");
                 if (!restResponse.IsSuccessful)
                 {
-                    response.IsSuccess = false;
-                    response.LocalErrorCode = (int)restResponse.StatusCode;
+                    response.IsWebCallSuccess = false;
                     response.FriendlyErrorMessage = restResponse.ErrorMessage + $@" - Contact: {restResponse.Content}";
                     
                     return response;
@@ -123,14 +120,13 @@ namespace SWP_API.HashDashApi
                 }
 
                 response.SuccessMessage = restResponse.Content;
-                response.IsSuccess = true;
+                response.IsWebCallSuccess = true;
                 return response;
             }
             catch (Exception ex)
             {
                 ErrorHandler.LogException(ex);
-                response.IsSuccess = false;
-                response.LocalErrorCode = (int)MotovateErrorsEnum.ExceptionEncountered;
+                response.IsWebCallSuccess = false;
                 response.FriendlyErrorMessage = MotovateErrorsEnum.ExceptionEncountered.FriendlyErrorMessage();
                 return response;
             }
@@ -139,7 +135,7 @@ namespace SWP_API.HashDashApi
         {
             var response = new HashDashCreateLeadResponse
             {
-                IsSuccess = false
+                IsWebCallSuccess = false
             };
             try
             {
@@ -153,8 +149,7 @@ namespace SWP_API.HashDashApi
                 var restResponse = await DoWebRequest(URL, APIKey, ResouceCalls.leads.Description(), RestSharp.Method.Post, SerializedObject, "CreateLeads");
                 if (!restResponse.IsSuccessful)
                 {
-                    response.IsSuccess = false;
-                    response.LocalErrorCode = (int)restResponse.StatusCode;
+                    response.IsWebCallSuccess = false;
                     response.FriendlyErrorMessage = restResponse.ErrorMessage + $@" - Contact: {restResponse.Content}";
 
                     return response;
@@ -165,14 +160,13 @@ namespace SWP_API.HashDashApi
                 }
 
                 response.SuccessMessage = restResponse.Content;
-                response.IsSuccess = true;
+                response.IsWebCallSuccess = true;
                 return response;
             }
             catch (Exception ex)
             {
                 ErrorHandler.LogException(ex);
-                response.IsSuccess = false;
-                response.LocalErrorCode = (int)MotovateErrorsEnum.ExceptionEncountered;
+                response.IsWebCallSuccess = false;
                 response.FriendlyErrorMessage = MotovateErrorsEnum.ExceptionEncountered.FriendlyErrorMessage();
                 return response;
             }

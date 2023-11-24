@@ -9,9 +9,14 @@ namespace SWP_API.Shared.BaseClasses
     {
         [DataMember]
         public bool IsSuccess { get; set; }
+        [DataMember]
+        public bool IsWebCallSuccess { get; set; }
 
         [DataMember]
         public string SuccessMessage { get; set; }
+
+        [DataMember]
+        public bool success { get; set; }
 
         [DataMember]
         public int? LocalErrorCode { get; set; }

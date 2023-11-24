@@ -63,7 +63,7 @@ namespace SWP_API.Controllers
                 #endregion
                 if (log?.ID > 0)
                 {
-                    HashDashUpdateQuoteResponse response = new HashDashUpdateQuoteResponse() { IsSuccess = false };
+                    HashDashUpdateQuoteResponse response = new HashDashUpdateQuoteResponse() { IsWebCallSuccess = false };
                     DealerDto dealerDto;
                     using (var dealerLogic = new DealerLogic())
                     using (var swpapilogLogic = new SWP_API_LogLogic())
@@ -85,11 +85,20 @@ namespace SWP_API.Controllers
                         HashDashSubmitter submitter = new HashDashSubmitter(dealerDto.DEALER_ID);
                         HashDashUpdateQuoteResponse hashdashResponse = await submitter.SubmitQuoteUpdateToHashDash(request);
 
-                        if (hashdashResponse.IsSuccess && hashdashResponse.success)
+                        if (hashdashResponse.IsWebCallSuccess)
                         {
-                            response.IsSuccess = true;
-                            response.SuccessMessage = $@"Successfully updated quote {request.HashDashUpdateQuote.QuoteNo} for client {request.HashDashUpdateQuote.ClientID} on HashDash.";
-                            log.HadError = false;
+                            response.IsWebCallSuccess = true;
+                            if (hashdashResponse.success)
+                            {
+                                response = hashdashResponse;
+                                response.SuccessMessage = $@"Successfully updated quote {response.data.QuoteNo} for client {response.data.ClientID} on HashDash.";
+                                log.HadError = false;
+                            }
+                            else
+                            {
+                                response.FriendlyErrorMessage = hashdashResponse.message;
+                                log.HadError = true;
+                            }
                         }
                         else
                         {
