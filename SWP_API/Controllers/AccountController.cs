@@ -20,11 +20,13 @@ using System.Web.Http;
 using static SWP_API.Models.AccountBindingModels;
 using static SWP_API.Models.AccountViewModels;
 using SWP_API.Results;
+using System.Web.Http.Description;
 
 namespace SWP_API.Controllers
 {
     [Authorize]
     [RoutePrefix("api/Account")]
+    [ApiExplorerSettings(IgnoreApi = true)]
     public class AccountController : ApiController
     {
         private const string LocalLoginProvider = "Local";

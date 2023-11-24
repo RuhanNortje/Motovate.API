@@ -66,5 +66,61 @@ namespace SWP_API.BL
 
 
         }
+
+        public async Task<LeadCategoryDto> GetByDealerIDAndDescription(int dealerId, string Description)
+        {
+            try
+            {
+                var request = new LeadCategoryDto
+                {
+                    DEALER_ID = dealerId,
+                    DESCRIPTION = Description,
+                    DELETED_YN = "N"
+                };  
+
+                using (var data = new SWPEntities())
+                {
+
+                    //Check if this lead category exists else create
+
+                    var cat = await data.LEAD_CATEGORIES.FirstOrDefaultAsync(x => string.Compare(x.DESCRIPTION.Trim(), Description, StringComparison.OrdinalIgnoreCase) == 0 && x.DEALER_ID == dealerId);
+                    if (cat != null)
+                    {
+                        return MapToDto(cat);
+                    }
+                    else
+                    {
+                         
+                        var LeadToCreate = await CreateOrUpdateWithCheck(request);
+                         return LeadToCreate;
+
+                    }
+                    return null;
+
+                }
+
+            }
+            catch (DbEntityValidationException dbx)
+            {
+                // Retrieve the error messages as a list of strings.
+                var errorMessages = dbx.EntityValidationErrors
+                    .SelectMany(x => x.ValidationErrors)
+                    .Select(x => x.ErrorMessage);
+
+                // Join the list to a single string.
+                var fullErrorMessage = string.Join("; ", errorMessages);
+
+                // Combine the original exception message with the new one.
+                var exceptionMessage = string.Concat(dbx.Message, " The validation errors are: ", fullErrorMessage);
+
+                // Throw a new DbEntityValidationException with the improved exception message.
+                throw new System.Exception(exceptionMessage);
+            }
+            catch (System.Exception ex)
+            {
+                ErrorHandler.LogException(ex);
+                return null;
+            }
+        }
     }
 }

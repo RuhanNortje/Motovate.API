@@ -95,19 +95,26 @@ namespace SWP_API.BL
             {
                 PARAMS_PRO model;
                 if (searchDefaults)
-                {
+                {                   
 
-                    model = Repository.SearchForAsync(p => p.CATEGORY == category
-                                                               && p.CODE == code
-                                                               && (p.DEALER_ID == 0 || p.DEALER_ID == dealerId)).Result
-                        .OrderByDescending(x => x.DEALER_ID)
-                        .FirstOrDefault();
+                    using (var data = new SWPEntities())
+                    {
+                        //var check = await data.PARAMS_PRO.FirstOrDefaultAsync(p => p.CATEGORY == category && p.CODE == code)
+                        model = await data.PARAMS_PRO.FirstOrDefaultAsync(x => x.CATEGORY == category && x.CODE == code
+                        && (x.DEALER_ID == 0 || x.DEALER_ID == dealerId));                                                                                                                                                                   
+                        
+                    }
+                        
                 }
                 else
                 {
-                    model =     Repository.SearchFirstAsync(p => p.CATEGORY == category
-                                             && p.CODE == code
-                                             && p.DEALER_ID == dealerId).Result;
+
+                    using(var data = new SWPEntities())
+                    {
+                        model = await data.PARAMS_PRO.FirstOrDefaultAsync(x => x.CATEGORY == category && x.CODE == code
+                                               && x.DEALER_ID == dealerId);
+                    }   
+                     
                 }
 
                 return model != null ? MapToDto(model) : null;

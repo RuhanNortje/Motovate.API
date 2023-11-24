@@ -112,6 +112,9 @@
       <DependentUpon>SWP.tt</DependentUpon>
     </Compile>
     <Compile Include="Repository.cs" />
+    <Compile Include="SECURITY_ROLE.cs">
+      <DependentUpon>SWP.tt</DependentUpon>
+    </Compile>
     <Compile Include="SP_GETVBVehicles_Result.cs">
       <DependentUpon>SWP.tt</DependentUpon>
     </Compile>

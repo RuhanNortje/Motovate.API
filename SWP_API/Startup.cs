@@ -9,7 +9,8 @@ using SWP_API.Models;
 using SWP_API.Provider;
 using System;
 using System.Threading.Tasks;
-using System.Web.Http;
+using System.Web.Http; 
+
 
 [assembly: OwinStartup(typeof(SWP_API.Startup))]
 
@@ -25,6 +26,7 @@ namespace SWP_API
         {
             ConfigureAuth(app);
         }
+
 
         // For more information on configuring authentication, please visit https://go.microsoft.com/fwlink/?LinkId=301864
         public void ConfigureAuth(IAppBuilder app)
@@ -45,7 +47,7 @@ namespace SWP_API
                 TokenEndpointPath = new PathString("/Token"),
                 Provider = new ApplicationOAuthProvider(PublicClientId),
                 AuthorizeEndpointPath = new PathString("/api/Account/ExternalLogin"),
-                AccessTokenExpireTimeSpan = TimeSpan.FromDays(2),
+                AccessTokenExpireTimeSpan = TimeSpan.FromDays(5),
                 // In production mode set AllowInsecureHttp = false
                 RefreshTokenProvider = new RefreshtokenProvider(),
                 AllowInsecureHttp = true
@@ -72,6 +74,7 @@ namespace SWP_API
             //    ClientId = "",
             //    ClientSecret = ""
             //});
+
         }
 
     }

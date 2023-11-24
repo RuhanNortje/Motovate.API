@@ -805,6 +805,7 @@
           <Property Name="IsCommQuote" Type="bit" />
           <Property Name="DSP_URL" Type="nvarchar(max)" />
           <Property Name="Had_TestDrive" Type="bit" />
+          <Property Name="VAT_INCLUSIVE_YN" Type="char" MaxLength="1" />
         </EntityType>
         <EntityType Name="RefreshToken">
           <Key>
@@ -826,6 +827,15 @@
           <Property Name="NEXT_NUMBER" Type="int" Nullable="false" />
           <Property Name="IdRegister" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
           <Property Name="Legend" Type="varchar" MaxLength="50" />
+        </EntityType>
+        <EntityType Name="SECURITY_ROLE">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="CODE" Type="varchar" MaxLength="10" Nullable="false" />
+          <Property Name="DESCRIPTION" Type="varchar" MaxLength="100" Nullable="false" />
+          <Property Name="DEALER_ID" Type="int" Nullable="false" />
         </EntityType>
         <EntityType Name="SWP_API_Logs">
           <Key>
@@ -1278,6 +1288,7 @@
           <EntitySet Name="QUOTES" EntityType="Self.QUOTES" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="RefreshToken" EntityType="Self.RefreshToken" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="REGISTER" EntityType="Self.REGISTER" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="SECURITY_ROLE" EntityType="Self.SECURITY_ROLE" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="SWP_API_Logs" EntityType="Self.SWP_API_Logs" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="TASKS" EntityType="Self.TASKS" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="Titles" EntityType="Self.Titles" Schema="dbo" store:Type="Tables" />
@@ -1759,6 +1770,7 @@
             <End Role="DEALER" EntitySet="DEALERS" />
             <End Role="USER_LEADS_ASSIGN" EntitySet="USER_LEADS_ASSIGN" />
           </AssociationSet>
+          <EntitySet Name="SECURITY_ROLE" EntityType="SWPModel.SECURITY_ROLE" />
         </EntityContainer>
         <EntityType Name="INTEGRATION_CLIENTS">
           <Key>
@@ -2683,6 +2695,7 @@
           <NavigationProperty Name="LOOKUP" Relationship="SWPModel.FK_InsuranceProvider_Lookups" FromRole="QUOTE" ToRole="LOOKUP" />
           <NavigationProperty Name="LOOKUP1" Relationship="SWPModel.FK_QUOTES_OrderType_LOOKUPS" FromRole="QUOTE" ToRole="LOOKUP" />
           <NavigationProperty Name="QUOTE_OPTIONS" Relationship="SWPModel.FK_QUOTE_OPTIONS_QUOTES" FromRole="QUOTE" ToRole="QUOTE_OPTIONS" />
+          <Property Name="VAT_INCLUSIVE_YN" Type="String" MaxLength="1" FixedLength="true" Unicode="false" />
         </EntityType>
         <Association Name="FK_CONTACTDRIVERS_QUOTES">
           <End Type="SWPModel.CONTACT" Role="CONTACT" Multiplicity="0..1" />
@@ -2777,6 +2790,15 @@
             </Dependent>
           </ReferentialConstraint>
         </Association>
+        <EntityType Name="SECURITY_ROLE">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="CODE" Type="String" Nullable="false" MaxLength="10" FixedLength="false" Unicode="false" />
+          <Property Name="DESCRIPTION" Type="String" Nullable="false" MaxLength="100" FixedLength="false" Unicode="false" />
+          <Property Name="DEALER_ID" Type="Int32" Nullable="false" />
+        </EntityType>
       </Schema>
     </edmx:ConceptualModels>
     <!-- C-S mapping content -->
@@ -3567,6 +3589,7 @@
           <EntitySetMapping Name="QUOTES">
             <EntityTypeMapping TypeName="SWPModel.QUOTE">
               <MappingFragment StoreEntitySet="QUOTES">
+                <ScalarProperty Name="VAT_INCLUSIVE_YN" ColumnName="VAT_INCLUSIVE_YN" />
                 <ScalarProperty Name="Had_TestDrive" ColumnName="Had_TestDrive" />
                 <ScalarProperty Name="DSP_URL" ColumnName="DSP_URL" />
                 <ScalarProperty Name="IsCommQuote" ColumnName="IsCommQuote" />
@@ -3887,6 +3910,16 @@
                 <ScalarProperty Name="Assign_next" ColumnName="Assign_next" />
                 <ScalarProperty Name="Dealer_ID" ColumnName="Dealer_ID" />
                 <ScalarProperty Name="User_ID" ColumnName="User_ID" />
+                <ScalarProperty Name="ID" ColumnName="ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="SECURITY_ROLE">
+            <EntityTypeMapping TypeName="SWPModel.SECURITY_ROLE">
+              <MappingFragment StoreEntitySet="SECURITY_ROLE">
+                <ScalarProperty Name="DEALER_ID" ColumnName="DEALER_ID" />
+                <ScalarProperty Name="DESCRIPTION" ColumnName="DESCRIPTION" />
+                <ScalarProperty Name="CODE" ColumnName="CODE" />
                 <ScalarProperty Name="ID" ColumnName="ID" />
               </MappingFragment>
             </EntityTypeMapping>

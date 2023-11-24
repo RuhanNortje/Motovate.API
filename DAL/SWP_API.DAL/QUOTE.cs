@@ -319,6 +319,7 @@ namespace SWP_API.DAL
         public Nullable<bool> IsCommQuote { get; set; }
         public string DSP_URL { get; set; }
         public Nullable<bool> Had_TestDrive { get; set; }
+        public string VAT_INCLUSIVE_YN { get; set; }
     
         public virtual CONTACT CONTACT { get; set; }
         public virtual CONTACT CONTACT1 { get; set; }

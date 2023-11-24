@@ -62,6 +62,7 @@
     <Compile Include="RequestObjects\EmptyRequest.cs" />
     <Compile Include="RequestObjects\PdfRequest.cs" />
     <Compile Include="ResponseObjects\PdfResopnse.cs" />
+    <Compile Include="SECURITY_ROLEDto.cs" />
     <Compile Include="TaskDto.cs" />
     <Compile Include="TimePeriod_hours.cs" />
     <Compile Include="TitleDto.cs" />

@@ -431,7 +431,6 @@ namespace SWP_API.BL
 
         }
 
-
         public async Task<UserDto> GetByUserID(int ID)
         {
 
@@ -462,6 +461,60 @@ namespace SWP_API.BL
                 return null;
             }
 
+
+        }
+
+        public async Task<UserDto> GetSalesRep(int dealerID, string code)
+        {
+            UserDto userDto = new UserDto();
+
+            try
+            {
+                using (var data = new SWPEntities())
+                {
+                    // Fetch users matching the specified conditions
+                    var users = await data.USERS
+                        .Where(x => x.DEALER_ID == dealerID && x.ROLE_CODE == code && x.ACTIVE_YN == "Y" && x.DELETED_YN == "N"
+                        && x.EMAIL_ADDRESS != "" && x.EMAIL_ADDRESS != null)
+                        .ToListAsync();
+
+                    // Check if there are users in the result
+                    if (users.Any())
+                    {
+                        // Create a Random instance
+                        Random random = new Random();
+
+                        // Get a random index within the count of users
+                        int randomIndex = random.Next(0, users.Count);
+
+                        var randomUser = users[randomIndex];
+
+
+                        // Select the user at the random index
+                        userDto = randomUser != null ? MapToDto(randomUser) : null;
+                    }
+                     
+                }
+
+                return userDto;
+            }
+            catch (DbEntityValidationException dbx)
+            {
+                var ErrorMessage = dbx.EntityValidationErrors
+                                   .SelectMany(x => x.ValidationErrors)
+                                   .Select(x => x.ErrorMessage);
+
+                var fullErrorMessage = string.Join(";", ErrorMessage);
+
+                var exceptionMessage = string.Concat(dbx.Message, " The validation errors are: ", fullErrorMessage);
+
+                throw new Exception(exceptionMessage);
+            }
+            catch (Exception ex)
+            {
+                ErrorHandler.LogException(ex);
+                return null;
+            }
 
         }
 
@@ -500,5 +553,6 @@ namespace SWP_API.BL
 
 
         }
+         
     }
 }

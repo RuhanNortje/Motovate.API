@@ -115,7 +115,7 @@ namespace SWP_API.EmailHub
                 {
                     var useRelayParam = await paramlogic.GetByCategoryCodeAndDealerId("SMTP", "USE_SENDER_RELAY", request.LocalIdDealer, false);
                  
-                    var user = await userlogic.GetByUserIDandDealerID("fduplessis", request.userID);
+                    var user = await userlogic.GetByUserIDandDealerID("fduplessis", request.dealerID);
                     var dealer = await dealerLogic.GetByDealerID(new DealerDto { DEALER_ID = request.dealerID });
 
                     ParameterDto RelayUsername = null;
@@ -215,9 +215,9 @@ namespace SWP_API.EmailHub
                             ShouldSend = request.ShouldSend,
                             SendReadReceipt = request.SendReadReceipt,
                             Ip = hostParam.PARAM_VALUE,
-                            LoginName = user.EMAIL_ADDRESS,
-                            Password = request.LocalPassword,
-                            Username = request.LocalUsername,
+                            LoginName = RelayUsername.PARAM_VALUE, //user.EMAIL_ADDRESS,
+                            Password = RelayPassword.PARAM_VALUE,//request.LocalPassword,
+                            Username = RelayUsername.PARAM_VALUE,
                             Host = useRelayParam?.PARAM_VALUE == "Y" ? RelayHost.PARAM_VALUE : hostParam.PARAM_VALUE,
                             Protocol = "https",
                             Port = useRelayParam?.PARAM_VALUE == "Y" ? RelayPort.PARAM_VALUE : portParam.PARAM_VALUE,

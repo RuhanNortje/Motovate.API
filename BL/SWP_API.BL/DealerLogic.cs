@@ -141,6 +141,7 @@ namespace SWP_API.BL
                         dealerResponseObject.TEL1_CODE = item.TEL1_CODE;
                         dealerResponseObject.TEL1_NUMBER = item.TEL1_NUMBER;
                         dealerResponseObject.BRAND = item.BRAND;
+                        dealerResponseObject.PHYS_CITY = item.PHYS_CITY;
 
                         dealerOjct.Add(dealerResponseObject);
                     }

@@ -34,7 +34,8 @@ namespace SWP_API.BL
                         {
                             throw new Exception("User not found when creating task");
                         }   
-
+                        user.DEALER_ID = taskRequest.dealerId;
+                        user.USER_NAME = "fduplessis";
                         user = await userlogic.CreateUser(user);    
                     }
 

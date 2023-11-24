@@ -206,7 +206,7 @@ namespace SWP_API.BL
                     contact.MOBILE = createRequest.PhoneNumber;
                     contact.DEACTIVATED = "N";
                     contact.CREATED_BY = "fduplessis";
-                    contact.CONTACT_NO = registerLogic.GetNextRegisterNumberByDealerIdAndFlag(createRequest.DealerID, "C", new RequestBase()).Result.NEXT_NUMBER;
+                    contact.CONTACT_NO = (await registerLogic.GetNextRegisterNumberByDealerIdAndFlag(createRequest.DealerID, "C", null)).NEXT_NUMBER; 
                     contact.General_Info_Communication = "N";
                     contact.Promotional_Info_Communication = "N";
                     contact.PREF_LANGUAGE_ID = preferlang.Where(x => x.CODE == "ENG").FirstOrDefault().ID;

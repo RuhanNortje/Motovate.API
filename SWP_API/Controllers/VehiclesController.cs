@@ -30,6 +30,7 @@ namespace SWP_API.Controllers
     {
          
         [HttpGet]
+        [Authorize]
         public async Task<IHttpActionResult> GetAvailableVehicles()
         {
 
@@ -82,6 +83,7 @@ namespace SWP_API.Controllers
                                 vehicleDetail.REGISTRATION = dealerVehicle.REG_NR;
                                 vehicleDetail.dealer_name = dealers.Dealer[index].dealerName;
                                 vehicleDetail.MAKE = vehicleModel.BRAND;
+                                //vehicleDetail.ser
                                 vehicleDetail.MODEL = vehicleModel.MODEL_DESC;
                                 vehicleDetail.modelId = vehicleModel.ID;
 
@@ -115,6 +117,7 @@ namespace SWP_API.Controllers
          
         [ResponseType(typeof(VehicleResponse))]
         [HttpGet]
+        [Authorize]
         public async Task<IHttpActionResult> GetVehicleModelByBrand(BrandRequest brand)
         {
 
@@ -182,7 +185,7 @@ namespace SWP_API.Controllers
                                 vehicleDetail.DealerID = dealerVehicle.DEALER_ID;
                                 vehicleDetail.REGISTRATION = dealerVehicle.REG_NR;
                                 vehicleDetail.dealer_name = dealers.DEALER_NAME;
-                                vehicleDetail.MAKE = vehicleModel.BRAND;
+                                vehicleDetail.MAKE = vehicleModel.BRAND; 
                                 vehicleDetail.MODEL = vehicleModel.MODEL_DESC;
                                 vehicleDetail.modelId = vehicleModel.ID;
 
@@ -220,6 +223,7 @@ namespace SWP_API.Controllers
         //get all vehicles without providing a dealer ID 
         [ResponseType(typeof(DealerBrandModelsResponse))]
         [HttpGet]
+        [Authorize]
         public async Task<IHttpActionResult> GetAllDealerBrandModels()
         {
             try
@@ -315,6 +319,7 @@ namespace SWP_API.Controllers
 
         [ResponseType(typeof(VehicleResponse))]
         [HttpGet]
+        [Authorize]
         public async Task<IHttpActionResult> GetDealerAvailableVehicles(DealerVehicleRequest dealerVehicleRequest)
         {
 
@@ -363,29 +368,39 @@ namespace SWP_API.Controllers
                         var all_dealerVehicles = await vB_VEHICLESLogic.GetAvailableVehiclesByDate(dealerVehicleRequest.dateselect, dealerVehicleRequest.dealerID);
                         var all_vehicleModels = await vB_VEHICLE_MODEL_MMLogic.GetAllVehicleModels();
 
-                        foreach (var dealerVehicle in all_dealerVehicles)
+                        if (all_dealerVehicles != null)
                         {
-                            var vehicleModel = all_vehicleModels.FirstOrDefault(x => x.ID == dealerVehicle.MODEL_ID);
-
-                            if (vehicleModel != null)
+                            foreach (var dealerVehicle in all_dealerVehicles)
                             {
-                                VehicleDetail vehicleDetail = new VehicleDetail();
-                                vehicleDetail.Vehicle_ID = dealerVehicle.ID;
-                                vehicleDetail.DealerID = dealerVehicle.DEALER_ID;
-                                vehicleDetail.dealer_name = dealers.Dealer[0].dealerName; //dealers.Dealer.FirstOrDefault(x => x.dealerID == dealerVehicle.DEALER_ID).dealerName;  
-                                vehicleDetail.REGISTRATION = dealerVehicle.REG_NR;
-                                vehicleDetail.MAKE = vehicleModel.BRAND;
-                                vehicleDetail.MODEL = vehicleModel.MODEL_DESC;
-                                vehicleDetail.modelId = vehicleModel.ID;
+                                var vehicleModel = all_vehicleModels.FirstOrDefault(x => x.ID == dealerVehicle.MODEL_ID);
 
-                                vehicles.Add(vehicleDetail);
+                                if (vehicleModel != null)
+                                {
+                                    VehicleDetail vehicleDetail = new VehicleDetail();
+                                    vehicleDetail.Vehicle_ID = dealerVehicle.ID;
+                                    vehicleDetail.DealerID = dealerVehicle.DEALER_ID;
+                                    vehicleDetail.dealer_name = dealers.Dealer[0].dealerName; //dealers.Dealer.FirstOrDefault(x => x.dealerID == dealerVehicle.DEALER_ID).dealerName;  
+                                    vehicleDetail.REGISTRATION = dealerVehicle.REG_NR;
+                                    vehicleDetail.MAKE = vehicleModel.BRAND;
+                                    vehicleDetail.MODEL = vehicleModel.MODEL_DESC;
+                                    vehicleDetail.modelId = vehicleModel.ID;
+
+                                    vehicles.Add(vehicleDetail);
+                                }
                             }
+                            brandResponse.success = true;
                         }
+                        else
+                        {
+                            brandResponse.success = false;
+                            brandResponse.message = "Invalide dealer ID passed";
+                            return BadRequest($@"Dealer not found.");
+                        }
+                       
 
                     }
 
-                    brandResponse.vehicleDetail = vehicles;
-                    brandResponse.success = true;
+                    brandResponse.vehicleDetail = vehicles;                   
 
                     return Ok(brandResponse);
                 }
@@ -408,6 +423,7 @@ namespace SWP_API.Controllers
 
         [ResponseType(typeof(VehicleTimeResponse))]
         [HttpGet]
+        [Authorize]
         public async Task<IHttpActionResult> GetVehicleTimeSlot(VehicleTimeRequest vehicleTimeRequest)
         {
 

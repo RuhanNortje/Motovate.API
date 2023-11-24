@@ -50,6 +50,7 @@ namespace SWP_API.DAL
         public virtual DbSet<QUOTE> QUOTES { get; set; }
         public virtual DbSet<DEALER_GROUPS> DEALER_GROUPS { get; set; }
         public virtual DbSet<USER_LEADS_ASSIGN> USER_LEADS_ASSIGN { get; set; }
+        public virtual DbSet<SECURITY_ROLE> SECURITY_ROLE { get; set; }
     
         public virtual ObjectResult<SP_GETVBVehicles_Result> SP_GETVBVehicles(Nullable<int> dealerID, string userID)
         {

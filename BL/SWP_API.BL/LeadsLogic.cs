@@ -620,6 +620,7 @@ namespace SWP_API.BL
             LeadsResponse response = new LeadsResponse() { Status = "Failed", Message = "Failed to create lead.", SWP_Lead_ID = 0 };
             try
             {
+                using (var categoryLogic = new LeadCategoryLogic())
                 using (var data = new SWPEntities())
                 {
                    var existinglead = await data.LEADS.FirstOrDefaultAsync(x => x.LAST_NAME == request.LAST_NAME && x.EMAIL_ADDRESS == request.EMAIL_ADDRESS && x.MOBILE == request.MobileNr);
@@ -631,8 +632,11 @@ namespace SWP_API.BL
                     }
                     else //we create a new lead
                     {
+                        var category = await categoryLogic.GetByDealerIDAndDescription(0,request.LEAD_CategoryDescription);  
+
                         LEAD lEAD = new LEAD();
                         lEAD = LeadsDtoMapper.MapRequestDtoToModel(request);
+                        lEAD.LEAD_CATEGORY_ID = category.ID;
                         lEAD = data.LEADS.Add(lEAD);
                         await data.SaveChangesAsync();
                         response.Message = "Lead created successfully.";

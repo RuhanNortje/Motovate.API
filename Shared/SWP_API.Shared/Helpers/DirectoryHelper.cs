@@ -17,6 +17,15 @@ namespace SWP_API.Shared.Helpers
 
             return directory;
         }
+        public static async Task<string> CreateDirectoryAsync(string directory)
+        {
+            if (!System.IO.Directory.Exists(directory))
+            {
+                await Task.Run(() => System.IO.Directory.CreateDirectory(directory));
+            }
+
+            return directory;
+        }
 
     }
 }

@@ -16,6 +16,8 @@ using SWP_API.Shared.Utilities;
 
 namespace SWP_API.Controllers
 {
+    [Authorize]
+    [RoutePrefix("api/Users")]
     public class UsersController : ApiController
     {
         [ResponseType(typeof(UserResponse))]
