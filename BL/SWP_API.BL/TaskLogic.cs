@@ -18,10 +18,12 @@ namespace SWP_API.BL
             {
                 using (var lookuplogic = new LookupLogic())
                 using (var userlogic = new UserLogic())
+                using (var paramAPIlogic = new ParamsAPILogic())
                 using (var data = new SWPEntities())
                 {
                     TASK task = new TASK();
 
+                    var authorize = await paramAPIlogic.GetDealerParamsByCategoryCode(taskRequest.dealerId, "AuthBooking", "Requires_Auth");
                     var lookups = await lookuplogic.GetAllByDealerIdAndCategory(0, "Tasks", false);
                     var user = await userlogic.GetByUserIDandDealerID("fduplessis", taskRequest.dealerId);
 
@@ -57,7 +59,8 @@ namespace SWP_API.BL
                     task.SYSTEM_GEN_YN = "Y";
                     task.DEAL_NUMBER = 0;
                     task.SHOW_IN_DIARY_YN = "Y";
-                    task.LOOKUP_ID = lookups?.Where(x => x.CODE == "DEMO").FirstOrDefault().ID ?? 0;                  // task.NOTES = tbNotes.Text;
+                    task.LOOKUP_ID = lookups?.Where(x => x.CODE == "TEST_DRIVE_SERVICE").FirstOrDefault().ID ?? 0;                  
+                    task.NOTES = authorize?.PARAM_VALUE == "Y" ? "Authorization" : "";
                     task.OPEN_YN = "N";
                     //task.ORIGINAL_ID = ;
                     //task.ORIGIN_ID = ddlTaskOrigin.SelectedIndex != 0 && int.TryParse(ddlTaskOrigin.SelectedValue, out parseId) ? parseId : (int?)null;

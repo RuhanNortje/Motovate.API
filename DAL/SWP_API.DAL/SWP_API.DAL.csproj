@@ -151,6 +151,9 @@
     <Compile Include="VB_BOOKINGS.cs">
       <DependentUpon>SWP.tt</DependentUpon>
     </Compile>
+    <Compile Include="VB_BOOKINGS_MOVEMENT.cs">
+      <DependentUpon>SWP.tt</DependentUpon>
+    </Compile>
     <Compile Include="VB_VEHICLES.cs">
       <DependentUpon>SWP.tt</DependentUpon>
     </Compile>

@@ -21,6 +21,7 @@ namespace SWP_API.Models
         [DataMember] public string BRAND { get; set; }
         [DataMember] public string MODEL_DESC { get; set; }
         [DataMember] public string MODEL_CODE { get; set; }
+        [DataMember] public string SERIES_DESC { get; set; }
     }
 
     public class BrandRequest
@@ -97,6 +98,7 @@ namespace SWP_API.Models
                     BRAND = p.BRAND,
                     MODEL_DESC = p.MODEL_DESC,
                     MODEL_CODE = p.MODEL_CODE,
+                    SERIES_DESC = p.SERIES_DESC,
                 };
             }
         }
@@ -113,6 +115,7 @@ namespace SWP_API.Models
                     BRAND = p.BRAND,
                     MODEL_DESC = p.MODEL_DESC,
                     MODEL_CODE = p.MODEL_CODE,
+                    SERIES_DESC = p.SERIES_DESC,
                 };
             }
         }

@@ -1033,6 +1033,17 @@
           <Property Name="IdAssignedTo" Type="int" />
           <Property Name="License_upload" Type="image" />
         </EntityType>
+        <EntityType Name="VB_BOOKINGS_MOVEMENT">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="VB_BOOKING_ID" Type="int" />
+          <Property Name="VB_VEHICLE_ID" Type="int" />
+          <Property Name="USER_ID" Type="varchar" MaxLength="50" />
+          <Property Name="MOVEMENT_DATE" Type="datetime" />
+          <Property Name="STATUS" Type="varchar" MaxLength="50" />
+        </EntityType>
         <EntityType Name="VB_VEHICLE_MODEL_MM">
           <Key>
             <PropertyRef Name="ID" />
@@ -1042,6 +1053,7 @@
           <Property Name="BRAND" Type="varchar" MaxLength="150" Nullable="false" />
           <Property Name="MODEL_DESC" Type="varchar" MaxLength="150" Nullable="false" />
           <Property Name="MODEL_CODE" Type="varchar" MaxLength="150" />
+          <Property Name="SERIES_DESC" Type="varchar" MaxLength="30" />
         </EntityType>
         <EntityType Name="VB_VEHICLES">
           <Key>
@@ -1295,6 +1307,7 @@
           <EntitySet Name="USER_LEADS_ASSIGN" EntityType="Self.USER_LEADS_ASSIGN" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="USERS" EntityType="Self.USERS" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="VB_BOOKINGS" EntityType="Self.VB_BOOKINGS" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="VB_BOOKINGS_MOVEMENT" EntityType="Self.VB_BOOKINGS_MOVEMENT" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="VB_VEHICLE_MODEL_MM" EntityType="Self.VB_VEHICLE_MODEL_MM" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="VB_VEHICLES" EntityType="Self.VB_VEHICLES" Schema="dbo" store:Type="Tables" />
           <AssociationSet Name="FK__USER_LEAD__Deale__0E3CD2C2" Association="Self.FK__USER_LEAD__Deale__0E3CD2C2">
@@ -1771,6 +1784,7 @@
             <End Role="USER_LEADS_ASSIGN" EntitySet="USER_LEADS_ASSIGN" />
           </AssociationSet>
           <EntitySet Name="SECURITY_ROLE" EntityType="SWPModel.SECURITY_ROLE" />
+          <EntitySet Name="VB_BOOKINGS_MOVEMENT" EntityType="SWPModel.VB_BOOKINGS_MOVEMENT" />
         </EntityContainer>
         <EntityType Name="INTEGRATION_CLIENTS">
           <Key>
@@ -2168,6 +2182,7 @@
           <Property Name="MODEL_DESC" Type="String" Nullable="false" MaxLength="150" FixedLength="false" Unicode="false" />
           <Property Name="MODEL_CODE" Type="String" MaxLength="150" FixedLength="false" Unicode="false" />
           <NavigationProperty Name="VB_VEHICLES" Relationship="SWPModel.FK__VB_VEHICL__MODEL__51F2DE91" FromRole="VB_VEHICLE_MODEL_MM" ToRole="VB_VEHICLES" />
+          <Property Name="SERIES_DESC" Type="String" MaxLength="30" FixedLength="false" Unicode="false" />
         </EntityType>
         <EntityType Name="PARAMS_PRO">
           <Key>
@@ -2799,6 +2814,17 @@
           <Property Name="DESCRIPTION" Type="String" Nullable="false" MaxLength="100" FixedLength="false" Unicode="false" />
           <Property Name="DEALER_ID" Type="Int32" Nullable="false" />
         </EntityType>
+        <EntityType Name="VB_BOOKINGS_MOVEMENT">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="VB_BOOKING_ID" Type="Int32" />
+          <Property Name="VB_VEHICLE_ID" Type="Int32" />
+          <Property Name="USER_ID" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="MOVEMENT_DATE" Type="DateTime" Precision="3" />
+          <Property Name="STATUS" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+        </EntityType>
       </Schema>
     </edmx:ConceptualModels>
     <!-- C-S mapping content -->
@@ -3425,6 +3451,7 @@
           <EntitySetMapping Name="VB_VEHICLE_MODEL_MM">
             <EntityTypeMapping TypeName="SWPModel.VB_VEHICLE_MODEL_MM">
               <MappingFragment StoreEntitySet="VB_VEHICLE_MODEL_MM">
+                <ScalarProperty Name="SERIES_DESC" ColumnName="SERIES_DESC" />
                 <ScalarProperty Name="MODEL_CODE" ColumnName="MODEL_CODE" />
                 <ScalarProperty Name="MODEL_DESC" ColumnName="MODEL_DESC" />
                 <ScalarProperty Name="BRAND" ColumnName="BRAND" />
@@ -3920,6 +3947,18 @@
                 <ScalarProperty Name="DEALER_ID" ColumnName="DEALER_ID" />
                 <ScalarProperty Name="DESCRIPTION" ColumnName="DESCRIPTION" />
                 <ScalarProperty Name="CODE" ColumnName="CODE" />
+                <ScalarProperty Name="ID" ColumnName="ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="VB_BOOKINGS_MOVEMENT">
+            <EntityTypeMapping TypeName="SWPModel.VB_BOOKINGS_MOVEMENT">
+              <MappingFragment StoreEntitySet="VB_BOOKINGS_MOVEMENT">
+                <ScalarProperty Name="STATUS" ColumnName="STATUS" />
+                <ScalarProperty Name="MOVEMENT_DATE" ColumnName="MOVEMENT_DATE" />
+                <ScalarProperty Name="USER_ID" ColumnName="USER_ID" />
+                <ScalarProperty Name="VB_VEHICLE_ID" ColumnName="VB_VEHICLE_ID" />
+                <ScalarProperty Name="VB_BOOKING_ID" ColumnName="VB_BOOKING_ID" />
                 <ScalarProperty Name="ID" ColumnName="ID" />
               </MappingFragment>
             </EntityTypeMapping>

@@ -206,6 +206,8 @@ namespace SWP_API.Models
         [DataMember]
         public string PHYS_CITY { get; set; }
         [DataMember]
+        public string PHYS_PROVINCE { get; set; }
+        [DataMember]
         public int dealerCode { get; set; }
         [DataMember]
         public string TEL1_CODE { get; set; }

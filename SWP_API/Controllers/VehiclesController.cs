@@ -17,6 +17,7 @@ using System.Drawing.Drawing2D;
 using System.Linq;
 using System.Net;
 using System.Net.Http;
+using System.Reflection;
 using System.Text;
 using System.Threading.Tasks;
 using System.Web.Http;
@@ -29,8 +30,7 @@ namespace SWP_API.Controllers
     public class VehiclesController : ApiController
     {
          
-        [HttpGet]
-        [Authorize]
+        [HttpGet] 
         public async Task<IHttpActionResult> GetAvailableVehicles()
         {
 
@@ -82,9 +82,11 @@ namespace SWP_API.Controllers
                                 vehicleDetail.DealerID = dealerVehicle.DEALER_ID;
                                 vehicleDetail.REGISTRATION = dealerVehicle.REG_NR;
                                 vehicleDetail.dealer_name = dealers.Dealer[index].dealerName;
+                                vehicleDetail.dealer_province = dealers.Dealer[index].PHYS_CITY;
+                                vehicleDetail.dealer_city = dealers.Dealer[index].PHYS_PROVINCE;
                                 vehicleDetail.MAKE = vehicleModel.BRAND;
-                                //vehicleDetail.ser
                                 vehicleDetail.MODEL = vehicleModel.MODEL_DESC;
+                                vehicleDetail.SERIES = vehicleModel.SERIES_DESC;
                                 vehicleDetail.modelId = vehicleModel.ID;
 
                                 vehicles.Add(vehicleDetail);
@@ -185,7 +187,10 @@ namespace SWP_API.Controllers
                                 vehicleDetail.DealerID = dealerVehicle.DEALER_ID;
                                 vehicleDetail.REGISTRATION = dealerVehicle.REG_NR;
                                 vehicleDetail.dealer_name = dealers.DEALER_NAME;
+                                vehicleDetail.dealer_province = dealers.PHYS_CITY;
+                                vehicleDetail.dealer_city = dealers.PHYS_PROVINCE;
                                 vehicleDetail.MAKE = vehicleModel.BRAND; 
+                                vehicleDetail.SERIES = vehicleModel.SERIES_DESC;
                                 vehicleDetail.MODEL = vehicleModel.MODEL_DESC;
                                 vehicleDetail.modelId = vehicleModel.ID;
 
@@ -380,8 +385,11 @@ namespace SWP_API.Controllers
                                     vehicleDetail.Vehicle_ID = dealerVehicle.ID;
                                     vehicleDetail.DealerID = dealerVehicle.DEALER_ID;
                                     vehicleDetail.dealer_name = dealers.Dealer[0].dealerName; //dealers.Dealer.FirstOrDefault(x => x.dealerID == dealerVehicle.DEALER_ID).dealerName;  
+                                    vehicleDetail.dealer_province = dealers.Dealer[0].PHYS_CITY;
+                                    vehicleDetail.dealer_city = dealers.Dealer[0].PHYS_PROVINCE;
                                     vehicleDetail.REGISTRATION = dealerVehicle.REG_NR;
                                     vehicleDetail.MAKE = vehicleModel.BRAND;
+                                    vehicleDetail.SERIES = vehicleModel.SERIES_DESC;
                                     vehicleDetail.MODEL = vehicleModel.MODEL_DESC;
                                     vehicleDetail.modelId = vehicleModel.ID;
 
@@ -483,8 +491,11 @@ namespace SWP_API.Controllers
                                 vehicleDetail.Vehicle_ID = vehicle.ID;
                                 vehicleDetail.DealerID = vehicle.DEALER_ID;
                                 vehicleDetail.dealer_name = dealer.DEALER_NAME;
+                                vehicleDetail.dealer_province = dealer.PHYS_CITY;
+                                vehicleDetail.dealer_city = dealer.PHYS_PROVINCE;
                                 vehicleDetail.REGISTRATION = vehicle.REG_NR;
                                 vehicleDetail.MAKE = vehicleModel.BRAND;
+                                vehicleDetail.SERIES = vehicleModel.SERIES_DESC;
                                 vehicleDetail.MODEL = vehicleModel.MODEL_DESC;
                                 vehicleDetail.modelId = vehicleModel.ID;
 

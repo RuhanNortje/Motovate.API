@@ -53,6 +53,7 @@ namespace SWP_API.BL
                         booking.NOTES = $@"Test Drive booking (Pending)  - {bookingCreateRequest.vehicleDetail.BRAND} - {bookingCreateRequest.vehicleDetail.MODEL_DESC}, Reg No:  ({bookingCreateRequest.vb_vehiclesdto.REG_NR})  - {bookingCreateRequest.FirstName + " " + bookingCreateRequest.LastName} - Incomplete";
                         booking.ODOMETER_READING = bookingCreateRequest.vb_vehiclesdto.CURRENT_ODOMETER_READING;
                         booking.Needs_Auth = authorize?.PARAM_VALUE == "Y" ? true : false; //bookingCreateRequest.needsAUTH ? bookingCreateRequest.needsAUTH : false;
+                        booking.NOTES = authorize?.PARAM_VALUE == "Y" ? $@"Authorization" : ""; 
                         booking.Authenticated = false;
                         booking.License_upload = bookingCreateRequest.License_upload;
 
@@ -384,23 +385,91 @@ namespace SWP_API.BL
                     }
                     #endregion
 
+                    #region check if start and end date is not past date    
+                    if (bookingCreateRequest.Begin < DateTime.Now)
+                    {
+                        response.Status = "Failed";
+                        response.Message = $@"Booking cannot be created. The start date cannot be in the past.";
+                        response.Booking_ID = 0;
+                        return response;
+                    }
+
+                    if (bookingCreateRequest.End < DateTime.Now)
+                    {
+                        response.Status = "Failed";
+                        response.Message = $@"Booking cannot be created. The end date cannot be in the past.";
+                        response.Booking_ID = 0;
+                        return response;
+                    }
+                    #endregion
+
+                    #region check if start date is before end date
+                    if (bookingCreateRequest.Begin > bookingCreateRequest.End)
+                    {
+                        response.Status = "Failed";
+                        response.Message = $@"Booking cannot be created. The start date cannot be after the end date.";
+                        response.Booking_ID = 0;
+                        return response;
+                    }
+                    #endregion
+
+                    #region check if booking is on weekend and allow from 8pm till 5pm
+                    if (bookingCreateRequest.Begin.DayOfWeek != DayOfWeek.Saturday || bookingCreateRequest.Begin.DayOfWeek != DayOfWeek.Sunday)
+                    {
+                        if (bookingCreateRequest.Begin.TimeOfDay < new TimeSpan(8, 0, 0) || bookingCreateRequest.End.TimeOfDay > new TimeSpan(17, 0, 0))
+                        {
+                            response.Status = "Failed";
+                            response.Message = $@"Booking cannot be created. The booking time must be between 8am and 5pm on weekdays.";
+                            response.Booking_ID = 0;
+                            return response;
+                        }
+                    }
+                    #endregion
+
+                    #region check if booking is on weekend and allow from 8pm till 1pm
+                    if (bookingCreateRequest.Begin.DayOfWeek == DayOfWeek.Saturday)
+                    {
+                        if (bookingCreateRequest.Begin.TimeOfDay < new TimeSpan(8, 0, 0) || bookingCreateRequest.End.TimeOfDay > new TimeSpan(13, 0, 0))
+                        {
+                            response.Status = "Failed";
+                            response.Message = $@"Booking cannot be created. The booking time must be between 8am and 1pm on Saturdays.";
+                            response.Booking_ID = 0;
+                            return response;
+                        }
+                    }
+                    #endregion
+
+                    #region check if booking is on a sunday and do not allow
+                    if (bookingCreateRequest.Begin.DayOfWeek == DayOfWeek.Sunday)
+                    {
+                        response.Status = "Failed";
+                        response.Message = $@"Booking cannot be created. The booking time cannot be on a Sunday.";
+                        response.Booking_ID = 0;
+                        return response;
+                    }   
+                    #endregion
+
                     #region check if vehicle is available
                     //check if booking exists for vehicle at the selected time and date
                     // This code checks if there's a booking for a specific vehicle and date, and compares the booking start time with a given datetime
                     // retrieve all bookings for the vehicle and date
                     var bookings = await data.VB_BOOKINGS
-                        .Where(b => b.VB_VEHICLE_ID == bookingCreateRequest.VehicleID && b.START_DATE == bookingCreateRequest.Begin)
+                        .Where(b => bookingCreateRequest.Begin >= b.START_DATE && bookingCreateRequest.Begin <= b.END_DATE
+                        && b.DEALER_ID == bookingCreateRequest.DealerID && b.VB_VEHICLE_ID == bookingCreateRequest.VehicleID)
                         .ToListAsync();
 
-                    // iterate through each booking and compare the start time with the given datetime
-                    foreach (var booking in bookings)
+                    if(bookings.Count() == 0) //now check if the end date is within the start and end date of the booking
                     {
-                        if (booking.START_DATE.TimeOfDay <= bookingCreateRequest.Begin.TimeOfDay && bookingCreateRequest.End.TimeOfDay <= booking.END_DATE.TimeOfDay)
-                        {
-                            bookingexist = true;
-                            break;
-                        }
+                        bookings = await data.VB_BOOKINGS
+                        .Where(b => bookingCreateRequest.End >= b.START_DATE && bookingCreateRequest.End <= b.END_DATE
+                        && b.DEALER_ID == bookingCreateRequest.DealerID && b.VB_VEHICLE_ID == bookingCreateRequest.VehicleID)
+                        .ToListAsync();
                     }
+                     
+                     if (bookings.Count() > 0)
+                     {
+                            bookingexist = true;
+                     }
 
                     if (bookingexist)
                     {

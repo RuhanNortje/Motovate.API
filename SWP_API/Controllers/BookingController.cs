@@ -109,6 +109,7 @@ namespace SWP_API.Controllers
                     using (var userlogic = new UserLogic())
                     using (var dealerlogic = new DealerLogic())
                     using (var leadlogic = new LeadsLogic())
+                    using (var movementlogic = new VB_BOOKINGS_MOVEMENTLogic())
                     using (var securityroleLogic = new SECURITY_ROLELogic())
                     using (var contactlogiic = new ContactLogic())
                     {
@@ -150,6 +151,14 @@ namespace SWP_API.Controllers
                             return BadRequest($@"No vehicle found.");
 
                         };
+
+                        if (vehicle.DEALER_ID != dealer.DEALER_ID)
+                        { 
+                            log.FullResponse = $@"Vehicle does not belong to dealer:{bookingCreateRequest.VehicleID}";
+                            log = await SharedMethods.DoAPILog(log);
+                            return BadRequest($@"Vehicle does not belong to dealer.");
+                            
+                        }
 
                         var vehiclemodel = await vehicleModelLogic.GetVehicleModelByID(vehicle.MODEL_ID);
 
@@ -247,27 +256,46 @@ namespace SWP_API.Controllers
                         }
                         else
                         {
+
+                            #region create booking movement
+                            var bookingmovement = new VB_BOOKINGS_MOVEMENTDto()
+                            {
+                                VB_BOOKING_ID = response.Booking_ID,
+                                VB_VEHICLE_ID = bookingCreateRequest.VehicleID,
+                                USER_ID = "fduplessis",
+                                MOVEMENT_DATE = DateTime.Now,
+                                STATUS = "Booking Created",
+                            };
+
+                            var movementUto = (await movementlogic.CreateAsync(new Shared.RequestObjects.CreateRequest<VB_BOOKINGS_MOVEMENTDto>(bookingmovement))).Item;
+
+                            #endregion
+
+                            #region send email 
+
                             EmailHub.EmailHub emailHub = new EmailHub.EmailHub(userID_Default.ToInt());
                             EmailResponse emailResponse = new EmailResponse();
-                            
-                            
-                            string emailBody = "";   
+
+
+                            string emailBody = "";
 
                             if (bookingCreateRequest.Require_Authenticate) //email to send to customer and sales rep to confirm
                             {
                                 #region email to send to customer
                                 emailBody = $@"<p>Dear {bookingCreateRequest.Title} {bookingCreateRequest.FirstName} {bookingCreateRequest.LastName},</p>
-                                                <p>Thank you for your booking request. We will be in touch shortly to confirm your booking.</p>
+                                                <p>Thank you for your booking request for vehicle : </p>
+                                                <p>{vehiclemodel.BRAND} {vehiclemodel.MODEL_DESC}.</p> 
+                                                <p> We will be in touch shortly to confirm your booking.</p>
                                                 <p>Kind regards,</p>
                                                 <p>{dealer.DEALER_NAME}</p>";
 
-                                 emailResponse = await emailHub.SendEmail(new EmailRequest
+                                emailResponse = await emailHub.SendEmail(new EmailRequest
                                 {
 
                                     Body = emailBody,
                                     ToRecipients = new List<string>() { contact.EMAIL },
                                     Subject = "Test drive booking confirmation",
-                                    LocalIdUser = userID_Default.ToInt(), 
+                                    LocalIdUser = userID_Default.ToInt(),
                                     LocalUsername = user.EMAIL_ADDRESS,
                                     LocalPassword = user.PASSWORD,
                                     HasAttachment = false,
@@ -276,7 +304,7 @@ namespace SWP_API.Controllers
                                     LocalIdDealer = dealerID_Default.ToInt(),
                                     RequiresAPIBase = true,
                                     dealerID = bookingCreateRequest.DealerID
-                                 });
+                                });
                                 #endregion
 
                                 //email to send to sales rep
@@ -285,24 +313,25 @@ namespace SWP_API.Controllers
 
                                 var confirmlink = confirmlinkParam?.PARAM_VALUE;
 
-                                if(!confirmlink.IsNullOrWhitespace())
+                                if (!confirmlink.IsNullOrWhitespace())
                                 {
                                     confirmlink = confirmlink + $@"?bookingID={response.Booking_ID}&dealerID={bookingCreateRequest.DealerID}";
                                     var securitycode = await securityroleLogic.GetSecurityCode("Sales Executive");
 
                                     if (securitycode != null)
                                     {
-                                        var dealerSalesRep = await userlogic.GetSalesRep(bookingCreateRequest.DealerID,securitycode);
+                                        var dealerSalesRep = await userlogic.GetSalesRep(bookingCreateRequest.DealerID, securitycode);
 
-                                        if(dealerSalesRep != null)
+                                        if (dealerSalesRep != null)
                                         {
                                             emailBody = $@"<p>Dear {dealerSalesRep.TITLE} {dealerSalesRep.FIRST_NAME} {dealerSalesRep.LAST_NAME},</p>
                                                 <p>A booking has been on {bookingCreateRequest.Begin.ToString("yyyy/MM/dd")} at {bookingCreateRequest.Begin.TimeOfDay}.</p> 
+                                                <p>for vehicle : {vehiclemodel.BRAND} {vehiclemodel.MODEL_DESC}.</p>
                                                 <p>Please click on the link below to approve booking.</p>
                                                 <p><a href='{confirmlink}'>Confirm Booking</a></p>
                                                      <p>Kind regards,</p>
                                                 <p>{dealer.DEALER_NAME}</p>";
-                                             
+
 
                                             emailResponse = await emailHub.SendEmail(new EmailRequest
                                             {
@@ -321,14 +350,14 @@ namespace SWP_API.Controllers
                                                 dealerID = bookingCreateRequest.DealerID
                                             });
 
-                                        }  
-                                     
+                                        }
+
                                     }
 
                                 }
                                 #endregion
                             }
-                            else 
+                            else
                             {
 
                                 emailBody = $@"<p>Dear {bookingCreateRequest.Title} {bookingCreateRequest.FirstName} {bookingCreateRequest.LastName},</p>
@@ -338,11 +367,11 @@ namespace SWP_API.Controllers
                                                 <p>Should you have any queries, please do not hesitate to contact us.</p>
                                                 <p>Kind regards,</p>
                                                 <p>{dealer.DEALER_NAME}</p>
-                                                <p>{dealer.TEL1_CODE} {dealer.TEL1_NUMBER}</p>";   
+                                                <p>{dealer.TEL1_CODE} {dealer.TEL1_NUMBER}</p>";
 
-                                
+
                                 //calendar invite
-                                string calanderICSLocation = emailHub.GenerateICSInvitation(new EmailHub.RequestObject.CreateICSRequest ()
+                                string calanderICSLocation = emailHub.GenerateICSInvitation(new EmailHub.RequestObject.CreateICSRequest()
                                 {
                                     StartDateTime = bookingCreateRequest.Begin,
                                     EndDateTime = bookingCreateRequest.End,
@@ -372,10 +401,11 @@ namespace SWP_API.Controllers
                                     dealerID = bookingCreateRequest.DealerID
                                 });
 
-                              
+
                             }
 
                             response.emailSent = emailResponse.IsSuccess;
+                            #endregion
 
                         }
 

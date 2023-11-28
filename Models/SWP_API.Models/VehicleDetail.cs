@@ -16,9 +16,10 @@ namespace SWP_API.Models
         public string REGISTRATION { get; set; }    
         public string MAKE { get; set; }
         public string MODEL { get; set; }
-
+        public string SERIES { get; set; }  
         public string dealer_name { get; set; }
-
+        public string dealer_province { get; set; }
+        public string dealer_city { get; set; } 
         public int modelId { get; set; }
 
     }

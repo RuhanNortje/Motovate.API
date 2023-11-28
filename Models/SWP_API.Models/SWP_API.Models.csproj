@@ -76,6 +76,7 @@
     <Compile Include="SWP_API_LogDto.cs" />
     <Compile Include="USER_LEADS_ASSIGNDto.cs" />
     <Compile Include="VB_BOOKINGSDto.cs" />
+    <Compile Include="VB_BOOKINGS_MOVEMENTDto.cs" />
     <Compile Include="VB_VEHICLESDto.cs" />
     <Compile Include="VB_VEHICLESPDto.cs" />
     <Compile Include="VB_VEHICLE_MODEL_MMDto.cs" />

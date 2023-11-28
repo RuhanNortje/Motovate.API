@@ -951,3 +951,188 @@
 2023-11-23 14:45:51.0753 Debug EventLogTarget(Name=eventlog): Closed.
 2023-11-23 14:45:51.0753 Debug Finished closing logging configuration.
 2023-11-23 14:45:51.0753 Info LogFactory has been closed.
+2023-11-27 09:59:46.4941 Info Message Template Auto Format enabled
+2023-11-27 09:59:46.6765 Debug Adding target NLog.Targets.ColoredConsoleTarget(Name=consolelog)
+2023-11-27 09:59:46.6765 Info Registered target NLog.Targets.ColoredConsoleTarget(Name=consolelog)
+2023-11-27 09:59:46.6958 Debug Adding target NLog.Targets.FileTarget(Name=filelog)
+2023-11-27 09:59:46.6958 Info Registered target NLog.Targets.FileTarget(Name=filelog)
+2023-11-27 09:59:46.6958 Debug Adding target NLog.Targets.EventLogTarget(Name=eventlog)
+2023-11-27 09:59:46.7079 Info Registered target NLog.Targets.EventLogTarget(Name=eventlog)
+2023-11-27 09:59:46.7079 Debug Object reflection needed to resolve type: NLog.Targets.DatabaseTarget, NLog.Database
+2023-11-27 09:59:46.7230 Debug Object reflection needed to configure instance of type: NLog.Targets.DatabaseTarget
+2023-11-27 09:59:46.7230 Debug Object reflection needed to create instance of type: NLog.Targets.DatabaseParameterInfo
+2023-11-27 09:59:46.7524 Debug Adding target NLog.Targets.DatabaseTarget(Name=databaselog)
+2023-11-27 09:59:46.7576 Info Registered target NLog.Targets.DatabaseTarget(Name=databaselog)
+2023-11-27 09:59:46.7803 Debug Watching file-filter 'NLog.config' in directory: C:\MotovateNathiAPI\SWP_API_Nathi\SWP_API
+2023-11-27 09:59:46.7803 Debug --- NLog configuration dump ---
+2023-11-27 09:59:46.7877 Debug Targets:
+2023-11-27 09:59:46.7877 Debug ColoredConsoleTarget(Name=consolelog)
+2023-11-27 09:59:46.7877 Debug FileTarget(Name=filelog)
+2023-11-27 09:59:46.7877 Debug EventLogTarget(Name=eventlog)
+2023-11-27 09:59:46.8033 Debug DatabaseTarget(Name=databaselog)
+2023-11-27 09:59:46.8033 Debug Rules:
+2023-11-27 09:59:46.8033 Debug logNamePattern: (:All) levels: [ Info Warn Error Fatal ] writeTo: [ filelog ]
+2023-11-27 09:59:46.8033 Debug logNamePattern: (:All) levels: [ Info Warn Error Fatal ] writeTo: [ databaselog ]
+2023-11-27 09:59:46.8177 Debug --- End of NLog configuration dump ---
+2023-11-27 09:59:46.8351 Info LogManager.ThrowExceptions = true can crash the application! Use only for unit-testing and last resort troubleshooting.
+2023-11-27 09:59:46.8351 Info Validating config: TargetNames=filelog, databaselog, ConfigItems=62, FilePath=C:\MotovateNathiAPI\SWP_API_Nathi\SWP_API\NLog.config
+2023-11-27 09:59:46.8491 Debug Unused target checking is started... Rule Count: 2, Target Count: 4
+2023-11-27 09:59:46.8491 Warn Unused target detected. Add a rule for this target to the configuration. TargetName: consolelog
+2023-11-27 09:59:46.8491 Warn Unused target detected. Add a rule for this target to the configuration. TargetName: eventlog
+2023-11-27 09:59:46.8637 Debug Unused target checking is completed. Total Rule Count: 2, Total Target Count: 4, Unused Target Count: 2
+2023-11-27 09:59:46.8800 Error EventLogTarget(Name=eventlog): Error when connecting to EventLog. Source=Wcf in Log=Application Exception: System.Security.SecurityException: The source was not found, but some or all event logs could not be searched.  Inaccessible logs: Security, State.
+   at System.Diagnostics.EventLog.FindSourceRegistration(String source, String machineName, Boolean readOnly, Boolean wantToCreate)
+   at System.Diagnostics.EventLog.SourceExists(String source, String machineName, Boolean wantToCreate)
+   at NLog.Targets.EventLogTarget.EventLogWrapper.SourceExists(String source, String machineName)
+   at NLog.Targets.EventLogTarget.CreateEventSourceIfNeeded(String fixedSource, Boolean alwaysThrowError)
+The Zone of the assembly that failed was:
+MyComputer
+2023-11-27 10:06:30.1546 Info AppDomain Shutting down. LogFactory closing...
+2023-11-27 10:06:30.1546 Debug Stopping file watching for path 'C:\MotovateNathiAPI\SWP_API_Nathi\SWP_API' filter 'NLog.config'
+2023-11-27 10:06:30.1728 Debug Flush completed
+2023-11-27 10:06:30.1728 Debug Closing logging configuration...
+2023-11-27 10:06:30.1728 Debug Finished closing logging configuration.
+2023-11-27 10:06:30.1858 Info LogFactory has been closed.
+2023-11-27 10:14:39.5562 Info Message Template Auto Format enabled
+2023-11-27 10:14:39.6440 Debug Adding target NLog.Targets.ColoredConsoleTarget(Name=consolelog)
+2023-11-27 10:14:39.6440 Info Registered target NLog.Targets.ColoredConsoleTarget(Name=consolelog)
+2023-11-27 10:14:39.6564 Debug Adding target NLog.Targets.FileTarget(Name=filelog)
+2023-11-27 10:14:39.6564 Info Registered target NLog.Targets.FileTarget(Name=filelog)
+2023-11-27 10:14:39.6724 Debug Adding target NLog.Targets.EventLogTarget(Name=eventlog)
+2023-11-27 10:14:39.6724 Info Registered target NLog.Targets.EventLogTarget(Name=eventlog)
+2023-11-27 10:14:39.6724 Debug Object reflection needed to resolve type: NLog.Targets.DatabaseTarget, NLog.Database
+2023-11-27 10:14:39.6884 Debug Object reflection needed to configure instance of type: NLog.Targets.DatabaseTarget
+2023-11-27 10:14:39.6884 Debug Object reflection needed to create instance of type: NLog.Targets.DatabaseParameterInfo
+2023-11-27 10:14:39.7009 Debug Adding target NLog.Targets.DatabaseTarget(Name=databaselog)
+2023-11-27 10:14:39.7193 Info Registered target NLog.Targets.DatabaseTarget(Name=databaselog)
+2023-11-27 10:14:39.7372 Debug Watching file-filter 'NLog.config' in directory: C:\MotovateNathiAPI\SWP_API_Nathi\SWP_API
+2023-11-27 10:14:39.7372 Debug --- NLog configuration dump ---
+2023-11-27 10:14:39.7372 Debug Targets:
+2023-11-27 10:14:39.7480 Debug ColoredConsoleTarget(Name=consolelog)
+2023-11-27 10:14:39.7480 Debug FileTarget(Name=filelog)
+2023-11-27 10:14:39.7480 Debug EventLogTarget(Name=eventlog)
+2023-11-27 10:14:39.7480 Debug DatabaseTarget(Name=databaselog)
+2023-11-27 10:14:39.7480 Debug Rules:
+2023-11-27 10:14:39.7644 Debug logNamePattern: (:All) levels: [ Info Warn Error Fatal ] writeTo: [ filelog ]
+2023-11-27 10:14:39.7644 Debug logNamePattern: (:All) levels: [ Info Warn Error Fatal ] writeTo: [ databaselog ]
+2023-11-27 10:14:39.7644 Debug --- End of NLog configuration dump ---
+2023-11-27 10:14:39.7644 Info LogManager.ThrowExceptions = true can crash the application! Use only for unit-testing and last resort troubleshooting.
+2023-11-27 10:14:39.7824 Info Validating config: TargetNames=filelog, databaselog, ConfigItems=62, FilePath=C:\MotovateNathiAPI\SWP_API_Nathi\SWP_API\NLog.config
+2023-11-27 10:14:39.7824 Debug Unused target checking is started... Rule Count: 2, Target Count: 4
+2023-11-27 10:14:39.7951 Warn Unused target detected. Add a rule for this target to the configuration. TargetName: consolelog
+2023-11-27 10:14:39.7951 Warn Unused target detected. Add a rule for this target to the configuration. TargetName: eventlog
+2023-11-27 10:14:39.7951 Debug Unused target checking is completed. Total Rule Count: 2, Total Target Count: 4, Unused Target Count: 2
+2023-11-27 10:14:39.8200 Error EventLogTarget(Name=eventlog): Error when connecting to EventLog. Source=Wcf in Log=Application Exception: System.Security.SecurityException: The source was not found, but some or all event logs could not be searched.  Inaccessible logs: Security, State.
+   at System.Diagnostics.EventLog.FindSourceRegistration(String source, String machineName, Boolean readOnly, Boolean wantToCreate)
+   at System.Diagnostics.EventLog.SourceExists(String source, String machineName, Boolean wantToCreate)
+   at NLog.Targets.EventLogTarget.EventLogWrapper.SourceExists(String source, String machineName)
+   at NLog.Targets.EventLogTarget.CreateEventSourceIfNeeded(String fixedSource, Boolean alwaysThrowError)
+The Zone of the assembly that failed was:
+MyComputer
+2023-11-27 10:14:48.5987 Debug Targets configured when LogLevel >= Info for Logger: SWP_API.ErrorHandler.Services.Logging.NLog.NLogLogger
+2023-11-27 10:14:48.5987 Debug Logger SWP_API.ErrorHandler.Services.Logging.NLog.NLogLogger [Info] => filelog databaselog
+2023-11-27 10:14:48.5987 Debug Logger SWP_API.ErrorHandler.Services.Logging.NLog.NLogLogger [Warn] => filelog databaselog
+2023-11-27 10:14:48.6218 Debug Logger SWP_API.ErrorHandler.Services.Logging.NLog.NLogLogger [Error] => filelog databaselog
+2023-11-27 10:14:48.6252 Debug Logger SWP_API.ErrorHandler.Services.Logging.NLog.NLogLogger [Fatal] => filelog databaselog
+2023-11-27 10:15:34.6534 Info AppDomain Shutting down. LogFactory closing...
+2023-11-27 10:15:34.6613 Debug Stopping file watching for path 'C:\MotovateNathiAPI\SWP_API_Nathi\SWP_API' filter 'NLog.config'
+2023-11-27 10:15:34.6726 Debug Flush completed
+2023-11-27 10:15:34.6726 Debug Targets not configured for Logger: SWP_API.ErrorHandler.Services.Logging.NLog.NLogLogger
+2023-11-27 10:15:34.6726 Debug Closing logging configuration...
+2023-11-27 10:15:34.6873 Debug Finished closing logging configuration.
+2023-11-27 10:15:34.6873 Info LogFactory has been closed.
+2023-11-27 10:16:07.4525 Info Message Template Auto Format enabled
+2023-11-27 10:16:07.5700 Debug Adding target NLog.Targets.ColoredConsoleTarget(Name=consolelog)
+2023-11-27 10:16:07.5700 Info Registered target NLog.Targets.ColoredConsoleTarget(Name=consolelog)
+2023-11-27 10:16:07.5934 Debug Adding target NLog.Targets.FileTarget(Name=filelog)
+2023-11-27 10:16:07.5934 Info Registered target NLog.Targets.FileTarget(Name=filelog)
+2023-11-27 10:16:07.5934 Debug Adding target NLog.Targets.EventLogTarget(Name=eventlog)
+2023-11-27 10:16:07.6103 Info Registered target NLog.Targets.EventLogTarget(Name=eventlog)
+2023-11-27 10:16:07.6103 Debug Object reflection needed to resolve type: NLog.Targets.DatabaseTarget, NLog.Database
+2023-11-27 10:16:07.6103 Debug Object reflection needed to configure instance of type: NLog.Targets.DatabaseTarget
+2023-11-27 10:16:07.6304 Debug Object reflection needed to create instance of type: NLog.Targets.DatabaseParameterInfo
+2023-11-27 10:16:07.6711 Debug Adding target NLog.Targets.DatabaseTarget(Name=databaselog)
+2023-11-27 10:16:07.6711 Info Registered target NLog.Targets.DatabaseTarget(Name=databaselog)
+2023-11-27 10:16:07.7096 Debug Watching file-filter 'NLog.config' in directory: C:\MotovateNathiAPI\SWP_API_Nathi\SWP_API
+2023-11-27 10:16:07.7163 Debug --- NLog configuration dump ---
+2023-11-27 10:16:07.7163 Debug Targets:
+2023-11-27 10:16:07.7163 Debug ColoredConsoleTarget(Name=consolelog)
+2023-11-27 10:16:07.7386 Debug FileTarget(Name=filelog)
+2023-11-27 10:16:07.7386 Debug EventLogTarget(Name=eventlog)
+2023-11-27 10:16:07.7386 Debug DatabaseTarget(Name=databaselog)
+2023-11-27 10:16:07.7505 Debug Rules:
+2023-11-27 10:16:07.7505 Debug logNamePattern: (:All) levels: [ Info Warn Error Fatal ] writeTo: [ filelog ]
+2023-11-27 10:16:07.7505 Debug logNamePattern: (:All) levels: [ Info Warn Error Fatal ] writeTo: [ databaselog ]
+2023-11-27 10:16:07.7680 Debug --- End of NLog configuration dump ---
+2023-11-27 10:16:07.7680 Info LogManager.ThrowExceptions = true can crash the application! Use only for unit-testing and last resort troubleshooting.
+2023-11-27 10:16:07.7882 Info Validating config: TargetNames=filelog, databaselog, ConfigItems=62, FilePath=C:\MotovateNathiAPI\SWP_API_Nathi\SWP_API\NLog.config
+2023-11-27 10:16:07.7958 Debug Unused target checking is started... Rule Count: 2, Target Count: 4
+2023-11-27 10:16:07.7958 Warn Unused target detected. Add a rule for this target to the configuration. TargetName: consolelog
+2023-11-27 10:16:07.8139 Warn Unused target detected. Add a rule for this target to the configuration. TargetName: eventlog
+2023-11-27 10:16:07.8139 Debug Unused target checking is completed. Total Rule Count: 2, Total Target Count: 4, Unused Target Count: 2
+2023-11-27 10:16:07.8415 Error EventLogTarget(Name=eventlog): Error when connecting to EventLog. Source=Wcf in Log=Application Exception: System.Security.SecurityException: The source was not found, but some or all event logs could not be searched.  Inaccessible logs: Security, State.
+   at System.Diagnostics.EventLog.FindSourceRegistration(String source, String machineName, Boolean readOnly, Boolean wantToCreate)
+   at System.Diagnostics.EventLog.SourceExists(String source, String machineName, Boolean wantToCreate)
+   at NLog.Targets.EventLogTarget.EventLogWrapper.SourceExists(String source, String machineName)
+   at NLog.Targets.EventLogTarget.CreateEventSourceIfNeeded(String fixedSource, Boolean alwaysThrowError)
+The Zone of the assembly that failed was:
+MyComputer
+2023-11-27 10:16:28.5709 Debug Targets configured when LogLevel >= Info for Logger: SWP_API.ErrorHandler.Services.Logging.NLog.NLogLogger
+2023-11-27 10:16:28.5709 Debug Logger SWP_API.ErrorHandler.Services.Logging.NLog.NLogLogger [Info] => filelog databaselog
+2023-11-27 10:16:28.5779 Debug Logger SWP_API.ErrorHandler.Services.Logging.NLog.NLogLogger [Warn] => filelog databaselog
+2023-11-27 10:16:28.5779 Debug Logger SWP_API.ErrorHandler.Services.Logging.NLog.NLogLogger [Error] => filelog databaselog
+2023-11-27 10:16:28.5779 Debug Logger SWP_API.ErrorHandler.Services.Logging.NLog.NLogLogger [Fatal] => filelog databaselog
+2023-11-27 10:17:53.3246 Debug Targets configured when LogLevel >= Info for Logger: SWP_API.ErrorHandler.Services.Logging.NLog.NLogLogger
+2023-11-27 10:17:53.3285 Debug Logger SWP_API.ErrorHandler.Services.Logging.NLog.NLogLogger [Info] => filelog databaselog
+2023-11-27 10:17:53.3599 Debug Logger SWP_API.ErrorHandler.Services.Logging.NLog.NLogLogger [Warn] => filelog databaselog
+2023-11-27 10:17:53.3599 Debug Logger SWP_API.ErrorHandler.Services.Logging.NLog.NLogLogger [Error] => filelog databaselog
+2023-11-27 10:17:53.3599 Debug Logger SWP_API.ErrorHandler.Services.Logging.NLog.NLogLogger [Fatal] => filelog databaselog
+2023-11-27 10:22:34.6108 Info AppDomain Shutting down. LogFactory closing...
+2023-11-27 10:22:34.6108 Debug Stopping file watching for path 'C:\MotovateNathiAPI\SWP_API_Nathi\SWP_API' filter 'NLog.config'
+2023-11-27 10:22:34.6299 Debug Flush completed
+2023-11-27 10:22:34.6299 Debug Targets not configured for Logger: SWP_API.ErrorHandler.Services.Logging.NLog.NLogLogger
+2023-11-27 10:22:34.6396 Debug Closing logging configuration...
+2023-11-27 10:22:34.6396 Debug Finished closing logging configuration.
+2023-11-27 10:22:34.6396 Info LogFactory has been closed.
+2023-11-28 10:39:20.1128 Info Message Template Auto Format enabled
+2023-11-28 10:39:20.2321 Debug Adding target NLog.Targets.ColoredConsoleTarget(Name=consolelog)
+2023-11-28 10:39:20.2365 Info Registered target NLog.Targets.ColoredConsoleTarget(Name=consolelog)
+2023-11-28 10:39:20.2588 Debug Adding target NLog.Targets.FileTarget(Name=filelog)
+2023-11-28 10:39:20.2588 Info Registered target NLog.Targets.FileTarget(Name=filelog)
+2023-11-28 10:39:20.2723 Debug Adding target NLog.Targets.EventLogTarget(Name=eventlog)
+2023-11-28 10:39:20.2723 Info Registered target NLog.Targets.EventLogTarget(Name=eventlog)
+2023-11-28 10:39:20.2723 Debug Object reflection needed to resolve type: NLog.Targets.DatabaseTarget, NLog.Database
+2023-11-28 10:39:20.2883 Debug Object reflection needed to configure instance of type: NLog.Targets.DatabaseTarget
+2023-11-28 10:39:20.2883 Debug Object reflection needed to create instance of type: NLog.Targets.DatabaseParameterInfo
+2023-11-28 10:39:20.3289 Debug Adding target NLog.Targets.DatabaseTarget(Name=databaselog)
+2023-11-28 10:39:20.3713 Info Registered target NLog.Targets.DatabaseTarget(Name=databaselog)
+2023-11-28 10:39:20.4373 Debug Watching file-filter 'NLog.config' in directory: C:\MotovateNathiAPI\SWP_API_Nathi\SWP_API
+2023-11-28 10:39:20.4441 Debug --- NLog configuration dump ---
+2023-11-28 10:39:20.4441 Debug Targets:
+2023-11-28 10:39:20.4441 Debug ColoredConsoleTarget(Name=consolelog)
+2023-11-28 10:39:20.4583 Debug FileTarget(Name=filelog)
+2023-11-28 10:39:20.5015 Debug EventLogTarget(Name=eventlog)
+2023-11-28 10:39:20.5089 Debug DatabaseTarget(Name=databaselog)
+2023-11-28 10:39:20.5089 Debug Rules:
+2023-11-28 10:39:20.5178 Debug logNamePattern: (:All) levels: [ Info Warn Error Fatal ] writeTo: [ filelog ]
+2023-11-28 10:39:20.5178 Debug logNamePattern: (:All) levels: [ Info Warn Error Fatal ] writeTo: [ databaselog ]
+2023-11-28 10:39:20.5178 Debug --- End of NLog configuration dump ---
+2023-11-28 10:39:20.5332 Info LogManager.ThrowExceptions = true can crash the application! Use only for unit-testing and last resort troubleshooting.
+2023-11-28 10:39:20.5332 Info Validating config: TargetNames=filelog, databaselog, ConfigItems=62, FilePath=C:\MotovateNathiAPI\SWP_API_Nathi\SWP_API\NLog.config
+2023-11-28 10:39:20.5496 Debug Unused target checking is started... Rule Count: 2, Target Count: 4
+2023-11-28 10:39:20.5496 Warn Unused target detected. Add a rule for this target to the configuration. TargetName: consolelog
+2023-11-28 10:39:20.5648 Warn Unused target detected. Add a rule for this target to the configuration. TargetName: eventlog
+2023-11-28 10:39:20.5648 Debug Unused target checking is completed. Total Rule Count: 2, Total Target Count: 4, Unused Target Count: 2
+2023-11-28 10:39:20.5930 Error EventLogTarget(Name=eventlog): Error when connecting to EventLog. Source=Wcf in Log=Application Exception: System.Security.SecurityException: The source was not found, but some or all event logs could not be searched.  Inaccessible logs: Security, State.
+   at System.Diagnostics.EventLog.FindSourceRegistration(String source, String machineName, Boolean readOnly, Boolean wantToCreate)
+   at System.Diagnostics.EventLog.SourceExists(String source, String machineName, Boolean wantToCreate)
+   at NLog.Targets.EventLogTarget.EventLogWrapper.SourceExists(String source, String machineName)
+   at NLog.Targets.EventLogTarget.CreateEventSourceIfNeeded(String fixedSource, Boolean alwaysThrowError)
+The Zone of the assembly that failed was:
+MyComputer
+2023-11-28 10:42:34.9403 Info AppDomain Shutting down. LogFactory closing...
+2023-11-28 10:42:34.9403 Debug Stopping file watching for path 'C:\MotovateNathiAPI\SWP_API_Nathi\SWP_API' filter 'NLog.config'
+2023-11-28 10:42:34.9597 Debug Flush completed
+2023-11-28 10:42:34.9597 Debug Closing logging configuration...
+2023-11-28 10:42:34.9597 Debug Finished closing logging configuration.
+2023-11-28 10:42:34.9735 Info LogFactory has been closed.
