@@ -50,7 +50,7 @@ namespace SWP_API
                 AccessTokenExpireTimeSpan = TimeSpan.FromDays(5),
                 // In production mode set AllowInsecureHttp = false
                 RefreshTokenProvider = new RefreshtokenProvider(),
-                AllowInsecureHttp = true
+                AllowInsecureHttp = false
             };
 
             // Enable the application to use bearer tokens to authenticate users

@@ -21,7 +21,7 @@ namespace SWP_API
                 defaults: new { id = RouteParameter.Optional }
             );
           //  config.Filters.Add(new BasicAuthenticationAttribute());
-         //   config.Filters.Add(new RequiresHTTPSAttribute());
+            config.Filters.Add(new RequiresHTTPSAttribute());
         }
     }
 }
