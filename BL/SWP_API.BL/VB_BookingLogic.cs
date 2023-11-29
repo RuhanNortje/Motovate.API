@@ -464,6 +464,16 @@ namespace SWP_API.BL
                         .Where(b => bookingCreateRequest.End >= b.START_DATE && bookingCreateRequest.End <= b.END_DATE
                         && b.DEALER_ID == bookingCreateRequest.DealerID && b.VB_VEHICLE_ID == bookingCreateRequest.VehicleID)
                         .ToListAsync();
+
+                        //now lets check for bookings between start and end date
+                        if (bookings.Count() == 0)
+                        {
+                            bookings = await data.VB_BOOKINGS
+                            .Where(b => bookingCreateRequest.Begin <= b.START_DATE && bookingCreateRequest.End >= b.END_DATE
+                                                       && b.DEALER_ID == bookingCreateRequest.DealerID && b.VB_VEHICLE_ID == bookingCreateRequest.VehicleID)
+                            .ToListAsync();
+                        }   
+
                     }
                      
                      if (bookings.Count() > 0)

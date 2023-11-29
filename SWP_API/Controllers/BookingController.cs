@@ -109,6 +109,7 @@ namespace SWP_API.Controllers
                     using (var userlogic = new UserLogic())
                     using (var dealerlogic = new DealerLogic())
                     using (var leadlogic = new LeadsLogic())
+                    using (var notificationlogic = new NotificationMessageLogic())
                     using (var movementlogic = new VB_BOOKINGS_MOVEMENTLogic())
                     using (var securityroleLogic = new SECURITY_ROLELogic())
                     using (var contactlogiic = new ContactLogic())
@@ -349,6 +350,24 @@ namespace SWP_API.Controllers
                                                 RequiresAPIBase = true,
                                                 dealerID = bookingCreateRequest.DealerID
                                             });
+
+                                            #region send notification
+ 
+
+                                            NotificationMessageDto notification = new NotificationMessageDto();
+                                            notification.TITLE = "Booking Approval";
+                                            notification.BODY = $@"Hi {dealerSalesRep.FIRST_NAME} {dealerSalesRep.LAST_NAME}, New test drive has been booked <a href='{confirmlink}' class='btn btn-info'>Click here</a>";
+                                            notification.DEALER_ID = bookingCreateRequest.DealerID;
+                                            notification.USER_ID = dealerSalesRep.ID;
+                                            notification.DATE_CREATED = DateTime.Now;
+                                            notification.TYPE = "U";
+                                            notification.READ_YN = "N";
+
+                                            //notificationlogic
+                                            var responseObj = (await notificationlogic.CreateAsync(new Shared.RequestObjects.CreateRequest<NotificationMessageDto>(notification))).Item;
+
+                                            #endregion
+
 
                                         }
 

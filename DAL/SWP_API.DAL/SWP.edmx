@@ -447,6 +447,20 @@
           <Property Name="ACTIVE_YN" Type="char" MaxLength="1" />
           <Property Name="DISPLAY_YN" Type="char" MaxLength="1" />
         </EntityType>
+        <EntityType Name="NOTIFICATION_MESSAGES">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="TITLE" Type="varchar" MaxLength="100" />
+          <Property Name="BODY" Type="varchar" MaxLength="225" />
+          <Property Name="DEALER_ID" Type="int" Nullable="false" />
+          <Property Name="USER_ID" Type="int" Nullable="false" />
+          <Property Name="READ_YN" Type="char" MaxLength="1" />
+          <Property Name="TYPE" Type="varchar" MaxLength="20" />
+          <Property Name="DATE_CREATED" Type="datetime" />
+          <Property Name="DATE_READ" Type="datetime" />
+        </EntityType>
         <EntityType Name="PARAMS_API">
           <Key>
             <PropertyRef Name="ID" />
@@ -1294,6 +1308,7 @@
           <EntitySet Name="LEAD_SOURCES" EntityType="Self.LEAD_SOURCES" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="LEADS" EntityType="Self.LEADS" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="LOOKUPS" EntityType="Self.LOOKUPS" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="NOTIFICATION_MESSAGES" EntityType="Self.NOTIFICATION_MESSAGES" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="PARAMS_API" EntityType="Self.PARAMS_API" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="PARAMS_PRO" EntityType="Self.PARAMS_PRO" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="QUOTE_OPTIONS" EntityType="Self.QUOTE_OPTIONS" Schema="dbo" store:Type="Tables" />
@@ -1785,6 +1800,7 @@
           </AssociationSet>
           <EntitySet Name="SECURITY_ROLE" EntityType="SWPModel.SECURITY_ROLE" />
           <EntitySet Name="VB_BOOKINGS_MOVEMENT" EntityType="SWPModel.VB_BOOKINGS_MOVEMENT" />
+          <EntitySet Name="NOTIFICATION_MESSAGES" EntityType="SWPModel.NOTIFICATION_MESSAGES" />
         </EntityContainer>
         <EntityType Name="INTEGRATION_CLIENTS">
           <Key>
@@ -2824,6 +2840,20 @@
           <Property Name="USER_ID" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
           <Property Name="MOVEMENT_DATE" Type="DateTime" Precision="3" />
           <Property Name="STATUS" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+        </EntityType>
+        <EntityType Name="NOTIFICATION_MESSAGES">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="TITLE" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+          <Property Name="BODY" Type="String" MaxLength="225" FixedLength="false" Unicode="false" />
+          <Property Name="DEALER_ID" Type="Int32" Nullable="false" />
+          <Property Name="USER_ID" Type="Int32" Nullable="false" />
+          <Property Name="READ_YN" Type="String" MaxLength="1" FixedLength="true" Unicode="false" />
+          <Property Name="TYPE" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
+          <Property Name="DATE_CREATED" Type="DateTime" Precision="3" />
+          <Property Name="DATE_READ" Type="DateTime" Precision="3" />
         </EntityType>
       </Schema>
     </edmx:ConceptualModels>
@@ -3959,6 +3989,21 @@
                 <ScalarProperty Name="USER_ID" ColumnName="USER_ID" />
                 <ScalarProperty Name="VB_VEHICLE_ID" ColumnName="VB_VEHICLE_ID" />
                 <ScalarProperty Name="VB_BOOKING_ID" ColumnName="VB_BOOKING_ID" />
+                <ScalarProperty Name="ID" ColumnName="ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="NOTIFICATION_MESSAGES">
+            <EntityTypeMapping TypeName="SWPModel.NOTIFICATION_MESSAGES">
+              <MappingFragment StoreEntitySet="NOTIFICATION_MESSAGES">
+                <ScalarProperty Name="DATE_READ" ColumnName="DATE_READ" />
+                <ScalarProperty Name="DATE_CREATED" ColumnName="DATE_CREATED" />
+                <ScalarProperty Name="TYPE" ColumnName="TYPE" />
+                <ScalarProperty Name="READ_YN" ColumnName="READ_YN" />
+                <ScalarProperty Name="USER_ID" ColumnName="USER_ID" />
+                <ScalarProperty Name="DEALER_ID" ColumnName="DEALER_ID" />
+                <ScalarProperty Name="BODY" ColumnName="BODY" />
+                <ScalarProperty Name="TITLE" ColumnName="TITLE" />
                 <ScalarProperty Name="ID" ColumnName="ID" />
               </MappingFragment>
             </EntityTypeMapping>

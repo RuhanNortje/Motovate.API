@@ -55,6 +55,7 @@
     <Compile Include="CustomeDto\HashDashCusDto.cs" />
     <Compile Include="DealerGroupsDto.cs" />
     <Compile Include="LookupDto.cs" />
+    <Compile Include="NotificationMessageDto.cs" />
     <Compile Include="ParameterDto.cs" />
     <Compile Include="QuoteDto.cs" />
     <Compile Include="RefreshTokenDto.cs" />

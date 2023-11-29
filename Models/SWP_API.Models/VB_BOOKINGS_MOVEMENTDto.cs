@@ -90,7 +90,6 @@ namespace SWP_API.Models
 
         }   
 
-
         public static List<VB_BOOKINGS_MOVEMENT> MapToModel(List<VB_BOOKINGS_MOVEMENTDto> dtos)
         {
 

@@ -9,10 +9,8 @@ namespace SWP_API.Models
 {
     public class VehicleDetail
     {
-        public int Vehicle_ID { get; set; }
-        [JsonIgnore]
+        public int Vehicle_ID { get; set; } 
         public int DealerID { get; set; } 
-
         public string REGISTRATION { get; set; }    
         public string MAKE { get; set; }
         public string MODEL { get; set; }

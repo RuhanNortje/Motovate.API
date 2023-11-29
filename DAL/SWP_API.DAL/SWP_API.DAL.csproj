@@ -92,6 +92,9 @@
     <Compile Include="LOOKUP.cs">
       <DependentUpon>SWP.tt</DependentUpon>
     </Compile>
+    <Compile Include="NOTIFICATION_MESSAGES.cs">
+      <DependentUpon>SWP.tt</DependentUpon>
+    </Compile>
     <Compile Include="PARAMS_API.cs">
       <DependentUpon>SWP.tt</DependentUpon>
     </Compile>
