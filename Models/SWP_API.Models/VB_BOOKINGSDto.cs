@@ -47,6 +47,7 @@ namespace SWP_API.Models
         [DataMember] public bool? Needs_Auth { get; set; }
         [DataMember] public bool? Authenticated { get; set; }
         [DataMember] public byte[] License_upload { get; set; }
+        [DataMember] public string Created_By { get; set; }
 
     }
 
@@ -117,6 +118,16 @@ namespace SWP_API.Models
         [DataMember]
         [JsonIgnore]
         public int taskid { get; set; }
+
+        [DataMember]
+        [JsonIgnore]
+        public int leadid { get; set; }
+        [DataMember]
+        [JsonIgnore]
+        public int iduser { get; set; }
+        [DataMember]
+        [JsonIgnore]
+        public string userid { get; set; } 
 
     }
 
@@ -192,7 +203,8 @@ namespace SWP_API.Models
                     IS_BackDated = p.IS_BackDated,
                     Needs_Auth = p.Needs_Auth,
                     Authenticated = p.Authenticated,
-                    License_upload = p.License_upload
+                    License_upload = p.License_upload,
+                    Created_By = p.Created_By
                 };
             
             }
@@ -234,7 +246,8 @@ namespace SWP_API.Models
                 IS_BackDated = dto.IS_BackDated,
                 Needs_Auth = dto.Needs_Auth,
                 Authenticated = dto.Authenticated,
-                License_upload = dto.License_upload
+                License_upload = dto.License_upload,
+                Created_By = dto.Created_By
             };
         }
 

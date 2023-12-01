@@ -344,7 +344,7 @@ namespace SWP_API.Models
                 ID = dto.ID,
                 //LEAD_CATEGORY_ID = dto.LEAD_CATEGORY_ID,
                 //DEALER_ID = dto.DEALER_ID,
-                //USER_ID = dto.USER_ID,
+                USER_ID = dto.User_ID,
                 //CONTACT_NO = dto.CONTACT_NO,
                 TITLE = $@"{dto.TITLE.ToString()}.",
                 FIRST_NAME = dto.FIRST_NAME,
@@ -390,8 +390,10 @@ namespace SWP_API.Models
                 //DATE_KEEP_IN_VIEW = dto.DATE_KEEP_IN_VIEW,
                 //MOBILE_CODE = dto.MOBILE_CODE,
                 //IdTitle = dto.IdTitle,
-                //IdUser = dto.IdUser,
+                IdUser = dto.IdUser,
                 VinNumber = dto.VINNr,
+                DEALER_ID = dto.Dealer_ID,
+                LEAD_CATEGORY_ID = dto.Lead_Category_ID,
                 //ALLOCATED_BY_USERID = dto.ALLOCATED_BY_USERID,
                 //ALLOCATED_BY_FULLNAME = dto.ALLOCATED_BY_FULLNAME,
                 ////LEAD_CATEGORIES = dto.leadc
@@ -728,6 +730,15 @@ namespace SWP_API.Models
         public string Lead_Description { get; set; }
         [DataMember]
         public LeadStatusEnum Lead_Status_Enum { get; set; }
+        [DataMember]
+        public int Dealer_ID { get; set; }
+        [DataMember]
+        public int Lead_Category_ID { get; set; }
+        [DataMember]
+        public string User_ID { get; set; }
+        [DataMember]
+        public int IdUser { get; set; }
+
 
     }
     public class LeadsRequestHashDash

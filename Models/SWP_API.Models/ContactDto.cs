@@ -372,7 +372,9 @@ namespace SWP_API.Models
         public string FirstName {get; set;}
         public string LastName {get; set;}
         public string EmailAddress{ get; set;}
-        public string PhoneNumber {get; set;}    
+        public string PhoneNumber {get; set;}   
+        public int iduser { get; set;}
+        public string user_id { get; set; } 
     
     }
 

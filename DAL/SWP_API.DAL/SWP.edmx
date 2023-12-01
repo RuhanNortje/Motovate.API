@@ -1046,6 +1046,7 @@
           <Property Name="Date_Verified" Type="datetime" />
           <Property Name="IdAssignedTo" Type="int" />
           <Property Name="License_upload" Type="image" />
+          <Property Name="Created_By" Type="varchar" MaxLength="30" />
         </EntityType>
         <EntityType Name="VB_BOOKINGS_MOVEMENT">
           <Key>
@@ -2175,6 +2176,7 @@
           <Property Name="License_upload" Type="Binary" MaxLength="Max" FixedLength="false" />
           <NavigationProperty Name="USER" Relationship="SWPModel.FK__VB_BOOKIN__IdAss__7A00CFEB" FromRole="VB_BOOKINGS" ToRole="USER" />
           <NavigationProperty Name="USER1" Relationship="SWPModel.FK__VB_BOOKIN__IdVer__790CABB2" FromRole="VB_BOOKINGS" ToRole="USER" />
+          <Property Name="Created_By" Type="String" MaxLength="30" FixedLength="false" Unicode="false" />
         </EntityType>
         <Association Name="FK_VbBookings_CONTACTS">
           <End Type="SWPModel.CONTACT" Role="CONTACT" Multiplicity="0..1" />
@@ -3441,6 +3443,7 @@
           <EntitySetMapping Name="VB_BOOKINGS">
             <EntityTypeMapping TypeName="SWPModel.VB_BOOKINGS">
               <MappingFragment StoreEntitySet="VB_BOOKINGS">
+                <ScalarProperty Name="Created_By" ColumnName="Created_By" />
                 <ScalarProperty Name="License_upload" ColumnName="License_upload" />
                 <ScalarProperty Name="IdAssignedTo" ColumnName="IdAssignedTo" />
                 <ScalarProperty Name="Date_Verified" ColumnName="Date_Verified" />

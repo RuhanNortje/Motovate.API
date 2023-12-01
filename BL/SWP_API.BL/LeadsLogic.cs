@@ -623,7 +623,8 @@ namespace SWP_API.BL
                 using (var categoryLogic = new LeadCategoryLogic())
                 using (var data = new SWPEntities())
                 {
-                   var existinglead = await data.LEADS.FirstOrDefaultAsync(x => x.LAST_NAME == request.LAST_NAME && x.EMAIL_ADDRESS == request.EMAIL_ADDRESS && x.MOBILE == request.MobileNr);
+                   var existinglead = await data.LEADS.FirstOrDefaultAsync(x => x.LAST_NAME == request.LAST_NAME && x.EMAIL_ADDRESS == request.EMAIL_ADDRESS &&
+                   x.DEALER_ID == request.Dealer_ID && x.MOBILE == request.MobileNr);
                     if (existinglead != null)
                     {
                         response.Message = "Lead already exists";
@@ -632,11 +633,13 @@ namespace SWP_API.BL
                     }
                     else //we create a new lead
                     {
-                        var category = await categoryLogic.GetByDealerIDAndDescription(0,request.LEAD_CategoryDescription);  
+                        var category = await categoryLogic.GetByDealerIDAndDescription(0,request.LEAD_CategoryDescription);
+                        request.Lead_Category_ID = category == null ? 0 : category.ID;
 
                         LEAD lEAD = new LEAD();
+                       
                         lEAD = LeadsDtoMapper.MapRequestDtoToModel(request);
-                        lEAD.LEAD_CATEGORY_ID = category.ID;
+                        lEAD.DATE_CREATED = DateTime.Now;
                         lEAD = data.LEADS.Add(lEAD);
                         await data.SaveChangesAsync();
                         response.Message = "Lead created successfully.";

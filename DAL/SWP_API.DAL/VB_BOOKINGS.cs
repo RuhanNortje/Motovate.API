@@ -48,6 +48,7 @@ namespace SWP_API.DAL
         public Nullable<System.DateTime> Date_Verified { get; set; }
         public Nullable<int> IdAssignedTo { get; set; }
         public byte[] License_upload { get; set; }
+        public string Created_By { get; set; }
     
         public virtual CONTACT CONTACT1 { get; set; }
         public virtual VB_VEHICLES VB_VEHICLES { get; set; }

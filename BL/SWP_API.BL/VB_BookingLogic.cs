@@ -32,6 +32,9 @@ namespace SWP_API.BL
 
                     var authorize = await paramAPIlogic.GetDealerParamsByCategoryCode(bookingCreateRequest.DealerID, "AuthBooking","Requires_Auth");
 
+                    var note = authorize?.PARAM_VALUE == "Y" ? $@"Test Drive booking(Authorization) - {bookingCreateRequest.vehicleDetail.BRAND} -{bookingCreateRequest.vehicleDetail.MODEL_DESC} Reg No:{bookingCreateRequest.vb_vehiclesdto.REG_NR} - ({bookingCreateRequest.contactdto.ID}) - Contact: {bookingCreateRequest.contactdto.TITLE} {bookingCreateRequest.contactdto.LAST_NAME} {bookingCreateRequest.contactdto.MOBILE} - Authorization" 
+                        : $@"Test Drive booking(Pending) - {bookingCreateRequest.vehicleDetail.BRAND} -{bookingCreateRequest.vehicleDetail.MODEL_DESC} Reg No:{bookingCreateRequest.vb_vehiclesdto.REG_NR} - ({bookingCreateRequest.contactdto.ID}) -  Contact: {bookingCreateRequest.contactdto.TITLE} {bookingCreateRequest.contactdto.LAST_NAME} {bookingCreateRequest.contactdto.FIRST_NAME} {bookingCreateRequest.contactdto.MOBILE} - Pending";
+
                     var booking = new VB_BOOKINGS();
                         booking.VB_VEHICLE_ID = bookingCreateRequest.VehicleID;
                         booking.DEALER_ID = bookingCreateRequest.DealerID;
@@ -50,12 +53,13 @@ namespace SWP_API.BL
                         booking.CONTACT_NO = (int)bookingCreateRequest.contactdto.CONTACT_NO;
                         booking.IdContact = bookingCreateRequest.contactdto.ID; 
                         booking.IdStock = null;
-                        booking.NOTES = $@"Test Drive booking (Pending)  - {bookingCreateRequest.vehicleDetail.BRAND} - {bookingCreateRequest.vehicleDetail.MODEL_DESC}, Reg No:  ({bookingCreateRequest.vb_vehiclesdto.REG_NR})  - {bookingCreateRequest.FirstName + " " + bookingCreateRequest.LastName} - Incomplete";
+                        booking.NOTES = note;
                         booking.ODOMETER_READING = bookingCreateRequest.vb_vehiclesdto.CURRENT_ODOMETER_READING;
-                        booking.Needs_Auth = authorize?.PARAM_VALUE == "Y" ? true : false; //bookingCreateRequest.needsAUTH ? bookingCreateRequest.needsAUTH : false;
-                        booking.NOTES = authorize?.PARAM_VALUE == "Y" ? $@"Authorization" : ""; 
+                        booking.Needs_Auth = authorize?.PARAM_VALUE == "Y" ? true : false; //bookingCreateRequest.needsAUTH ? bookingCreateRequest.needsAUTH : false; 
                         booking.Authenticated = false;
                         booking.License_upload = bookingCreateRequest.License_upload;
+                        booking.Created_By = "SWP_API";
+                        booking.LeadId = bookingCreateRequest.leadid;
 
                         data.VB_BOOKINGS.Add(booking);
                         await data.SaveChangesAsync();

@@ -150,6 +150,8 @@ namespace SWP_API.BL
                         contactRequest.EmailAddress = createRequest.EmailAddress;
                         contactRequest.PhoneNumber = createRequest.PhoneNumber;
                         contactRequest.Title = createRequest.Title;
+                        contactRequest.user_id = createRequest.userid;
+                        contactRequest.iduser = createRequest.iduser;
 
 
                         var contact = await CreateContact(contactRequest);
@@ -194,9 +196,11 @@ namespace SWP_API.BL
             {
                 using (var lookuplogic = new LookupLogic())
                 using (var registerLogic = new RegisterLogic())
+                using (var userLogic = new UserLogic())
+                using (var contactuserLogic = new ContactUserLogic())
                 using (var data = new SWPEntities())
                 {
-                    var preferlang = await lookuplogic.GetAllByDealerIdAndCategory(0, "Languages", false);
+                    var preferlang = await lookuplogic.GetAllByDealerIdAndCategory(0, "Languages", false);                     
 
                     var contact = new CONTACT();
                     contact.DEALER_ID = createRequest.DealerID;
@@ -205,14 +209,30 @@ namespace SWP_API.BL
                     contact.EMAIL = createRequest.EmailAddress;
                     contact.MOBILE = createRequest.PhoneNumber;
                     contact.DEACTIVATED = "N";
-                    contact.CREATED_BY = "fduplessis";
+                    contact.CREATED_BY = createRequest.user_id; 
                     contact.CONTACT_NO = (await registerLogic.GetNextRegisterNumberByDealerIdAndFlag(createRequest.DealerID, "C", null)).NEXT_NUMBER; 
                     contact.General_Info_Communication = "N";
                     contact.Promotional_Info_Communication = "N";
                     contact.PREF_LANGUAGE_ID = preferlang.Where(x => x.CODE == "ENG").FirstOrDefault().ID;
+                    contact.DATE_CREATED = DateTime.Now;
+                    contact.MODIFIED_BY = createRequest.user_id;
+                    contact.DATE_MODIFIED = DateTime.Now;
+                    contact.CONTACT_ACTIVE_YN = "Y";
 
                     data.CONTACTS.Add(contact);
                     data.SaveChanges();
+
+                    if (contact?.ID > 0) //create contact user
+                    {
+                        ContactUserDto contactUserDto = new ContactUserDto();
+                        contactUserDto.IdContact = contact.ID;
+                        contactUserDto.IdUser = createRequest.iduser;
+                        contactUserDto.DEALER_ID = createRequest.DealerID;
+                        contactUserDto.USER_ID = createRequest.user_id;
+                        contactUserDto.CONTACT_NO = (int)contact.CONTACT_NO;
+                         
+                        var contactUto = (await contactuserLogic.CreateAsync(new Shared.RequestObjects.CreateRequest<ContactUserDto>(contactUserDto))).Item;
+                    } 
 
                     return contact != null ? MapToDto(contact) : null;
                 }

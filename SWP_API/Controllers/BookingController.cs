@@ -42,13 +42,13 @@ namespace SWP_API.Controllers
 
                 BookingResponse response = new BookingResponse();
 
-                var userID_Default = ConfigurationManager.AppSettings["userID_Default"]; //mianly used for email username and password , can be used for other things like adding a user that created the booking
-                var dealerID_Default = ConfigurationManager.AppSettings["dealerID_Default"];  //used to get email settings from params  
+                //var userID_Default = ConfigurationManager.AppSettings["userID_Default"]; //mianly used for email username and password , can be used for other things like adding a user that created the booking
+                //var dealerID_Default = ConfigurationManager.AppSettings["dealerID_Default"];  //used to get email settings from params  
 
-                if (userID_Default.IsNullOrWhitespace())
-                {
-                    return BadRequest("userID_Default not found in web.config");
-                }
+                //if (userID_Default.IsNullOrWhitespace())
+                //{
+                //    return BadRequest("userID_Default not found in web.config");
+                //}
 
                 if (!ModelState.IsValid)
                 {
@@ -115,7 +115,7 @@ namespace SWP_API.Controllers
                     using (var contactlogiic = new ContactLogic())
                     {
 
-                        var user = await userlogic.GetByUserID(userID_Default.ToInt());
+                       
                         var dealer = await dealerlogic.GetByDealerID(new DealerDto { DEALER_ID = bookingCreateRequest.DealerID });
 
                         if(dealer == null)
@@ -123,7 +123,37 @@ namespace SWP_API.Controllers
                             log.FullResponse = $@"Dealer not found:{bookingCreateRequest.DealerID}";
                             log = await SharedMethods.DoAPILog(log);
                             return BadRequest($@"Dealer not found.");
-                        }   
+                        }
+
+                        var user = await userlogic.GetByUserIDandDealerID("fduplessis", dealer.DEALER_ID);
+                        if (user == null)
+                        {
+                            UserDto adminuser = new UserDto
+                            {
+
+                                DEALER_ID = dealer.DEALER_ID,
+                                USER_ID = "fduplessis",
+                                USER_NAME = "System",
+                                LAST_NAME = "System",
+                                FIRST_NAME = "System",
+                                CELLPHONE = null,
+                                TELH_NUMBER = null,
+                                EMAIL_ADDRESS = null,
+                                PASSWORD = "System",
+                                TITLE = "Mr",
+                                SALES_MANAGER_YN = "Y",
+                                SALES_EXEC_YN = "Y",
+                                MASTER_USER_YN = "Y",
+                                DP_YN = "Y",
+                                STOCK_CONTROLLER_YN = "Y",
+                                REMINDERS_YN = "N",
+                                DELETED_YN = "N",
+                                ACTIVE_YN = "Y",
+                                ROLE_CODE = "DEAPRI"
+                            };
+
+                            user = await userlogic.CreateUser(adminuser);
+                        }
 
                         if (bookingCreateRequest.Title.Length == 0 || bookingCreateRequest.FirstName.Length == 0 || bookingCreateRequest.LastName.Length == 0 ||
                             bookingCreateRequest.EmailAddress.Length == 0)
@@ -187,7 +217,10 @@ namespace SWP_API.Controllers
                             Integration_Company = integrationClient.INTEGRATION_COMPANY,
                             LEAD_CategoryDescription = "SWP_API",
                             ID_Number = "",
-                            Lead_Text = "New Contact Created"
+                            Lead_Text = "New Contact Created",
+                            Dealer_ID = dealer.DEALER_ID,
+                            User_ID = user.USER_ID,
+                            IdUser = user.ID,
                         };
 
                         var leadresponse = await leadlogic.CheckIfLeadExistsWithIDLastNameEmailMobile(leadsRequest);
@@ -198,6 +231,10 @@ namespace SWP_API.Controllers
                             log = await SharedMethods.DoAPILog(log);
                             return BadRequest($@"Error creating lead.");
                         }
+
+                        bookingCreateRequest.leadid = leadresponse.SWP_Lead_ID;
+                        bookingCreateRequest.userid = user.USER_ID;
+                        bookingCreateRequest.iduser = user.ID;  
 
                         #endregion
                         //check if contact exists , if not create new contact
@@ -228,7 +265,7 @@ namespace SWP_API.Controllers
                             endDate = bookingCreateRequest.End,
                             startdate = bookingCreateRequest.Begin,
                             idContact = contact.ID,
-                            idUser_defualt = userID_Default.ToInt(),
+                            idUser_defualt = user.ID,
                         };
                         var task = await tasklogic.CreateTask(taskRequest);
 
@@ -274,7 +311,7 @@ namespace SWP_API.Controllers
 
                             #region send email 
 
-                            EmailHub.EmailHub emailHub = new EmailHub.EmailHub(userID_Default.ToInt());
+                            EmailHub.EmailHub emailHub = new EmailHub.EmailHub(user.ID);
                             EmailResponse emailResponse = new EmailResponse();
 
 
@@ -296,13 +333,13 @@ namespace SWP_API.Controllers
                                     Body = emailBody,
                                     ToRecipients = new List<string>() { contact.EMAIL },
                                     Subject = "Test drive booking confirmation",
-                                    LocalIdUser = userID_Default.ToInt(),
+                                    LocalIdUser = user.ID,
                                     LocalUsername = user.EMAIL_ADDRESS,
                                     LocalPassword = user.PASSWORD,
                                     HasAttachment = false,
 
                                     ShouldSend = true,
-                                    LocalIdDealer = dealerID_Default.ToInt(),
+                                    LocalIdDealer = dealer.DEALER_ID,
                                     RequiresAPIBase = true,
                                     dealerID = bookingCreateRequest.DealerID
                                 });
@@ -340,13 +377,13 @@ namespace SWP_API.Controllers
                                                 Body = emailBody,
                                                 ToRecipients = new List<string>() { dealerSalesRep.EMAIL_ADDRESS },
                                                 Subject = "Test drive booking confirmation",
-                                                LocalIdUser = userID_Default.ToInt(),
+                                                LocalIdUser = user.ID,
                                                 LocalUsername = user.EMAIL_ADDRESS,
                                                 LocalPassword = user.PASSWORD,
                                                 HasAttachment = false,
 
                                                 ShouldSend = true,
-                                                LocalIdDealer = dealerID_Default.ToInt(),
+                                                LocalIdDealer = dealer.DEALER_ID,
                                                 RequiresAPIBase = true,
                                                 dealerID = bookingCreateRequest.DealerID
                                             });
@@ -409,13 +446,13 @@ namespace SWP_API.Controllers
                                     Body = emailBody,
                                     ToRecipients = new List<string>() { contact.EMAIL },
                                     Subject = "Test drive booking confirmation",
-                                    LocalIdUser = userID_Default.ToInt(),
+                                    LocalIdUser = user.ID,
                                     Attachments = new List<string>() { calanderICSLocation },
                                     HasAttachment = true,
                                     ShouldSend = true,
                                     LocalUsername = user.EMAIL_ADDRESS,
                                     LocalPassword = user.PASSWORD,
-                                    LocalIdDealer = dealerID_Default.ToInt(),
+                                    LocalIdDealer = dealer.DEALER_ID,
                                     RequiresAPIBase = true,
                                     dealerID = bookingCreateRequest.DealerID
                                 });
