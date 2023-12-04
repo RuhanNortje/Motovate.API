@@ -220,8 +220,13 @@ namespace SWP_API.Controllers
                                 {
                                     response.User.Action = HashDashCusDto.ActionTaken.created;
 
+
                                 }
-                                return BadRequest($@"User with details {request.User.USER_ID} not found.");
+                                else
+                                {
+                                    response.User.Action = HashDashCusDto.ActionTaken.error;
+                                    response.User.errorMessage = $@"Failed to create {request.User.USER_ID}";
+                                }
                             }
                             else
                             {
@@ -240,12 +245,18 @@ namespace SWP_API.Controllers
                             }
                             response.User.MOTMRefenceNo = userDto.USER_ID;
                             response.User.MOTMReferenceID = userDto.ID.ToString();
+
+                            if(response.User.Action == HashDashCusDto.ActionTaken.error)
+                            {
+                                return BadRequest(JsonConvert.SerializeObject(response));
+                            }
                         }
                         catch (Exception ex)
                         {
                             response.User.Action = HashDashCusDto.ActionTaken.error;
                             response.User.errorMessage = $@"Failed to process user information. Error: {ex.Message} - {ex.InnerException}";
                             response.ProcessStatus = "Failed";
+                            return BadRequest(JsonConvert.SerializeObject(response));
                         }
                     }
                     #endregion
@@ -254,6 +265,7 @@ namespace SWP_API.Controllers
                     using (var contactLogic = new ContactLogic())
                     using (var contactUsersLogic = new ContactUserLogic())
                     using (var registerLogic = new RegisterLogic())
+                        using(var titleLogic = new TitleLogic())
                     {
                         response.Contact = new BaseActionRespnse();
                         try
@@ -291,7 +303,7 @@ namespace SWP_API.Controllers
                                     DATE_MODIFIED = DateTime.Now,
                                     CREATED_BY = userDto.USER_ID,
                                     MODIFIED_BY = userDto.USER_ID,
-                                    IdTitle = (int)request.Contact.TITLE,
+                                    IdTitle = (await titleLogic.GetByAbbreviation($@"{request.Contact.TITLE}."))?.IdTitle,
                                     IdCreatedBy = userDto.ID,
                                     INTERNET_ACCESS = "None"
                                 };
@@ -343,26 +355,62 @@ namespace SWP_API.Controllers
                                     if (foundContact.HD_ID.IsNullOrWhitespace())
                                     {
                                         //Validate if the user is still the same or do we need a transfer
-                                        contactUserDto = await contactUsersLogic.GetByContactId(foundContact.ID);
-                                        if (contactUserDto?.IdUser != userDto.ID)
+                                        List<ContactUserDto> sharedContactUsers = await contactUsersLogic.GetByContactId(foundContact.ID);
+                                        if (sharedContactUsers?.Any(x => x.IdUser == userDto.ID) == false)
                                         {
-                                            if (await contactLogic.TransferContacts(dealerDto.DEALER_ID, contactUserDto.USER_ID, userDto.USER_ID, contactDto))
+                                            //No transfer add to share list in contact users
+                                            //if (await contactLogic.TransferContacts(dealerDto.DEALER_ID, contactUserDto.USER_ID, userDto.USER_ID, contactDto))
+                                            //{
+                                            //    response.Contact.Action = HashDashCusDto.ActionTaken.transfer;
+                                            //    //Assign HD_ID to contact
+                                            //    contactDto.HD_ID = request.Contact.HD_Contact_ID;
+                                            //    contactDto.DATE_MODIFIED = DateTime.Now;
+                                            //    contactDto.MODIFIED_BY = "MOTM_API";
+                                            //    contactDto = (await contactLogic.UpdateAsync(new Shared.RequestObjects.UpdateRequest<ContactDto>(contactDto.ID, contactDto))).Item;
+                                            //}
+                                            //else
+                                            //{
+                                            //    response.Contact.Action = HashDashCusDto.ActionTaken.error;
+                                            //    response.Contact.errorMessage = $@"Failed to complete contact transfer from {contactUserDto.USER_ID} to {userDto.USER_ID}. CU_ID:{contactUserDto.ID}";
+                                            //    response.ProcessStatus = "Failed";
+                                            //}
+
+                                            //Share this contact 
+                                            //Add contact user
+                                            ContactUserDto sharedContactUserDto = new ContactUserDto()
                                             {
-                                                response.Contact.Action = HashDashCusDto.ActionTaken.transfer;
-                                                //Assign HD_ID to contact
-                                                contactDto.HD_ID = request.Contact.HD_Contact_ID;
-                                                contactDto.DATE_MODIFIED = DateTime.Now;
-                                                contactDto.MODIFIED_BY = "MOTM_API";
-                                                contactDto = (await contactLogic.UpdateAsync(new Shared.RequestObjects.UpdateRequest<ContactDto>(contactDto.ID, contactDto))).Item;
+                                                DEALER_ID = dealerDto.DEALER_ID,
+                                                CONTACT_NO = (int)foundContact.CONTACT_NO,
+                                                USER_ID = userDto.USER_ID,
+                                                IdUser = userDto.ID,
+                                                IdContact = foundContact.ID
+                                            };
+                                            sharedContactUserDto = (await contactUsersLogic.CreateAsync(new Shared.RequestObjects.CreateRequest<ContactUserDto>(sharedContactUserDto))).Item;
+                                            if (sharedContactUserDto?.ID <= 0)
+                                            {
+                                                response.Contact.Action = HashDashCusDto.ActionTaken.error;
+                                                response.Contact.errorMessage = $@"Failed to share this contact with user {userDto.USER_ID}. ContactUserJson:{JsonConvert.SerializeObject(sharedContactUserDto)}";
+                                                response.ProcessStatus = "Failed";
                                             }
                                             else
                                             {
-                                                response.Contact.Action = HashDashCusDto.ActionTaken.error;
-                                                response.Contact.errorMessage = $@"Failed to complete contact transfer from {contactUserDto.USER_ID} to {userDto.USER_ID}. CU_ID:{contactUserDto.ID}";
-                                                response.ProcessStatus = "Failed";
+                                                response.Contact.Action = HashDashCusDto.ActionTaken.updated;
                                             }
                                         }
-
+                                       
+                                        contactDto = foundContact;
+                                        contactDto.HD_ID = request.Contact.HD_Contact_ID;
+                                        contactDto = (await contactLogic.UpdateAsync(new Shared.RequestObjects.UpdateRequest<ContactDto>(contactDto.ID, contactDto))).Item;
+                                        if(contactDto?.ID <= 0)
+                                        {
+                                            response.Contact.Action = HashDashCusDto.ActionTaken.error;
+                                            response.Contact.errorMessage = $@"Failed to update contact with HD_ID {contactDto.HD_ID}";
+                                            response.ProcessStatus = "Failed";
+                                        }
+                                        else
+                                        {
+                                            response.Contact.Action = HashDashCusDto.ActionTaken.updated;
+                                        }
 
 
                                     }
@@ -371,7 +419,7 @@ namespace SWP_API.Controllers
                                         response.Contact.Action = HashDashCusDto.ActionTaken.error;
                                         response.Contact.errorMessage = $@"Already found a contact with the same credentials. HD_ID: {foundContact.HD_ID}. FoundContactJson:{JsonConvert.SerializeObject(foundContact)}";
                                         response.ProcessStatus = "Failed";
-                                        return Ok(response);
+                                      
                                     }
                                 }
 
@@ -380,27 +428,33 @@ namespace SWP_API.Controllers
                             }
                             else
                             {
-                                userDto.FIRST_NAME = request.User.FIRST_NAME;
-                                userDto.LAST_NAME = request.User.LAST_NAME;
-                                userDto.CELLPHONE = request.User.CELLPHONE;
-                                userDto.EMAIL_ADDRESS = request.User.EMAIL_ADDRESS;
-                                userDto.IDNUMBER = request.User.IDNUMBER;
-                                userDto.DEPARTMENT = $@"{request.User.Department}";
-                                userDto.LAST_CHANGE = DateTime.Now;
-                                userDto.LAST_CHANGE_BY = "MOTM_API";
+                                //contactDto.FIRST_NAME = request.User.FIRST_NAME;
+                                //contactDto.LAST_NAME = request.User.LAST_NAME;
+                                //contactDto.MOBILE = request.User.CELLPHONE;
+                                //contactDto.EMAIL = request.User.EMAIL_ADDRESS;
+                                //contactDto.ID_NUMBER = request.User.IDNUMBER;
+                                //contactDto.DATE_MODIFIED = DateTime.Now;
+                                //contactDto.MODIFIED_BY = "MOTM_API";
 
-                                contactDto = (await contactLogic.UpdateAsync(new Shared.RequestObjects.UpdateRequest<ContactDto>(contactDto.ID, contactDto))).Item;
+                                //contactDto = (await contactLogic.UpdateAsync(new Shared.RequestObjects.UpdateRequest<ContactDto>(contactDto.ID, contactDto))).Item;
 
-                                response.Contact.Action = HashDashCusDto.ActionTaken.updated;
+                                //response.Contact.Action = HashDashCusDto.ActionTaken.updated;
+                                response.Contact.Action = HashDashCusDto.ActionTaken.found;
                             }
                             response.Contact.MOTMRefenceNo = contactDto.CONTACT_NO.ToString();
                             response.Contact.MOTMReferenceID = contactDto.ID.ToString();
+
+                            if(response.Contact.Action == HashDashCusDto.ActionTaken.error)
+                            {
+                                return BadRequest(JsonConvert.SerializeObject(response));
+                            }
                         }
                         catch (Exception ex)
                         {
-                            response.User.Action = HashDashCusDto.ActionTaken.error;
-                            response.User.errorMessage = $@"Failed to process user information. Error: {ex.Message} - {ex.InnerException}";
+                            response.Contact.Action = HashDashCusDto.ActionTaken.error;
+                            response.Contact.errorMessage = $@"Failed to process contact information. Error: {ex.Message} - {ex.InnerException}";
                             response.ProcessStatus = "Failed";
+                            return BadRequest(JsonConvert.SerializeObject(response));
                         }
                     }
 
@@ -487,8 +541,8 @@ namespace SWP_API.Controllers
                                 //ENGINE_NO = request.Quote.ENG_NO,
                                 //EXT_COLOUR_CODE = request.Quote.COLOUR_CODE,
                                 //EXT_COLOUR_DESC = request.Quote.COLOUR_DESC,
-                                //INT_TRIM_CODE = request.Quote.TRIM_CODE,
-                                //INT_TRIM_DESC = request.Quote.TRIM_DESC,
+                                INT_TRIM_CODE = "",
+                                INT_TRIM_DESC = "",
                                 //STOCK_NO = request.Quote.STOCK_NO,
                                 //REG_NO = request.Quote.REG_NO,
                                 IdContact = contactDto.ID,

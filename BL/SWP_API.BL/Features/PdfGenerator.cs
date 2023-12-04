@@ -124,7 +124,7 @@ namespace SWP_API.BL.Features
                 PrepXmlNode(xmlDocument, xmlRoot, "INT_PICNAME", quoteDto.INT_PICNAME);
                 PrepXmlNode(xmlDocument, xmlRoot, "CUSTOMER_ORDER_NUMBER", quoteDto.CUSTOMER_ORDER_NUMBER);
 
-                PrepXmlNode(xmlDocument, xmlRoot, "ORDER_TYPE", (await lookupLogic.GetByIdAsync(new Shared.RequestObjects.GetByIdRequest<LookupDto>(quoteDto.ORDER_TYPE_ID)))?.Item.DESCRIPTION);
+                PrepXmlNode(xmlDocument, xmlRoot, "ORDER_TYPE", lookups.FirstOrDefault(p => p.ID == quoteDto.PRICE_CATEGORY_ID)?.DESCRIPTION);
                 PrepXmlNode(xmlDocument, xmlRoot, "FREEDOM_OF_CHOICE", quoteDto.FREEDOM_OF_CHOICE);
                 PrepXmlNode(xmlDocument, xmlRoot, "REG_AUTHORITY", quoteDto.REG_AUTHORITY);
 

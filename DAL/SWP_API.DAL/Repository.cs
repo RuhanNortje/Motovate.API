@@ -180,9 +180,9 @@ namespace SWP_API.DAL
             throw new NotImplementedException();
         }
 
-        public Task<IQueryable<TEntity>> SearchForAsync(Expression<Func<TEntity, bool>> predicate)
-        {
-            return (Task<IQueryable<TEntity>>)DbSet.Where(predicate);
-        }
+        //public Task<IQueryable<TEntity>> SearchForAsync(Expression<Func<TEntity, bool>> predicate)
+        //{
+        //    return (Task<IQueryable<TEntity>>)DbSet.Where(predicate);
+        //}
     }
 }

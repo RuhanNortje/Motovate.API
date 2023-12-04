@@ -44,7 +44,7 @@ namespace SWP_API.IXApi
             //Alter URL to match criteria
             //https://stock.service.ix.co.za/api/v1.0/list/feed/HashDash235/H4shD4sh!/active
 
-
+            Vehicles foundVehicle = null;
             GetFeedRequest.FeedType FeedType = GetFeedRequest.FeedType.Active;
             string NewURL;
 
@@ -55,7 +55,9 @@ namespace SWP_API.IXApi
             if (webResponse.IsSuccessful)
             {
                 var feedResponse = JsonConvert.DeserializeObject<GetFeedResonse>(webResponse.Content);
-                return  feedResponse.result.FirstOrDefault(x => x.vin == Request.vin && x.stockCode == Request.StockNo);
+                foundVehicle = feedResponse.result.FirstOrDefault(x => x.vin == Request.vin && x.stockCode == Request.StockNo);
+                if(foundVehicle != null)
+                    return foundVehicle;
 
             }
 
@@ -67,7 +69,9 @@ namespace SWP_API.IXApi
             if (webResponse.IsSuccessful)
             {
                 var feedResponse = JsonConvert.DeserializeObject<GetFeedResonse>(invalidWebResponse.Content);
-                return feedResponse.result.FirstOrDefault(x => x.vin == Request.vin && x.stockCode == Request.StockNo);
+                foundVehicle = feedResponse.result.FirstOrDefault(x => x.vin == Request.vin && x.stockCode == Request.StockNo);
+                if (foundVehicle != null)
+                    return foundVehicle;
 
             }
 
@@ -79,7 +83,9 @@ namespace SWP_API.IXApi
             if (webResponse.IsSuccessful)
             {
                 var feedResponse = JsonConvert.DeserializeObject<GetFeedResonse>(ExcludedWebResponse.Content);
-                return feedResponse.result.FirstOrDefault(x => x.vin == Request.vin && x.stockCode == Request.StockNo);
+                foundVehicle = feedResponse.result.FirstOrDefault(x => x.vin == Request.vin && x.stockCode == Request.StockNo);
+                if (foundVehicle != null)
+                    return foundVehicle;
 
             }
 
@@ -98,8 +104,7 @@ namespace SWP_API.IXApi
                 var client = new RestClient(url);
                 var request = new RestRequest();
                 request.Method = method;
-                request.AddHeader("cache-control", "no-cache");
-                request.AddHeader("content-type", "application/json");
+              
                 return await client.ExecuteAsync(request);
             }
             catch (Exception ex)

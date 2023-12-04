@@ -3,6 +3,7 @@ using SWP_API.Models;
 using SWP_API.Shared.Handlers;
 using System;
 using System.Collections.Generic;
+using System.Data.Entity;
 using System.Data.Entity.Validation;
 using System.Linq;
 using System.Text;
@@ -12,12 +13,16 @@ namespace SWP_API.BL
 {
     public class ContactUserLogic : LogicBase<ContactUserDto, CONTACT_USERS>
     {
-        public async Task<ContactUserDto> GetByContactId(int contactId)
+        public async Task<List<ContactUserDto>> GetByContactId(int contactId)
         {
             try
             {
-                var model = await Repository.SearchFirstAsync(p => p.IdContact == contactId);
-                return model != null ? MapToDto(model) : null;
+                using (var data = new SWPEntities())
+                {
+                    var model = await data.CONTACT_USERS.Where(p => p.IdContact == contactId).ToListAsync();
+
+                    return model != null ? model.Select(x => MapToDto(x)).ToList() : null;
+                }
             }
             catch (DbEntityValidationException dbx)
             {

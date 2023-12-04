@@ -18,6 +18,6 @@ namespace SWP_API.DAL.Interfaces
         Task<IQueryable<TEntity>> GetAllAsync();
         Task<TEntity> GetAsync(object key);
         Task<TEntity> SearchFirstAsync(Expression<Func<TEntity, bool>> predicate);
-        Task<IQueryable<TEntity>> SearchForAsync(Expression<Func<TEntity, bool>> predicate);
+        //Task<IQueryable<TEntity>> SearchForAsync(Expression<Func<TEntity, bool>> predicate);
     }
 }

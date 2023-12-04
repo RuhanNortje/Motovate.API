@@ -18,17 +18,20 @@ namespace SWP_API.BL
         {
             try
             {
-                var dtos = new List<ParameterDto>();
-                var models = (await Repository.SearchForAsync(p => p.DEALER_ID == 0 || p.DEALER_ID == dealerId))
-                    .OrderByDescending(p => p.DEALER_ID)
-                    .GroupBy(p => p.CODE)
-                    .SelectMany(p => p)
-                    .ToList();
-                if (models.Any())
+                using (var data = new SWPEntities())
                 {
-                    dtos.AddRange(models.Select(model => MapToDto(model)));
+                    var dtos = new List<ParameterDto>();
+                    var models = await data.PARAMS_PRO.Where(p => p.DEALER_ID == 0 || p.DEALER_ID == dealerId)
+                        .OrderByDescending(p => p.DEALER_ID)
+                        .GroupBy(p => p.CODE)
+                        .SelectMany(p => p)
+                        .ToListAsync();
+                    if (models.Any())
+                    {
+                        dtos.AddRange(models.Select(model => MapToDto(model)));
+                    }
+                    return dtos;
                 }
-                return dtos;
             }
             catch (DbEntityValidationException dbx)
             {

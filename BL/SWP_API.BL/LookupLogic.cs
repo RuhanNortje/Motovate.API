@@ -3,6 +3,7 @@ using SWP_API.Models;
 using SWP_API.Shared.Handlers;
 using System;
 using System.Collections.Generic;
+using System.Data.Entity;
 using System.Data.Entity.Validation;
 using System.Linq;
 using System.Text;
@@ -47,18 +48,20 @@ namespace SWP_API.BL
         {
             try
             {
-                var dtos = new List<LookupDto>();
-                var models = (await Repository.SearchForAsync(
-                        p => p.DEALER_ID == 0 || p.DEALER_ID == dealerId))
-                    .OrderByDescending(p => p.DEALER_ID)
-                    .GroupBy(p => p.CODE)
-                    .SelectMany(p => p)
-                    .ToList();
-                if (models.Any())
+                using (var data = new SWPEntities())
                 {
-                    dtos.AddRange(models.Select(model => MapToDto(model)));
+                    var dtos = new List<LookupDto>();
+                    var models = await data.LOOKUPS.Where(p => p.DEALER_ID == 0 || p.DEALER_ID == dealerId)
+                        .OrderByDescending(p => p.DEALER_ID)
+                        .GroupBy(p => p.CODE)
+                        .SelectMany(p => p)
+                        .ToListAsync();
+                    if (models.Any())
+                    {
+                        dtos.AddRange(models.Select(model => MapToDto(model)));
+                    }
+                    return dtos;
                 }
-                return dtos;
             }
             catch (DbEntityValidationException dbx)
             {

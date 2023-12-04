@@ -1405,3 +1405,978 @@ MyComputer
 2023-12-01 11:36:59.0312 Debug Closing logging configuration...
 2023-12-01 11:36:59.0494 Debug Finished closing logging configuration.
 2023-12-01 11:36:59.0494 Info LogFactory has been closed.
+2023-12-04 10:09:12.4164 Info Message Template Auto Format enabled
+2023-12-04 10:09:12.4952 Debug Adding target NLog.Targets.ColoredConsoleTarget(Name=consolelog)
+2023-12-04 10:09:12.4952 Info Registered target NLog.Targets.ColoredConsoleTarget(Name=consolelog)
+2023-12-04 10:09:12.4952 Debug Adding target NLog.Targets.FileTarget(Name=filelog)
+2023-12-04 10:09:12.4952 Info Registered target NLog.Targets.FileTarget(Name=filelog)
+2023-12-04 10:09:12.4952 Debug Adding target NLog.Targets.EventLogTarget(Name=eventlog)
+2023-12-04 10:09:12.4952 Info Registered target NLog.Targets.EventLogTarget(Name=eventlog)
+2023-12-04 10:09:12.5142 Debug Object reflection needed to resolve type: NLog.Targets.DatabaseTarget, NLog.Database
+2023-12-04 10:09:12.5142 Debug Object reflection needed to configure instance of type: NLog.Targets.DatabaseTarget
+2023-12-04 10:09:12.5142 Debug Object reflection needed to create instance of type: NLog.Targets.DatabaseParameterInfo
+2023-12-04 10:09:12.5361 Debug Adding target NLog.Targets.DatabaseTarget(Name=databaselog)
+2023-12-04 10:09:12.5361 Info Registered target NLog.Targets.DatabaseTarget(Name=databaselog)
+2023-12-04 10:09:12.5540 Debug Watching file-filter 'NLog.config' in directory: C:\SWP_API\SWP_API
+2023-12-04 10:09:12.5540 Debug --- NLog configuration dump ---
+2023-12-04 10:09:12.5540 Debug Targets:
+2023-12-04 10:09:12.5540 Debug ColoredConsoleTarget(Name=consolelog)
+2023-12-04 10:09:12.5540 Debug FileTarget(Name=filelog)
+2023-12-04 10:09:12.5540 Debug EventLogTarget(Name=eventlog)
+2023-12-04 10:09:12.5540 Debug DatabaseTarget(Name=databaselog)
+2023-12-04 10:09:12.5540 Debug Rules:
+2023-12-04 10:09:12.5590 Debug logNamePattern: (:All) levels: [ Info Warn Error Fatal ] writeTo: [ filelog ]
+2023-12-04 10:09:12.5590 Debug logNamePattern: (:All) levels: [ Info Warn Error Fatal ] writeTo: [ databaselog ]
+2023-12-04 10:09:12.5590 Debug --- End of NLog configuration dump ---
+2023-12-04 10:09:12.5590 Info LogManager.ThrowExceptions = true can crash the application! Use only for unit-testing and last resort troubleshooting.
+2023-12-04 10:09:12.5590 Info Validating config: TargetNames=filelog, databaselog, ConfigItems=62, FilePath=C:\SWP_API\SWP_API\NLog.config
+2023-12-04 10:09:12.5590 Debug Unused target checking is started... Rule Count: 2, Target Count: 4
+2023-12-04 10:09:12.5750 Warn Unused target detected. Add a rule for this target to the configuration. TargetName: consolelog
+2023-12-04 10:09:12.5750 Warn Unused target detected. Add a rule for this target to the configuration. TargetName: eventlog
+2023-12-04 10:09:12.5750 Debug Unused target checking is completed. Total Rule Count: 2, Total Target Count: 4, Unused Target Count: 2
+2023-12-04 10:09:12.5899 Error EventLogTarget(Name=eventlog): Error when connecting to EventLog. Source=Wcf in Log=Application Exception: System.Security.SecurityException: The source was not found, but some or all event logs could not be searched.  Inaccessible logs: Security, State.
+   at System.Diagnostics.EventLog.FindSourceRegistration(String source, String machineName, Boolean readOnly, Boolean wantToCreate)
+   at System.Diagnostics.EventLog.SourceExists(String source, String machineName, Boolean wantToCreate)
+   at NLog.Targets.EventLogTarget.EventLogWrapper.SourceExists(String source, String machineName)
+   at NLog.Targets.EventLogTarget.CreateEventSourceIfNeeded(String fixedSource, Boolean alwaysThrowError)
+The Zone of the assembly that failed was:
+MyComputer
+2023-12-04 10:10:36.8502 Debug Targets configured when LogLevel >= Info for Logger: SWP_API.ErrorHandler.Services.Logging.NLog.NLogLogger
+2023-12-04 10:10:36.8502 Debug Logger SWP_API.ErrorHandler.Services.Logging.NLog.NLogLogger [Info] => filelog databaselog
+2023-12-04 10:10:36.8502 Debug Logger SWP_API.ErrorHandler.Services.Logging.NLog.NLogLogger [Warn] => filelog databaselog
+2023-12-04 10:10:36.8502 Debug Logger SWP_API.ErrorHandler.Services.Logging.NLog.NLogLogger [Error] => filelog databaselog
+2023-12-04 10:10:36.8502 Debug Logger SWP_API.ErrorHandler.Services.Logging.NLog.NLogLogger [Fatal] => filelog databaselog
+2023-12-04 10:21:05.2061 Info Configuration file change detected! Reloading in 1000ms...
+2023-12-04 10:21:06.2116 Info Reloading configuration...
+2023-12-04 10:21:06.2225 Info Loading NLog config from XML file: C:\SWP_API\SWP_API\NLog.config
+2023-12-04 10:21:06.2225 Info Message Template Auto Format enabled
+2023-12-04 10:21:06.2225 Debug Adding target NLog.Targets.ColoredConsoleTarget(Name=consolelog)
+2023-12-04 10:21:06.2225 Info Registered target NLog.Targets.ColoredConsoleTarget(Name=consolelog)
+2023-12-04 10:21:06.2225 Debug Adding target NLog.Targets.FileTarget(Name=filelog)
+2023-12-04 10:21:06.2225 Info Registered target NLog.Targets.FileTarget(Name=filelog)
+2023-12-04 10:21:06.2225 Debug Adding target NLog.Targets.EventLogTarget(Name=eventlog)
+2023-12-04 10:21:06.2225 Info Registered target NLog.Targets.EventLogTarget(Name=eventlog)
+2023-12-04 10:21:06.2225 Debug Adding target NLog.Targets.DatabaseTarget(Name=databaselog)
+2023-12-04 10:21:06.2225 Info Registered target NLog.Targets.DatabaseTarget(Name=databaselog)
+2023-12-04 10:21:06.2225 Debug Stopping file watching for path 'C:\SWP_API\SWP_API' filter 'NLog.config'
+2023-12-04 10:21:06.2295 Info Closing old configuration.
+2023-12-04 10:21:06.2295 Debug LogFactory Flush with timeout=15 secs
+2023-12-04 10:21:06.2295 Debug Flush completed
+2023-12-04 10:21:06.2295 Debug Closing logging configuration...
+2023-12-04 10:21:06.2295 Debug Finished closing logging configuration.
+2023-12-04 10:21:06.2295 Debug Watching file-filter 'NLog.config' in directory: C:\SWP_API\SWP_API
+2023-12-04 10:21:06.2295 Debug --- NLog configuration dump ---
+2023-12-04 10:21:06.2295 Debug Targets:
+2023-12-04 10:21:06.2295 Debug ColoredConsoleTarget(Name=consolelog)
+2023-12-04 10:21:06.2295 Debug FileTarget(Name=filelog)
+2023-12-04 10:21:06.2295 Debug EventLogTarget(Name=eventlog)
+2023-12-04 10:21:06.2295 Debug DatabaseTarget(Name=databaselog)
+2023-12-04 10:21:06.2295 Debug Rules:
+2023-12-04 10:21:06.2295 Debug logNamePattern: (:All) levels: [ Info Warn Error Fatal ] writeTo: [ filelog ]
+2023-12-04 10:21:06.2295 Debug logNamePattern: (:All) levels: [ Info Warn Error Fatal ] writeTo: [ databaselog ]
+2023-12-04 10:21:06.2295 Debug --- End of NLog configuration dump ---
+2023-12-04 10:21:06.2295 Info LogManager.ThrowExceptions = true can crash the application! Use only for unit-testing and last resort troubleshooting.
+2023-12-04 10:21:06.2295 Info Validating config: TargetNames=filelog, databaselog, ConfigItems=62, FilePath=C:\SWP_API\SWP_API\NLog.config
+2023-12-04 10:21:06.2295 Debug Unused target checking is started... Rule Count: 2, Target Count: 4
+2023-12-04 10:21:06.2295 Warn Unused target detected. Add a rule for this target to the configuration. TargetName: consolelog
+2023-12-04 10:21:06.2455 Warn Unused target detected. Add a rule for this target to the configuration. TargetName: eventlog
+2023-12-04 10:21:06.2455 Debug Unused target checking is completed. Total Rule Count: 2, Total Target Count: 4, Unused Target Count: 2
+2023-12-04 10:21:06.2455 Error EventLogTarget(Name=eventlog): Error when connecting to EventLog. Source=Wcf in Log=Application Exception: System.Security.SecurityException: The source was not found, but some or all event logs could not be searched.  Inaccessible logs: Security, State.
+   at System.Diagnostics.EventLog.FindSourceRegistration(String source, String machineName, Boolean readOnly, Boolean wantToCreate)
+   at System.Diagnostics.EventLog.SourceExists(String source, String machineName, Boolean wantToCreate)
+   at NLog.Targets.EventLogTarget.EventLogWrapper.SourceExists(String source, String machineName)
+   at NLog.Targets.EventLogTarget.CreateEventSourceIfNeeded(String fixedSource, Boolean alwaysThrowError)
+The Zone of the assembly that failed was:
+MyComputer
+2023-12-04 10:21:06.2455 Warn NLog configuration reloaded, failed to be assigned Exception: System.Security.SecurityException: The source was not found, but some or all event logs could not be searched.  Inaccessible logs: Security, State.
+   at System.Diagnostics.EventLog.FindSourceRegistration(String source, String machineName, Boolean readOnly, Boolean wantToCreate)
+   at System.Diagnostics.EventLog.SourceExists(String source, String machineName, Boolean wantToCreate)
+   at NLog.Targets.EventLogTarget.EventLogWrapper.SourceExists(String source, String machineName)
+   at NLog.Targets.EventLogTarget.CreateEventSourceIfNeeded(String fixedSource, Boolean alwaysThrowError)
+   at NLog.Targets.Target.Initialize(LoggingConfiguration configuration)
+   at NLog.Targets.Target.NLog.Internal.ISupportsInitialize.Initialize(LoggingConfiguration configuration)
+   at NLog.Config.LoggingConfiguration.InitializeAll()
+   at NLog.LogFactory.RefreshExistingLoggers()
+   at NLog.LogFactory.set_Configuration(LoggingConfiguration value)
+   at NLog.Config.LoggingConfigurationWatchableFileLoader.ReloadConfigOnTimer(Object state)
+The Zone of the assembly that failed was:
+MyComputer
+2023-12-04 10:21:14.2187 Info Configuration file change detected! Reloading in 1000ms...
+2023-12-04 10:21:15.2345 Info Reloading configuration...
+2023-12-04 10:21:15.2345 Info Loading NLog config from XML file: C:\SWP_API\SWP_API\NLog.config
+2023-12-04 10:21:15.2345 Info Message Template Auto Format enabled
+2023-12-04 10:21:15.2345 Debug Adding target NLog.Targets.ColoredConsoleTarget(Name=consolelog)
+2023-12-04 10:21:15.2345 Info Registered target NLog.Targets.ColoredConsoleTarget(Name=consolelog)
+2023-12-04 10:21:15.2345 Debug Adding target NLog.Targets.FileTarget(Name=filelog)
+2023-12-04 10:21:15.2345 Info Registered target NLog.Targets.FileTarget(Name=filelog)
+2023-12-04 10:21:15.2345 Debug Adding target NLog.Targets.EventLogTarget(Name=eventlog)
+2023-12-04 10:21:15.2345 Info Registered target NLog.Targets.EventLogTarget(Name=eventlog)
+2023-12-04 10:21:15.2345 Debug Adding target NLog.Targets.DatabaseTarget(Name=databaselog)
+2023-12-04 10:21:15.2345 Info Registered target NLog.Targets.DatabaseTarget(Name=databaselog)
+2023-12-04 10:21:15.2345 Debug Stopping file watching for path 'C:\SWP_API\SWP_API' filter 'NLog.config'
+2023-12-04 10:21:15.2345 Info Closing old configuration.
+2023-12-04 10:21:15.2455 Debug LogFactory Flush with timeout=15 secs
+2023-12-04 10:21:15.2455 Debug Flush completed
+2023-12-04 10:21:15.2455 Debug Closing logging configuration...
+2023-12-04 10:21:15.2455 Debug Finished closing logging configuration.
+2023-12-04 10:21:15.2455 Debug Watching file-filter 'NLog.config' in directory: C:\SWP_API\SWP_API
+2023-12-04 10:21:15.2455 Debug --- NLog configuration dump ---
+2023-12-04 10:21:15.2455 Debug Targets:
+2023-12-04 10:21:15.2455 Debug ColoredConsoleTarget(Name=consolelog)
+2023-12-04 10:21:15.2455 Debug FileTarget(Name=filelog)
+2023-12-04 10:21:15.2455 Debug EventLogTarget(Name=eventlog)
+2023-12-04 10:21:15.2455 Debug DatabaseTarget(Name=databaselog)
+2023-12-04 10:21:15.2455 Debug Rules:
+2023-12-04 10:21:15.2455 Debug logNamePattern: (:All) levels: [ Info Warn Error Fatal ] writeTo: [ filelog ]
+2023-12-04 10:21:15.2455 Debug logNamePattern: (:All) levels: [ Info Warn Error Fatal ] writeTo: [ databaselog ]
+2023-12-04 10:21:15.2455 Debug --- End of NLog configuration dump ---
+2023-12-04 10:21:15.2455 Info LogManager.ThrowExceptions = true can crash the application! Use only for unit-testing and last resort troubleshooting.
+2023-12-04 10:21:15.2455 Info Validating config: TargetNames=filelog, databaselog, ConfigItems=62, FilePath=C:\SWP_API\SWP_API\NLog.config
+2023-12-04 10:21:15.2455 Debug Unused target checking is started... Rule Count: 2, Target Count: 4
+2023-12-04 10:21:15.2455 Warn Unused target detected. Add a rule for this target to the configuration. TargetName: consolelog
+2023-12-04 10:21:15.2455 Warn Unused target detected. Add a rule for this target to the configuration. TargetName: eventlog
+2023-12-04 10:21:15.2455 Debug Unused target checking is completed. Total Rule Count: 2, Total Target Count: 4, Unused Target Count: 2
+2023-12-04 10:21:15.2455 Error EventLogTarget(Name=eventlog): Error when connecting to EventLog. Source=Wcf in Log=Application Exception: System.Security.SecurityException: The source was not found, but some or all event logs could not be searched.  Inaccessible logs: Security, State.
+   at System.Diagnostics.EventLog.FindSourceRegistration(String source, String machineName, Boolean readOnly, Boolean wantToCreate)
+   at System.Diagnostics.EventLog.SourceExists(String source, String machineName, Boolean wantToCreate)
+   at NLog.Targets.EventLogTarget.EventLogWrapper.SourceExists(String source, String machineName)
+   at NLog.Targets.EventLogTarget.CreateEventSourceIfNeeded(String fixedSource, Boolean alwaysThrowError)
+The Zone of the assembly that failed was:
+MyComputer
+2023-12-04 10:21:15.2455 Warn NLog configuration reloaded, failed to be assigned Exception: System.Security.SecurityException: The source was not found, but some or all event logs could not be searched.  Inaccessible logs: Security, State.
+   at System.Diagnostics.EventLog.FindSourceRegistration(String source, String machineName, Boolean readOnly, Boolean wantToCreate)
+   at System.Diagnostics.EventLog.SourceExists(String source, String machineName, Boolean wantToCreate)
+   at NLog.Targets.EventLogTarget.EventLogWrapper.SourceExists(String source, String machineName)
+   at NLog.Targets.EventLogTarget.CreateEventSourceIfNeeded(String fixedSource, Boolean alwaysThrowError)
+   at NLog.Targets.Target.Initialize(LoggingConfiguration configuration)
+   at NLog.Targets.Target.NLog.Internal.ISupportsInitialize.Initialize(LoggingConfiguration configuration)
+   at NLog.Config.LoggingConfiguration.InitializeAll()
+   at NLog.LogFactory.RefreshExistingLoggers()
+   at NLog.LogFactory.set_Configuration(LoggingConfiguration value)
+   at NLog.Config.LoggingConfigurationWatchableFileLoader.ReloadConfigOnTimer(Object state)
+The Zone of the assembly that failed was:
+MyComputer
+2023-12-04 10:21:21.8752 Info Configuration file change detected! Reloading in 1000ms...
+2023-12-04 10:21:22.8887 Info Reloading configuration...
+2023-12-04 10:21:22.8887 Info Loading NLog config from XML file: C:\SWP_API\SWP_API\NLog.config
+2023-12-04 10:21:22.8887 Info Message Template Auto Format enabled
+2023-12-04 10:21:22.8887 Debug Adding target NLog.Targets.ColoredConsoleTarget(Name=consolelog)
+2023-12-04 10:21:22.8887 Info Registered target NLog.Targets.ColoredConsoleTarget(Name=consolelog)
+2023-12-04 10:21:22.8887 Debug Adding target NLog.Targets.FileTarget(Name=filelog)
+2023-12-04 10:21:22.8887 Info Registered target NLog.Targets.FileTarget(Name=filelog)
+2023-12-04 10:21:22.8887 Debug Adding target NLog.Targets.EventLogTarget(Name=eventlog)
+2023-12-04 10:21:22.8887 Info Registered target NLog.Targets.EventLogTarget(Name=eventlog)
+2023-12-04 10:21:22.8887 Debug Adding target NLog.Targets.DatabaseTarget(Name=databaselog)
+2023-12-04 10:21:22.8887 Info Registered target NLog.Targets.DatabaseTarget(Name=databaselog)
+2023-12-04 10:21:22.8887 Debug Stopping file watching for path 'C:\SWP_API\SWP_API' filter 'NLog.config'
+2023-12-04 10:21:22.8887 Info Closing old configuration.
+2023-12-04 10:21:22.8887 Debug LogFactory Flush with timeout=15 secs
+2023-12-04 10:21:22.8887 Debug Flush completed
+2023-12-04 10:21:22.9017 Debug Closing logging configuration...
+2023-12-04 10:21:22.9017 Debug Finished closing logging configuration.
+2023-12-04 10:21:22.9017 Debug Watching file-filter 'NLog.config' in directory: C:\SWP_API\SWP_API
+2023-12-04 10:21:22.9017 Debug --- NLog configuration dump ---
+2023-12-04 10:21:22.9017 Debug Targets:
+2023-12-04 10:21:22.9017 Debug ColoredConsoleTarget(Name=consolelog)
+2023-12-04 10:21:22.9017 Debug FileTarget(Name=filelog)
+2023-12-04 10:21:22.9017 Debug EventLogTarget(Name=eventlog)
+2023-12-04 10:21:22.9017 Debug DatabaseTarget(Name=databaselog)
+2023-12-04 10:21:22.9017 Debug Rules:
+2023-12-04 10:21:22.9017 Debug logNamePattern: (:All) levels: [ Info Warn Error Fatal ] writeTo: [ filelog ]
+2023-12-04 10:21:22.9017 Debug logNamePattern: (:All) levels: [ Info Warn Error Fatal ] writeTo: [ databaselog ]
+2023-12-04 10:21:22.9017 Debug --- End of NLog configuration dump ---
+2023-12-04 10:21:22.9017 Info LogManager.ThrowExceptions = true can crash the application! Use only for unit-testing and last resort troubleshooting.
+2023-12-04 10:21:22.9017 Info Validating config: TargetNames=filelog, databaselog, ConfigItems=62, FilePath=C:\SWP_API\SWP_API\NLog.config
+2023-12-04 10:21:22.9017 Debug Unused target checking is started... Rule Count: 2, Target Count: 4
+2023-12-04 10:21:22.9017 Warn Unused target detected. Add a rule for this target to the configuration. TargetName: consolelog
+2023-12-04 10:21:22.9017 Warn Unused target detected. Add a rule for this target to the configuration. TargetName: eventlog
+2023-12-04 10:21:22.9017 Debug Unused target checking is completed. Total Rule Count: 2, Total Target Count: 4, Unused Target Count: 2
+2023-12-04 10:21:22.9017 Error EventLogTarget(Name=eventlog): Error when connecting to EventLog. Source=Wcf in Log=Application Exception: System.Security.SecurityException: The source was not found, but some or all event logs could not be searched.  Inaccessible logs: Security, State.
+   at System.Diagnostics.EventLog.FindSourceRegistration(String source, String machineName, Boolean readOnly, Boolean wantToCreate)
+   at System.Diagnostics.EventLog.SourceExists(String source, String machineName, Boolean wantToCreate)
+   at NLog.Targets.EventLogTarget.EventLogWrapper.SourceExists(String source, String machineName)
+   at NLog.Targets.EventLogTarget.CreateEventSourceIfNeeded(String fixedSource, Boolean alwaysThrowError)
+The Zone of the assembly that failed was:
+MyComputer
+2023-12-04 10:21:22.9017 Warn NLog configuration reloaded, failed to be assigned Exception: System.Security.SecurityException: The source was not found, but some or all event logs could not be searched.  Inaccessible logs: Security, State.
+   at System.Diagnostics.EventLog.FindSourceRegistration(String source, String machineName, Boolean readOnly, Boolean wantToCreate)
+   at System.Diagnostics.EventLog.SourceExists(String source, String machineName, Boolean wantToCreate)
+   at NLog.Targets.EventLogTarget.EventLogWrapper.SourceExists(String source, String machineName)
+   at NLog.Targets.EventLogTarget.CreateEventSourceIfNeeded(String fixedSource, Boolean alwaysThrowError)
+   at NLog.Targets.Target.Initialize(LoggingConfiguration configuration)
+   at NLog.Targets.Target.NLog.Internal.ISupportsInitialize.Initialize(LoggingConfiguration configuration)
+   at NLog.Config.LoggingConfiguration.InitializeAll()
+   at NLog.LogFactory.RefreshExistingLoggers()
+   at NLog.LogFactory.set_Configuration(LoggingConfiguration value)
+   at NLog.Config.LoggingConfigurationWatchableFileLoader.ReloadConfigOnTimer(Object state)
+The Zone of the assembly that failed was:
+MyComputer
+2023-12-04 10:21:29.7711 Info Configuration file change detected! Reloading in 1000ms...
+2023-12-04 10:21:30.7848 Info Reloading configuration...
+2023-12-04 10:21:30.7848 Info Loading NLog config from XML file: C:\SWP_API\SWP_API\NLog.config
+2023-12-04 10:21:30.7848 Info Message Template Auto Format enabled
+2023-12-04 10:21:30.7848 Debug Adding target NLog.Targets.ColoredConsoleTarget(Name=consolelog)
+2023-12-04 10:21:30.7848 Info Registered target NLog.Targets.ColoredConsoleTarget(Name=consolelog)
+2023-12-04 10:21:30.7848 Debug Adding target NLog.Targets.FileTarget(Name=filelog)
+2023-12-04 10:21:30.7848 Info Registered target NLog.Targets.FileTarget(Name=filelog)
+2023-12-04 10:21:30.7848 Debug Adding target NLog.Targets.EventLogTarget(Name=eventlog)
+2023-12-04 10:21:30.7848 Info Registered target NLog.Targets.EventLogTarget(Name=eventlog)
+2023-12-04 10:21:30.7848 Debug Adding target NLog.Targets.DatabaseTarget(Name=databaselog)
+2023-12-04 10:21:30.7848 Info Registered target NLog.Targets.DatabaseTarget(Name=databaselog)
+2023-12-04 10:21:30.7848 Debug Stopping file watching for path 'C:\SWP_API\SWP_API' filter 'NLog.config'
+2023-12-04 10:21:30.7848 Info Closing old configuration.
+2023-12-04 10:21:30.7848 Debug LogFactory Flush with timeout=15 secs
+2023-12-04 10:21:30.7848 Debug Flush completed
+2023-12-04 10:21:30.7848 Debug Closing logging configuration...
+2023-12-04 10:21:30.7848 Debug Finished closing logging configuration.
+2023-12-04 10:21:30.7848 Debug Watching file-filter 'NLog.config' in directory: C:\SWP_API\SWP_API
+2023-12-04 10:21:30.7848 Debug --- NLog configuration dump ---
+2023-12-04 10:21:30.7848 Debug Targets:
+2023-12-04 10:21:30.7848 Debug ColoredConsoleTarget(Name=consolelog)
+2023-12-04 10:21:30.7848 Debug FileTarget(Name=filelog)
+2023-12-04 10:21:30.7848 Debug EventLogTarget(Name=eventlog)
+2023-12-04 10:21:30.7848 Debug DatabaseTarget(Name=databaselog)
+2023-12-04 10:21:30.7848 Debug Rules:
+2023-12-04 10:21:30.7927 Debug logNamePattern: (:All) levels: [ Info Warn Error Fatal ] writeTo: [ filelog ]
+2023-12-04 10:21:30.7927 Debug logNamePattern: (:All) levels: [ Info Warn Error Fatal ] writeTo: [ databaselog ]
+2023-12-04 10:21:30.7927 Debug --- End of NLog configuration dump ---
+2023-12-04 10:21:30.7927 Info LogManager.ThrowExceptions = true can crash the application! Use only for unit-testing and last resort troubleshooting.
+2023-12-04 10:21:30.7927 Info Validating config: TargetNames=filelog, databaselog, ConfigItems=62, FilePath=C:\SWP_API\SWP_API\NLog.config
+2023-12-04 10:21:30.7927 Debug Unused target checking is started... Rule Count: 2, Target Count: 4
+2023-12-04 10:21:30.7927 Warn Unused target detected. Add a rule for this target to the configuration. TargetName: consolelog
+2023-12-04 10:21:30.7927 Warn Unused target detected. Add a rule for this target to the configuration. TargetName: eventlog
+2023-12-04 10:21:30.7927 Debug Unused target checking is completed. Total Rule Count: 2, Total Target Count: 4, Unused Target Count: 2
+2023-12-04 10:21:30.7927 Error EventLogTarget(Name=eventlog): Error when connecting to EventLog. Source=Wcf in Log=Application Exception: System.Security.SecurityException: The source was not found, but some or all event logs could not be searched.  Inaccessible logs: Security, State.
+   at System.Diagnostics.EventLog.FindSourceRegistration(String source, String machineName, Boolean readOnly, Boolean wantToCreate)
+   at System.Diagnostics.EventLog.SourceExists(String source, String machineName, Boolean wantToCreate)
+   at NLog.Targets.EventLogTarget.EventLogWrapper.SourceExists(String source, String machineName)
+   at NLog.Targets.EventLogTarget.CreateEventSourceIfNeeded(String fixedSource, Boolean alwaysThrowError)
+The Zone of the assembly that failed was:
+MyComputer
+2023-12-04 10:21:30.7927 Warn NLog configuration reloaded, failed to be assigned Exception: System.Security.SecurityException: The source was not found, but some or all event logs could not be searched.  Inaccessible logs: Security, State.
+   at System.Diagnostics.EventLog.FindSourceRegistration(String source, String machineName, Boolean readOnly, Boolean wantToCreate)
+   at System.Diagnostics.EventLog.SourceExists(String source, String machineName, Boolean wantToCreate)
+   at NLog.Targets.EventLogTarget.EventLogWrapper.SourceExists(String source, String machineName)
+   at NLog.Targets.EventLogTarget.CreateEventSourceIfNeeded(String fixedSource, Boolean alwaysThrowError)
+   at NLog.Targets.Target.Initialize(LoggingConfiguration configuration)
+   at NLog.Targets.Target.NLog.Internal.ISupportsInitialize.Initialize(LoggingConfiguration configuration)
+   at NLog.Config.LoggingConfiguration.InitializeAll()
+   at NLog.LogFactory.RefreshExistingLoggers()
+   at NLog.LogFactory.set_Configuration(LoggingConfiguration value)
+   at NLog.Config.LoggingConfigurationWatchableFileLoader.ReloadConfigOnTimer(Object state)
+The Zone of the assembly that failed was:
+MyComputer
+2023-12-04 10:38:07.2067 Info AppDomain Shutting down. LogFactory closing...
+2023-12-04 10:38:07.2067 Debug Stopping file watching for path 'C:\SWP_API\SWP_API' filter 'NLog.config'
+2023-12-04 10:38:07.2067 Debug Flush completed
+2023-12-04 10:38:07.2067 Debug Targets not configured for Logger: SWP_API.ErrorHandler.Services.Logging.NLog.NLogLogger
+2023-12-04 10:38:07.2067 Debug Closing logging configuration...
+2023-12-04 10:38:07.2067 Debug Finished closing logging configuration.
+2023-12-04 10:38:07.2067 Info LogFactory has been closed.
+2023-12-04 13:15:07.7901 Info Message Template Auto Format enabled
+2023-12-04 13:15:07.8619 Debug Adding target NLog.Targets.ColoredConsoleTarget(Name=consolelog)
+2023-12-04 13:15:07.8619 Info Registered target NLog.Targets.ColoredConsoleTarget(Name=consolelog)
+2023-12-04 13:15:07.8728 Debug Adding target NLog.Targets.FileTarget(Name=filelog)
+2023-12-04 13:15:07.8728 Info Registered target NLog.Targets.FileTarget(Name=filelog)
+2023-12-04 13:15:07.8728 Debug Adding target NLog.Targets.EventLogTarget(Name=eventlog)
+2023-12-04 13:15:07.8728 Info Registered target NLog.Targets.EventLogTarget(Name=eventlog)
+2023-12-04 13:15:07.8728 Debug Object reflection needed to resolve type: NLog.Targets.DatabaseTarget, NLog.Database
+2023-12-04 13:15:07.8728 Debug Object reflection needed to configure instance of type: NLog.Targets.DatabaseTarget
+2023-12-04 13:15:07.8728 Debug Object reflection needed to create instance of type: NLog.Targets.DatabaseParameterInfo
+2023-12-04 13:15:07.8878 Debug Adding target NLog.Targets.DatabaseTarget(Name=databaselog)
+2023-12-04 13:15:07.8878 Info Registered target NLog.Targets.DatabaseTarget(Name=databaselog)
+2023-12-04 13:15:07.9187 Debug Watching file-filter 'NLog.config' in directory: C:\SWP_API\SWP_API
+2023-12-04 13:15:07.9187 Debug --- NLog configuration dump ---
+2023-12-04 13:15:07.9187 Debug Targets:
+2023-12-04 13:15:07.9187 Debug ColoredConsoleTarget(Name=consolelog)
+2023-12-04 13:15:07.9187 Debug FileTarget(Name=filelog)
+2023-12-04 13:15:07.9187 Debug EventLogTarget(Name=eventlog)
+2023-12-04 13:15:07.9187 Debug DatabaseTarget(Name=databaselog)
+2023-12-04 13:15:07.9187 Debug Rules:
+2023-12-04 13:15:07.9187 Debug logNamePattern: (:All) levels: [ Info Warn Error Fatal ] writeTo: [ filelog ]
+2023-12-04 13:15:07.9187 Debug logNamePattern: (:All) levels: [ Info Warn Error Fatal ] writeTo: [ databaselog ]
+2023-12-04 13:15:07.9187 Debug --- End of NLog configuration dump ---
+2023-12-04 13:15:07.9187 Info LogManager.ThrowExceptions = true can crash the application! Use only for unit-testing and last resort troubleshooting.
+2023-12-04 13:15:07.9337 Info Validating config: TargetNames=filelog, databaselog, ConfigItems=62, FilePath=C:\SWP_API\SWP_API\NLog.config
+2023-12-04 13:15:07.9337 Debug Unused target checking is started... Rule Count: 2, Target Count: 4
+2023-12-04 13:15:07.9337 Warn Unused target detected. Add a rule for this target to the configuration. TargetName: consolelog
+2023-12-04 13:15:07.9337 Warn Unused target detected. Add a rule for this target to the configuration. TargetName: eventlog
+2023-12-04 13:15:07.9337 Debug Unused target checking is completed. Total Rule Count: 2, Total Target Count: 4, Unused Target Count: 2
+2023-12-04 13:15:07.9536 Error EventLogTarget(Name=eventlog): Error when connecting to EventLog. Source=Wcf in Log=Application Exception: System.Security.SecurityException: The source was not found, but some or all event logs could not be searched.  Inaccessible logs: Security, State.
+   at System.Diagnostics.EventLog.FindSourceRegistration(String source, String machineName, Boolean readOnly, Boolean wantToCreate)
+   at System.Diagnostics.EventLog.SourceExists(String source, String machineName, Boolean wantToCreate)
+   at NLog.Targets.EventLogTarget.EventLogWrapper.SourceExists(String source, String machineName)
+   at NLog.Targets.EventLogTarget.CreateEventSourceIfNeeded(String fixedSource, Boolean alwaysThrowError)
+The Zone of the assembly that failed was:
+MyComputer
+2023-12-04 13:15:14.5778 Info AppDomain Shutting down. LogFactory closing...
+2023-12-04 13:15:14.5778 Debug Stopping file watching for path 'C:\SWP_API\SWP_API' filter 'NLog.config'
+2023-12-04 13:15:14.5897 Debug Flush completed
+2023-12-04 13:15:14.5897 Debug Closing logging configuration...
+2023-12-04 13:15:14.5897 Debug Finished closing logging configuration.
+2023-12-04 13:15:14.5897 Info LogFactory has been closed.
+2023-12-04 13:16:36.6068 Info Message Template Auto Format enabled
+2023-12-04 13:16:36.6826 Debug Adding target NLog.Targets.ColoredConsoleTarget(Name=consolelog)
+2023-12-04 13:16:36.6826 Info Registered target NLog.Targets.ColoredConsoleTarget(Name=consolelog)
+2023-12-04 13:16:36.6826 Debug Adding target NLog.Targets.FileTarget(Name=filelog)
+2023-12-04 13:16:36.6826 Info Registered target NLog.Targets.FileTarget(Name=filelog)
+2023-12-04 13:16:36.6826 Debug Adding target NLog.Targets.EventLogTarget(Name=eventlog)
+2023-12-04 13:16:36.6826 Info Registered target NLog.Targets.EventLogTarget(Name=eventlog)
+2023-12-04 13:16:36.6826 Debug Object reflection needed to resolve type: NLog.Targets.DatabaseTarget, NLog.Database
+2023-12-04 13:16:36.6826 Debug Object reflection needed to configure instance of type: NLog.Targets.DatabaseTarget
+2023-12-04 13:16:36.7005 Debug Object reflection needed to create instance of type: NLog.Targets.DatabaseParameterInfo
+2023-12-04 13:16:36.7175 Debug Adding target NLog.Targets.DatabaseTarget(Name=databaselog)
+2023-12-04 13:16:36.7175 Info Registered target NLog.Targets.DatabaseTarget(Name=databaselog)
+2023-12-04 13:16:36.7175 Debug Watching file-filter 'NLog.config' in directory: C:\SWP_API\SWP_API
+2023-12-04 13:16:36.7175 Debug --- NLog configuration dump ---
+2023-12-04 13:16:36.7295 Debug Targets:
+2023-12-04 13:16:36.7295 Debug ColoredConsoleTarget(Name=consolelog)
+2023-12-04 13:16:36.7295 Debug FileTarget(Name=filelog)
+2023-12-04 13:16:36.7295 Debug EventLogTarget(Name=eventlog)
+2023-12-04 13:16:36.7295 Debug DatabaseTarget(Name=databaselog)
+2023-12-04 13:16:36.7295 Debug Rules:
+2023-12-04 13:16:36.7295 Debug logNamePattern: (:All) levels: [ Info Warn Error Fatal ] writeTo: [ filelog ]
+2023-12-04 13:16:36.7295 Debug logNamePattern: (:All) levels: [ Info Warn Error Fatal ] writeTo: [ databaselog ]
+2023-12-04 13:16:36.7295 Debug --- End of NLog configuration dump ---
+2023-12-04 13:16:36.7295 Info LogManager.ThrowExceptions = true can crash the application! Use only for unit-testing and last resort troubleshooting.
+2023-12-04 13:16:36.7295 Info Validating config: TargetNames=filelog, databaselog, ConfigItems=62, FilePath=C:\SWP_API\SWP_API\NLog.config
+2023-12-04 13:16:36.7295 Debug Unused target checking is started... Rule Count: 2, Target Count: 4
+2023-12-04 13:16:36.7454 Warn Unused target detected. Add a rule for this target to the configuration. TargetName: consolelog
+2023-12-04 13:16:36.7454 Warn Unused target detected. Add a rule for this target to the configuration. TargetName: eventlog
+2023-12-04 13:16:36.7454 Debug Unused target checking is completed. Total Rule Count: 2, Total Target Count: 4, Unused Target Count: 2
+2023-12-04 13:16:36.7454 Error EventLogTarget(Name=eventlog): Error when connecting to EventLog. Source=Wcf in Log=Application Exception: System.Security.SecurityException: The source was not found, but some or all event logs could not be searched.  Inaccessible logs: Security, State.
+   at System.Diagnostics.EventLog.FindSourceRegistration(String source, String machineName, Boolean readOnly, Boolean wantToCreate)
+   at System.Diagnostics.EventLog.SourceExists(String source, String machineName, Boolean wantToCreate)
+   at NLog.Targets.EventLogTarget.EventLogWrapper.SourceExists(String source, String machineName)
+   at NLog.Targets.EventLogTarget.CreateEventSourceIfNeeded(String fixedSource, Boolean alwaysThrowError)
+The Zone of the assembly that failed was:
+MyComputer
+2023-12-04 13:18:23.7386 Debug Targets configured when LogLevel >= Info for Logger: SWP_API.ErrorHandler.Services.Logging.NLog.NLogLogger
+2023-12-04 13:18:23.7386 Debug Logger SWP_API.ErrorHandler.Services.Logging.NLog.NLogLogger [Info] => filelog databaselog
+2023-12-04 13:18:23.7386 Debug Logger SWP_API.ErrorHandler.Services.Logging.NLog.NLogLogger [Warn] => filelog databaselog
+2023-12-04 13:18:23.7386 Debug Logger SWP_API.ErrorHandler.Services.Logging.NLog.NLogLogger [Error] => filelog databaselog
+2023-12-04 13:18:23.7386 Debug Logger SWP_API.ErrorHandler.Services.Logging.NLog.NLogLogger [Fatal] => filelog databaselog
+2023-12-04 13:25:30.1182 Info AppDomain Shutting down. LogFactory closing...
+2023-12-04 13:25:30.1212 Debug Stopping file watching for path 'C:\SWP_API\SWP_API' filter 'NLog.config'
+2023-12-04 13:25:30.1212 Debug Flush completed
+2023-12-04 13:25:30.1212 Debug Targets not configured for Logger: SWP_API.ErrorHandler.Services.Logging.NLog.NLogLogger
+2023-12-04 13:25:30.1212 Debug Closing logging configuration...
+2023-12-04 13:25:30.1212 Debug Finished closing logging configuration.
+2023-12-04 13:25:30.1212 Info LogFactory has been closed.
+2023-12-04 13:33:37.7715 Info Message Template Auto Format enabled
+2023-12-04 13:33:37.8513 Debug Adding target NLog.Targets.ColoredConsoleTarget(Name=consolelog)
+2023-12-04 13:33:37.8513 Info Registered target NLog.Targets.ColoredConsoleTarget(Name=consolelog)
+2023-12-04 13:33:37.8593 Debug Adding target NLog.Targets.FileTarget(Name=filelog)
+2023-12-04 13:33:37.8593 Info Registered target NLog.Targets.FileTarget(Name=filelog)
+2023-12-04 13:33:37.8593 Debug Adding target NLog.Targets.EventLogTarget(Name=eventlog)
+2023-12-04 13:33:37.8703 Info Registered target NLog.Targets.EventLogTarget(Name=eventlog)
+2023-12-04 13:33:37.8703 Debug Object reflection needed to resolve type: NLog.Targets.DatabaseTarget, NLog.Database
+2023-12-04 13:33:37.8703 Debug Object reflection needed to configure instance of type: NLog.Targets.DatabaseTarget
+2023-12-04 13:33:37.8703 Debug Object reflection needed to create instance of type: NLog.Targets.DatabaseParameterInfo
+2023-12-04 13:33:37.8962 Debug Adding target NLog.Targets.DatabaseTarget(Name=databaselog)
+2023-12-04 13:33:37.8962 Info Registered target NLog.Targets.DatabaseTarget(Name=databaselog)
+2023-12-04 13:33:37.9112 Debug Watching file-filter 'NLog.config' in directory: C:\SWP_API\SWP_API
+2023-12-04 13:33:37.9112 Debug --- NLog configuration dump ---
+2023-12-04 13:33:37.9112 Debug Targets:
+2023-12-04 13:33:37.9112 Debug ColoredConsoleTarget(Name=consolelog)
+2023-12-04 13:33:37.9112 Debug FileTarget(Name=filelog)
+2023-12-04 13:33:37.9112 Debug EventLogTarget(Name=eventlog)
+2023-12-04 13:33:37.9112 Debug DatabaseTarget(Name=databaselog)
+2023-12-04 13:33:37.9112 Debug Rules:
+2023-12-04 13:33:37.9181 Debug logNamePattern: (:All) levels: [ Info Warn Error Fatal ] writeTo: [ databaselog ]
+2023-12-04 13:33:37.9181 Debug --- End of NLog configuration dump ---
+2023-12-04 13:33:37.9181 Info LogManager.ThrowExceptions = true can crash the application! Use only for unit-testing and last resort troubleshooting.
+2023-12-04 13:33:37.9181 Info Validating config: TargetNames=databaselog, ConfigItems=61, FilePath=C:\SWP_API\SWP_API\NLog.config
+2023-12-04 13:33:37.9181 Debug Unused target checking is started... Rule Count: 1, Target Count: 4
+2023-12-04 13:33:37.9361 Warn Unused target detected. Add a rule for this target to the configuration. TargetName: consolelog
+2023-12-04 13:33:37.9361 Warn Unused target detected. Add a rule for this target to the configuration. TargetName: filelog
+2023-12-04 13:33:37.9361 Warn Unused target detected. Add a rule for this target to the configuration. TargetName: eventlog
+2023-12-04 13:33:37.9361 Debug Unused target checking is completed. Total Rule Count: 1, Total Target Count: 4, Unused Target Count: 3
+2023-12-04 13:33:37.9501 Error EventLogTarget(Name=eventlog): Error when connecting to EventLog. Source=Wcf in Log=Application Exception: System.Security.SecurityException: The source was not found, but some or all event logs could not be searched.  Inaccessible logs: Security, State.
+   at System.Diagnostics.EventLog.FindSourceRegistration(String source, String machineName, Boolean readOnly, Boolean wantToCreate)
+   at System.Diagnostics.EventLog.SourceExists(String source, String machineName, Boolean wantToCreate)
+   at NLog.Targets.EventLogTarget.EventLogWrapper.SourceExists(String source, String machineName)
+   at NLog.Targets.EventLogTarget.CreateEventSourceIfNeeded(String fixedSource, Boolean alwaysThrowError)
+The Zone of the assembly that failed was:
+MyComputer
+2023-12-04 13:34:39.4554 Debug Targets configured when LogLevel >= Info for Logger: SWP_API.ErrorHandler.Services.Logging.NLog.NLogLogger
+2023-12-04 13:34:39.4554 Debug Logger SWP_API.ErrorHandler.Services.Logging.NLog.NLogLogger [Info] => databaselog
+2023-12-04 13:34:39.4554 Debug Logger SWP_API.ErrorHandler.Services.Logging.NLog.NLogLogger [Warn] => databaselog
+2023-12-04 13:34:39.4554 Debug Logger SWP_API.ErrorHandler.Services.Logging.NLog.NLogLogger [Error] => databaselog
+2023-12-04 13:34:39.4554 Debug Logger SWP_API.ErrorHandler.Services.Logging.NLog.NLogLogger [Fatal] => databaselog
+2023-12-04 13:35:22.4719 Info AppDomain Shutting down. LogFactory closing...
+2023-12-04 13:35:22.4719 Debug Stopping file watching for path 'C:\SWP_API\SWP_API' filter 'NLog.config'
+2023-12-04 13:35:22.4898 Debug Flush completed
+2023-12-04 13:35:22.4898 Debug Targets not configured for Logger: SWP_API.ErrorHandler.Services.Logging.NLog.NLogLogger
+2023-12-04 13:35:22.4898 Debug Closing logging configuration...
+2023-12-04 13:35:22.4898 Debug Finished closing logging configuration.
+2023-12-04 13:35:22.4898 Info LogFactory has been closed.
+2023-12-04 13:36:47.4537 Info Message Template Auto Format enabled
+2023-12-04 13:36:47.5325 Debug Adding target NLog.Targets.ColoredConsoleTarget(Name=consolelog)
+2023-12-04 13:36:47.5325 Info Registered target NLog.Targets.ColoredConsoleTarget(Name=consolelog)
+2023-12-04 13:36:47.5325 Debug Adding target NLog.Targets.FileTarget(Name=filelog)
+2023-12-04 13:36:47.5425 Info Registered target NLog.Targets.FileTarget(Name=filelog)
+2023-12-04 13:36:47.5425 Debug Adding target NLog.Targets.EventLogTarget(Name=eventlog)
+2023-12-04 13:36:47.5425 Info Registered target NLog.Targets.EventLogTarget(Name=eventlog)
+2023-12-04 13:36:47.5425 Debug Object reflection needed to resolve type: NLog.Targets.DatabaseTarget, NLog.Database
+2023-12-04 13:36:47.5425 Debug Object reflection needed to configure instance of type: NLog.Targets.DatabaseTarget
+2023-12-04 13:36:47.5425 Debug Object reflection needed to create instance of type: NLog.Targets.DatabaseParameterInfo
+2023-12-04 13:36:47.5675 Debug Adding target NLog.Targets.DatabaseTarget(Name=databaselog)
+2023-12-04 13:36:47.5675 Info Registered target NLog.Targets.DatabaseTarget(Name=databaselog)
+2023-12-04 13:36:47.5774 Debug Watching file-filter 'NLog.config' in directory: C:\SWP_API\SWP_API
+2023-12-04 13:36:47.5774 Debug --- NLog configuration dump ---
+2023-12-04 13:36:47.5774 Debug Targets:
+2023-12-04 13:36:47.5774 Debug ColoredConsoleTarget(Name=consolelog)
+2023-12-04 13:36:47.5774 Debug FileTarget(Name=filelog)
+2023-12-04 13:36:47.5774 Debug EventLogTarget(Name=eventlog)
+2023-12-04 13:36:47.5774 Debug DatabaseTarget(Name=databaselog)
+2023-12-04 13:36:47.5774 Debug Rules:
+2023-12-04 13:36:47.5774 Debug logNamePattern: (:All) levels: [ Info Warn Error Fatal ] writeTo: [ databaselog ]
+2023-12-04 13:36:47.5774 Debug --- End of NLog configuration dump ---
+2023-12-04 13:36:47.5774 Info LogManager.ThrowExceptions = true can crash the application! Use only for unit-testing and last resort troubleshooting.
+2023-12-04 13:36:47.5904 Info Validating config: TargetNames=databaselog, ConfigItems=61, FilePath=C:\SWP_API\SWP_API\NLog.config
+2023-12-04 13:36:47.5904 Debug Unused target checking is started... Rule Count: 1, Target Count: 4
+2023-12-04 13:36:47.5904 Warn Unused target detected. Add a rule for this target to the configuration. TargetName: consolelog
+2023-12-04 13:36:47.5904 Warn Unused target detected. Add a rule for this target to the configuration. TargetName: filelog
+2023-12-04 13:36:47.5904 Warn Unused target detected. Add a rule for this target to the configuration. TargetName: eventlog
+2023-12-04 13:36:47.5904 Debug Unused target checking is completed. Total Rule Count: 1, Total Target Count: 4, Unused Target Count: 3
+2023-12-04 13:36:47.6053 Error EventLogTarget(Name=eventlog): Error when connecting to EventLog. Source=Wcf in Log=Application Exception: System.Security.SecurityException: The source was not found, but some or all event logs could not be searched.  Inaccessible logs: Security, State.
+   at System.Diagnostics.EventLog.FindSourceRegistration(String source, String machineName, Boolean readOnly, Boolean wantToCreate)
+   at System.Diagnostics.EventLog.SourceExists(String source, String machineName, Boolean wantToCreate)
+   at NLog.Targets.EventLogTarget.EventLogWrapper.SourceExists(String source, String machineName)
+   at NLog.Targets.EventLogTarget.CreateEventSourceIfNeeded(String fixedSource, Boolean alwaysThrowError)
+The Zone of the assembly that failed was:
+MyComputer
+2023-12-04 13:37:12.8484 Debug Targets configured when LogLevel >= Info for Logger: SWP_API.ErrorHandler.Services.Logging.NLog.NLogLogger
+2023-12-04 13:37:12.8484 Debug Logger SWP_API.ErrorHandler.Services.Logging.NLog.NLogLogger [Info] => databaselog
+2023-12-04 13:37:12.8484 Debug Logger SWP_API.ErrorHandler.Services.Logging.NLog.NLogLogger [Warn] => databaselog
+2023-12-04 13:37:12.8484 Debug Logger SWP_API.ErrorHandler.Services.Logging.NLog.NLogLogger [Error] => databaselog
+2023-12-04 13:37:12.8484 Debug Logger SWP_API.ErrorHandler.Services.Logging.NLog.NLogLogger [Fatal] => databaselog
+2023-12-04 13:39:27.1055 Info AppDomain Shutting down. LogFactory closing...
+2023-12-04 13:39:27.1055 Debug Stopping file watching for path 'C:\SWP_API\SWP_API' filter 'NLog.config'
+2023-12-04 13:39:27.1055 Debug Flush completed
+2023-12-04 13:39:27.1055 Debug Targets not configured for Logger: SWP_API.ErrorHandler.Services.Logging.NLog.NLogLogger
+2023-12-04 13:39:27.1205 Debug Closing logging configuration...
+2023-12-04 13:39:27.1205 Debug Finished closing logging configuration.
+2023-12-04 13:39:27.1205 Info LogFactory has been closed.
+2023-12-04 13:40:03.3012 Info Message Template Auto Format enabled
+2023-12-04 13:40:03.3870 Debug Adding target NLog.Targets.ColoredConsoleTarget(Name=consolelog)
+2023-12-04 13:40:03.3870 Info Registered target NLog.Targets.ColoredConsoleTarget(Name=consolelog)
+2023-12-04 13:40:03.3870 Debug Adding target NLog.Targets.FileTarget(Name=filelog)
+2023-12-04 13:40:03.3870 Info Registered target NLog.Targets.FileTarget(Name=filelog)
+2023-12-04 13:40:03.4040 Debug Adding target NLog.Targets.EventLogTarget(Name=eventlog)
+2023-12-04 13:40:03.4040 Info Registered target NLog.Targets.EventLogTarget(Name=eventlog)
+2023-12-04 13:40:03.4040 Debug Object reflection needed to resolve type: NLog.Targets.DatabaseTarget, NLog.Database
+2023-12-04 13:40:03.4040 Debug Object reflection needed to configure instance of type: NLog.Targets.DatabaseTarget
+2023-12-04 13:40:03.4040 Debug Object reflection needed to create instance of type: NLog.Targets.DatabaseParameterInfo
+2023-12-04 13:40:03.4349 Debug Adding target NLog.Targets.DatabaseTarget(Name=databaselog)
+2023-12-04 13:40:03.4349 Info Registered target NLog.Targets.DatabaseTarget(Name=databaselog)
+2023-12-04 13:40:03.4508 Debug Watching file-filter 'NLog.config' in directory: C:\SWP_API\SWP_API
+2023-12-04 13:40:03.4508 Debug --- NLog configuration dump ---
+2023-12-04 13:40:03.4508 Debug Targets:
+2023-12-04 13:40:03.4508 Debug ColoredConsoleTarget(Name=consolelog)
+2023-12-04 13:40:03.4508 Debug FileTarget(Name=filelog)
+2023-12-04 13:40:03.4508 Debug EventLogTarget(Name=eventlog)
+2023-12-04 13:40:03.4508 Debug DatabaseTarget(Name=databaselog)
+2023-12-04 13:40:03.4508 Debug Rules:
+2023-12-04 13:40:03.4508 Debug logNamePattern: (:All) levels: [ Info Warn Error Fatal ] writeTo: [ databaselog ]
+2023-12-04 13:40:03.4508 Debug --- End of NLog configuration dump ---
+2023-12-04 13:40:03.4508 Info LogManager.ThrowExceptions = true can crash the application! Use only for unit-testing and last resort troubleshooting.
+2023-12-04 13:40:03.4698 Info Validating config: TargetNames=databaselog, ConfigItems=61, FilePath=C:\SWP_API\SWP_API\NLog.config
+2023-12-04 13:40:03.4698 Debug Unused target checking is started... Rule Count: 1, Target Count: 4
+2023-12-04 13:40:03.4698 Warn Unused target detected. Add a rule for this target to the configuration. TargetName: consolelog
+2023-12-04 13:40:03.4698 Warn Unused target detected. Add a rule for this target to the configuration. TargetName: filelog
+2023-12-04 13:40:03.4698 Warn Unused target detected. Add a rule for this target to the configuration. TargetName: eventlog
+2023-12-04 13:40:03.4698 Debug Unused target checking is completed. Total Rule Count: 1, Total Target Count: 4, Unused Target Count: 3
+2023-12-04 13:40:03.4887 Error EventLogTarget(Name=eventlog): Error when connecting to EventLog. Source=Wcf in Log=Application Exception: System.Security.SecurityException: The source was not found, but some or all event logs could not be searched.  Inaccessible logs: Security, State.
+   at System.Diagnostics.EventLog.FindSourceRegistration(String source, String machineName, Boolean readOnly, Boolean wantToCreate)
+   at System.Diagnostics.EventLog.SourceExists(String source, String machineName, Boolean wantToCreate)
+   at NLog.Targets.EventLogTarget.EventLogWrapper.SourceExists(String source, String machineName)
+   at NLog.Targets.EventLogTarget.CreateEventSourceIfNeeded(String fixedSource, Boolean alwaysThrowError)
+The Zone of the assembly that failed was:
+MyComputer
+2023-12-04 13:41:34.0397 Debug Targets configured when LogLevel >= Info for Logger: SWP_API.ErrorHandler.Services.Logging.NLog.NLogLogger
+2023-12-04 13:41:34.0397 Debug Logger SWP_API.ErrorHandler.Services.Logging.NLog.NLogLogger [Info] => databaselog
+2023-12-04 13:41:34.0397 Debug Logger SWP_API.ErrorHandler.Services.Logging.NLog.NLogLogger [Warn] => databaselog
+2023-12-04 13:41:34.0397 Debug Logger SWP_API.ErrorHandler.Services.Logging.NLog.NLogLogger [Error] => databaselog
+2023-12-04 13:41:34.0397 Debug Logger SWP_API.ErrorHandler.Services.Logging.NLog.NLogLogger [Fatal] => databaselog
+2023-12-04 13:54:56.8974 Info AppDomain Shutting down. LogFactory closing...
+2023-12-04 13:54:56.9014 Debug Stopping file watching for path 'C:\SWP_API\SWP_API' filter 'NLog.config'
+2023-12-04 13:54:56.9014 Debug Flush completed
+2023-12-04 13:54:56.9014 Debug Targets not configured for Logger: SWP_API.ErrorHandler.Services.Logging.NLog.NLogLogger
+2023-12-04 13:54:56.9014 Debug Closing logging configuration...
+2023-12-04 13:54:56.9014 Debug Finished closing logging configuration.
+2023-12-04 13:54:56.9014 Info LogFactory has been closed.
+2023-12-04 13:55:40.9496 Info Message Template Auto Format enabled
+2023-12-04 13:55:41.0254 Debug Adding target NLog.Targets.ColoredConsoleTarget(Name=consolelog)
+2023-12-04 13:55:41.0264 Info Registered target NLog.Targets.ColoredConsoleTarget(Name=consolelog)
+2023-12-04 13:55:41.0264 Debug Adding target NLog.Targets.FileTarget(Name=filelog)
+2023-12-04 13:55:41.0264 Info Registered target NLog.Targets.FileTarget(Name=filelog)
+2023-12-04 13:55:41.0264 Debug Adding target NLog.Targets.EventLogTarget(Name=eventlog)
+2023-12-04 13:55:41.0264 Info Registered target NLog.Targets.EventLogTarget(Name=eventlog)
+2023-12-04 13:55:41.0264 Debug Object reflection needed to resolve type: NLog.Targets.DatabaseTarget, NLog.Database
+2023-12-04 13:55:41.0264 Debug Object reflection needed to configure instance of type: NLog.Targets.DatabaseTarget
+2023-12-04 13:55:41.0433 Debug Object reflection needed to create instance of type: NLog.Targets.DatabaseParameterInfo
+2023-12-04 13:55:41.0613 Debug Adding target NLog.Targets.DatabaseTarget(Name=databaselog)
+2023-12-04 13:55:41.0613 Info Registered target NLog.Targets.DatabaseTarget(Name=databaselog)
+2023-12-04 13:55:41.0613 Debug Watching file-filter 'NLog.config' in directory: C:\SWP_API\SWP_API
+2023-12-04 13:55:41.0733 Debug --- NLog configuration dump ---
+2023-12-04 13:55:41.0733 Debug Targets:
+2023-12-04 13:55:41.0733 Debug ColoredConsoleTarget(Name=consolelog)
+2023-12-04 13:55:41.0733 Debug FileTarget(Name=filelog)
+2023-12-04 13:55:41.0733 Debug EventLogTarget(Name=eventlog)
+2023-12-04 13:55:41.0733 Debug DatabaseTarget(Name=databaselog)
+2023-12-04 13:55:41.0733 Debug Rules:
+2023-12-04 13:55:41.0733 Debug logNamePattern: (:All) levels: [ Info Warn Error Fatal ] writeTo: [ databaselog ]
+2023-12-04 13:55:41.0733 Debug --- End of NLog configuration dump ---
+2023-12-04 13:55:41.0733 Info LogManager.ThrowExceptions = true can crash the application! Use only for unit-testing and last resort troubleshooting.
+2023-12-04 13:55:41.0733 Info Validating config: TargetNames=databaselog, ConfigItems=61, FilePath=C:\SWP_API\SWP_API\NLog.config
+2023-12-04 13:55:41.0733 Debug Unused target checking is started... Rule Count: 1, Target Count: 4
+2023-12-04 13:55:41.0892 Warn Unused target detected. Add a rule for this target to the configuration. TargetName: consolelog
+2023-12-04 13:55:41.0892 Warn Unused target detected. Add a rule for this target to the configuration. TargetName: filelog
+2023-12-04 13:55:41.0892 Warn Unused target detected. Add a rule for this target to the configuration. TargetName: eventlog
+2023-12-04 13:55:41.0892 Debug Unused target checking is completed. Total Rule Count: 1, Total Target Count: 4, Unused Target Count: 3
+2023-12-04 13:55:41.0892 Error EventLogTarget(Name=eventlog): Error when connecting to EventLog. Source=Wcf in Log=Application Exception: System.Security.SecurityException: The source was not found, but some or all event logs could not be searched.  Inaccessible logs: Security, State.
+   at System.Diagnostics.EventLog.FindSourceRegistration(String source, String machineName, Boolean readOnly, Boolean wantToCreate)
+   at System.Diagnostics.EventLog.SourceExists(String source, String machineName, Boolean wantToCreate)
+   at NLog.Targets.EventLogTarget.EventLogWrapper.SourceExists(String source, String machineName)
+   at NLog.Targets.EventLogTarget.CreateEventSourceIfNeeded(String fixedSource, Boolean alwaysThrowError)
+The Zone of the assembly that failed was:
+MyComputer
+2023-12-04 13:56:14.1124 Debug Targets configured when LogLevel >= Info for Logger: SWP_API.ErrorHandler.Services.Logging.NLog.NLogLogger
+2023-12-04 13:56:14.1124 Debug Logger SWP_API.ErrorHandler.Services.Logging.NLog.NLogLogger [Info] => databaselog
+2023-12-04 13:56:14.1124 Debug Logger SWP_API.ErrorHandler.Services.Logging.NLog.NLogLogger [Warn] => databaselog
+2023-12-04 13:56:14.1124 Debug Logger SWP_API.ErrorHandler.Services.Logging.NLog.NLogLogger [Error] => databaselog
+2023-12-04 13:56:14.1124 Debug Logger SWP_API.ErrorHandler.Services.Logging.NLog.NLogLogger [Fatal] => databaselog
+2023-12-04 13:57:45.5350 Info AppDomain Shutting down. LogFactory closing...
+2023-12-04 13:57:45.5350 Debug Stopping file watching for path 'C:\SWP_API\SWP_API' filter 'NLog.config'
+2023-12-04 13:57:45.5490 Debug Flush completed
+2023-12-04 13:57:45.5490 Debug Targets not configured for Logger: SWP_API.ErrorHandler.Services.Logging.NLog.NLogLogger
+2023-12-04 13:57:45.5490 Debug Closing logging configuration...
+2023-12-04 13:57:45.5490 Debug Finished closing logging configuration.
+2023-12-04 13:57:45.5490 Info LogFactory has been closed.
+2023-12-04 13:58:38.4300 Info Message Template Auto Format enabled
+2023-12-04 13:58:38.5038 Debug Adding target NLog.Targets.ColoredConsoleTarget(Name=consolelog)
+2023-12-04 13:58:38.5038 Info Registered target NLog.Targets.ColoredConsoleTarget(Name=consolelog)
+2023-12-04 13:58:38.5148 Debug Adding target NLog.Targets.FileTarget(Name=filelog)
+2023-12-04 13:58:38.5148 Info Registered target NLog.Targets.FileTarget(Name=filelog)
+2023-12-04 13:58:38.5148 Debug Adding target NLog.Targets.EventLogTarget(Name=eventlog)
+2023-12-04 13:58:38.5148 Info Registered target NLog.Targets.EventLogTarget(Name=eventlog)
+2023-12-04 13:58:38.5148 Debug Object reflection needed to resolve type: NLog.Targets.DatabaseTarget, NLog.Database
+2023-12-04 13:58:38.5148 Debug Object reflection needed to configure instance of type: NLog.Targets.DatabaseTarget
+2023-12-04 13:58:38.5148 Debug Object reflection needed to create instance of type: NLog.Targets.DatabaseParameterInfo
+2023-12-04 13:58:38.5278 Debug Adding target NLog.Targets.DatabaseTarget(Name=databaselog)
+2023-12-04 13:58:38.5278 Info Registered target NLog.Targets.DatabaseTarget(Name=databaselog)
+2023-12-04 13:58:38.5517 Debug Watching file-filter 'NLog.config' in directory: C:\SWP_API\SWP_API
+2023-12-04 13:58:38.5517 Debug --- NLog configuration dump ---
+2023-12-04 13:58:38.5517 Debug Targets:
+2023-12-04 13:58:38.5517 Debug ColoredConsoleTarget(Name=consolelog)
+2023-12-04 13:58:38.5517 Debug FileTarget(Name=filelog)
+2023-12-04 13:58:38.5517 Debug EventLogTarget(Name=eventlog)
+2023-12-04 13:58:38.5517 Debug DatabaseTarget(Name=databaselog)
+2023-12-04 13:58:38.5517 Debug Rules:
+2023-12-04 13:58:38.5577 Debug logNamePattern: (:All) levels: [ Info Warn Error Fatal ] writeTo: [ databaselog ]
+2023-12-04 13:58:38.5577 Debug --- End of NLog configuration dump ---
+2023-12-04 13:58:38.5577 Info LogManager.ThrowExceptions = true can crash the application! Use only for unit-testing and last resort troubleshooting.
+2023-12-04 13:58:38.5577 Info Validating config: TargetNames=databaselog, ConfigItems=61, FilePath=C:\SWP_API\SWP_API\NLog.config
+2023-12-04 13:58:38.5577 Debug Unused target checking is started... Rule Count: 1, Target Count: 4
+2023-12-04 13:58:38.5577 Warn Unused target detected. Add a rule for this target to the configuration. TargetName: consolelog
+2023-12-04 13:58:38.5577 Warn Unused target detected. Add a rule for this target to the configuration. TargetName: filelog
+2023-12-04 13:58:38.5736 Warn Unused target detected. Add a rule for this target to the configuration. TargetName: eventlog
+2023-12-04 13:58:38.5736 Debug Unused target checking is completed. Total Rule Count: 1, Total Target Count: 4, Unused Target Count: 3
+2023-12-04 13:58:38.5736 Error EventLogTarget(Name=eventlog): Error when connecting to EventLog. Source=Wcf in Log=Application Exception: System.Security.SecurityException: The source was not found, but some or all event logs could not be searched.  Inaccessible logs: Security, State.
+   at System.Diagnostics.EventLog.FindSourceRegistration(String source, String machineName, Boolean readOnly, Boolean wantToCreate)
+   at System.Diagnostics.EventLog.SourceExists(String source, String machineName, Boolean wantToCreate)
+   at NLog.Targets.EventLogTarget.EventLogWrapper.SourceExists(String source, String machineName)
+   at NLog.Targets.EventLogTarget.CreateEventSourceIfNeeded(String fixedSource, Boolean alwaysThrowError)
+The Zone of the assembly that failed was:
+MyComputer
+2023-12-04 13:59:18.9687 Debug Targets configured when LogLevel >= Info for Logger: SWP_API.ErrorHandler.Services.Logging.NLog.NLogLogger
+2023-12-04 13:59:18.9687 Debug Logger SWP_API.ErrorHandler.Services.Logging.NLog.NLogLogger [Info] => databaselog
+2023-12-04 13:59:18.9687 Debug Logger SWP_API.ErrorHandler.Services.Logging.NLog.NLogLogger [Warn] => databaselog
+2023-12-04 13:59:18.9687 Debug Logger SWP_API.ErrorHandler.Services.Logging.NLog.NLogLogger [Error] => databaselog
+2023-12-04 13:59:18.9687 Debug Logger SWP_API.ErrorHandler.Services.Logging.NLog.NLogLogger [Fatal] => databaselog
+2023-12-04 14:00:58.3452 Info AppDomain Shutting down. LogFactory closing...
+2023-12-04 14:00:58.3452 Debug Stopping file watching for path 'C:\SWP_API\SWP_API' filter 'NLog.config'
+2023-12-04 14:00:58.3582 Debug Flush completed
+2023-12-04 14:00:58.3582 Debug Targets not configured for Logger: SWP_API.ErrorHandler.Services.Logging.NLog.NLogLogger
+2023-12-04 14:00:58.3582 Debug Closing logging configuration...
+2023-12-04 14:00:58.3582 Debug Finished closing logging configuration.
+2023-12-04 14:00:58.3582 Info LogFactory has been closed.
+2023-12-04 14:01:30.4878 Info Message Template Auto Format enabled
+2023-12-04 14:01:30.5617 Debug Adding target NLog.Targets.ColoredConsoleTarget(Name=consolelog)
+2023-12-04 14:01:30.5617 Info Registered target NLog.Targets.ColoredConsoleTarget(Name=consolelog)
+2023-12-04 14:01:30.5617 Debug Adding target NLog.Targets.FileTarget(Name=filelog)
+2023-12-04 14:01:30.5617 Info Registered target NLog.Targets.FileTarget(Name=filelog)
+2023-12-04 14:01:30.5617 Debug Adding target NLog.Targets.EventLogTarget(Name=eventlog)
+2023-12-04 14:01:30.5736 Info Registered target NLog.Targets.EventLogTarget(Name=eventlog)
+2023-12-04 14:01:30.5736 Debug Object reflection needed to resolve type: NLog.Targets.DatabaseTarget, NLog.Database
+2023-12-04 14:01:30.5736 Debug Object reflection needed to configure instance of type: NLog.Targets.DatabaseTarget
+2023-12-04 14:01:30.5736 Debug Object reflection needed to create instance of type: NLog.Targets.DatabaseParameterInfo
+2023-12-04 14:01:30.5966 Debug Adding target NLog.Targets.DatabaseTarget(Name=databaselog)
+2023-12-04 14:01:30.5966 Info Registered target NLog.Targets.DatabaseTarget(Name=databaselog)
+2023-12-04 14:01:30.6075 Debug Watching file-filter 'NLog.config' in directory: C:\SWP_API\SWP_API
+2023-12-04 14:01:30.6075 Debug --- NLog configuration dump ---
+2023-12-04 14:01:30.6075 Debug Targets:
+2023-12-04 14:01:30.6075 Debug ColoredConsoleTarget(Name=consolelog)
+2023-12-04 14:01:30.6075 Debug FileTarget(Name=filelog)
+2023-12-04 14:01:30.6075 Debug EventLogTarget(Name=eventlog)
+2023-12-04 14:01:30.6075 Debug DatabaseTarget(Name=databaselog)
+2023-12-04 14:01:30.6075 Debug Rules:
+2023-12-04 14:01:30.6075 Debug logNamePattern: (:All) levels: [ Info Warn Error Fatal ] writeTo: [ databaselog ]
+2023-12-04 14:01:30.6075 Debug --- End of NLog configuration dump ---
+2023-12-04 14:01:30.6075 Info LogManager.ThrowExceptions = true can crash the application! Use only for unit-testing and last resort troubleshooting.
+2023-12-04 14:01:30.6225 Info Validating config: TargetNames=databaselog, ConfigItems=61, FilePath=C:\SWP_API\SWP_API\NLog.config
+2023-12-04 14:01:30.6225 Debug Unused target checking is started... Rule Count: 1, Target Count: 4
+2023-12-04 14:01:30.6225 Warn Unused target detected. Add a rule for this target to the configuration. TargetName: consolelog
+2023-12-04 14:01:30.6225 Warn Unused target detected. Add a rule for this target to the configuration. TargetName: filelog
+2023-12-04 14:01:30.6225 Warn Unused target detected. Add a rule for this target to the configuration. TargetName: eventlog
+2023-12-04 14:01:30.6225 Debug Unused target checking is completed. Total Rule Count: 1, Total Target Count: 4, Unused Target Count: 3
+2023-12-04 14:01:30.6384 Error EventLogTarget(Name=eventlog): Error when connecting to EventLog. Source=Wcf in Log=Application Exception: System.Security.SecurityException: The source was not found, but some or all event logs could not be searched.  Inaccessible logs: Security, State.
+   at System.Diagnostics.EventLog.FindSourceRegistration(String source, String machineName, Boolean readOnly, Boolean wantToCreate)
+   at System.Diagnostics.EventLog.SourceExists(String source, String machineName, Boolean wantToCreate)
+   at NLog.Targets.EventLogTarget.EventLogWrapper.SourceExists(String source, String machineName)
+   at NLog.Targets.EventLogTarget.CreateEventSourceIfNeeded(String fixedSource, Boolean alwaysThrowError)
+The Zone of the assembly that failed was:
+MyComputer
+2023-12-04 14:02:09.4243 Debug Targets configured when LogLevel >= Info for Logger: SWP_API.ErrorHandler.Services.Logging.NLog.NLogLogger
+2023-12-04 14:02:09.4243 Debug Logger SWP_API.ErrorHandler.Services.Logging.NLog.NLogLogger [Info] => databaselog
+2023-12-04 14:02:09.4243 Debug Logger SWP_API.ErrorHandler.Services.Logging.NLog.NLogLogger [Warn] => databaselog
+2023-12-04 14:02:09.4243 Debug Logger SWP_API.ErrorHandler.Services.Logging.NLog.NLogLogger [Error] => databaselog
+2023-12-04 14:02:09.4243 Debug Logger SWP_API.ErrorHandler.Services.Logging.NLog.NLogLogger [Fatal] => databaselog
+2023-12-04 14:02:12.5476 Info AppDomain Shutting down. LogFactory closing...
+2023-12-04 14:02:12.5476 Debug Stopping file watching for path 'C:\SWP_API\SWP_API' filter 'NLog.config'
+2023-12-04 14:02:12.5576 Debug Flush completed
+2023-12-04 14:02:12.5576 Debug Targets not configured for Logger: SWP_API.ErrorHandler.Services.Logging.NLog.NLogLogger
+2023-12-04 14:02:12.5576 Debug Closing logging configuration...
+2023-12-04 14:02:12.5576 Debug Finished closing logging configuration.
+2023-12-04 14:02:12.5576 Info LogFactory has been closed.
+2023-12-04 14:04:47.8959 Info Message Template Auto Format enabled
+2023-12-04 14:04:47.9737 Debug Adding target NLog.Targets.ColoredConsoleTarget(Name=consolelog)
+2023-12-04 14:04:47.9737 Info Registered target NLog.Targets.ColoredConsoleTarget(Name=consolelog)
+2023-12-04 14:04:47.9827 Debug Adding target NLog.Targets.FileTarget(Name=filelog)
+2023-12-04 14:04:47.9827 Info Registered target NLog.Targets.FileTarget(Name=filelog)
+2023-12-04 14:04:47.9827 Debug Adding target NLog.Targets.EventLogTarget(Name=eventlog)
+2023-12-04 14:04:47.9827 Info Registered target NLog.Targets.EventLogTarget(Name=eventlog)
+2023-12-04 14:04:47.9827 Debug Object reflection needed to resolve type: NLog.Targets.DatabaseTarget, NLog.Database
+2023-12-04 14:04:47.9827 Debug Object reflection needed to configure instance of type: NLog.Targets.DatabaseTarget
+2023-12-04 14:04:47.9827 Debug Object reflection needed to create instance of type: NLog.Targets.DatabaseParameterInfo
+2023-12-04 14:04:48.0186 Debug Adding target NLog.Targets.DatabaseTarget(Name=databaselog)
+2023-12-04 14:04:48.0186 Info Registered target NLog.Targets.DatabaseTarget(Name=databaselog)
+2023-12-04 14:04:48.0355 Debug Watching file-filter 'NLog.config' in directory: C:\SWP_API\SWP_API
+2023-12-04 14:04:48.0355 Debug --- NLog configuration dump ---
+2023-12-04 14:04:48.0355 Debug Targets:
+2023-12-04 14:04:48.0355 Debug ColoredConsoleTarget(Name=consolelog)
+2023-12-04 14:04:48.0355 Debug FileTarget(Name=filelog)
+2023-12-04 14:04:48.0355 Debug EventLogTarget(Name=eventlog)
+2023-12-04 14:04:48.0355 Debug DatabaseTarget(Name=databaselog)
+2023-12-04 14:04:48.0355 Debug Rules:
+2023-12-04 14:04:48.0435 Debug logNamePattern: (:All) levels: [ Info Warn Error Fatal ] writeTo: [ databaselog ]
+2023-12-04 14:04:48.0435 Debug --- End of NLog configuration dump ---
+2023-12-04 14:04:48.0435 Info LogManager.ThrowExceptions = true can crash the application! Use only for unit-testing and last resort troubleshooting.
+2023-12-04 14:04:48.0435 Info Validating config: TargetNames=databaselog, ConfigItems=61, FilePath=C:\SWP_API\SWP_API\NLog.config
+2023-12-04 14:04:48.0435 Debug Unused target checking is started... Rule Count: 1, Target Count: 4
+2023-12-04 14:04:48.0595 Warn Unused target detected. Add a rule for this target to the configuration. TargetName: consolelog
+2023-12-04 14:04:48.0595 Warn Unused target detected. Add a rule for this target to the configuration. TargetName: filelog
+2023-12-04 14:04:48.0595 Warn Unused target detected. Add a rule for this target to the configuration. TargetName: eventlog
+2023-12-04 14:04:48.0595 Debug Unused target checking is completed. Total Rule Count: 1, Total Target Count: 4, Unused Target Count: 3
+2023-12-04 14:04:48.0595 Error EventLogTarget(Name=eventlog): Error when connecting to EventLog. Source=Wcf in Log=Application Exception: System.Security.SecurityException: The source was not found, but some or all event logs could not be searched.  Inaccessible logs: Security, State.
+   at System.Diagnostics.EventLog.FindSourceRegistration(String source, String machineName, Boolean readOnly, Boolean wantToCreate)
+   at System.Diagnostics.EventLog.SourceExists(String source, String machineName, Boolean wantToCreate)
+   at NLog.Targets.EventLogTarget.EventLogWrapper.SourceExists(String source, String machineName)
+   at NLog.Targets.EventLogTarget.CreateEventSourceIfNeeded(String fixedSource, Boolean alwaysThrowError)
+The Zone of the assembly that failed was:
+MyComputer
+2023-12-04 14:04:48.1034 Debug Targets configured when LogLevel >= Info for Logger: SWP_API.ErrorHandler.Services.Logging.NLog.NLogLogger
+2023-12-04 14:04:48.1034 Debug Logger SWP_API.ErrorHandler.Services.Logging.NLog.NLogLogger [Info] => databaselog
+2023-12-04 14:04:48.1034 Debug Logger SWP_API.ErrorHandler.Services.Logging.NLog.NLogLogger [Warn] => databaselog
+2023-12-04 14:04:48.1034 Debug Logger SWP_API.ErrorHandler.Services.Logging.NLog.NLogLogger [Error] => databaselog
+2023-12-04 14:04:48.1034 Debug Logger SWP_API.ErrorHandler.Services.Logging.NLog.NLogLogger [Fatal] => databaselog
+2023-12-04 14:06:13.3447 Info AppDomain Shutting down. LogFactory closing...
+2023-12-04 14:06:13.3447 Debug Stopping file watching for path 'C:\SWP_API\SWP_API' filter 'NLog.config'
+2023-12-04 14:06:13.3447 Debug Flush completed
+2023-12-04 14:06:13.3557 Debug Targets not configured for Logger: SWP_API.ErrorHandler.Services.Logging.NLog.NLogLogger
+2023-12-04 14:06:13.3557 Debug Closing logging configuration...
+2023-12-04 14:06:13.3557 Debug Finished closing logging configuration.
+2023-12-04 14:06:13.3557 Info LogFactory has been closed.
+2023-12-04 14:08:21.1697 Info Message Template Auto Format enabled
+2023-12-04 14:08:21.2465 Debug Adding target NLog.Targets.ColoredConsoleTarget(Name=consolelog)
+2023-12-04 14:08:21.2465 Info Registered target NLog.Targets.ColoredConsoleTarget(Name=consolelog)
+2023-12-04 14:08:21.2465 Debug Adding target NLog.Targets.FileTarget(Name=filelog)
+2023-12-04 14:08:21.2465 Info Registered target NLog.Targets.FileTarget(Name=filelog)
+2023-12-04 14:08:21.2624 Debug Adding target NLog.Targets.EventLogTarget(Name=eventlog)
+2023-12-04 14:08:21.2624 Info Registered target NLog.Targets.EventLogTarget(Name=eventlog)
+2023-12-04 14:08:21.2624 Debug Object reflection needed to resolve type: NLog.Targets.DatabaseTarget, NLog.Database
+2023-12-04 14:08:21.2624 Debug Object reflection needed to configure instance of type: NLog.Targets.DatabaseTarget
+2023-12-04 14:08:21.2624 Debug Object reflection needed to create instance of type: NLog.Targets.DatabaseParameterInfo
+2023-12-04 14:08:21.2884 Debug Adding target NLog.Targets.DatabaseTarget(Name=databaselog)
+2023-12-04 14:08:21.2884 Info Registered target NLog.Targets.DatabaseTarget(Name=databaselog)
+2023-12-04 14:08:21.3034 Debug Watching file-filter 'NLog.config' in directory: C:\SWP_API\SWP_API
+2023-12-04 14:08:21.3034 Debug --- NLog configuration dump ---
+2023-12-04 14:08:21.3034 Debug Targets:
+2023-12-04 14:08:21.3034 Debug ColoredConsoleTarget(Name=consolelog)
+2023-12-04 14:08:21.3034 Debug FileTarget(Name=filelog)
+2023-12-04 14:08:21.3034 Debug EventLogTarget(Name=eventlog)
+2023-12-04 14:08:21.3034 Debug DatabaseTarget(Name=databaselog)
+2023-12-04 14:08:21.3034 Debug Rules:
+2023-12-04 14:08:21.3093 Debug logNamePattern: (:All) levels: [ Info Warn Error Fatal ] writeTo: [ databaselog ]
+2023-12-04 14:08:21.3093 Debug --- End of NLog configuration dump ---
+2023-12-04 14:08:21.3093 Info LogManager.ThrowExceptions = true can crash the application! Use only for unit-testing and last resort troubleshooting.
+2023-12-04 14:08:21.3093 Info Validating config: TargetNames=databaselog, ConfigItems=61, FilePath=C:\SWP_API\SWP_API\NLog.config
+2023-12-04 14:08:21.3093 Debug Unused target checking is started... Rule Count: 1, Target Count: 4
+2023-12-04 14:08:21.3273 Warn Unused target detected. Add a rule for this target to the configuration. TargetName: consolelog
+2023-12-04 14:08:21.3273 Warn Unused target detected. Add a rule for this target to the configuration. TargetName: filelog
+2023-12-04 14:08:21.3273 Warn Unused target detected. Add a rule for this target to the configuration. TargetName: eventlog
+2023-12-04 14:08:21.3273 Debug Unused target checking is completed. Total Rule Count: 1, Total Target Count: 4, Unused Target Count: 3
+2023-12-04 14:08:21.3412 Error EventLogTarget(Name=eventlog): Error when connecting to EventLog. Source=Wcf in Log=Application Exception: System.Security.SecurityException: The source was not found, but some or all event logs could not be searched.  Inaccessible logs: Security, State.
+   at System.Diagnostics.EventLog.FindSourceRegistration(String source, String machineName, Boolean readOnly, Boolean wantToCreate)
+   at System.Diagnostics.EventLog.SourceExists(String source, String machineName, Boolean wantToCreate)
+   at NLog.Targets.EventLogTarget.EventLogWrapper.SourceExists(String source, String machineName)
+   at NLog.Targets.EventLogTarget.CreateEventSourceIfNeeded(String fixedSource, Boolean alwaysThrowError)
+The Zone of the assembly that failed was:
+MyComputer
+2023-12-04 14:08:48.3049 Debug Targets configured when LogLevel >= Info for Logger: SWP_API.ErrorHandler.Services.Logging.NLog.NLogLogger
+2023-12-04 14:08:48.3049 Debug Logger SWP_API.ErrorHandler.Services.Logging.NLog.NLogLogger [Info] => databaselog
+2023-12-04 14:08:48.3049 Debug Logger SWP_API.ErrorHandler.Services.Logging.NLog.NLogLogger [Warn] => databaselog
+2023-12-04 14:08:48.3049 Debug Logger SWP_API.ErrorHandler.Services.Logging.NLog.NLogLogger [Error] => databaselog
+2023-12-04 14:08:48.3049 Debug Logger SWP_API.ErrorHandler.Services.Logging.NLog.NLogLogger [Fatal] => databaselog
+2023-12-04 14:09:21.1942 Info AppDomain Shutting down. LogFactory closing...
+2023-12-04 14:09:21.1982 Debug Stopping file watching for path 'C:\SWP_API\SWP_API' filter 'NLog.config'
+2023-12-04 14:09:21.1982 Debug Flush completed
+2023-12-04 14:09:21.1982 Debug Targets not configured for Logger: SWP_API.ErrorHandler.Services.Logging.NLog.NLogLogger
+2023-12-04 14:09:21.1982 Debug Closing logging configuration...
+2023-12-04 14:09:21.1982 Debug Finished closing logging configuration.
+2023-12-04 14:09:21.1982 Info LogFactory has been closed.
+2023-12-04 14:13:05.4825 Info Message Template Auto Format enabled
+2023-12-04 14:13:05.5613 Debug Adding target NLog.Targets.ColoredConsoleTarget(Name=consolelog)
+2023-12-04 14:13:05.5613 Info Registered target NLog.Targets.ColoredConsoleTarget(Name=consolelog)
+2023-12-04 14:13:05.5613 Debug Adding target NLog.Targets.FileTarget(Name=filelog)
+2023-12-04 14:13:05.5613 Info Registered target NLog.Targets.FileTarget(Name=filelog)
+2023-12-04 14:13:05.5752 Debug Adding target NLog.Targets.EventLogTarget(Name=eventlog)
+2023-12-04 14:13:05.5752 Info Registered target NLog.Targets.EventLogTarget(Name=eventlog)
+2023-12-04 14:13:05.5752 Debug Object reflection needed to resolve type: NLog.Targets.DatabaseTarget, NLog.Database
+2023-12-04 14:13:05.5752 Debug Object reflection needed to configure instance of type: NLog.Targets.DatabaseTarget
+2023-12-04 14:13:05.5752 Debug Object reflection needed to create instance of type: NLog.Targets.DatabaseParameterInfo
+2023-12-04 14:13:05.6012 Debug Adding target NLog.Targets.DatabaseTarget(Name=databaselog)
+2023-12-04 14:13:05.6012 Info Registered target NLog.Targets.DatabaseTarget(Name=databaselog)
+2023-12-04 14:13:05.6141 Debug Watching file-filter 'NLog.config' in directory: C:\SWP_API\SWP_API
+2023-12-04 14:13:05.6141 Debug --- NLog configuration dump ---
+2023-12-04 14:13:05.6141 Debug Targets:
+2023-12-04 14:13:05.6141 Debug ColoredConsoleTarget(Name=consolelog)
+2023-12-04 14:13:05.6141 Debug FileTarget(Name=filelog)
+2023-12-04 14:13:05.6141 Debug EventLogTarget(Name=eventlog)
+2023-12-04 14:13:05.6141 Debug DatabaseTarget(Name=databaselog)
+2023-12-04 14:13:05.6141 Debug Rules:
+2023-12-04 14:13:05.6221 Debug logNamePattern: (:All) levels: [ Info Warn Error Fatal ] writeTo: [ databaselog ]
+2023-12-04 14:13:05.6221 Debug --- End of NLog configuration dump ---
+2023-12-04 14:13:05.6221 Info LogManager.ThrowExceptions = true can crash the application! Use only for unit-testing and last resort troubleshooting.
+2023-12-04 14:13:05.6221 Info Validating config: TargetNames=databaselog, ConfigItems=61, FilePath=C:\SWP_API\SWP_API\NLog.config
+2023-12-04 14:13:05.6221 Debug Unused target checking is started... Rule Count: 1, Target Count: 4
+2023-12-04 14:13:05.6381 Warn Unused target detected. Add a rule for this target to the configuration. TargetName: consolelog
+2023-12-04 14:13:05.6381 Warn Unused target detected. Add a rule for this target to the configuration. TargetName: filelog
+2023-12-04 14:13:05.6381 Warn Unused target detected. Add a rule for this target to the configuration. TargetName: eventlog
+2023-12-04 14:13:05.6381 Debug Unused target checking is completed. Total Rule Count: 1, Total Target Count: 4, Unused Target Count: 3
+2023-12-04 14:13:05.6520 Error EventLogTarget(Name=eventlog): Error when connecting to EventLog. Source=Wcf in Log=Application Exception: System.Security.SecurityException: The source was not found, but some or all event logs could not be searched.  Inaccessible logs: Security, State.
+   at System.Diagnostics.EventLog.FindSourceRegistration(String source, String machineName, Boolean readOnly, Boolean wantToCreate)
+   at System.Diagnostics.EventLog.SourceExists(String source, String machineName, Boolean wantToCreate)
+   at NLog.Targets.EventLogTarget.EventLogWrapper.SourceExists(String source, String machineName)
+   at NLog.Targets.EventLogTarget.CreateEventSourceIfNeeded(String fixedSource, Boolean alwaysThrowError)
+The Zone of the assembly that failed was:
+MyComputer
+2023-12-04 14:13:05.7647 Debug Targets configured when LogLevel >= Info for Logger: SWP_API.ErrorHandler.Services.Logging.NLog.NLogLogger
+2023-12-04 14:13:05.7647 Debug Logger SWP_API.ErrorHandler.Services.Logging.NLog.NLogLogger [Info] => databaselog
+2023-12-04 14:13:05.7647 Debug Logger SWP_API.ErrorHandler.Services.Logging.NLog.NLogLogger [Warn] => databaselog
+2023-12-04 14:13:05.7647 Debug Logger SWP_API.ErrorHandler.Services.Logging.NLog.NLogLogger [Error] => databaselog
+2023-12-04 14:13:05.7647 Debug Logger SWP_API.ErrorHandler.Services.Logging.NLog.NLogLogger [Fatal] => databaselog
+2023-12-04 14:13:11.0978 Info AppDomain Shutting down. LogFactory closing...
+2023-12-04 14:13:11.0978 Debug Stopping file watching for path 'C:\SWP_API\SWP_API' filter 'NLog.config'
+2023-12-04 14:13:11.1078 Debug Flush completed
+2023-12-04 14:13:11.1078 Debug Targets not configured for Logger: SWP_API.ErrorHandler.Services.Logging.NLog.NLogLogger
+2023-12-04 14:13:11.1078 Debug Closing logging configuration...
+2023-12-04 14:13:11.1078 Debug Finished closing logging configuration.
+2023-12-04 14:13:11.1078 Info LogFactory has been closed.
+2023-12-04 14:16:26.5707 Info Message Template Auto Format enabled
+2023-12-04 14:16:26.6435 Debug Adding target NLog.Targets.ColoredConsoleTarget(Name=consolelog)
+2023-12-04 14:16:26.6435 Info Registered target NLog.Targets.ColoredConsoleTarget(Name=consolelog)
+2023-12-04 14:16:26.6525 Debug Adding target NLog.Targets.FileTarget(Name=filelog)
+2023-12-04 14:16:26.6525 Info Registered target NLog.Targets.FileTarget(Name=filelog)
+2023-12-04 14:16:26.6525 Debug Adding target NLog.Targets.EventLogTarget(Name=eventlog)
+2023-12-04 14:16:26.6525 Info Registered target NLog.Targets.EventLogTarget(Name=eventlog)
+2023-12-04 14:16:26.6525 Debug Object reflection needed to resolve type: NLog.Targets.DatabaseTarget, NLog.Database
+2023-12-04 14:16:26.6525 Debug Object reflection needed to configure instance of type: NLog.Targets.DatabaseTarget
+2023-12-04 14:16:26.6525 Debug Object reflection needed to create instance of type: NLog.Targets.DatabaseParameterInfo
+2023-12-04 14:16:26.6774 Debug Adding target NLog.Targets.DatabaseTarget(Name=databaselog)
+2023-12-04 14:16:26.6774 Info Registered target NLog.Targets.DatabaseTarget(Name=databaselog)
+2023-12-04 14:16:26.6893 Debug Watching file-filter 'NLog.config' in directory: C:\SWP_API\SWP_API
+2023-12-04 14:16:26.6893 Debug --- NLog configuration dump ---
+2023-12-04 14:16:26.6893 Debug Targets:
+2023-12-04 14:16:26.6893 Debug ColoredConsoleTarget(Name=consolelog)
+2023-12-04 14:16:26.6893 Debug FileTarget(Name=filelog)
+2023-12-04 14:16:26.6893 Debug EventLogTarget(Name=eventlog)
+2023-12-04 14:16:26.6893 Debug DatabaseTarget(Name=databaselog)
+2023-12-04 14:16:26.6893 Debug Rules:
+2023-12-04 14:16:26.6893 Debug logNamePattern: (:All) levels: [ Info Warn Error Fatal ] writeTo: [ databaselog ]
+2023-12-04 14:16:26.6893 Debug --- End of NLog configuration dump ---
+2023-12-04 14:16:26.6983 Info LogManager.ThrowExceptions = true can crash the application! Use only for unit-testing and last resort troubleshooting.
+2023-12-04 14:16:26.6983 Info Validating config: TargetNames=databaselog, ConfigItems=61, FilePath=C:\SWP_API\SWP_API\NLog.config
+2023-12-04 14:16:26.6983 Debug Unused target checking is started... Rule Count: 1, Target Count: 4
+2023-12-04 14:16:26.6983 Warn Unused target detected. Add a rule for this target to the configuration. TargetName: consolelog
+2023-12-04 14:16:26.6983 Warn Unused target detected. Add a rule for this target to the configuration. TargetName: filelog
+2023-12-04 14:16:26.6983 Warn Unused target detected. Add a rule for this target to the configuration. TargetName: eventlog
+2023-12-04 14:16:26.6983 Debug Unused target checking is completed. Total Rule Count: 1, Total Target Count: 4, Unused Target Count: 3
+2023-12-04 14:16:26.7213 Error EventLogTarget(Name=eventlog): Error when connecting to EventLog. Source=Wcf in Log=Application Exception: System.Security.SecurityException: The source was not found, but some or all event logs could not be searched.  Inaccessible logs: Security, State.
+   at System.Diagnostics.EventLog.FindSourceRegistration(String source, String machineName, Boolean readOnly, Boolean wantToCreate)
+   at System.Diagnostics.EventLog.SourceExists(String source, String machineName, Boolean wantToCreate)
+   at NLog.Targets.EventLogTarget.EventLogWrapper.SourceExists(String source, String machineName)
+   at NLog.Targets.EventLogTarget.CreateEventSourceIfNeeded(String fixedSource, Boolean alwaysThrowError)
+The Zone of the assembly that failed was:
+MyComputer
+2023-12-04 14:16:26.7978 Debug Targets configured when LogLevel >= Info for Logger: SWP_API.ErrorHandler.Services.Logging.NLog.NLogLogger
+2023-12-04 14:16:26.7978 Debug Logger SWP_API.ErrorHandler.Services.Logging.NLog.NLogLogger [Info] => databaselog
+2023-12-04 14:16:26.7978 Debug Logger SWP_API.ErrorHandler.Services.Logging.NLog.NLogLogger [Warn] => databaselog
+2023-12-04 14:16:26.7978 Debug Logger SWP_API.ErrorHandler.Services.Logging.NLog.NLogLogger [Error] => databaselog
+2023-12-04 14:16:26.7978 Debug Logger SWP_API.ErrorHandler.Services.Logging.NLog.NLogLogger [Fatal] => databaselog
+2023-12-04 14:16:46.1874 Info AppDomain Shutting down. LogFactory closing...
+2023-12-04 14:16:46.1874 Debug Stopping file watching for path 'C:\SWP_API\SWP_API' filter 'NLog.config'
+2023-12-04 14:16:46.1994 Debug Flush completed
+2023-12-04 14:16:46.1994 Debug Targets not configured for Logger: SWP_API.ErrorHandler.Services.Logging.NLog.NLogLogger
+2023-12-04 14:16:46.1994 Debug Closing logging configuration...
+2023-12-04 14:16:46.1994 Debug Finished closing logging configuration.
+2023-12-04 14:16:46.1994 Info LogFactory has been closed.
+2023-12-04 14:17:10.9188 Info Message Template Auto Format enabled
+2023-12-04 14:17:10.9916 Debug Adding target NLog.Targets.ColoredConsoleTarget(Name=consolelog)
+2023-12-04 14:17:10.9916 Info Registered target NLog.Targets.ColoredConsoleTarget(Name=consolelog)
+2023-12-04 14:17:10.9966 Debug Adding target NLog.Targets.FileTarget(Name=filelog)
+2023-12-04 14:17:10.9966 Info Registered target NLog.Targets.FileTarget(Name=filelog)
+2023-12-04 14:17:10.9966 Debug Adding target NLog.Targets.EventLogTarget(Name=eventlog)
+2023-12-04 14:17:10.9966 Info Registered target NLog.Targets.EventLogTarget(Name=eventlog)
+2023-12-04 14:17:10.9966 Debug Object reflection needed to resolve type: NLog.Targets.DatabaseTarget, NLog.Database
+2023-12-04 14:17:10.9966 Debug Object reflection needed to configure instance of type: NLog.Targets.DatabaseTarget
+2023-12-04 14:17:11.0115 Debug Object reflection needed to create instance of type: NLog.Targets.DatabaseParameterInfo
+2023-12-04 14:17:11.0275 Debug Adding target NLog.Targets.DatabaseTarget(Name=databaselog)
+2023-12-04 14:17:11.0275 Info Registered target NLog.Targets.DatabaseTarget(Name=databaselog)
+2023-12-04 14:17:11.0275 Debug Watching file-filter 'NLog.config' in directory: C:\SWP_API\SWP_API
+2023-12-04 14:17:11.0275 Debug --- NLog configuration dump ---
+2023-12-04 14:17:11.0275 Debug Targets:
+2023-12-04 14:17:11.0275 Debug ColoredConsoleTarget(Name=consolelog)
+2023-12-04 14:17:11.0275 Debug FileTarget(Name=filelog)
+2023-12-04 14:17:11.0275 Debug EventLogTarget(Name=eventlog)
+2023-12-04 14:17:11.0425 Debug DatabaseTarget(Name=databaselog)
+2023-12-04 14:17:11.0425 Debug Rules:
+2023-12-04 14:17:11.0425 Debug logNamePattern: (:All) levels: [ Info Warn Error Fatal ] writeTo: [ databaselog ]
+2023-12-04 14:17:11.0425 Debug --- End of NLog configuration dump ---
+2023-12-04 14:17:11.0425 Info LogManager.ThrowExceptions = true can crash the application! Use only for unit-testing and last resort troubleshooting.
+2023-12-04 14:17:11.0425 Info Validating config: TargetNames=databaselog, ConfigItems=61, FilePath=C:\SWP_API\SWP_API\NLog.config
+2023-12-04 14:17:11.0425 Debug Unused target checking is started... Rule Count: 1, Target Count: 4
+2023-12-04 14:17:11.0425 Warn Unused target detected. Add a rule for this target to the configuration. TargetName: consolelog
+2023-12-04 14:17:11.0425 Warn Unused target detected. Add a rule for this target to the configuration. TargetName: filelog
+2023-12-04 14:17:11.0425 Warn Unused target detected. Add a rule for this target to the configuration. TargetName: eventlog
+2023-12-04 14:17:11.0425 Debug Unused target checking is completed. Total Rule Count: 1, Total Target Count: 4, Unused Target Count: 3
+2023-12-04 14:17:11.0664 Error EventLogTarget(Name=eventlog): Error when connecting to EventLog. Source=Wcf in Log=Application Exception: System.Security.SecurityException: The source was not found, but some or all event logs could not be searched.  Inaccessible logs: Security, State.
+   at System.Diagnostics.EventLog.FindSourceRegistration(String source, String machineName, Boolean readOnly, Boolean wantToCreate)
+   at System.Diagnostics.EventLog.SourceExists(String source, String machineName, Boolean wantToCreate)
+   at NLog.Targets.EventLogTarget.EventLogWrapper.SourceExists(String source, String machineName)
+   at NLog.Targets.EventLogTarget.CreateEventSourceIfNeeded(String fixedSource, Boolean alwaysThrowError)
+The Zone of the assembly that failed was:
+MyComputer
+2023-12-04 14:17:11.1457 Debug Targets configured when LogLevel >= Info for Logger: SWP_API.ErrorHandler.Services.Logging.NLog.NLogLogger
+2023-12-04 14:17:11.1457 Debug Logger SWP_API.ErrorHandler.Services.Logging.NLog.NLogLogger [Info] => databaselog
+2023-12-04 14:17:11.1457 Debug Logger SWP_API.ErrorHandler.Services.Logging.NLog.NLogLogger [Warn] => databaselog
+2023-12-04 14:17:11.1457 Debug Logger SWP_API.ErrorHandler.Services.Logging.NLog.NLogLogger [Error] => databaselog
+2023-12-04 14:17:11.1457 Debug Logger SWP_API.ErrorHandler.Services.Logging.NLog.NLogLogger [Fatal] => databaselog
+2023-12-04 14:18:56.7350 Info AppDomain Shutting down. LogFactory closing...
+2023-12-04 14:18:56.7350 Debug Stopping file watching for path 'C:\SWP_API\SWP_API' filter 'NLog.config'
+2023-12-04 14:18:56.7479 Debug Flush completed
+2023-12-04 14:18:56.7479 Debug Targets not configured for Logger: SWP_API.ErrorHandler.Services.Logging.NLog.NLogLogger
+2023-12-04 14:18:56.7479 Debug Closing logging configuration...
+2023-12-04 14:18:56.7479 Debug Finished closing logging configuration.
+2023-12-04 14:18:56.7479 Info LogFactory has been closed.
+2023-12-04 14:20:20.6043 Info Message Template Auto Format enabled
+2023-12-04 14:20:20.7190 Debug Adding target NLog.Targets.ColoredConsoleTarget(Name=consolelog)
+2023-12-04 14:20:20.7190 Info Registered target NLog.Targets.ColoredConsoleTarget(Name=consolelog)
+2023-12-04 14:20:20.7190 Debug Adding target NLog.Targets.FileTarget(Name=filelog)
+2023-12-04 14:20:20.7190 Info Registered target NLog.Targets.FileTarget(Name=filelog)
+2023-12-04 14:20:20.7320 Debug Adding target NLog.Targets.EventLogTarget(Name=eventlog)
+2023-12-04 14:20:20.7320 Info Registered target NLog.Targets.EventLogTarget(Name=eventlog)
+2023-12-04 14:20:20.7320 Debug Object reflection needed to resolve type: NLog.Targets.DatabaseTarget, NLog.Database
+2023-12-04 14:20:20.7320 Debug Object reflection needed to configure instance of type: NLog.Targets.DatabaseTarget
+2023-12-04 14:20:20.7320 Debug Object reflection needed to create instance of type: NLog.Targets.DatabaseParameterInfo
+2023-12-04 14:20:20.7560 Debug Adding target NLog.Targets.DatabaseTarget(Name=databaselog)
+2023-12-04 14:20:20.7560 Info Registered target NLog.Targets.DatabaseTarget(Name=databaselog)
+2023-12-04 14:20:20.7689 Debug Watching file-filter 'NLog.config' in directory: C:\SWP_API\SWP_API
+2023-12-04 14:20:20.7689 Debug --- NLog configuration dump ---
+2023-12-04 14:20:20.7689 Debug Targets:
+2023-12-04 14:20:20.7689 Debug ColoredConsoleTarget(Name=consolelog)
+2023-12-04 14:20:20.7689 Debug FileTarget(Name=filelog)
+2023-12-04 14:20:20.7689 Debug EventLogTarget(Name=eventlog)
+2023-12-04 14:20:20.7689 Debug DatabaseTarget(Name=databaselog)
+2023-12-04 14:20:20.7689 Debug Rules:
+2023-12-04 14:20:20.7689 Debug logNamePattern: (:All) levels: [ Info Warn Error Fatal ] writeTo: [ databaselog ]
+2023-12-04 14:20:20.7689 Debug --- End of NLog configuration dump ---
+2023-12-04 14:20:20.7779 Info LogManager.ThrowExceptions = true can crash the application! Use only for unit-testing and last resort troubleshooting.
+2023-12-04 14:20:20.7779 Info Validating config: TargetNames=databaselog, ConfigItems=61, FilePath=C:\SWP_API\SWP_API\NLog.config
+2023-12-04 14:20:20.7779 Debug Unused target checking is started... Rule Count: 1, Target Count: 4
+2023-12-04 14:20:20.7779 Warn Unused target detected. Add a rule for this target to the configuration. TargetName: consolelog
+2023-12-04 14:20:20.7779 Warn Unused target detected. Add a rule for this target to the configuration. TargetName: filelog
+2023-12-04 14:20:20.7779 Warn Unused target detected. Add a rule for this target to the configuration. TargetName: eventlog
+2023-12-04 14:20:20.7779 Debug Unused target checking is completed. Total Rule Count: 1, Total Target Count: 4, Unused Target Count: 3
+2023-12-04 14:20:20.7989 Error EventLogTarget(Name=eventlog): Error when connecting to EventLog. Source=Wcf in Log=Application Exception: System.Security.SecurityException: The source was not found, but some or all event logs could not be searched.  Inaccessible logs: Security, State.
+   at System.Diagnostics.EventLog.FindSourceRegistration(String source, String machineName, Boolean readOnly, Boolean wantToCreate)
+   at System.Diagnostics.EventLog.SourceExists(String source, String machineName, Boolean wantToCreate)
+   at NLog.Targets.EventLogTarget.EventLogWrapper.SourceExists(String source, String machineName)
+   at NLog.Targets.EventLogTarget.CreateEventSourceIfNeeded(String fixedSource, Boolean alwaysThrowError)
+The Zone of the assembly that failed was:
+MyComputer
+2023-12-04 14:20:23.4926 Debug Targets configured when LogLevel >= Info for Logger: SWP_API.ErrorHandler.Services.Logging.NLog.NLogLogger
+2023-12-04 14:20:23.4926 Debug Logger SWP_API.ErrorHandler.Services.Logging.NLog.NLogLogger [Info] => databaselog
+2023-12-04 14:20:23.4926 Debug Logger SWP_API.ErrorHandler.Services.Logging.NLog.NLogLogger [Warn] => databaselog
+2023-12-04 14:20:23.4926 Debug Logger SWP_API.ErrorHandler.Services.Logging.NLog.NLogLogger [Error] => databaselog
+2023-12-04 14:20:23.4926 Debug Logger SWP_API.ErrorHandler.Services.Logging.NLog.NLogLogger [Fatal] => databaselog
+2023-12-04 14:21:35.1596 Debug Targets configured when LogLevel >= Info for Logger: SWP_API.ErrorHandler.Services.Logging.NLog.NLogLogger
+2023-12-04 14:21:35.1596 Debug Logger SWP_API.ErrorHandler.Services.Logging.NLog.NLogLogger [Info] => databaselog
+2023-12-04 14:21:35.1596 Debug Logger SWP_API.ErrorHandler.Services.Logging.NLog.NLogLogger [Warn] => databaselog
+2023-12-04 14:21:35.1596 Debug Logger SWP_API.ErrorHandler.Services.Logging.NLog.NLogLogger [Error] => databaselog
+2023-12-04 14:21:35.1596 Debug Logger SWP_API.ErrorHandler.Services.Logging.NLog.NLogLogger [Fatal] => databaselog
+2023-12-04 14:23:07.4370 Info AppDomain Shutting down. LogFactory closing...
+2023-12-04 14:23:07.4370 Debug Stopping file watching for path 'C:\SWP_API\SWP_API' filter 'NLog.config'
+2023-12-04 14:23:07.4490 Debug Flush completed
+2023-12-04 14:23:07.4490 Debug Targets not configured for Logger: SWP_API.ErrorHandler.Services.Logging.NLog.NLogLogger
+2023-12-04 14:23:07.4490 Debug Closing logging configuration...
+2023-12-04 14:23:07.4490 Debug Finished closing logging configuration.
+2023-12-04 14:23:07.4490 Info LogFactory has been closed.
+2023-12-04 15:30:34.4382 Info Message Template Auto Format enabled
+2023-12-04 15:30:34.5313 Debug Adding target NLog.Targets.ColoredConsoleTarget(Name=consolelog)
+2023-12-04 15:30:34.5313 Info Registered target NLog.Targets.ColoredConsoleTarget(Name=consolelog)
+2023-12-04 15:30:34.5422 Debug Adding target NLog.Targets.FileTarget(Name=filelog)
+2023-12-04 15:30:34.5422 Info Registered target NLog.Targets.FileTarget(Name=filelog)
+2023-12-04 15:30:34.5422 Debug Adding target NLog.Targets.EventLogTarget(Name=eventlog)
+2023-12-04 15:30:34.5422 Info Registered target NLog.Targets.EventLogTarget(Name=eventlog)
+2023-12-04 15:30:34.5422 Debug Object reflection needed to resolve type: NLog.Targets.DatabaseTarget, NLog.Database
+2023-12-04 15:30:34.5422 Debug Object reflection needed to configure instance of type: NLog.Targets.DatabaseTarget
+2023-12-04 15:30:34.5582 Debug Object reflection needed to create instance of type: NLog.Targets.DatabaseParameterInfo
+2023-12-04 15:30:34.5751 Debug Adding target NLog.Targets.DatabaseTarget(Name=databaselog)
+2023-12-04 15:30:34.5751 Info Registered target NLog.Targets.DatabaseTarget(Name=databaselog)
+2023-12-04 15:30:34.5751 Debug Watching file-filter 'NLog.config' in directory: C:\SWP_API\SWP_API
+2023-12-04 15:30:34.5751 Debug --- NLog configuration dump ---
+2023-12-04 15:30:34.5751 Debug Targets:
+2023-12-04 15:30:34.5901 Debug ColoredConsoleTarget(Name=consolelog)
+2023-12-04 15:30:34.5901 Debug FileTarget(Name=filelog)
+2023-12-04 15:30:34.5901 Debug EventLogTarget(Name=eventlog)
+2023-12-04 15:30:34.5901 Debug DatabaseTarget(Name=databaselog)
+2023-12-04 15:30:34.5901 Debug Rules:
+2023-12-04 15:30:34.5901 Debug logNamePattern: (:All) levels: [ Info Warn Error Fatal ] writeTo: [ databaselog ]
+2023-12-04 15:30:34.5901 Debug --- End of NLog configuration dump ---
+2023-12-04 15:30:34.5901 Info LogManager.ThrowExceptions = true can crash the application! Use only for unit-testing and last resort troubleshooting.
+2023-12-04 15:30:34.5901 Info Validating config: TargetNames=databaselog, ConfigItems=61, FilePath=C:\SWP_API\SWP_API\NLog.config
+2023-12-04 15:30:34.5901 Debug Unused target checking is started... Rule Count: 1, Target Count: 4
+2023-12-04 15:30:34.6061 Warn Unused target detected. Add a rule for this target to the configuration. TargetName: consolelog
+2023-12-04 15:30:34.6061 Warn Unused target detected. Add a rule for this target to the configuration. TargetName: filelog
+2023-12-04 15:30:34.6061 Warn Unused target detected. Add a rule for this target to the configuration. TargetName: eventlog
+2023-12-04 15:30:34.6061 Debug Unused target checking is completed. Total Rule Count: 1, Total Target Count: 4, Unused Target Count: 3
+2023-12-04 15:30:34.6061 Error EventLogTarget(Name=eventlog): Error when connecting to EventLog. Source=Wcf in Log=Application Exception: System.Security.SecurityException: The source was not found, but some or all event logs could not be searched.  Inaccessible logs: Security, State.
+   at System.Diagnostics.EventLog.FindSourceRegistration(String source, String machineName, Boolean readOnly, Boolean wantToCreate)
+   at System.Diagnostics.EventLog.SourceExists(String source, String machineName, Boolean wantToCreate)
+   at NLog.Targets.EventLogTarget.EventLogWrapper.SourceExists(String source, String machineName)
+   at NLog.Targets.EventLogTarget.CreateEventSourceIfNeeded(String fixedSource, Boolean alwaysThrowError)
+The Zone of the assembly that failed was:
+MyComputer

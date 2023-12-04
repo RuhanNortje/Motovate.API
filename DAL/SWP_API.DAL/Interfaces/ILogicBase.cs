@@ -15,7 +15,7 @@ namespace SWP_API.DAL.Interfaces
         Task<GetAllResponse<TDto>> GetAllAsync(GetAllRequest<TDto> request);
         Task<GetByIdResponse<TDto>> GetByIdAsync(GetByIdRequest<TDto> request);
         Task<SearchFirstResponse<TDto>> SearchFirstAsync(SearchFirstRequest<TEntity> request);
-        Task<SearchForResponse<TDto>> SearchForAsync(SearchForRequest<TEntity> request);
+        //Task<SearchForResponse<TDto>> SearchForAsync(SearchForRequest<TEntity> request);
 
         TEntity MapToModel(TDto dto);
         TDto MapToDto(TEntity model);

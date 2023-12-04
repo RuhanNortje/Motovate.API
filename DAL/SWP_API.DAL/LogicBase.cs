@@ -292,90 +292,90 @@ namespace SWP_API.DAL
             }
         }
 
-        public virtual async Task<SearchForResponse<TDto>> SearchForAsync(SearchForRequest<TEntity> request)
-        {
-            using (Repository = new Repository<TEntity>())
-            {
-                var response = new SearchForResponse<TDto> { IsSuccess = false, ItemList = null };
-                try
-                {
-                    var results = new List<TDto>();
-                    var models = await Repository.SearchForAsync(request.Predicate.ToExpression<Func<TEntity, bool>>());
-                    if (models.Any())
-                    {
-                        results.AddRange(models.Select(model => MapToDto(model)));
-                        response.ItemList = results;
-                    }
+        //public virtual async Task<SearchForResponse<TDto>> SearchForAsync(SearchForRequest<TEntity> request)
+        //{
+        //    using (Repository = new Repository<TEntity>())
+        //    {
+        //        var response = new SearchForResponse<TDto> { IsSuccess = false, ItemList = null };
+        //        try
+        //        {
+        //            var results = new List<TDto>();
+        //            var models = await Repository.SearchForAsync(request.Predicate.ToExpression<Func<TEntity, bool>>());
+        //            if (models.Any())
+        //            {
+        //                results.AddRange(models.Select(model => MapToDto(model)));
+        //                response.ItemList = results;
+        //            }
 
-                    response.FriendlyErrorMessage = "Search yielded no results.";
-                    response.ItemList = new List<TDto>();
-                    return response;
-                }
-                catch (DbEntityValidationException dbx)
-                {
-                    // Retrieve the error messages as a list of strings.
-                    var errorMessages = dbx.EntityValidationErrors
-                        .SelectMany(x => x.ValidationErrors)
-                        .Select(x => x.ErrorMessage);
+        //            response.FriendlyErrorMessage = "Search yielded no results.";
+        //            response.ItemList = new List<TDto>();
+        //            return response;
+        //        }
+        //        catch (DbEntityValidationException dbx)
+        //        {
+        //            // Retrieve the error messages as a list of strings.
+        //            var errorMessages = dbx.EntityValidationErrors
+        //                .SelectMany(x => x.ValidationErrors)
+        //                .Select(x => x.ErrorMessage);
 
-                    // Join the list to a single string.
-                    var fullErrorMessage = string.Join("; ", errorMessages);
+        //            // Join the list to a single string.
+        //            var fullErrorMessage = string.Join("; ", errorMessages);
 
-                    // Combine the original exception message with the new one.
-                    var exceptionMessage = string.Concat(dbx.Message, " The validation errors are: ", fullErrorMessage);
+        //            // Combine the original exception message with the new one.
+        //            var exceptionMessage = string.Concat(dbx.Message, " The validation errors are: ", fullErrorMessage);
 
-                    // Throw a new DbEntityValidationException with the improved exception message.
-                    throw new Exception(exceptionMessage);
-                }
-                catch (Exception ex)
-                {
-                    Shared.Handlers.ErrorHandler.LogException(ex);
+        //            // Throw a new DbEntityValidationException with the improved exception message.
+        //            throw new Exception(exceptionMessage);
+        //        }
+        //        catch (Exception ex)
+        //        {
+        //            Shared.Handlers.ErrorHandler.LogException(ex);
 
-                    response.IsSuccess = false;
+        //            response.IsSuccess = false;
 
-                    return response;
-                }
-            }
-        }
+        //            return response;
+        //        }
+        //    }
+        //}
 
-        public virtual async Task<List<TDto>> SearchForAsync(Expression<Func<TEntity, bool>> predicate)
-        {
-            using (Repository = new Repository<TEntity>())
-            {
-                var response = new List<TDto>();
-                try
-                {
-                    var models = await Repository.SearchForAsync(predicate);
-                    if (models.Any())
-                    {
-                        response.AddRange(models.Select(model => MapToDto(model)));
-                    }
+        //public virtual async Task<List<TDto>> SearchForAsync(Expression<Func<TEntity, bool>> predicate)
+        //{
+        //    using (Repository = new Repository<TEntity>())
+        //    {
+        //        var response = new List<TDto>();
+        //        try
+        //        {
+        //            var models = await Repository.SearchForAsync(predicate);
+        //            if (models.Any())
+        //            {
+        //                response.AddRange(models.Select(model => MapToDto(model)));
+        //            }
 
-                    return response;
-                }
-                catch (DbEntityValidationException dbx)
-                {
-                    // Retrieve the error messages as a list of strings.
-                    var errorMessages = dbx.EntityValidationErrors
-                        .SelectMany(x => x.ValidationErrors)
-                        .Select(x => x.ErrorMessage);
+        //            return response;
+        //        }
+        //        catch (DbEntityValidationException dbx)
+        //        {
+        //            // Retrieve the error messages as a list of strings.
+        //            var errorMessages = dbx.EntityValidationErrors
+        //                .SelectMany(x => x.ValidationErrors)
+        //                .Select(x => x.ErrorMessage);
 
-                    // Join the list to a single string.
-                    var fullErrorMessage = string.Join("; ", errorMessages);
+        //            // Join the list to a single string.
+        //            var fullErrorMessage = string.Join("; ", errorMessages);
 
-                    // Combine the original exception message with the new one.
-                    var exceptionMessage = string.Concat(dbx.Message, " The validation errors are: ", fullErrorMessage);
+        //            // Combine the original exception message with the new one.
+        //            var exceptionMessage = string.Concat(dbx.Message, " The validation errors are: ", fullErrorMessage);
 
-                    // Throw a new DbEntityValidationException with the improved exception message.
-                    throw new Exception(exceptionMessage);
-                }
-                catch (Exception ex)
-                {
-                    Shared.Handlers.ErrorHandler.LogException(ex);
-                    return null;
-                }
-            }
-        }
+        //            // Throw a new DbEntityValidationException with the improved exception message.
+        //            throw new Exception(exceptionMessage);
+        //        }
+        //        catch (Exception ex)
+        //        {
+        //            Shared.Handlers.ErrorHandler.LogException(ex);
+        //            return null;
+        //        }
+        //    }
+        //}
 
         public TEntity MapToModel(TDto dto) => PropertyCopier<TDto, TEntity>.MapToModel(dto);
         public TDto MapToDto(TEntity model) => PropertyCopier<TDto, TEntity>.MapToDto(model);
