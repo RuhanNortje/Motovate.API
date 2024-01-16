@@ -363,7 +363,7 @@ namespace SWP_API.Controllers
                                         if (dealerSalesRep != null)
                                         {
                                             emailBody = $@"<p>Dear {dealerSalesRep.TITLE} {dealerSalesRep.FIRST_NAME} {dealerSalesRep.LAST_NAME},</p>
-                                                <p>A booking has been on {bookingCreateRequest.Begin.ToString("yyyy/MM/dd")} at {bookingCreateRequest.Begin.TimeOfDay}.</p> 
+                                                <p>A booking has been made on {bookingCreateRequest.Begin.ToString("yyyy/MM/dd")} at {bookingCreateRequest.Begin.TimeOfDay}.</p> 
                                                 <p>for vehicle : {vehiclemodel.BRAND} {vehiclemodel.MODEL_DESC}.</p>
                                                 <p>Please click on the link below to approve booking.</p>
                                                 <p><a href='{confirmlink}'>Confirm Booking</a></p>

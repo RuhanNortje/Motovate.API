@@ -346,6 +346,17 @@ namespace SWP_API.BL
                     periods.RemoveAll(x => x.Begin > mindate && x.Begin < maxtime);
                     periods.RemoveAll(x => x.End > mindate && x.End < maxtime);
 
+                    //need to make additional check for bookings that match the start and end time
+                    if(periods.Any(x => x.Begin == mindate))
+                    {
+                        periods.RemoveAll(x => x.Begin == mindate);
+                    }   
+
+                    if (periods.Any(x => x.End == maxtime))
+                    {
+                        periods.RemoveAll(x => x.End == maxtime);
+                    }   
+
                 }
             }
             
@@ -457,6 +468,10 @@ namespace SWP_API.BL
                     //check if booking exists for vehicle at the selected time and date
                     // This code checks if there's a booking for a specific vehicle and date, and compares the booking start time with a given datetime
                     // retrieve all bookings for the vehicle and date
+
+                    //add one minute to the start date since booking does not allow for the same start and end date
+                    bookingCreateRequest.Begin = bookingCreateRequest.Begin.AddMinutes(1);
+
                     var bookings = await data.VB_BOOKINGS
                         .Where(b => bookingCreateRequest.Begin >= b.START_DATE && bookingCreateRequest.Begin <= b.END_DATE
                         && b.DEALER_ID == bookingCreateRequest.DealerID && b.VB_VEHICLE_ID == bookingCreateRequest.VehicleID)
