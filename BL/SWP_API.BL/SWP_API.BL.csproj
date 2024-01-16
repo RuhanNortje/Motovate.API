@@ -42,8 +42,8 @@
     <Reference Include="EntityFramework.SqlServer, Version=6.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089, processorArchitecture=MSIL">
       <HintPath>..\..\packages\EntityFramework.6.2.0\lib\net45\EntityFramework.SqlServer.dll</HintPath>
     </Reference>
-    <Reference Include="ephtmltopdf, Version=18.0.0.0, Culture=neutral, PublicKeyToken=e0ae9f6e27a97018, processorArchitecture=MSIL">
-      <HintPath>..\..\packages\ExpertPdfHtmlToPdf.18.0.0\lib\net40\ephtmltopdf.dll</HintPath>
+    <Reference Include="ephtmltopdf, Version=9.5.0.15048, Culture=neutral, PublicKeyToken=e0ae9f6e27a97018, processorArchitecture=MSIL">
+      <HintPath>..\..\packages\ExpertPdfHtmlToPdf.9.5.0\lib\net40\ephtmltopdf.dll</HintPath>
     </Reference>
     <Reference Include="Serialize.Linq, Version=2.0.0.0, Culture=neutral, PublicKeyToken=25bcc11ba213b377, processorArchitecture=MSIL">
       <HintPath>..\..\packages\Serialize.Linq.2.0.0\lib\net45\Serialize.Linq.dll</HintPath>

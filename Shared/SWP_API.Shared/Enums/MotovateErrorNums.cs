@@ -75,8 +75,8 @@ namespace SWP_API.Shared.Enums
     }
     public enum UserDepartment
     {
-        Used = 1,
-        New = 2,
+        USED = 1,
+        NEW = 2,
         ALL = 3
     }
     public enum IDTypes

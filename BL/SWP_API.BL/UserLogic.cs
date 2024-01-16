@@ -146,8 +146,10 @@ namespace SWP_API.BL
             HashDashUserResponse response = new HashDashUserResponse() { IsSuccess = false, FriendlyErrorMessage = "Failed to create user." };
             try
             {
+                using(var titleLogic = new TitleLogic())
                 using (var data = new SWPEntities())
                 {
+                    var title = await titleLogic.GetByAbbreviation($@"{request.TITLE}.");
                     var dealer = await data.DEALERS.FirstOrDefaultAsync(x => x.DEALER_CODE == request.Dealer_Code);
                     //First check the HD_ID and if we don't find that then search by USER_ID and DealerID
                     var user = await data.USERS.FirstOrDefaultAsync(x => x.HD_ID == request.HD_User_ID);
@@ -191,7 +193,8 @@ namespace SWP_API.BL
                                 STOCK_CONTROLLER_YN = "N",
                                 REMINDERS_YN = "N",
                                 DP_YN = "N",
-                                PASSWORD = PasswordGenerator.GenerateRandomPassword(6)
+                                PASSWORD = PasswordGenerator.GenerateRandomPassword(6),
+                                IdTitle = title.IdTitle,
                             };
 
                             SetUserPropertiesFromRole(userDto);
@@ -359,7 +362,7 @@ namespace SWP_API.BL
                             EMAIL_ADDRESS = user.EMAIL_ADDRESS,
                             CELLPHONE = user.CELLPHONE,
                             ACTIVE_YN = user.ACTIVE_YN,
-                            Department = (UserDepartment)Enum.Parse(typeof(UserDepartment), user.DEPARTMENT),
+                            Department = (UserDepartment)Enum.Parse(typeof(UserDepartment), user.DEPARTMENT.ToUpper()),
                             DEALER_CODE = dealer.DEALER_CODE.ToString(),
                             DEALER_NAME = dealer.DEALER_NAME,
                             IDNUMBER = user.IDNUMBER,

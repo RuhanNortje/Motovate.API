@@ -615,6 +615,7 @@ namespace SWP_API.Controllers
                                 {
                                     response.Quote.QuoteDocument.Action = HashDashCusDto.ActionTaken.error;
                                     response.Quote.QuoteDocument.errorMessage = "Failed to create quote xml document.";
+                                    response.ProcessStatus = "Failed";
                                 }
                                 else
                                 {
@@ -623,11 +624,13 @@ namespace SWP_API.Controllers
                                     {
                                         response.Quote.QuoteDocument.Action = HashDashCusDto.ActionTaken.created;
                                         response.Quote.QuoteDocument.PhysicalDocument = pdfResponse.PhysicalDocument;
+                                        response.ProcessStatus = "Success";
                                     }
                                     else
                                     {
                                         response.Quote.QuoteDocument.Action = HashDashCusDto.ActionTaken.error;
                                         response.Quote.QuoteDocument.errorMessage = pdfResponse.FriendlyErrorMessage;
+                                        response.ProcessStatus = "Failed";
                                     }
                                 }
 
@@ -640,6 +643,7 @@ namespace SWP_API.Controllers
                         {
                             response.Quote.Action = HashDashCusDto.ActionTaken.error;
                             response.Quote.errorMessage = "IX stock provided but could not retrieve vehicle from feed. Quote not created.";
+                            response.ProcessStatus = "Failed";
                         }
                     }
                     #endregion

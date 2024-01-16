@@ -633,6 +633,7 @@ namespace SWP_API.BL.Features
  
                     response.Filename = pdfFileName;
                     response.PhysicalDocument = File.ReadAllBytes(pdfFileNameWithPath);
+                    response.IsSuccess = true;
                     return response;
                 }
                 else
