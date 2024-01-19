@@ -470,15 +470,16 @@ namespace SWP_API.BL
                     // retrieve all bookings for the vehicle and date
 
                     //add one minute to the start date since booking does not allow for the same start and end date
-                    bookingCreateRequest.Begin = bookingCreateRequest.Begin.AddMinutes(1);
+                    DateTime tempdate = bookingCreateRequest.Begin.AddMinutes(1);
 
-                    var bookings = await data.VB_BOOKINGS
-                        .Where(b => bookingCreateRequest.Begin >= b.START_DATE && bookingCreateRequest.Begin <= b.END_DATE
+                    var bookings = await data.VB_BOOKINGS //use the tempdate to check if the start date is within the start and end date of the booking
+                        .Where(b => tempdate >= b.START_DATE && tempdate <= b.END_DATE
                         && b.DEALER_ID == bookingCreateRequest.DealerID && b.VB_VEHICLE_ID == bookingCreateRequest.VehicleID)
                         .ToListAsync();
 
                     if(bookings.Count() == 0) //now check if the end date is within the start and end date of the booking
-                    {
+                    { 
+
                         bookings = await data.VB_BOOKINGS
                         .Where(b => bookingCreateRequest.End >= b.START_DATE && bookingCreateRequest.End <= b.END_DATE
                         && b.DEALER_ID == bookingCreateRequest.DealerID && b.VB_VEHICLE_ID == bookingCreateRequest.VehicleID)

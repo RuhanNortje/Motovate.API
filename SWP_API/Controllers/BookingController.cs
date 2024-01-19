@@ -77,7 +77,7 @@ namespace SWP_API.Controllers
                 #region(Controller Request Default)
                 int IntegrationID = Request.Headers.GetValues("IntegrationID").FirstOrDefault().ToInt();
 
-                SWP_API_LOGControllerCreateResponse logResponse = await SharedMethods.DoControllerCallAPILog("Quotes", "GenerateQuoteForHashDash", IntegrationID, bookingCreateRequest);
+                SWP_API_LOGControllerCreateResponse logResponse = await SharedMethods.DoControllerCallAPILog("Booking", "MakeBooking", IntegrationID, bookingCreateRequest);
 
                 if (!logResponse.IsSuccess)
                 {
