@@ -8,6 +8,7 @@ using SWP_API.HashDashApi.ApiClasses.ResponseObjects;
 using SWP_API.IXApi;
 using SWP_API.IXApi.APIClasses;
 using SWP_API.IXApi.RequestObjects;
+using SWP_API.IXApi.ResponseObjects;
 using SWP_API.Methods;
 using SWP_API.Models;
 using SWP_API.Models.CustomeDto;
@@ -177,6 +178,7 @@ namespace SWP_API.Controllers
                     #endregion
 
                     #region (User Details Check)
+                    using (var titleLogic = new TitleLogic())
                     using (var userLogic = new UserLogic())
                     {
                         response.User = new BaseActionRespnse();
@@ -210,6 +212,7 @@ namespace SWP_API.Controllers
                                     STOCK_CONTROLLER_YN = "N",
                                     REMINDERS_YN = "N",
                                     DP_YN = "N",
+                                    IdTitle = (await titleLogic.GetByAbbreviation($@"{request.User.TITLE}."))?.IdTitle,
                                     PASSWORD = PasswordGenerator.GenerateRandomPassword(6)
                                 };
 
@@ -243,7 +246,7 @@ namespace SWP_API.Controllers
 
                                 response.User.Action = HashDashCusDto.ActionTaken.updated;
                             }
-                            response.User.MOTMRefenceNo = userDto.USER_ID;
+                            response.User.MOTMReferenceNo = userDto.USER_ID;
                             response.User.MOTMReferenceID = userDto.ID.ToString();
 
                             if(response.User.Action == HashDashCusDto.ActionTaken.error)
@@ -441,7 +444,7 @@ namespace SWP_API.Controllers
                                 //response.Contact.Action = HashDashCusDto.ActionTaken.updated;
                                 response.Contact.Action = HashDashCusDto.ActionTaken.found;
                             }
-                            response.Contact.MOTMRefenceNo = contactDto.CONTACT_NO.ToString();
+                            response.Contact.MOTMReferenceNo = contactDto.CONTACT_NO.ToString();
                             response.Contact.MOTMReferenceID = contactDto.ID.ToString();
 
                             if(response.Contact.Action == HashDashCusDto.ActionTaken.error)
@@ -501,7 +504,7 @@ namespace SWP_API.Controllers
                                 {
                                     response.IxStock.Action = HashDashCusDto.ActionTaken.found;
                                     response.IxStock.MOTMReferenceID = ixStockVehicle.vehicleStockID;
-                                    response.IxStock.MOTMRefenceNo = ixStockVehicle.stockCode;
+                                    response.IxStock.MOTMReferenceNo = ixStockVehicle.stockCode;
                                 }
                             }
                             else
@@ -604,10 +607,12 @@ namespace SWP_API.Controllers
                             if (quoteDto?.ID > 0)
                             {
                                 response.Quote.Action = HashDashCusDto.ActionTaken.created;
-                                response.Quote.MOTMRefenceNo = quoteDto.QUOTE_NO.ToString();
+                                response.Quote.MOTMReferenceNo = quoteDto.QUOTE_NO.ToString();
                                 response.Quote.MOTMReferenceID = quoteDto.ID.ToString();
 
                                 response.Quote.QuoteDocument = new QuoteDocumentResponseDetails();
+                                response.Quote.QuoteDocument.MOTMReferenceNo = quoteDto.QUOTE_NO.ToString();
+                                response.Quote.QuoteDocument.MOTMReferenceID = quoteDto.ID.ToString();  
                                 PdfGenerator pdfGenerator = new PdfGenerator();
                                 var quoteXmlDoc = await pdfGenerator.CreateXmlDocumentForAutoQuoteCreate(quoteDto, dealerDto, contactDto, userDto, DealDocumentationDirectory);
 

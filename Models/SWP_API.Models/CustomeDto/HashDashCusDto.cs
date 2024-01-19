@@ -118,7 +118,7 @@ namespace SWP_API.Models.CustomeDto
     
         public ActionTaken Action { get; set; }
 
-        public string MOTMRefenceNo { get; set; }
+        public string MOTMReferenceNo { get; set; }
 
         public string MOTMReferenceID { get; set; }
 
