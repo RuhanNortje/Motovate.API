@@ -23,6 +23,8 @@ using SWP_API.DAL;
 using SWP_API.EmailHub.ResponseObjects;
 using SWP_API.EmailHub.RequestObject;
 using System.Collections.Generic;
+using System.Web.UI.WebControls;
+using SWP_API.Shared.Enums;
 
 namespace SWP_API.Controllers
 {
@@ -204,6 +206,7 @@ namespace SWP_API.Controllers
 
                         //check if lead exists , if not create new lead
                         #region lead
+                        TitleEnums titleEnum = (TitleEnums)Enum.Parse(typeof(TitleEnums), bookingCreateRequest.Title);
                         LeadsRequest leadsRequest = new LeadsRequest()
                         {
                             Brand = vehiclemodel.BRAND,
@@ -212,7 +215,7 @@ namespace SWP_API.Controllers
                             FIRST_NAME = bookingCreateRequest.FirstName,    
                             LAST_NAME = bookingCreateRequest.LastName,
                             MobileNr = bookingCreateRequest.PhoneNumber,
-                            TITLE = bookingCreateRequest.Title,
+                            TITLE = titleEnum,
                             SWP_DealerCode = dealer.DEALER_CODE,
                             Integration_Company = integrationClient.INTEGRATION_COMPANY,
                             LEAD_CategoryDescription = "SWP_API",

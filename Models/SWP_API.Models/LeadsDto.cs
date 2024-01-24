@@ -371,8 +371,8 @@ namespace SWP_API.Models
                 DATE_MODIFIED = DateTime.Now,
                 ALLOCATED_YN = "N",
                 //DATE_ALLOCATED = dto.DATE_ALLOCATED,
-                //KEEP_IN_VIEW_YN = dto.KEEP_IN_VIEW_YN,
-                //DELETED_YN = dto.DELETED_YN,
+                KEEP_IN_VIEW_YN = "Y",
+                DELETED_YN = "N",
                 //EMAIL_LEAD_ID = dto.EMAIL_LEAD_ID,
                 //LAST_TIME_LEAD_GIVEN = dto.LAST_TIME_LEAD_GIVEN,
                 LEAD_DESC = dto.Lead_Description,
@@ -684,7 +684,7 @@ namespace SWP_API.Models
         public int SWP_DealerCode { get; set; }
         [DataMember]
         [JsonRequired]
-        public string TITLE { get; set; }
+        public TitleEnums TITLE { get; set; }
         [DataMember]
         [JsonRequired]
         public string FIRST_NAME { get; set; }

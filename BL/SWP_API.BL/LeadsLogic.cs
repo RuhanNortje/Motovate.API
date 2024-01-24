@@ -59,6 +59,7 @@ namespace SWP_API.BL
                     using (var dealerLogic = new DealerLogic())
                     using (var leadCategoryLogic = new LeadCategoryLogic())
                     using (var leadSourceLogic = new LeadSourceLogic())
+                    using(var titleLogic = new TitleLogic())
                     {
 
 
@@ -89,9 +90,17 @@ namespace SWP_API.BL
                                 {
                                     LEAD result = new LEAD();
                                     var modelMap = LeadsDtoMapper.MapRequestDtoToModel(request);
+
                                     modelMap.LEAD_CATEGORY_ID = leadCategory.ID;
                                     modelMap.DEALER_ID = dealer.DEALER_ID;
                                     modelMap.IdLeadSource = leadSource.ID;
+
+                                    TitleDto title = await titleLogic.GetByAbbreviation(modelMap.TITLE);
+                                    if (title != null)
+                                    {
+                                        modelMap.IdTitle = title.IdTitle;
+                                        modelMap.TITLE = title.Abbreviation;
+                                    }
 
 
                                     //Validate if we already received this lead...And only in unallocated state can we update the lead information.

@@ -37,6 +37,7 @@ namespace SWP_API.Controllers
         {
             try
             {
+                #region(Controller Request Default)
                 int IntegrationID = Request.Headers.GetValues("IntegrationID").FirstOrDefault().ToInt();
                 var integrationClient = AuthenticationLogic.GetIntegrationClient(IntegrationID);
 
@@ -46,34 +47,23 @@ namespace SWP_API.Controllers
                 }
 
                 request.Integration_Company = integrationClient.INTEGRATION_COMPANY;
+                SWP_API_LOGControllerCreateResponse logResponse = await SharedMethods.DoControllerCallAPILog("Leads", "SubmitLead", IntegrationID, request);
 
-                string requestString = "";
-                try
+                if (!logResponse.IsSuccess)
                 {
-
-                    string ErrorMessage = "";
-                    if (JsonPropertyValidator<LeadsRequest>.ValidateObj(request, out ErrorMessage))
+                    switch (logResponse.HttpStatusCode)
                     {
-                        requestString = JsonConvert.SerializeObject(request);
-                    }
-                    else
-                    {
-                        return BadRequest($@"Json object validation failed. {ErrorMessage}");
+                        case HttpStatusCode.BadRequest:
+                            return BadRequest(logResponse.FriendlyErrorMessage);
+                        case HttpStatusCode.InternalServerError:
+                            return InternalServerError();
+                        default:
+                            return InternalServerError();
                     }
                 }
-                catch (Exception ex)
-                {
-                    return BadRequest($@"Unable to serialize json object. {ex.Message}");
-                }
 
-                var log = await SharedMethods.DoAPILog(new SWP_API_LogDto()
-                {
-                    Controller_Name = "Leads",
-                    Controller_Function = "SubmitLead",
-                    From_IdIntegration = IntegrationID, //RequestContext.Principal.Identity.Name.ToInt(),
-                    FullRequest = requestString,
-                });
-
+                var log = logResponse.log;
+                #endregion
                 if (log?.ID > 0)
                 {
                     LeadsLogic logic = new LeadsLogic();
@@ -511,7 +501,7 @@ namespace SWP_API.Controllers
                                 log = await SharedMethods.DoAPILog(log);
                                 return BadRequest($@"Could not retrieve dealer with ID.");
                             }
-                          
+
 
                             var hashDashResponse = await submitter.UpdateLead(new HashDashUpdateLeadRequest()
                             {
@@ -540,7 +530,7 @@ namespace SWP_API.Controllers
 
                             });
 
-                            if(hashDashResponse.IsSuccess)
+                            if (hashDashResponse.IsSuccess)
                             {
                                 response.success = true;
                                 response.message = hashDashResponse.SuccessMessage;
@@ -583,7 +573,7 @@ namespace SWP_API.Controllers
         {
             try
             {
-              #region(Controller Request Default)
+                #region(Controller Request Default)
                 int IntegrationID = Request.Headers.GetValues("IntegrationID").FirstOrDefault().ToInt();
 
                 SWP_API_LOGControllerCreateResponse logResponse = await SharedMethods.DoControllerCallAPILog("Leads", "PushExternalLeadHashDash", IntegrationID, request);
@@ -608,7 +598,7 @@ namespace SWP_API.Controllers
                     HashDashCreateLeadResponse response = new HashDashCreateLeadResponse() { success = false };
 
                     HashDashSubmitter submitter = new HashDashSubmitter(request.HashDashUpdateLead.SWP_DealerID);
-                   
+
                     var hashDashResponse = await submitter.CreateLead(request);
 
                     if (hashDashResponse.IsSuccess)
