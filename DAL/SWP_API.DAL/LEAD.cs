@@ -95,5 +95,8 @@ namespace SWP_API.DAL
         public string Stock_ID { get; set; }
         public string Configuration_Code { get; set; }
         public string HD_ID { get; set; }
+    
+        public virtual Title Title1 { get; set; }
+        public virtual USER USER { get; set; }
     }
 }

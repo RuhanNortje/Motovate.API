@@ -133,9 +133,10 @@ namespace SWP_API.BL
                                     else if (existingLead == null)
                                     {
                                         result = data.LEADS.Add(modelMap);
+                                        
+                                        await data.SaveChangesAsync(); 
                                         response.Message = "Lead created successfully.";
                                         response.Status = "Success";
-                                        await data.SaveChangesAsync();
                                     }
                                     else
                                     {

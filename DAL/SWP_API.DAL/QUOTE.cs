@@ -320,6 +320,8 @@ namespace SWP_API.DAL
         public string DSP_URL { get; set; }
         public Nullable<bool> Had_TestDrive { get; set; }
         public string VAT_INCLUSIVE_YN { get; set; }
+        public string MasterCarPlan_PlanCode { get; set; }
+        public string MasterCarPlan_PlanDesc { get; set; }
     
         public virtual CONTACT CONTACT { get; set; }
         public virtual CONTACT CONTACT1 { get; set; }

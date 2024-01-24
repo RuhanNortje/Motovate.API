@@ -19,6 +19,7 @@ namespace SWP_API.DAL
         {
             this.CONTACTS = new HashSet<CONTACT>();
             this.USERS = new HashSet<USER>();
+            this.LEADS = new HashSet<LEAD>();
         }
     
         public int IdTitle { get; set; }
@@ -30,5 +31,7 @@ namespace SWP_API.DAL
         public virtual ICollection<CONTACT> CONTACTS { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<USER> USERS { get; set; }
+        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
+        public virtual ICollection<LEAD> LEADS { get; set; }
     }
 }

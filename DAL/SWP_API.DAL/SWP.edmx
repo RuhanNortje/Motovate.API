@@ -820,6 +820,8 @@
           <Property Name="DSP_URL" Type="nvarchar(max)" />
           <Property Name="Had_TestDrive" Type="bit" />
           <Property Name="VAT_INCLUSIVE_YN" Type="char" MaxLength="1" />
+          <Property Name="MasterCarPlan_PlanCode" Type="varchar" MaxLength="25" />
+          <Property Name="MasterCarPlan_PlanDesc" Type="varchar" MaxLength="250" />
         </EntityType>
         <EntityType Name="RefreshToken">
           <Key>
@@ -1216,6 +1218,30 @@
             </Dependent>
           </ReferentialConstraint>
         </Association>
+        <Association Name="FK_LEADS_Titles">
+          <End Role="Titles" Type="Self.Titles" Multiplicity="0..1" />
+          <End Role="LEADS" Type="Self.LEADS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Titles">
+              <PropertyRef Name="IdTitle" />
+            </Principal>
+            <Dependent Role="LEADS">
+              <PropertyRef Name="IdTitle" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_LEADS_USERS">
+          <End Role="USERS" Type="Self.USERS" Multiplicity="0..1" />
+          <End Role="LEADS" Type="Self.LEADS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="USERS">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="LEADS">
+              <PropertyRef Name="IdUser" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
         <Association Name="FK_QUOTE_OPTIONS_QUOTES">
           <End Role="QUOTES" Type="Self.QUOTES" Multiplicity="0..1" />
           <End Role="QUOTE_OPTIONS" Type="Self.QUOTE_OPTIONS" Multiplicity="*" />
@@ -1365,6 +1391,14 @@
           <AssociationSet Name="FK_InsuranceProvider_Lookups" Association="Self.FK_InsuranceProvider_Lookups">
             <End Role="LOOKUPS" EntitySet="LOOKUPS" />
             <End Role="QUOTES" EntitySet="QUOTES" />
+          </AssociationSet>
+          <AssociationSet Name="FK_LEADS_Titles" Association="Self.FK_LEADS_Titles">
+            <End Role="Titles" EntitySet="Titles" />
+            <End Role="LEADS" EntitySet="LEADS" />
+          </AssociationSet>
+          <AssociationSet Name="FK_LEADS_USERS" Association="Self.FK_LEADS_USERS">
+            <End Role="USERS" EntitySet="USERS" />
+            <End Role="LEADS" EntitySet="LEADS" />
           </AssociationSet>
           <AssociationSet Name="FK_QUOTE_OPTIONS_QUOTES" Association="Self.FK_QUOTE_OPTIONS_QUOTES">
             <End Role="QUOTES" EntitySet="QUOTES" />
@@ -1683,6 +1717,7 @@
           <Property Name="HD_ID" Type="String" MaxLength="150" FixedLength="false" Unicode="false" />
           <NavigationProperty Name="VB_BOOKINGS" Relationship="SWPModel.FK__VB_BOOKIN__IdAss__7A00CFEB" FromRole="USER" ToRole="VB_BOOKINGS" />
           <NavigationProperty Name="VB_BOOKINGS1" Relationship="SWPModel.FK__VB_BOOKIN__IdVer__790CABB2" FromRole="USER" ToRole="VB_BOOKINGS" />
+          <NavigationProperty Name="LEADS" Relationship="SWPModel.FK_LEADS_USERS" FromRole="USER" ToRole="LEAD" />
         </EntityType>
         <Association Name="FK_CONTACTS_USERS">
           <End Type="Self.USER" Multiplicity="0..1" Role="USERS" />
@@ -1802,6 +1837,14 @@
           <EntitySet Name="SECURITY_ROLE" EntityType="SWPModel.SECURITY_ROLE" />
           <EntitySet Name="VB_BOOKINGS_MOVEMENT" EntityType="SWPModel.VB_BOOKINGS_MOVEMENT" />
           <EntitySet Name="NOTIFICATION_MESSAGES" EntityType="SWPModel.NOTIFICATION_MESSAGES" />
+          <AssociationSet Name="FK_LEADS_Titles" Association="SWPModel.FK_LEADS_Titles">
+            <End Role="Title" EntitySet="Titles" />
+            <End Role="LEAD" EntitySet="LEADS" />
+          </AssociationSet>
+          <AssociationSet Name="FK_LEADS_USERS" Association="SWPModel.FK_LEADS_USERS">
+            <End Role="USER" EntitySet="USERS" />
+            <End Role="LEAD" EntitySet="LEADS" />
+          </AssociationSet>
         </EntityContainer>
         <EntityType Name="INTEGRATION_CLIENTS">
           <Key>
@@ -1983,6 +2026,7 @@
           <Property Name="IdGender" Type="Int32" Nullable="false" />
           <NavigationProperty Name="CONTACTS" Relationship="SWPModel.FK_CONTACTS_Titles" FromRole="Title" ToRole="CONTACT" />
           <NavigationProperty Name="USERS" Relationship="SWPModel.FK_USERS_Titles" FromRole="Title" ToRole="USER" />
+          <NavigationProperty Name="LEADS" Relationship="SWPModel.FK_LEADS_Titles" FromRole="Title" ToRole="LEAD" />
         </EntityType>
         <Association Name="FK_CONTACTS_LOOKUPS_Category">
           <End Type="SWPModel.LOOKUP" Role="LOOKUP" Multiplicity="0..1" />
@@ -2105,6 +2149,8 @@
           <Property Name="Stock_ID" Type="String" MaxLength="150" FixedLength="false" Unicode="false" />
           <Property Name="Configuration_Code" Type="String" MaxLength="150" FixedLength="false" Unicode="false" />
           <Property Name="HD_ID" Type="String" MaxLength="150" FixedLength="false" Unicode="false" />
+          <NavigationProperty Name="Title1" Relationship="SWPModel.FK_LEADS_Titles" FromRole="LEAD" ToRole="Title" />
+          <NavigationProperty Name="USER" Relationship="SWPModel.FK_LEADS_USERS" FromRole="LEAD" ToRole="USER" />
         </EntityType>
         <EntityType Name="VB_VEHICLES">
           <Key>
@@ -2729,6 +2775,8 @@
           <NavigationProperty Name="LOOKUP1" Relationship="SWPModel.FK_QUOTES_OrderType_LOOKUPS" FromRole="QUOTE" ToRole="LOOKUP" />
           <NavigationProperty Name="QUOTE_OPTIONS" Relationship="SWPModel.FK_QUOTE_OPTIONS_QUOTES" FromRole="QUOTE" ToRole="QUOTE_OPTIONS" />
           <Property Name="VAT_INCLUSIVE_YN" Type="String" MaxLength="1" FixedLength="true" Unicode="false" />
+          <Property Name="MasterCarPlan_PlanCode" Type="String" MaxLength="25" FixedLength="false" Unicode="false" />
+          <Property Name="MasterCarPlan_PlanDesc" Type="String" MaxLength="250" FixedLength="false" Unicode="false" />
         </EntityType>
         <Association Name="FK_CONTACTDRIVERS_QUOTES">
           <End Type="SWPModel.CONTACT" Role="CONTACT" Multiplicity="0..1" />
@@ -2857,6 +2905,30 @@
           <Property Name="DATE_CREATED" Type="DateTime" Precision="3" />
           <Property Name="DATE_READ" Type="DateTime" Precision="3" />
         </EntityType>
+        <Association Name="FK_LEADS_Titles">
+          <End Type="SWPModel.Title" Role="Title" Multiplicity="0..1" />
+          <End Type="SWPModel.LEAD" Role="LEAD" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Title">
+              <PropertyRef Name="IdTitle" />
+            </Principal>
+            <Dependent Role="LEAD">
+              <PropertyRef Name="IdTitle" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_LEADS_USERS">
+          <End Type="SWPModel.USER" Role="USER" Multiplicity="0..1" />
+          <End Type="SWPModel.LEAD" Role="LEAD" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="USER">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="LEAD">
+              <PropertyRef Name="IdUser" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
       </Schema>
     </edmx:ConceptualModels>
     <!-- C-S mapping content -->
@@ -3649,6 +3721,8 @@
           <EntitySetMapping Name="QUOTES">
             <EntityTypeMapping TypeName="SWPModel.QUOTE">
               <MappingFragment StoreEntitySet="QUOTES">
+                <ScalarProperty Name="MasterCarPlan_PlanDesc" ColumnName="MasterCarPlan_PlanDesc" />
+                <ScalarProperty Name="MasterCarPlan_PlanCode" ColumnName="MasterCarPlan_PlanCode" />
                 <ScalarProperty Name="VAT_INCLUSIVE_YN" ColumnName="VAT_INCLUSIVE_YN" />
                 <ScalarProperty Name="Had_TestDrive" ColumnName="Had_TestDrive" />
                 <ScalarProperty Name="DSP_URL" ColumnName="DSP_URL" />

@@ -390,7 +390,7 @@ namespace SWP_API.Models
                 //DATE_KEEP_IN_VIEW = dto.DATE_KEEP_IN_VIEW,
                 //MOBILE_CODE = dto.MOBILE_CODE,
                 //IdTitle = dto.IdTitle,
-                IdUser = dto.IdUser,
+                IdUser = dto.IdUser == 0 ? (int?)null : dto.IdUser,
                 VinNumber = dto.VINNr,
                 DEALER_ID = dto.Dealer_ID,
                 LEAD_CATEGORY_ID = dto.Lead_Category_ID,
