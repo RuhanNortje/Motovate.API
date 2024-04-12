@@ -20,8 +20,19 @@ namespace SWP_API
                 routeTemplate: "api/{controller}/{action}/{id}",
                 defaults: new { id = RouteParameter.Optional }
             );
+
+            //comment back when you want to use the api/v2 route for versioning
+            /*
+            config.Routes.MapHttpRoute(
+              name: "APIv2",
+              routeTemplate: "api/v2/{controller}/{action}/{id}",
+              defaults: new { id = RouteParameter.Optional }
+          );
+            */
           //  config.Filters.Add(new BasicAuthenticationAttribute());
             config.Filters.Add(new RequiresHTTPSAttribute());
         }
+
+
     }
 }

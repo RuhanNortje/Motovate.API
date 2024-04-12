@@ -29,6 +29,7 @@ namespace SWP_API.Controllers
         // GET: Dealers  
         [ResponseType(typeof(DealerResponse))]
         [HttpGet]
+        //[Route("api/GetDealers")]
         public async Task<IHttpActionResult> GetDealers()
         {
             try
@@ -84,5 +85,68 @@ namespace SWP_API.Controllers
                 return InternalServerError(ex);
             }
         }
+
+
+        //comment back when doing API versioning
+        /*
+        [ResponseType(typeof(DealerResponse))]
+        [HttpGet]
+        [Route("api/v2/GetDealers")]
+        public async Task<IHttpActionResult> GetDealersV2()
+        {
+            try
+            {
+                if (!ModelState.IsValid)
+                {
+                    return BadRequest(ModelState);
+                }
+
+
+
+                #region(Controller Request Default)
+                int IntegrationID = Request.Headers.GetValues("IntegrationID").FirstOrDefault().ToInt();
+
+                SWP_API_LOGControllerCreateResponse logResponse = await SharedMethods.DoControllerCallAPILog("Dealers", "GetDealer", IntegrationID, new EmptyRequest() { Empty = "No_Request_Needed" });
+
+                if (!logResponse.IsSuccess)
+                {
+                    switch (logResponse.HttpStatusCode)
+                    {
+                        case HttpStatusCode.BadRequest:
+                            return BadRequest(logResponse.FriendlyErrorMessage);
+                        case HttpStatusCode.InternalServerError:
+                            return InternalServerError();
+                        default:
+                            return InternalServerError();
+                    }
+                }
+
+                var log = logResponse.log;
+                #endregion
+
+                if (log?.ID > 0)
+                {
+                    DealerLogic logic = new DealerLogic();
+                    DealerResponse response = await logic.GetDealers();
+
+                    log.FullResponse = $@"Status:{response.Status}|Message:{response.Message}";
+                    log = await SharedMethods.DoAPILog(log);
+
+                    return Ok(response);
+                }
+                else
+                {
+                    return InternalServerError();
+
+
+                }
+            }
+            catch (Exception ex)
+            {
+                ErrorHandler.LogException(ex);
+                return InternalServerError(ex);
+            }
+        }
+        */
     }
 }

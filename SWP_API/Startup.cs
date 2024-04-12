@@ -1,5 +1,6 @@
 ﻿using Microsoft.AspNet.Identity;
 using Microsoft.Owin;
+using Microsoft.Owin.Cors;
 using Microsoft.Owin.Security.Cookies;
 using Microsoft.Owin.Security.Infrastructure;
 using Microsoft.Owin.Security.OAuth;
@@ -25,6 +26,13 @@ namespace SWP_API
         public void Configuration(IAppBuilder app)
         {
             ConfigureAuth(app);
+
+            HttpConfiguration config = new HttpConfiguration();
+
+            // Configure Web API for self-host. 
+            WebApiConfig.Register(config);
+            app.UseWebApi(config);
+
         }
 
 

@@ -243,13 +243,25 @@ namespace SWP_API.Controllers
                     return BadRequest($@"Unable to serialize json object. {ex.Message}");
                 }
 
-                var log = await SharedMethods.DoAPILog(new SWP_API_LogDto()
+                #region(Controller Request Default) 
+
+                SWP_API_LOGControllerCreateResponse logResponse = await SharedMethods.DoControllerCallAPILog("Leads", "SubmitCarsLead", IntegrationID, request);
+
+                if (!logResponse.IsSuccess)
                 {
-                    Controller_Name = "Leads",
-                    Controller_Function = "SubmitLead",
-                    From_IdIntegration = IntegrationID, //RequestContext.Principal.Identity.Name.ToInt(),
-                    FullRequest = requestString,
-                });
+                    switch (logResponse.HttpStatusCode)
+                    {
+                        case HttpStatusCode.BadRequest:
+                            return BadRequest(logResponse.FriendlyErrorMessage);
+                        case HttpStatusCode.InternalServerError:
+                            return InternalServerError();
+                        default:
+                            return InternalServerError();
+                    }
+                }
+
+                var log = logResponse.log;
+                #endregion
 
                 if (log?.ID > 0)
                 {
@@ -262,9 +274,9 @@ namespace SWP_API.Controllers
 
                         var use_service = param?.PARAM_VALUE == "Y" ? true : false;
 
-                        param = await paramAPIlogic.GetDealerParamsByCategoryCode(request.Dealer_ID, "Cars.co.za", "USE_AUTOALLOCATE_LEADS");
+                        var param_autoallo = await paramAPIlogic.GetDealerParamsByCategoryCode(request.Dealer_ID, "Cars.co.za", "USE_AUTOALLOCATE_LEADS");
 
-                        var use_autoallocate = param?.PARAM_VALUE == "Y" ? true : false;
+                        var use_autoallocate = param_autoallo?.PARAM_VALUE == "Y" ? true : false;
 
                         if (!use_service)
                         {
