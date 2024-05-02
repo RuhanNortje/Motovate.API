@@ -354,64 +354,31 @@ namespace SWP_API.Controllers
         {
             try
             {
-                int IntegrationID = 0;
-                string requestString = "";
 
-                var log = await SharedMethods.DoAPILog(new SWP_API_LogDto()
-                {
-                    Controller_Name = "Leads",
-                    Controller_Function = "UpdateExternalLeadStatus",
-                    //From_IdIntegration = RequestContext.Principal.Identity.Name.ToInt(),
-                    From_IdIntegration = IntegrationID,
-                    FullRequest = requestString,
-                });
 
-                IntegrationID = Request.Headers.GetValues("IntegrationID").FirstOrDefault().ToInt();
+                #region(Controller Request Default)
+                int IntegrationID = Request.Headers.GetValues("IntegrationID").FirstOrDefault().ToInt();
                 var integrationClient = AuthenticationLogic.GetIntegrationClient(IntegrationID);
+                
 
-                if (integrationClient == null)
+                SWP_API_LOGControllerCreateResponse logResponse = await SharedMethods.DoControllerCallAPILog("Leads", "SubmitLeadSalesForce", IntegrationID, request);
+
+                if (!logResponse.IsSuccess)
                 {
-                    log.FullResponse = $@"Could not retrieve a valid integration client. Integration ID: {IntegrationID} - Headers: {Request.Headers} ";
-                    log.HadError = true;
-                    log = await SharedMethods.DoAPILog(log);
-
-                    return BadRequest("Could not retrieve a valid integration client.");
+                    switch (logResponse.HttpStatusCode)
+                    {
+                        case HttpStatusCode.BadRequest:
+                            return BadRequest(logResponse.FriendlyErrorMessage);
+                        case HttpStatusCode.InternalServerError:
+                            return InternalServerError();
+                        default:
+                            return InternalServerError();
+                    }
                 }
-                else
-                {
-                    log.From_IdIntegration = IntegrationID;
-                    log = await SharedMethods.DoAPILog(log);
-                }
 
+                var log = logResponse.log;
+                #endregion
                 UpdateLeadResponse response = new UpdateLeadResponse() { success = false };
-
-                try
-                {
-                    string ErrorMessage = "";
-                    if (JsonPropertyValidator<ExternalLeadsStatusUpdateRequest>.ValidateObj(request, out ErrorMessage))
-                    {
-                        requestString = JsonConvert.SerializeObject(request);
-                        log.FullRequest = requestString;
-                        log = await SharedMethods.DoAPILog(log);
-                    }
-                    else
-                    {
-                        log.FullResponse = $@"Json object validation failed. {ErrorMessage}";
-                        log.HadError = true;
-                        log = await SharedMethods.DoAPILog(log);
-                        return BadRequest($@"Json object validation failed. {ErrorMessage}");
-                    }
-                }
-                catch (Exception ex)
-                {
-                    log.FullResponse = $@"Unable to serialize json object. {ex.Message}";
-                    log.HadError = true;
-                    log = await SharedMethods.DoAPILog(log);
-                    return BadRequest($@"Unable to serialize json object. {ex.Message}");
-                }
-
-
-
                 if (log?.ID > 0)
                 {
                     //Check who we need to update                    
