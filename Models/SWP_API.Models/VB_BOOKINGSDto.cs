@@ -62,7 +62,8 @@ namespace SWP_API.Models
 
         [DataMember]
         public bool emailSent { get; set; }
-
+        [DataMember]
+        public bool salesForceLeadCreated { get; set; }
     }
 
     public class BookingCreateRequest

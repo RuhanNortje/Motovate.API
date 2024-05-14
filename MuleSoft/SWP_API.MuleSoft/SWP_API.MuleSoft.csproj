@@ -84,10 +84,13 @@
   <ItemGroup>
     <Compile Include="APIClasses\BaseRequest.cs" />
     <Compile Include="APIClasses\errorDetails.cs" />
+    <Compile Include="APIClasses\Lead.cs" />
     <Compile Include="APIClasses\UpdateLead.cs" />
     <Compile Include="MuleSoftSubmitter.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="RequestObjects\CreateLeadRequest.cs" />
     <Compile Include="RequestObjects\UpdateLeadRequest.cs" />
+    <Compile Include="ResponseObjects\CreateLeadResponse.cs" />
     <Compile Include="ResponseObjects\UpdateLeadResponse.cs" />
   </ItemGroup>
   <ItemGroup>

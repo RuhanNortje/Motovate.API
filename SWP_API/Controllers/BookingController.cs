@@ -34,7 +34,7 @@ namespace SWP_API.Controllers
     {
 
         private string NetworkLocation { get; } = ConfigurationManager.AppSettings["NetworkLocation"];
-               
+
         [ResponseType(typeof(BookingResponse))]
         [HttpPost]
         public async Task<IHttpActionResult> MakeBooking([FromBody] BookingCreateRequest bookingCreateRequest)
@@ -98,7 +98,7 @@ namespace SWP_API.Controllers
                 #endregion
 
                 if (log?.ID > 0)
-                { 
+                {
                     var integrationClient = AuthenticationLogic.GetIntegrationClient(IntegrationID);
 
                     //moving code from BL to controller, was doing it in BL to keep it clean but it was causing issues with the API
@@ -117,10 +117,10 @@ namespace SWP_API.Controllers
                     using (var contactlogiic = new ContactLogic())
                     {
 
-                       
+
                         var dealer = await dealerlogic.GetByDealerID(new DealerDto { DEALER_ID = bookingCreateRequest.DealerID });
 
-                        if(dealer == null)
+                        if (dealer == null)
                         {
                             log.FullResponse = $@"Dealer not found:{bookingCreateRequest.DealerID}";
                             log = await SharedMethods.DoAPILog(log);
@@ -159,10 +159,10 @@ namespace SWP_API.Controllers
 
                         if (bookingCreateRequest.Title.Length == 0 || bookingCreateRequest.FirstName.Length == 0 || bookingCreateRequest.LastName.Length == 0 ||
                             bookingCreateRequest.EmailAddress.Length == 0)
-                        { 
-                           response.Status = "Failed";
+                        {
+                            response.Status = "Failed";
                             response.Message = "Title, First Name , Last Name and Email are required fields.";
-                            return BadRequest(response.Message);                        
+                            return BadRequest(response.Message);
                         }
 
                         //first validate booking dates
@@ -175,9 +175,9 @@ namespace SWP_API.Controllers
                             return BadRequest(response.Message);
                         }
 
-                        var vehicle = await vehicleLogic.GetVehicleByID(bookingCreateRequest.VehicleID);                        
+                        var vehicle = await vehicleLogic.GetVehicleByID(bookingCreateRequest.VehicleID);
 
-                        if (vehicle == null) 
+                        if (vehicle == null)
                         {
                             log.FullResponse = $@"No vehicle found:{bookingCreateRequest.VehicleID}";
                             log = await SharedMethods.DoAPILog(log);
@@ -186,11 +186,11 @@ namespace SWP_API.Controllers
                         };
 
                         if (vehicle.DEALER_ID != dealer.DEALER_ID)
-                        { 
+                        {
                             log.FullResponse = $@"Vehicle does not belong to dealer:{bookingCreateRequest.VehicleID}";
                             log = await SharedMethods.DoAPILog(log);
                             return BadRequest($@"Vehicle does not belong to dealer.");
-                            
+
                         }
 
                         var vehiclemodel = await vehicleModelLogic.GetVehicleModelByID(vehicle.MODEL_ID);
@@ -206,38 +206,43 @@ namespace SWP_API.Controllers
 
                         //check if lead exists , if not create new lead
                         #region lead
-                        TitleEnums titleEnum = (TitleEnums)Enum.Parse(typeof(TitleEnums), bookingCreateRequest.Title);
-                        LeadsRequest leadsRequest = new LeadsRequest()
+                        var sendLeadToSalesForce = (await paramAPIlogic.GetDealerParamsByCategoryCode(bookingCreateRequest.DealerID, "TestDrive", "Create_Lead_SalesForce", false))?.PARAM_VALUE == "Y" ? true : false;
+                        if (!sendLeadToSalesForce)
                         {
-                            Brand = vehiclemodel.BRAND,
-                            Model = vehiclemodel.MODEL_DESC,     
-                            EMAIL_ADDRESS = bookingCreateRequest.EmailAddress,  
-                            FIRST_NAME = bookingCreateRequest.FirstName,    
-                            LAST_NAME = bookingCreateRequest.LastName,
-                            MobileNr = bookingCreateRequest.PhoneNumber,
-                            TITLE = titleEnum,
-                            SWP_DealerCode = dealer.DEALER_CODE,
-                            Integration_Company = integrationClient.INTEGRATION_COMPANY,
-                            LEAD_CategoryDescription = "SWP_API",
-                            ID_Number = "",
-                            Lead_Text = "New Contact Created",
-                            Dealer_ID = dealer.DEALER_ID,
-                            User_ID = user.USER_ID,
-                            IdUser = user.ID,
-                        };
+                            TitleEnums titleEnum = (TitleEnums)Enum.Parse(typeof(TitleEnums), bookingCreateRequest.Title);
+                            LeadsRequest leadsRequest = new LeadsRequest()
+                            {
+                                Brand = vehiclemodel.BRAND,
+                                Model = vehiclemodel.MODEL_DESC,
+                                EMAIL_ADDRESS = bookingCreateRequest.EmailAddress,
+                                FIRST_NAME = bookingCreateRequest.FirstName,
+                                LAST_NAME = bookingCreateRequest.LastName,
+                                MobileNr = bookingCreateRequest.PhoneNumber,
+                                TITLE = titleEnum,
+                                SWP_DealerCode = dealer.DEALER_CODE,
+                                Integration_Company = integrationClient.INTEGRATION_COMPANY,
+                                LEAD_CategoryDescription = "SWP_API",
+                                ID_Number = "",
+                                Lead_Text = "New Contact Created",
+                                Dealer_ID = dealer.DEALER_ID,
+                                User_ID = user.USER_ID,
+                                IdUser = user.ID,
+                            };
 
-                        var leadresponse = await leadlogic.CheckIfLeadExistsWithIDLastNameEmailMobile(leadsRequest);
-
-                        if (leadresponse.Status == "Failed")
-                        {
-                            log.FullResponse = $@"Lead could not be created";
-                            log = await SharedMethods.DoAPILog(log);
-                            return BadRequest($@"Error creating lead.");
+                            var leadresponse = await leadlogic.CheckIfLeadExistsWithIDLastNameEmailMobile(leadsRequest);
+                            bookingCreateRequest.leadid = leadresponse.SWP_Lead_ID;
+                            if (leadresponse.Status == "Failed")
+                            {
+                                log.FullResponse = $@"Lead could not be created";
+                                log = await SharedMethods.DoAPILog(log);
+                                return BadRequest($@"Error creating lead.");
+                            }
                         }
 
-                        bookingCreateRequest.leadid = leadresponse.SWP_Lead_ID;
+
+
                         bookingCreateRequest.userid = user.USER_ID;
-                        bookingCreateRequest.iduser = user.ID;  
+                        bookingCreateRequest.iduser = user.ID;
 
                         #endregion
                         //check if contact exists , if not create new contact
@@ -283,12 +288,12 @@ namespace SWP_API.Controllers
 
                         bookingCreateRequest.Require_Authenticate = authorize?.PARAM_VALUE == "Y" ? true : false;
                         bookingCreateRequest.taskid = task.ID;
-                        bookingCreateRequest.contactdto = contact;  
+                        bookingCreateRequest.contactdto = contact;
                         bookingCreateRequest.vehicleDetail = vehiclemodel;
                         bookingCreateRequest.vb_vehiclesdto = vehicle;
 
                         response = await bookinglogic.CreateBooking(bookingCreateRequest);
-
+                        string SalesForceLeadCreateResponse = "NO INTEGRATED";
                         if (response.Status == "Failed")
                         {
                             log.FullResponse = $@"Booking could not be created";
@@ -311,7 +316,70 @@ namespace SWP_API.Controllers
                             var movementUto = (await movementlogic.CreateAsync(new Shared.RequestObjects.CreateRequest<VB_BOOKINGS_MOVEMENTDto>(bookingmovement))).Item;
 
                             #endregion
+                            #region (SalesForce Create Lead If Required)
 
+                            if (sendLeadToSalesForce)
+                            {
+                                CreateLeadRequest sfLead = new CreateLeadRequest()
+                                {
+                                    DealerID = dealer.DEALER_ID,
+                                    createLead = new MuleSoft.APIClasses.Lead()
+                                    {
+                                        firstName = bookingCreateRequest.FirstName,
+                                        lastName = bookingCreateRequest.LastName,
+                                        mobile = bookingCreateRequest.PhoneNumber,
+                                        email = bookingCreateRequest.EmailAddress,
+                                        brand = vehiclemodel.BRAND?.ToUpper(),
+                                        academicTitle = contact.TITLE,
+                                        informationComm = false,
+                                        promotionalComm = false,
+                                        vin = vehicle.VIN_NR,
+                                        type = "B2C", //Business 2 Customer
+                                        source = "TDR" ,// "Test Drive Request",
+                                        phone = bookingCreateRequest.PhoneNumber,
+                                        consentDate = DateTime.Now.ToString("yyyy-MM-dd"),
+                                        vehicleCategory = "Stock Car",
+                                        interest = new List<Dictionary<string, string>>()
+                                        {
+                                            new Dictionary<string, string>()
+                                            {
+                                                { "type", "Dealer Request" },
+                                            }
+                                        },
+                                        interestCars = new List<MuleSoft.APIClasses.InterestCar>()
+                                        {
+                                           new MuleSoft.APIClasses.InterestCar()
+                                           {
+                                               modelCode = vehiclemodel.MODEL_CODE,
+                                               carline = vehiclemodel.MODEL_DESC
+                                           }
+                                        },
+                                        address = new MuleSoft.APIClasses.Address()
+                                        {
+                                            street = $@"{contact.STREET_ADDRESS_1} {contact.STREET_ADDRESS_2}",
+                                            city = contact.CITY,
+                                            postalCode = contact.STREET_CODE,
+                                            country = contact.COUNTRY
+                                        },
+                                        notes = $@"Test Drive Booking for bookingID:{response.Booking_ID}",
+
+                                    }
+                                };
+
+                                var sfResponse = await new MuleSoftSubmitter().CreateSalesForceLead(sfLead);
+                                if (sfResponse.success)
+                                {
+                                    SalesForceLeadCreateResponse = "SUCCESS";
+                                    response.salesForceLeadCreated = true;
+                                }
+                                else
+                                {
+                                    SalesForceLeadCreateResponse = "FAILED" + sfResponse.FriendlyErrorMessage;
+                                    response.salesForceLeadCreated = false;
+                                }
+
+                            }
+                            #endregion
                             #region send email 
 
                             EmailHub.EmailHub emailHub = new EmailHub.EmailHub(user.ID);
@@ -392,7 +460,7 @@ namespace SWP_API.Controllers
                                             });
 
                                             #region send notification
- 
+
 
                                             NotificationMessageDto notification = new NotificationMessageDto();
                                             notification.TITLE = "Booking Approval";
@@ -468,10 +536,10 @@ namespace SWP_API.Controllers
 
                         }
 
-                        log.FullResponse = $@"Status:{response.Status}|Message:{response.Message}|SWP_Booking_ID:{response.Booking_ID}";
+                        log.FullResponse = $@"Status:{response.Status}|Message:{response.Message}|SWP_Booking_ID:{response.Booking_ID}|SF_CreateLead:{SalesForceLeadCreateResponse}";
                         log = await SharedMethods.DoAPILog(log);
                     }
-                     
+
 
                     return Ok(response);
                 }

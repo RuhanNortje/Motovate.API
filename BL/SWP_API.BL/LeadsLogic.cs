@@ -195,6 +195,7 @@ namespace SWP_API.BL
                     using (var leadCategoryLogic = new LeadCategoryLogic())
                     using (var leadSourceLogic = new LeadSourceLogic())
                     using (var titleLogic = new TitleLogic())
+                    using(var paramApiLogic = new ParamsAPILogic())
                     {
 
                         //Need to get the dealer from dealercode as well as lead category
@@ -205,6 +206,7 @@ namespace SWP_API.BL
                         }
                         else
                         {
+
                             LeadCategoryDto leadCategory = new LeadCategoryDto() { DEALER_ID = dealer.DEALER_ID, DESCRIPTION = request.LEAD_CategoryDescription };
                             leadCategory = await leadCategoryLogic.CreateOrUpdateWithCheck(leadCategory);
                             if (leadCategory == null)
@@ -225,11 +227,11 @@ namespace SWP_API.BL
                                     var modelMap = LeadsDtoMapper.MapRequestDtoToModel(request);
 
                                     //Check if we have a contact source
-                                    if(modelMap.EMAIL_ADDRESS.IsNullOrWhitespace() && modelMap.MOBILE.IsNullOrWhitespace() && modelMap.TELW.IsNullOrWhitespace() && modelMap.TELH.IsNullOrWhitespace())
+                                    if (modelMap.EMAIL_ADDRESS.IsNullOrWhitespace() && modelMap.MOBILE.IsNullOrWhitespace() && modelMap.TELW.IsNullOrWhitespace() && modelMap.TELH.IsNullOrWhitespace())
                                     {
                                         response.Message = "Lead validation failed, no contact information provided.";
                                         return response;
-                                    } 
+                                    }
 
                                     modelMap.LEAD_CATEGORY_ID = leadCategory.ID;
                                     modelMap.DEALER_ID = dealer.DEALER_ID;
@@ -300,11 +302,33 @@ namespace SWP_API.BL
                                         response.Message = "Failed to create lead";
                                         response.Status = "Failed";
                                     }
-                                }
 
+                                    //Check if we need to link this lead to a booking 
+                                    if (response.Status == "Success")
+                                    {
+                                        var sendLeadToSalesForce = (await paramApiLogic.GetDealerParamsByCategoryCode(dealer.DEALER_ID, "TestDrive", "Create_Lead_SalesForce", false))?.PARAM_VALUE == "Y" ? true : false;
+
+                                        if (sendLeadToSalesForce)
+                                        {
+                                            //Is this a booking lead
+                                            if (request.Lead_Description == "Test Drive Request" && request.Lead_Text.Contains("Booking for bookingID:"))
+                                            {
+                                                int bookingID = request.Lead_Text.Split(':')[1].ToInt();
+                                                var booking = await data.VB_BOOKINGS.FirstOrDefaultAsync(x => x.ID == bookingID);
+
+                                                if (booking != null)
+                                                {
+                                                    booking.LeadId = result.ID;
+                                                    await data.SaveChangesAsync();
+
+                                                    response.Message += $@"|Lead linked to booking {bookingID}";
+                                                }
+                                            }
+                                        }
+                                    }
+                                }
                             }
                         }
-
 
                         return response;
                     }
