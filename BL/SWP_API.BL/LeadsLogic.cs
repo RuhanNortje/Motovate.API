@@ -1,5 +1,7 @@
 ﻿using SWP_API.DAL;
 using SWP_API.Models;
+using SWP_API.SAP;
+using SWP_API.SAP.RequestObjects;
 using SWP_API.Shared.BaseClasses;
 using SWP_API.Shared.Enums;
 using SWP_API.Shared.Extensions;
@@ -195,7 +197,7 @@ namespace SWP_API.BL
                     using (var leadCategoryLogic = new LeadCategoryLogic())
                     using (var leadSourceLogic = new LeadSourceLogic())
                     using (var titleLogic = new TitleLogic())
-                    using(var paramApiLogic = new ParamsAPILogic())
+                    using (var paramApiLogic = new ParamsAPILogic())
                     {
 
                         //Need to get the dealer from dealercode as well as lead category
@@ -303,9 +305,55 @@ namespace SWP_API.BL
                                         response.Status = "Failed";
                                     }
 
-                                    //Check if we need to link this lead to a booking 
+
                                     if (response.Status == "Success")
                                     {
+                                        #region (SAP reserve Vehicle)
+
+                                        //Check if we need to reserve a vehicle in SAP
+                                        var lstDealerApiParams = await paramApiLogic.GetAllParamsForDealer(dealer.DEALER_ID);
+                                        var IntegratedForECommerce = lstDealerApiParams.FirstOrDefault(x => x.CATEGORY == "ECommerce" && x.CODE == "IntegratedForECommerce")?.PARAM_VALUE == "Y" ? true : false;
+                                        var EcommerceLeadCategories = lstDealerApiParams.FirstOrDefault(x => x.CATEGORY == "ECommerce" && x.CODE == "Lead_Cat_Lookup_IDs")?.PARAM_VALUE ?? "";
+                                        var reserveVehicleUrl = lstDealerApiParams.FirstOrDefault(x => x.CATEGORY == "SAP" && x.CODE == "Reserve_Vehicle_URL");
+                                        var reserveVehicle = lstDealerApiParams.FirstOrDefault(x => x.CATEGORY == "SAP" && x.CODE == "Reserve_Vehicle")?.PARAM_VALUE == "Y" ? true : false;
+
+                                        if (IntegratedForECommerce)
+                                        {
+                                            //Is this an ecommerce lead.
+                                            List<int> catIds = EcommerceLeadCategories.Split('|').Select(int.Parse).ToList();
+                                            if(catIds.Contains(leadCategory.ID))
+                                            {
+                                                //Reserve vehicle in SAP
+                                                if(reserveVehicle)
+                                                {
+                                                    SAPSubmitter submitter = new SAPSubmitter(lstDealerApiParams.Where(x => x.CATEGORY == "SAP").ToList());
+                                                    ReserveVehicleRequest reserveRequest = new ReserveVehicleRequest()
+                                                    {
+                                                        DealerID = dealer.DEALER_ID,
+                                                        VehicleDetails = new SAP.APIClasses.VehicleDetails()
+                                                        {
+                                                            VIN = result.VinNumber,
+                                                            ReserveFlag = SAP.APIClasses.ReserveFlag.R,
+                                                            DealerCode = dealer.DEALER_CODE.ToString()
+                                                        }
+                                                    };
+
+                                                    var reserveVehicleResponse = await submitter.ReserveVehicleInSAP(reserveRequest);
+                                                    if (reserveVehicleResponse.IsSuccess)
+                                                    {
+                                                        response.Message += $@"|Vehicle reserved in SAP";
+                                                    }
+                                                    else
+                                                    {
+                                                        response.Message += $@"|Failed to reserve vehicle in SAP - SAP Message:{reserveVehicleResponse.Message} - Error Msg: {reserveVehicleResponse.FriendlyErrorMessage}";
+                                                    }
+                                                }
+                                            }
+                                           
+                                        }
+                                        #endregion
+                                        #region(Booking Link)
+                                        //Check if we need to link this lead to a booking 
                                         var sendLeadToSalesForce = (await paramApiLogic.GetDealerParamsByCategoryCode(dealer.DEALER_ID, "TestDrive", "Create_Lead_SalesForce", false))?.PARAM_VALUE == "Y" ? true : false;
 
                                         if (sendLeadToSalesForce)
@@ -325,6 +373,7 @@ namespace SWP_API.BL
                                                 }
                                             }
                                         }
+                                        #endregion
                                     }
                                 }
                             }

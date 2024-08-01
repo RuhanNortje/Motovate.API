@@ -361,7 +361,7 @@ namespace SWP_API.Controllers
                 var integrationClient = AuthenticationLogic.GetIntegrationClient(IntegrationID);
                 
 
-                SWP_API_LOGControllerCreateResponse logResponse = await SharedMethods.DoControllerCallAPILog("Leads", "SubmitLeadSalesForce", IntegrationID, request);
+                SWP_API_LOGControllerCreateResponse logResponse = await SharedMethods.DoControllerCallAPILog("Leads", "UpdateExternalLeadStatus", IntegrationID, request);
 
                 if (!logResponse.IsSuccess)
                 {

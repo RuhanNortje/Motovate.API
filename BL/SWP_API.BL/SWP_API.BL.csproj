@@ -9,7 +9,7 @@
     <AppDesignerFolder>Properties</AppDesignerFolder>
     <RootNamespace>SWP_API.BL</RootNamespace>
     <AssemblyName>SWP_API.BL</AssemblyName>
-    <TargetFrameworkVersion>v4.7</TargetFrameworkVersion>
+    <TargetFrameworkVersion>v4.6.2</TargetFrameworkVersion>
     <FileAlignment>512</FileAlignment>
     <Deterministic>true</Deterministic>
     <SccProjectName>SAK</SccProjectName>
@@ -97,6 +97,10 @@
     <ProjectReference Include="..\..\Models\SWP_API.Models\SWP_API.Models.csproj">
       <Project>{73C0C07A-4AE7-43C7-AB42-D48A7F0E14D8}</Project>
       <Name>SWP_API.Models</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\SAP\SWP_API.SAP\SWP_API.SAP.csproj">
+      <Project>{6C3768D5-37EE-4850-BD11-1FAF78BA27FD}</Project>
+      <Name>SWP_API.SAP</Name>
     </ProjectReference>
     <ProjectReference Include="..\..\Shared\SWP_API.Shared\SWP_API.Shared.csproj">
       <Project>{05102E50-B7A0-47E3-9898-70CB0A240B63}</Project>

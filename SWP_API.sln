@@ -43,6 +43,10 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "HashDashApi", "HashDashApi"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SWP_API.HashDashApi", "HashDashApi\SWP_API.HashDashApi\SWP_API.HashDashApi.csproj", "{00885AF5-2026-4B12-ABAF-0C04342B658A}"
 EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "SAP", "SAP", "{DECAD0D1-0EE8-4289-B515-730BB9360164}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SWP_API.SAP", "SAP\SWP_API.SAP\SWP_API.SAP.csproj", "{6C3768D5-37EE-4850-BD11-1FAF78BA27FD}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -93,6 +97,10 @@ Global
 		{00885AF5-2026-4B12-ABAF-0C04342B658A}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{00885AF5-2026-4B12-ABAF-0C04342B658A}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{00885AF5-2026-4B12-ABAF-0C04342B658A}.Release|Any CPU.Build.0 = Release|Any CPU
+		{6C3768D5-37EE-4850-BD11-1FAF78BA27FD}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{6C3768D5-37EE-4850-BD11-1FAF78BA27FD}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{6C3768D5-37EE-4850-BD11-1FAF78BA27FD}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{6C3768D5-37EE-4850-BD11-1FAF78BA27FD}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
@@ -108,12 +116,13 @@ Global
 		{6E1E4615-240F-4432-9FD3-8ABE0279ECDB} = {4CB33914-968D-449E-9062-9E44A5946883}
 		{E68C1F46-9364-4A45-9465-2A3E104BA0D2} = {6E4D95C1-BFCD-442E-9182-8791AB3DAC48}
 		{00885AF5-2026-4B12-ABAF-0C04342B658A} = {C7A29DF8-AE88-4EF2-B97D-4789708008C2}
+		{6C3768D5-37EE-4850-BD11-1FAF78BA27FD} = {DECAD0D1-0EE8-4289-B515-730BB9360164}
 	EndGlobalSection
 	GlobalSection(ExtensibilityGlobals) = postSolution
 		SolutionGuid = {4680B2D6-62ED-433B-8594-928BD9B7937B}
 	EndGlobalSection
 	GlobalSection(TeamFoundationVersionControl) = preSolution
-		SccNumberOfProjects = 12
+		SccNumberOfProjects = 13
 		SccEnterpriseProvider = {4CA58AB2-18FA-4F8D-95D4-32DDF27D184C}
 		SccTeamFoundationServer = https://avantedge.visualstudio.com/
 		SccLocalPath0 = .
@@ -160,5 +169,9 @@ Global
 		SccProjectTopLevelParentUniqueName11 = SWP_API.sln
 		SccProjectName11 = HashDashApi/SWP_API.HashDashApi
 		SccLocalPath11 = HashDashApi\\SWP_API.HashDashApi
+		SccProjectUniqueName12 = SAP\\SWP_API.SAP\\SWP_API.SAP.csproj
+		SccProjectTopLevelParentUniqueName12 = SWP_API.sln
+		SccProjectName12 = SAP/SWP_API.SAP
+		SccLocalPath12 = SAP\\SWP_API.SAP
 	EndGlobalSection
 EndGlobal
