@@ -22,5 +22,6 @@ namespace SWP_API.DAL
         public string Controller_Function { get; set; }
         public string FullResponse { get; set; }
         public Nullable<bool> HadError { get; set; }
+        public Nullable<System.DateTime> Call_Return_Date { get; set; }
     }
 }

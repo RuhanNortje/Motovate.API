@@ -18,6 +18,7 @@ namespace SWP_API.DAL
         public QUOTE()
         {
             this.QUOTE_OPTIONS = new HashSet<QUOTE_OPTIONS>();
+            this.TASKS = new HashSet<TASK>();
         }
     
         public int ID { get; set; }
@@ -329,5 +330,7 @@ namespace SWP_API.DAL
         public virtual LOOKUP LOOKUP1 { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<QUOTE_OPTIONS> QUOTE_OPTIONS { get; set; }
+        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
+        public virtual ICollection<TASK> TASKS { get; set; }
     }
 }

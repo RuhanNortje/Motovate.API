@@ -655,6 +655,11 @@ namespace SWP_API.Models
         public int SWP_Lead_ID { get; set; }
         [DataMember]
         public string Status { get; set; }
+        public bool EcommerceIntegrated { get; set; }
+        public bool SuccessfullyReserved { get; set; }
+        public List<string> emailAddresses { get; set; }
+        public string returnEmailBodyAddition { get; set; }
+        public string VIN { get; set; } 
 
     }
     public class LeadsResponseHashDash

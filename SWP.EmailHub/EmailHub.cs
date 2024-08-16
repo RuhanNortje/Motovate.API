@@ -42,11 +42,6 @@ namespace SWP_API.EmailHub
         public bool ShouldSend { get; set; }
         public bool SendReadReceipt { get; set; }
 
-        public EmailHub(int idUser)
-        {
-            IdUser = idUser;
-        }
-
 
         public string GenerateICSInvitation(CreateICSRequest request)
         {
@@ -115,7 +110,6 @@ namespace SWP_API.EmailHub
                 {
                     var useRelayParam = await paramlogic.GetByCategoryCodeAndDealerId("SMTP", "USE_SENDER_RELAY", request.LocalIdDealer, false);
                  
-                    var user = await userlogic.GetByUserIDandDealerID("fduplessis", request.dealerID);
                     var dealer = await dealerLogic.GetByDealerID(new DealerDto { DEALER_ID = request.dealerID });
 
                     ParameterDto RelayUsername = null;
@@ -221,7 +215,6 @@ namespace SWP_API.EmailHub
                             Host = useRelayParam?.PARAM_VALUE == "Y" ? RelayHost.PARAM_VALUE : hostParam.PARAM_VALUE,
                             Protocol = "https",
                             Port = useRelayParam?.PARAM_VALUE == "Y" ? RelayPort.PARAM_VALUE : portParam.PARAM_VALUE,
-                            LocalDealerName = dealer.DEALER_NAME,
                             UseSenderRelay = useRelayParam?.PARAM_VALUE == "Y" ? true : false,
                             SenderRelayAddress = RelayAddress?.PARAM_VALUE,
                             RequiresAuthentication = authenticationParam.PARAM_VALUE == "Y" ? true : false,

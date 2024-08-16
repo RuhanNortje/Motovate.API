@@ -41,6 +41,7 @@ namespace SWP_API.DAL
         public Nullable<bool> CAN_TRANSFER { get; set; }
         public Nullable<decimal> RATE { get; set; }
         public string IS_BILLABLE { get; set; }
+        public Nullable<bool> IsVinLookupVehicle { get; set; }
     
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<VB_BOOKINGS> VB_BOOKINGS { get; set; }

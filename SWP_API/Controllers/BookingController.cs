@@ -382,7 +382,7 @@ namespace SWP_API.Controllers
                             #endregion
                             #region send email 
 
-                            EmailHub.EmailHub emailHub = new EmailHub.EmailHub(user.ID);
+                            EmailHub.EmailHub emailHub = new EmailHub.EmailHub();
                             EmailResponse emailResponse = new EmailResponse();
 
 

@@ -61,7 +61,9 @@ namespace SWP_API.DAL
         public Nullable<System.DateTime> UTC_REMINDER_DATE { get; set; }
         public Nullable<System.DateTime> UTC_AUTOHUB_EXPORT_DATE { get; set; }
         public Nullable<System.DateTime> UTC_Snoozed_Until { get; set; }
+        public Nullable<int> QUOTE_ID { get; set; }
     
         public virtual CONTACT CONTACT { get; set; }
+        public virtual QUOTE QUOTE { get; set; }
     }
 }

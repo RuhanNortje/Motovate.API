@@ -316,9 +316,12 @@ namespace SWP_API.BL
                                         var EcommerceLeadCategories = lstDealerApiParams.FirstOrDefault(x => x.CATEGORY == "ECommerce" && x.CODE == "Lead_Cat_Lookup_IDs")?.PARAM_VALUE ?? "";
                                         var reserveVehicleUrl = lstDealerApiParams.FirstOrDefault(x => x.CATEGORY == "SAP" && x.CODE == "Reserve_Vehicle_URL");
                                         var reserveVehicle = lstDealerApiParams.FirstOrDefault(x => x.CATEGORY == "SAP" && x.CODE == "Reserve_Vehicle")?.PARAM_VALUE == "Y" ? true : false;
+                                        var sendFailedEmails = lstDealerApiParams.FirstOrDefault(x => x.CATEGORY == "SAP" && x.CODE == "Send_Reserve_Failed_Emails")?.PARAM_VALUE == "Y" ? true : false;
+                                        var reserveFailedEmails = lstDealerApiParams.FirstOrDefault(x => x.CATEGORY == "SAP" && x.CODE == "Reserve_Failed_Emails")?.PARAM_VALUE.Split(';').ToList() ;
 
                                         if (IntegratedForECommerce)
                                         {
+                                            response.EcommerceIntegrated = true;
                                             //Is this an ecommerce lead.
                                             List<int> catIds = EcommerceLeadCategories.Split('|').Select(int.Parse).ToList();
                                             if(catIds.Contains(leadCategory.ID))
@@ -342,10 +345,16 @@ namespace SWP_API.BL
                                                     if (reserveVehicleResponse.IsSuccess)
                                                     {
                                                         response.Message += $@"|Vehicle reserved in SAP";
+                                                        response.SuccessfullyReserved = true;
                                                     }
                                                     else
                                                     {
-                                                        response.Message += $@"|Failed to reserve vehicle in SAP - SAP Message:{reserveVehicleResponse.Message} - Error Msg: {reserveVehicleResponse.FriendlyErrorMessage}";
+                                                        response.SuccessfullyReserved = false;
+                                                        response.returnEmailBodyAddition = $@"|Failed to reserve vehicle in SAP - SAP Message:{reserveVehicleResponse.Message}";
+                                                        response.emailAddresses = reserveFailedEmails;
+                                                        response.VIN = result.VinNumber;
+
+                                                        response.Message += $@" | Failed to reserve vehicle in SAP - SAP Message:{reserveVehicleResponse.Message} - Error Msg: {reserveVehicleResponse.FriendlyErrorMessage}";
                                                     }
                                                 }
                                             }

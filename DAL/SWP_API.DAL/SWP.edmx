@@ -865,6 +865,7 @@
           <Property Name="Controller_Function" Type="varchar" MaxLength="150" />
           <Property Name="FullResponse" Type="varchar(max)" />
           <Property Name="HadError" Type="bit" />
+          <Property Name="Call_Return_Date" Type="datetime" />
         </EntityType>
         <EntityType Name="TASKS">
           <Key>
@@ -917,6 +918,7 @@
           <Property Name="UTC_REMINDER_DATE" Type="datetime" />
           <Property Name="UTC_AUTOHUB_EXPORT_DATE" Type="datetime" />
           <Property Name="UTC_Snoozed_Until" Type="datetime" />
+          <Property Name="QUOTE_ID" Type="int" />
         </EntityType>
         <EntityType Name="Titles">
           <Key>
@@ -1071,6 +1073,7 @@
           <Property Name="MODEL_DESC" Type="varchar" MaxLength="150" Nullable="false" />
           <Property Name="MODEL_CODE" Type="varchar" MaxLength="150" />
           <Property Name="SERIES_DESC" Type="varchar" MaxLength="30" />
+          <Property Name="SERIES_CODE" Type="varchar" MaxLength="150" />
         </EntityType>
         <EntityType Name="VB_VEHICLES">
           <Key>
@@ -1097,6 +1100,7 @@
           <Property Name="CAN_TRANSFER" Type="bit" />
           <Property Name="RATE" Type="money" />
           <Property Name="IS_BILLABLE" Type="char" MaxLength="1" />
+          <Property Name="IsVinLookupVehicle" Type="bit" />
         </EntityType>
         <Association Name="FK__USER_LEAD__Deale__0E3CD2C2">
           <End Role="DEALERS" Type="Self.DEALERS" Multiplicity="0..1" />
@@ -1107,6 +1111,30 @@
             </Principal>
             <Dependent Role="USER_LEADS_ASSIGN">
               <PropertyRef Name="Dealer_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__USERS__REPORTS_T__4ADBCCAE">
+          <End Role="USERS" Type="Self.USERS" Multiplicity="0..1" />
+          <End Role="USERS1" Type="Self.USERS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="USERS">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="USERS1">
+              <PropertyRef Name="REPORTS_TO_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__USERS__REPORTS_T__4BCFF0E7">
+          <End Role="USERS" Type="Self.USERS" Multiplicity="0..1" />
+          <End Role="USERS1" Type="Self.USERS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="USERS">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="USERS1">
+              <PropertyRef Name="REPORTS_TO_ID" />
             </Dependent>
           </ReferentialConstraint>
         </Association>
@@ -1146,7 +1174,7 @@
             </Dependent>
           </ReferentialConstraint>
         </Association>
-        <Association Name="FK__VB_VEHICL__MODEL__51F2DE91">
+        <Association Name="FK__VB_VEHICL__MODEL__3304431D">
           <End Role="VB_VEHICLE_MODEL_MM" Type="Self.VB_VEHICLE_MODEL_MM" Multiplicity="1" />
           <End Role="VB_VEHICLES" Type="Self.VB_VEHICLES" Multiplicity="*" />
           <ReferentialConstraint>
@@ -1290,6 +1318,18 @@
             </Dependent>
           </ReferentialConstraint>
         </Association>
+        <Association Name="FK_Tasks_Quotes">
+          <End Role="QUOTES" Type="Self.QUOTES" Multiplicity="0..1" />
+          <End Role="TASKS" Type="Self.TASKS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="QUOTES">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="TASKS">
+              <PropertyRef Name="QUOTE_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
         <Association Name="FK_USERS_Titles">
           <End Role="Titles" Type="Self.Titles" Multiplicity="0..1" />
           <End Role="USERS" Type="Self.USERS" Multiplicity="*" />
@@ -1356,6 +1396,14 @@
             <End Role="DEALERS" EntitySet="DEALERS" />
             <End Role="USER_LEADS_ASSIGN" EntitySet="USER_LEADS_ASSIGN" />
           </AssociationSet>
+          <AssociationSet Name="FK__USERS__REPORTS_T__4ADBCCAE" Association="Self.FK__USERS__REPORTS_T__4ADBCCAE">
+            <End Role="USERS" EntitySet="USERS" />
+            <End Role="USERS1" EntitySet="USERS" />
+          </AssociationSet>
+          <AssociationSet Name="FK__USERS__REPORTS_T__4BCFF0E7" Association="Self.FK__USERS__REPORTS_T__4BCFF0E7">
+            <End Role="USERS" EntitySet="USERS" />
+            <End Role="USERS1" EntitySet="USERS" />
+          </AssociationSet>
           <AssociationSet Name="FK__VB_BOOKIN__IdAss__7A00CFEB" Association="Self.FK__VB_BOOKIN__IdAss__7A00CFEB">
             <End Role="USERS" EntitySet="USERS" />
             <End Role="VB_BOOKINGS" EntitySet="VB_BOOKINGS" />
@@ -1368,7 +1416,7 @@
             <End Role="VB_VEHICLES" EntitySet="VB_VEHICLES" />
             <End Role="VB_BOOKINGS" EntitySet="VB_BOOKINGS" />
           </AssociationSet>
-          <AssociationSet Name="FK__VB_VEHICL__MODEL__51F2DE91" Association="Self.FK__VB_VEHICL__MODEL__51F2DE91">
+          <AssociationSet Name="FK__VB_VEHICL__MODEL__3304431D" Association="Self.FK__VB_VEHICL__MODEL__3304431D">
             <End Role="VB_VEHICLE_MODEL_MM" EntitySet="VB_VEHICLE_MODEL_MM" />
             <End Role="VB_VEHICLES" EntitySet="VB_VEHICLES" />
           </AssociationSet>
@@ -1414,6 +1462,10 @@
           </AssociationSet>
           <AssociationSet Name="FK_TASKS_CONTACTS" Association="Self.FK_TASKS_CONTACTS">
             <End Role="CONTACTS" EntitySet="CONTACTS" />
+            <End Role="TASKS" EntitySet="TASKS" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Tasks_Quotes" Association="Self.FK_Tasks_Quotes">
+            <End Role="QUOTES" EntitySet="QUOTES" />
             <End Role="TASKS" EntitySet="TASKS" />
           </AssociationSet>
           <AssociationSet Name="FK_USERS_Titles" Association="Self.FK_USERS_Titles">
@@ -1718,6 +1770,10 @@
           <NavigationProperty Name="VB_BOOKINGS" Relationship="SWPModel.FK__VB_BOOKIN__IdAss__7A00CFEB" FromRole="USER" ToRole="VB_BOOKINGS" />
           <NavigationProperty Name="VB_BOOKINGS1" Relationship="SWPModel.FK__VB_BOOKIN__IdVer__790CABB2" FromRole="USER" ToRole="VB_BOOKINGS" />
           <NavigationProperty Name="LEADS" Relationship="SWPModel.FK_LEADS_USERS" FromRole="USER" ToRole="LEAD" />
+          <NavigationProperty Name="USERS1" Relationship="SWPModel.FK__USERS__REPORTS_T__4ADBCCAE" FromRole="USER" ToRole="USER1" />
+          <NavigationProperty Name="USER1" Relationship="SWPModel.FK__USERS__REPORTS_T__4ADBCCAE" FromRole="USER1" ToRole="USER" />
+          <NavigationProperty Name="USERS11" Relationship="SWPModel.FK__USERS__REPORTS_T__4BCFF0E7" FromRole="USER" ToRole="USER1" />
+          <NavigationProperty Name="USER2" Relationship="SWPModel.FK__USERS__REPORTS_T__4BCFF0E7" FromRole="USER1" ToRole="USER" />
         </EntityType>
         <Association Name="FK_CONTACTS_USERS">
           <End Type="Self.USER" Multiplicity="0..1" Role="USERS" />
@@ -1845,6 +1901,18 @@
             <End Role="USER" EntitySet="USERS" />
             <End Role="LEAD" EntitySet="LEADS" />
           </AssociationSet>
+          <AssociationSet Name="FK_Tasks_Quotes" Association="SWPModel.FK_Tasks_Quotes">
+            <End Role="QUOTE" EntitySet="QUOTES" />
+            <End Role="TASK" EntitySet="TASKS" />
+          </AssociationSet>
+          <AssociationSet Name="FK__USERS__REPORTS_T__4ADBCCAE" Association="SWPModel.FK__USERS__REPORTS_T__4ADBCCAE">
+            <End Role="USER" EntitySet="USERS" />
+            <End Role="USER1" EntitySet="USERS" />
+          </AssociationSet>
+          <AssociationSet Name="FK__USERS__REPORTS_T__4BCFF0E7" Association="SWPModel.FK__USERS__REPORTS_T__4BCFF0E7">
+            <End Role="USER" EntitySet="USERS" />
+            <End Role="USER1" EntitySet="USERS" />
+          </AssociationSet>
         </EntityContainer>
         <EntityType Name="INTEGRATION_CLIENTS">
           <Key>
@@ -1878,6 +1946,7 @@
           <Property Name="Controller_Function" Type="String" MaxLength="150" FixedLength="false" Unicode="false" />
           <Property Name="FullResponse" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
           <Property Name="HadError" Type="Boolean" />
+          <Property Name="Call_Return_Date" Type="DateTime" Precision="3" />
         </EntityType>
         <EntityType Name="DEALER">
           <Key>
@@ -2179,6 +2248,7 @@
           <Property Name="IS_BILLABLE" Type="String" MaxLength="1" FixedLength="true" Unicode="false" />
           <NavigationProperty Name="VB_BOOKINGS" Relationship="SWPModel.FK__VB_BOOKIN__VB_VE__52E702CA" FromRole="VB_VEHICLES" ToRole="VB_BOOKINGS" />
           <NavigationProperty Name="VB_VEHICLE_MODEL_MM" Relationship="SWPModel.FK__VB_VEHICL__MODEL__51F2DE91" FromRole="VB_VEHICLES" ToRole="VB_VEHICLE_MODEL_MM" />
+          <Property Name="IsVinLookupVehicle" Type="Boolean" />
         </EntityType>
         <EntityType Name="VB_BOOKINGS">
           <Key>
@@ -2247,6 +2317,7 @@
           <Property Name="MODEL_CODE" Type="String" MaxLength="150" FixedLength="false" Unicode="false" />
           <NavigationProperty Name="VB_VEHICLES" Relationship="SWPModel.FK__VB_VEHICL__MODEL__51F2DE91" FromRole="VB_VEHICLE_MODEL_MM" ToRole="VB_VEHICLES" />
           <Property Name="SERIES_DESC" Type="String" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Name="SERIES_CODE" Type="String" MaxLength="150" FixedLength="false" Unicode="false" />
         </EntityType>
         <EntityType Name="PARAMS_PRO">
           <Key>
@@ -2320,6 +2391,8 @@
           <Property Name="UTC_AUTOHUB_EXPORT_DATE" Type="DateTime" Precision="3" />
           <Property Name="UTC_Snoozed_Until" Type="DateTime" Precision="3" />
           <NavigationProperty Name="CONTACT" Relationship="SWPModel.FK_TASKS_CONTACTS" FromRole="TASK" ToRole="CONTACT" />
+          <Property Name="QUOTE_ID" Type="Int32" />
+          <NavigationProperty Name="QUOTE" Relationship="SWPModel.FK_Tasks_Quotes" FromRole="TASK" ToRole="QUOTE" />
         </EntityType>
         <Association Name="FK_TASKS_CONTACTS">
           <End Type="SWPModel.CONTACT" Role="CONTACT" Multiplicity="0..1" />
@@ -2777,6 +2850,7 @@
           <Property Name="VAT_INCLUSIVE_YN" Type="String" MaxLength="1" FixedLength="true" Unicode="false" />
           <Property Name="MasterCarPlan_PlanCode" Type="String" MaxLength="25" FixedLength="false" Unicode="false" />
           <Property Name="MasterCarPlan_PlanDesc" Type="String" MaxLength="250" FixedLength="false" Unicode="false" />
+          <NavigationProperty Name="TASKS" Relationship="SWPModel.FK_Tasks_Quotes" FromRole="QUOTE" ToRole="TASK" />
         </EntityType>
         <Association Name="FK_CONTACTDRIVERS_QUOTES">
           <End Type="SWPModel.CONTACT" Role="CONTACT" Multiplicity="0..1" />
@@ -2926,6 +3000,42 @@
             </Principal>
             <Dependent Role="LEAD">
               <PropertyRef Name="IdUser" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Tasks_Quotes">
+          <End Type="SWPModel.QUOTE" Role="QUOTE" Multiplicity="0..1" />
+          <End Type="SWPModel.TASK" Role="TASK" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="QUOTE">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="TASK">
+              <PropertyRef Name="QUOTE_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__USERS__REPORTS_T__4ADBCCAE">
+          <End Type="SWPModel.USER" Role="USER" Multiplicity="0..1" />
+          <End Type="SWPModel.USER" Role="USER1" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="USER">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="USER1">
+              <PropertyRef Name="REPORTS_TO_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__USERS__REPORTS_T__4BCFF0E7">
+          <End Type="SWPModel.USER" Role="USER" Multiplicity="0..1" />
+          <End Type="SWPModel.USER" Role="USER1" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="USER">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="USER1">
+              <PropertyRef Name="REPORTS_TO_ID" />
             </Dependent>
           </ReferentialConstraint>
         </Association>
@@ -3240,6 +3350,7 @@
           <EntitySetMapping Name="SWP_API_Logs">
             <EntityTypeMapping TypeName="SWPModel.SWP_API_Logs">
               <MappingFragment StoreEntitySet="SWP_API_Logs">
+                <ScalarProperty Name="Call_Return_Date" ColumnName="Call_Return_Date" />
                 <ScalarProperty Name="HadError" ColumnName="HadError" />
                 <ScalarProperty Name="FullResponse" ColumnName="FullResponse" />
                 <ScalarProperty Name="Controller_Function" ColumnName="Controller_Function" />
@@ -3488,6 +3599,7 @@
           <EntitySetMapping Name="VB_VEHICLES">
             <EntityTypeMapping TypeName="SWPModel.VB_VEHICLES">
               <MappingFragment StoreEntitySet="VB_VEHICLES">
+                <ScalarProperty Name="IsVinLookupVehicle" ColumnName="IsVinLookupVehicle" />
                 <ScalarProperty Name="IS_BILLABLE" ColumnName="IS_BILLABLE" />
                 <ScalarProperty Name="RATE" ColumnName="RATE" />
                 <ScalarProperty Name="CAN_TRANSFER" ColumnName="CAN_TRANSFER" />
@@ -3556,6 +3668,7 @@
           <EntitySetMapping Name="VB_VEHICLE_MODEL_MM">
             <EntityTypeMapping TypeName="SWPModel.VB_VEHICLE_MODEL_MM">
               <MappingFragment StoreEntitySet="VB_VEHICLE_MODEL_MM">
+                <ScalarProperty Name="SERIES_CODE" ColumnName="SERIES_CODE" />
                 <ScalarProperty Name="SERIES_DESC" ColumnName="SERIES_DESC" />
                 <ScalarProperty Name="MODEL_CODE" ColumnName="MODEL_CODE" />
                 <ScalarProperty Name="MODEL_DESC" ColumnName="MODEL_DESC" />
@@ -3589,6 +3702,7 @@
           <EntitySetMapping Name="TASKS">
             <EntityTypeMapping TypeName="SWPModel.TASK">
               <MappingFragment StoreEntitySet="TASKS">
+                <ScalarProperty Name="QUOTE_ID" ColumnName="QUOTE_ID" />
                 <ScalarProperty Name="UTC_Snoozed_Until" ColumnName="UTC_Snoozed_Until" />
                 <ScalarProperty Name="UTC_AUTOHUB_EXPORT_DATE" ColumnName="UTC_AUTOHUB_EXPORT_DATE" />
                 <ScalarProperty Name="UTC_REMINDER_DATE" ColumnName="UTC_REMINDER_DATE" />

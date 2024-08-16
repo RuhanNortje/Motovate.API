@@ -32,6 +32,8 @@ namespace SWP_API.Models
         public string FullResponse { get; set; }
         [DataMember]
         public bool? HadError { get; set; }
+        [DataMember]
+        public DateTime? Call_Return_Date { get; set; } 
     }
 
     public static class SWP_API_LogDtoMapper
@@ -45,7 +47,8 @@ namespace SWP_API.Models
                 Controller_Name = dto.Controller_Name,
                 Controller_Function = dto.Controller_Function,  
                 FullResponse = dto.FullResponse,
-                HadError = dto.HadError
+                HadError = dto.HadError,
+                Call_Return_Date = dto.Call_Return_Date
             };
         }
 
@@ -59,7 +62,8 @@ namespace SWP_API.Models
                 Controller_Name = model.Controller_Name,
                 Controller_Function = model.Controller_Function,
                 FullResponse = model.FullResponse,
-                HadError = model.HadError
+                HadError = model.HadError,
+                Call_Return_Date = model.Call_Return_Date
             };
         }
 

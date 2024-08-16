@@ -48,6 +48,9 @@
         <EntityTypeShape EntityType="SWPModel.SECURITY_ROLE" Width="1.5" PointX="15.375" PointY="10.75" />
         <AssociationConnector Association="SWPModel.FK_LEADS_Titles" />
         <AssociationConnector Association="SWPModel.FK_LEADS_USERS" />
+        <AssociationConnector Association="SWPModel.FK_Tasks_Quotes" />
+        <AssociationConnector Association="SWPModel.FK__USERS__REPORTS_T__4ADBCCAE" />
+        <AssociationConnector Association="SWPModel.FK__USERS__REPORTS_T__4BCFF0E7" />
       </Diagram>
     </edmx:Diagrams>
   </edmx:Designer>

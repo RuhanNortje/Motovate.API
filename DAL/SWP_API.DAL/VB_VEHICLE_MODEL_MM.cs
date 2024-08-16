@@ -26,6 +26,7 @@ namespace SWP_API.DAL
         public string MODEL_DESC { get; set; }
         public string MODEL_CODE { get; set; }
         public string SERIES_DESC { get; set; }
+        public string SERIES_CODE { get; set; }
     
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<VB_VEHICLES> VB_VEHICLES { get; set; }

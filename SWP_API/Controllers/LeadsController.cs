@@ -24,6 +24,9 @@ using SWP_API.HashDashApi;
 using SWP_API.HashDashApi.ApiClasses.RequestObjects;
 using SWP_API.Shared.Enums;
 using SWP_API.HashDashApi.ResponseObjects;
+using SWP_API.EmailHub.RequestObject;
+using SWP_API.EmailHub.ResponseObjects;
+using System.Runtime.Remoting.Messaging;
 
 namespace SWP_API.Controllers
 {
@@ -183,6 +186,7 @@ namespace SWP_API.Controllers
                 }
 
                 var log = logResponse.log;
+
                 #endregion
                 if (log?.ID > 0)
                 {
@@ -191,6 +195,40 @@ namespace SWP_API.Controllers
 
 
                     log.FullResponse = $@"Status:{response.Status}|Message:{response.Message}|SWP_Lead_ID:{response.SWP_Lead_ID}";
+
+                    //Check if we need to send an email to SAP if reserved failed as manual intervention is required
+                    #region send email 
+
+                    if (response.EcommerceIntegrated && response.SuccessfullyReserved == false)
+                    {
+                        EmailHub.EmailHub emailHub = new EmailHub.EmailHub();
+                        EmailResponse emailResponse = new EmailResponse();
+
+
+                        string emailBody = "";
+
+                        emailBody = $@"<p>Hi, </p>
+                                                <p>Please note, reservation request for VIN: {response.VIN} has failed. {response.returnEmailBodyAddition}</p>
+                                                <p>Immediate action required.</p>
+                                                <p>Kind regards,</p>
+                                                <p>Sales Work Place</p>";
+
+                        emailResponse = await emailHub.SendEmail(new EmailRequest
+                        {
+
+                            Body = emailBody,
+                            ToRecipients = response.emailAddresses,
+                            Subject = "Vehicle Reservation FAILED",
+                            HasAttachment = false,
+                            ShouldSend = true,
+                            RequiresAPIBase = false
+                        });
+
+                        log.FullResponse = $@"Status:{response.Status}|Message:{response.Message}|SWP_Lead_ID:{response.SWP_Lead_ID}|FailureEmailSent:{emailResponse.IsSuccess}";
+                    }
+                    #endregion
+
+
                     log = await SharedMethods.DoAPILog(log);
 
                     return Ok(response);
@@ -359,7 +397,7 @@ namespace SWP_API.Controllers
                 #region(Controller Request Default)
                 int IntegrationID = Request.Headers.GetValues("IntegrationID").FirstOrDefault().ToInt();
                 var integrationClient = AuthenticationLogic.GetIntegrationClient(IntegrationID);
-                
+
 
                 SWP_API_LOGControllerCreateResponse logResponse = await SharedMethods.DoControllerCallAPILog("Leads", "UpdateExternalLeadStatus", IntegrationID, request);
 
@@ -429,7 +467,7 @@ namespace SWP_API.Controllers
                                 formattedDealerCode = dealerCodeBuilder.ToString();
                             }
 
-                            response = await submitter.UpdateLead(new MuleSoft.RequestObjects.UpdateLeadRequest()
+                            var mulesoftRequest = new MuleSoft.RequestObjects.UpdateLeadRequest()
                             {
                                 DealerID = lead.DEALER_ID,
                                 updateLead = new MuleSoft.APIClasses.UpdateLead()
@@ -444,11 +482,44 @@ namespace SWP_API.Controllers
                                     orderid = request.Retail_Reg_Reference,
                                     leadnumber = lead.SAP_LEADS_NUMBER
                                 }
-                            });
+                            };
+
+                            if (mulesoftRequest.updateLead.status == "E0009")
+                            {
+                                mulesoftRequest.updateLead.statusreason = null;
+                            }
+
+                            #region (Log mulesoft request and response for audit)
+                            //We need to log the request details. Link it to the same person who submitted the request
+                            SWP_API_LogDto requestLog = new SWP_API_LogDto()
+                            {
+                                Controller_Name = "MulesoftSubmitter",
+                                Controller_Function = "UpdateLead",
+                                From_IdIntegration = IntegrationID,
+                                FullRequest = JsonConvert.SerializeObject(mulesoftRequest),
+                                Call_Date = DateTime.Now
+                            };
+
+                            try
+                            {
+                                requestLog = await SharedMethods.DoAPILog(requestLog);
+                            }
+                            catch (Exception ex)
+                            {
+                                ErrorHandler.LogMessage("Failed to save log mulesoft request json in the logs.");
+                            }
+                            response = await submitter.UpdateLead(mulesoftRequest);
+
+                            requestLog.Call_Return_Date = DateTime.Now;
+                            requestLog.FullResponse = JsonConvert.SerializeObject(response);
+                            requestLog.HadError = response.hadError;
+                            requestLog = await SharedMethods.DoAPILog(requestLog);
+                            #endregion
 
 
                             log.FullResponse = $@"success:{response.success}|Message:{response.FriendlyErrorMessage}|ErrorList:{(response.errorDetails?.Any() == true ? JsonConvert.SerializeObject(response.errorDetails) : response.FriendlyErrorMessage)}";
                             log.HadError = response.hadError;
+                            log.Call_Return_Date = DateTime.Now;
                             log = await SharedMethods.DoAPILog(log);
                             return Ok(response);
 
@@ -504,6 +575,7 @@ namespace SWP_API.Controllers
 
                             log.FullResponse = $@"success:{response.success}|Message:{response.FriendlyErrorMessage}|ErrorList:{(response.errorDetails?.Any() == true ? JsonConvert.SerializeObject(response.errorDetails) : response.FriendlyErrorMessage)}";
                             log.HadError = response.hadError;
+                            log.Call_Return_Date = DateTime.Now;
                             log = await SharedMethods.DoAPILog(log);
                             return Ok(response);
 
