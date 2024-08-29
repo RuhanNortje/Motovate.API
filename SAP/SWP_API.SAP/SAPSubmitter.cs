@@ -102,18 +102,38 @@ namespace SWP_API.SAP
 
         public async Task<HttpWebResponse> SubmitXmlWebRequest(string url, string method, string body, string username, string password)
         {
+
+
             HttpWebResponse response = null;
             try
             {
                 var request = WebRequest.CreateHttp(url);
                 request.Method = method;
                 request.Credentials = new NetworkCredential(username, password);
-                request.ContentType = "";   //hmmmm. Apparantly it is blank
+                request.ContentType = "application/json"; // Adjust this as needed
+
                 byte[] postData = Encoding.UTF8.GetBytes(body);
                 request.ContentLength = postData.Length;
 
+                using (var requestStream = await request.GetRequestStreamAsync())
+                {
+                    await requestStream.WriteAsync(postData, 0, postData.Length);
+                }
 
-                response = (HttpWebResponse)await Task.Factory.FromAsync<WebResponse>(request.BeginGetResponse, request.EndGetResponse, null);
+                response = (HttpWebResponse)await Task.Factory.FromAsync<WebResponse>(
+                    request.BeginGetResponse,
+                    request.EndGetResponse,
+                    null
+                );
+
+                //using (var responseStream = response.GetResponseStream())
+                //{
+                //    using (var reader = new StreamReader(responseStream))
+                //    {
+                //        string responseText = await reader.ReadToEndAsync();
+                //        // Process the response text as needed
+                //    }
+                //}
 
                 return response;
             }
