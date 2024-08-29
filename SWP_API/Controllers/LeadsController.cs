@@ -221,7 +221,9 @@ namespace SWP_API.Controllers
                             Subject = "Vehicle Reservation FAILED",
                             HasAttachment = false,
                             ShouldSend = true,
-                            RequiresAPIBase = false
+                            RequiresAPIBase = true,
+                            dealerID = response.dealerId,
+                            LocalIdDealer = response.dealerId
                         });
 
                         log.FullResponse = $@"Status:{response.Status}|Message:{response.Message}|SWP_Lead_ID:{response.SWP_Lead_ID}|FailureEmailSent:{emailResponse.IsSuccess}";

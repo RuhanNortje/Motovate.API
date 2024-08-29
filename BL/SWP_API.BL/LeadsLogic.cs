@@ -298,6 +298,7 @@ namespace SWP_API.BL
                                     if (result?.ID > 0)
                                     {
                                         response.SWP_Lead_ID = result.ID;
+                                        response.dealerId = result.DEALER_ID;
                                     }
                                     else
                                     {

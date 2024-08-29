@@ -659,7 +659,8 @@ namespace SWP_API.Models
         public bool SuccessfullyReserved { get; set; }
         public List<string> emailAddresses { get; set; }
         public string returnEmailBodyAddition { get; set; }
-        public string VIN { get; set; } 
+        public string VIN { get; set; }
+        public int dealerId { get; set; }
 
     }
     public class LeadsResponseHashDash
