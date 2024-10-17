@@ -249,7 +249,66 @@ namespace SWP_API.BL
 
                                     //Validate if we already received this lead...And only in unallocated state can we update the lead information.
                                     var existingLead = await data.LEADS.FirstOrDefaultAsync(x => x.SAP_LEADS_NUMBER == modelMap.SAP_LEADS_NUMBER);
-                                    if (existingLead != null && (existingLead?.ALLOCATED_YN == "N" || existingLead?.ALLOCATED_YN == null))
+                                    if(existingLead != null && request.statusByLeadConv == true  && (request.status == "E0003" || request.status == "E0008")) //We need to update our lead to won or won by another dealer
+                                    {
+                                        if (request.status == "E0003")
+                                        {
+                                            //set lead activity and archive.
+                                            existingLead.CONTACTED_YN = "Y";
+                                            existingLead.DATE_CONTACTED = existingLead.DATE_CONTACTED ?? DateTime.Now;
+                                            existingLead.DATE_CONTACT_CREATED = existingLead.DATE_CONTACT_CREATED ?? DateTime.Now;
+                                            existingLead.KEEP_IN_VIEW_YN = "N";
+                                            existingLead.REMARK += $@" Lead status set to WON(E0003) by Lead conversion program. Swp_Log_ID: {request.ID}";
+
+                                            //lead activity
+                                            LEAD_ACTIVITY leadAct = new LEAD_ACTIVITY()
+                                            {
+                                                LEADS_ID = existingLead.ID,
+                                                DEALER_ID = existingLead.DEALER_ID,
+                                                CONTACT_NO = existingLead.CONTACT_NO ?? 0,
+                                                STATUS = "E0003",
+                                                REMARK = "Lead status set to WON(E0003) by Lead conversion program.",
+                                                DATEADDED = DateTime.Now,
+                                                DATETIMEPROCESS = DateTime.Now,
+                                            }; 
+
+                                            data.LEAD_ACTIVITY.Add(leadAct);
+
+                                            result = existingLead;
+                                        }
+
+                                        if (request.status == "E0008")
+                                        {
+                                            //set lead activity and archive.
+                                            existingLead.CANCELLED_BY = "Lead Conversion Program";
+                                            existingLead.CANCELLED_YN = "Y";
+                                            existingLead.DATE_CANCELLED = DateTime.Now;
+                                            existingLead.CANCELLED_REASON = "Lost to another Dealer";
+                                            existingLead.KEEP_IN_VIEW_YN = "N";
+                                            existingLead.REMARK += $@" Lead status set to WON(E0008) by Lead conversion program. Swp_Log_ID: {request.ID}";
+
+                                            //lead activity
+                                            LEAD_ACTIVITY leadAct = new LEAD_ACTIVITY()
+                                            {
+                                                LEADS_ID = existingLead.ID,
+                                                DEALER_ID = existingLead.DEALER_ID,
+                                                CONTACT_NO = existingLead.CONTACT_NO ?? 0,
+                                                STATUS = "E0008",
+                                                REMARK = "Lead status set to WON(E0008) by Lead conversion program.",
+                                                DATEADDED = DateTime.Now,
+                                                DATETIMEPROCESS = DateTime.Now,
+                                            };
+
+                                            data.LEAD_ACTIVITY.Add(leadAct);
+
+                                            result = existingLead;
+                                        }
+
+                                        response.Message = $@"Lead with number {result.SAP_LEADS_NUMBER} has been found and converted to WON successfully.";
+                                        response.Status = "Success";
+                                        await data.SaveChangesAsync();
+                                    }                                    
+                                    else if (existingLead != null && (existingLead?.ALLOCATED_YN == "N" || existingLead?.ALLOCATED_YN == null))
                                     {
                                         //Update the lead information
                                         existingLead.TITLE = modelMap.TITLE;

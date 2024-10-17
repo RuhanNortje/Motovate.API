@@ -886,6 +886,10 @@ namespace SWP_API.Models
         public string Lead_Description { get; set; }
         [DataMember]
         public string Configuration_Code { get; set; }
+        [DataMember]
+        public bool statusByLeadConv { get; set; }
+        [DataMember]
+        public string status { get; set; }
 
     }
     public class ExternalLeadsStatusUpdateRequest

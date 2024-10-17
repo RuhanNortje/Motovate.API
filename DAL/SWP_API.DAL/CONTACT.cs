@@ -22,6 +22,7 @@ namespace SWP_API.DAL
             this.CONTACT_USERS = new HashSet<CONTACT_USERS>();
             this.QUOTES = new HashSet<QUOTE>();
             this.QUOTES1 = new HashSet<QUOTE>();
+            this.LEAD_ACTIVITY = new HashSet<LEAD_ACTIVITY>();
         }
     
         public int ID { get; set; }
@@ -223,5 +224,7 @@ namespace SWP_API.DAL
         public virtual ICollection<QUOTE> QUOTES { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<QUOTE> QUOTES1 { get; set; }
+        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
+        public virtual ICollection<LEAD_ACTIVITY> LEAD_ACTIVITY { get; set; }
     }
 }

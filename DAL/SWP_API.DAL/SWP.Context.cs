@@ -53,6 +53,7 @@ namespace SWP_API.DAL
         public virtual DbSet<SECURITY_ROLE> SECURITY_ROLE { get; set; }
         public virtual DbSet<VB_BOOKINGS_MOVEMENT> VB_BOOKINGS_MOVEMENT { get; set; }
         public virtual DbSet<NOTIFICATION_MESSAGES> NOTIFICATION_MESSAGES { get; set; }
+        public virtual DbSet<LEAD_ACTIVITY> LEAD_ACTIVITY { get; set; }
     
         public virtual ObjectResult<SP_GETVBVehicles_Result> SP_GETVBVehicles(Nullable<int> dealerID, string userID)
         {

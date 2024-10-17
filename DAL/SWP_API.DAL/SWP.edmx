@@ -318,6 +318,23 @@
           <Property Name="INTEGRATION_USERNAME" Type="varchar" MaxLength="50" />
           <Property Name="INTEGRATION_PASSWORD" Type="varchar" MaxLength="50" />
         </EntityType>
+        <EntityType Name="LEAD_ACTIVITY">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="LEADS_ID" Type="int" Nullable="false" />
+          <Property Name="DEALER_ID" Type="int" Nullable="false" />
+          <Property Name="CONTACT_NO" Type="int" Nullable="false" />
+          <Property Name="STATUS" Type="varchar" MaxLength="50" Nullable="false" />
+          <Property Name="REMARK" Type="varchar" MaxLength="1000" />
+          <Property Name="DATEADDED" Type="datetime" Nullable="false" />
+          <Property Name="SAP_PROCESSED" Type="varchar" MaxLength="1" />
+          <Property Name="DATETIMEPROCESS" Type="datetime" />
+          <Property Name="SAPBPID" Type="varchar" MaxLength="50" />
+          <Property Name="SAPLEADNO" Type="int" />
+          <Property Name="IdContact" Type="int" />
+        </EntityType>
         <EntityType Name="LEAD_CATEGORIES">
           <Key>
             <PropertyRef Name="ID" />
@@ -1102,7 +1119,7 @@
           <Property Name="IS_BILLABLE" Type="char" MaxLength="1" />
           <Property Name="IsVinLookupVehicle" Type="bit" />
         </EntityType>
-        <Association Name="FK__USER_LEAD__Deale__0E3CD2C2">
+        <Association Name="FK__USER_LEAD__Deale__68028F91">
           <End Role="DEALERS" Type="Self.DEALERS" Multiplicity="0..1" />
           <End Role="USER_LEADS_ASSIGN" Type="Self.USER_LEADS_ASSIGN" Multiplicity="*" />
           <ReferentialConstraint>
@@ -1114,7 +1131,7 @@
             </Dependent>
           </ReferentialConstraint>
         </Association>
-        <Association Name="FK__USERS__REPORTS_T__4ADBCCAE">
+        <Association Name="FK__USERS__REPORTS_T__79180CFA">
           <End Role="USERS" Type="Self.USERS" Multiplicity="0..1" />
           <End Role="USERS1" Type="Self.USERS" Multiplicity="*" />
           <ReferentialConstraint>
@@ -1126,7 +1143,7 @@
             </Dependent>
           </ReferentialConstraint>
         </Association>
-        <Association Name="FK__USERS__REPORTS_T__4BCFF0E7">
+        <Association Name="FK__USERS__REPORTS_T__7A0C3133">
           <End Role="USERS" Type="Self.USERS" Multiplicity="0..1" />
           <End Role="USERS1" Type="Self.USERS" Multiplicity="*" />
           <ReferentialConstraint>
@@ -1138,7 +1155,7 @@
             </Dependent>
           </ReferentialConstraint>
         </Association>
-        <Association Name="FK__VB_BOOKIN__IdAss__7A00CFEB">
+        <Association Name="FK__VB_BOOKIN__IdAss__4DF8A4CB">
           <End Role="USERS" Type="Self.USERS" Multiplicity="0..1" />
           <End Role="VB_BOOKINGS" Type="Self.VB_BOOKINGS" Multiplicity="*" />
           <ReferentialConstraint>
@@ -1150,7 +1167,7 @@
             </Dependent>
           </ReferentialConstraint>
         </Association>
-        <Association Name="FK__VB_BOOKIN__IdVer__790CABB2">
+        <Association Name="FK__VB_BOOKIN__IdVer__4D048092">
           <End Role="USERS" Type="Self.USERS" Multiplicity="0..1" />
           <End Role="VB_BOOKINGS" Type="Self.VB_BOOKINGS" Multiplicity="*" />
           <ReferentialConstraint>
@@ -1162,7 +1179,7 @@
             </Dependent>
           </ReferentialConstraint>
         </Association>
-        <Association Name="FK__VB_BOOKIN__VB_VE__52E702CA">
+        <Association Name="FK__VB_BOOKIN__VB_VE__4C105C59">
           <End Role="VB_VEHICLES" Type="Self.VB_VEHICLES" Multiplicity="0..1" />
           <End Role="VB_BOOKINGS" Type="Self.VB_BOOKINGS" Multiplicity="*" />
           <ReferentialConstraint>
@@ -1174,7 +1191,7 @@
             </Dependent>
           </ReferentialConstraint>
         </Association>
-        <Association Name="FK__VB_VEHICL__MODEL__3304431D">
+        <Association Name="FK__VB_VEHICL__MODEL__4EECC904">
           <End Role="VB_VEHICLE_MODEL_MM" Type="Self.VB_VEHICLE_MODEL_MM" Multiplicity="1" />
           <End Role="VB_VEHICLES" Type="Self.VB_VEHICLES" Multiplicity="*" />
           <ReferentialConstraint>
@@ -1207,6 +1224,18 @@
             </Principal>
             <Dependent Role="QUOTES">
               <PropertyRef Name="IdDriver" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_CONTACTS_LEADACTIVITY">
+          <End Role="CONTACTS" Type="Self.CONTACTS" Multiplicity="0..1" />
+          <End Role="LEAD_ACTIVITY" Type="Self.LEAD_ACTIVITY" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="CONTACTS">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="LEAD_ACTIVITY">
+              <PropertyRef Name="IdContact" />
             </Dependent>
           </ReferentialConstraint>
         </Association>
@@ -1371,6 +1400,7 @@
           <EntitySet Name="DEALER_GROUPS" EntityType="Self.DEALER_GROUPS" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="DEALERS" EntityType="Self.DEALERS" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="INTEGRATION_CLIENTS" EntityType="Self.INTEGRATION_CLIENTS" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="LEAD_ACTIVITY" EntityType="Self.LEAD_ACTIVITY" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="LEAD_CATEGORIES" EntityType="Self.LEAD_CATEGORIES" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="LEAD_SOURCES" EntityType="Self.LEAD_SOURCES" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="LEADS" EntityType="Self.LEADS" Schema="dbo" store:Type="Tables" />
@@ -1392,31 +1422,31 @@
           <EntitySet Name="VB_BOOKINGS_MOVEMENT" EntityType="Self.VB_BOOKINGS_MOVEMENT" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="VB_VEHICLE_MODEL_MM" EntityType="Self.VB_VEHICLE_MODEL_MM" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="VB_VEHICLES" EntityType="Self.VB_VEHICLES" Schema="dbo" store:Type="Tables" />
-          <AssociationSet Name="FK__USER_LEAD__Deale__0E3CD2C2" Association="Self.FK__USER_LEAD__Deale__0E3CD2C2">
+          <AssociationSet Name="FK__USER_LEAD__Deale__68028F91" Association="Self.FK__USER_LEAD__Deale__68028F91">
             <End Role="DEALERS" EntitySet="DEALERS" />
             <End Role="USER_LEADS_ASSIGN" EntitySet="USER_LEADS_ASSIGN" />
           </AssociationSet>
-          <AssociationSet Name="FK__USERS__REPORTS_T__4ADBCCAE" Association="Self.FK__USERS__REPORTS_T__4ADBCCAE">
+          <AssociationSet Name="FK__USERS__REPORTS_T__79180CFA" Association="Self.FK__USERS__REPORTS_T__79180CFA">
             <End Role="USERS" EntitySet="USERS" />
             <End Role="USERS1" EntitySet="USERS" />
           </AssociationSet>
-          <AssociationSet Name="FK__USERS__REPORTS_T__4BCFF0E7" Association="Self.FK__USERS__REPORTS_T__4BCFF0E7">
+          <AssociationSet Name="FK__USERS__REPORTS_T__7A0C3133" Association="Self.FK__USERS__REPORTS_T__7A0C3133">
             <End Role="USERS" EntitySet="USERS" />
             <End Role="USERS1" EntitySet="USERS" />
           </AssociationSet>
-          <AssociationSet Name="FK__VB_BOOKIN__IdAss__7A00CFEB" Association="Self.FK__VB_BOOKIN__IdAss__7A00CFEB">
+          <AssociationSet Name="FK__VB_BOOKIN__IdAss__4DF8A4CB" Association="Self.FK__VB_BOOKIN__IdAss__4DF8A4CB">
             <End Role="USERS" EntitySet="USERS" />
             <End Role="VB_BOOKINGS" EntitySet="VB_BOOKINGS" />
           </AssociationSet>
-          <AssociationSet Name="FK__VB_BOOKIN__IdVer__790CABB2" Association="Self.FK__VB_BOOKIN__IdVer__790CABB2">
+          <AssociationSet Name="FK__VB_BOOKIN__IdVer__4D048092" Association="Self.FK__VB_BOOKIN__IdVer__4D048092">
             <End Role="USERS" EntitySet="USERS" />
             <End Role="VB_BOOKINGS" EntitySet="VB_BOOKINGS" />
           </AssociationSet>
-          <AssociationSet Name="FK__VB_BOOKIN__VB_VE__52E702CA" Association="Self.FK__VB_BOOKIN__VB_VE__52E702CA">
+          <AssociationSet Name="FK__VB_BOOKIN__VB_VE__4C105C59" Association="Self.FK__VB_BOOKIN__VB_VE__4C105C59">
             <End Role="VB_VEHICLES" EntitySet="VB_VEHICLES" />
             <End Role="VB_BOOKINGS" EntitySet="VB_BOOKINGS" />
           </AssociationSet>
-          <AssociationSet Name="FK__VB_VEHICL__MODEL__3304431D" Association="Self.FK__VB_VEHICL__MODEL__3304431D">
+          <AssociationSet Name="FK__VB_VEHICL__MODEL__4EECC904" Association="Self.FK__VB_VEHICL__MODEL__4EECC904">
             <End Role="VB_VEHICLE_MODEL_MM" EntitySet="VB_VEHICLE_MODEL_MM" />
             <End Role="VB_VEHICLES" EntitySet="VB_VEHICLES" />
           </AssociationSet>
@@ -1427,6 +1457,10 @@
           <AssociationSet Name="FK_CONTACTDRIVERS_QUOTES" Association="Self.FK_CONTACTDRIVERS_QUOTES">
             <End Role="CONTACTS" EntitySet="CONTACTS" />
             <End Role="QUOTES" EntitySet="QUOTES" />
+          </AssociationSet>
+          <AssociationSet Name="FK_CONTACTS_LEADACTIVITY" Association="Self.FK_CONTACTS_LEADACTIVITY">
+            <End Role="CONTACTS" EntitySet="CONTACTS" />
+            <End Role="LEAD_ACTIVITY" EntitySet="LEAD_ACTIVITY" />
           </AssociationSet>
           <AssociationSet Name="FK_CONTACTS_LOOKUPS_Category" Association="Self.FK_CONTACTS_LOOKUPS_Category">
             <End Role="LOOKUPS" EntitySet="LOOKUPS" />
@@ -1678,6 +1712,7 @@
           <NavigationProperty Name="CONTACT_USERS" Relationship="SWPModel.FK_CONTACT_USERS_CONTACTS" FromRole="CONTACT" ToRole="CONTACT_USERS" />
           <NavigationProperty Name="QUOTES" Relationship="SWPModel.FK_CONTACTDRIVERS_QUOTES" FromRole="CONTACT" ToRole="QUOTE" />
           <NavigationProperty Name="QUOTES1" Relationship="SWPModel.FK_QUOTES_CONTACTS" FromRole="CONTACT" ToRole="QUOTE" />
+          <NavigationProperty Name="LEAD_ACTIVITY" Relationship="SWPModel.FK_CONTACTS_LEADACTIVITY" FromRole="CONTACT" ToRole="LEAD_ACTIVITY" />
         </EntityType>
         <EntityType Name="LEAD_CATEGORIES">
           <Key>
@@ -1912,6 +1947,11 @@
           <AssociationSet Name="FK__USERS__REPORTS_T__4BCFF0E7" Association="SWPModel.FK__USERS__REPORTS_T__4BCFF0E7">
             <End Role="USER" EntitySet="USERS" />
             <End Role="USER1" EntitySet="USERS" />
+          </AssociationSet>
+          <EntitySet Name="LEAD_ACTIVITY" EntityType="SWPModel.LEAD_ACTIVITY" />
+          <AssociationSet Name="FK_CONTACTS_LEADACTIVITY" Association="SWPModel.FK_CONTACTS_LEADACTIVITY">
+            <End Role="CONTACT" EntitySet="CONTACTS" />
+            <End Role="LEAD_ACTIVITY" EntitySet="LEAD_ACTIVITY" />
           </AssociationSet>
         </EntityContainer>
         <EntityType Name="INTEGRATION_CLIENTS">
@@ -3036,6 +3076,36 @@
             </Principal>
             <Dependent Role="USER1">
               <PropertyRef Name="REPORTS_TO_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityType Name="LEAD_ACTIVITY">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="LEADS_ID" Type="Int32" Nullable="false" />
+          <Property Name="DEALER_ID" Type="Int32" Nullable="false" />
+          <Property Name="CONTACT_NO" Type="Int32" Nullable="false" />
+          <Property Name="STATUS" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="REMARK" Type="String" MaxLength="1000" FixedLength="false" Unicode="false" />
+          <Property Name="DATEADDED" Type="DateTime" Nullable="false" Precision="3" />
+          <Property Name="SAP_PROCESSED" Type="String" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Name="DATETIMEPROCESS" Type="DateTime" Precision="3" />
+          <Property Name="SAPBPID" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="SAPLEADNO" Type="Int32" />
+          <Property Name="IdContact" Type="Int32" />
+          <NavigationProperty Name="CONTACT" Relationship="SWPModel.FK_CONTACTS_LEADACTIVITY" FromRole="LEAD_ACTIVITY" ToRole="CONTACT" />
+        </EntityType>
+        <Association Name="FK_CONTACTS_LEADACTIVITY">
+          <End Type="SWPModel.CONTACT" Role="CONTACT" Multiplicity="0..1" />
+          <End Type="SWPModel.LEAD_ACTIVITY" Role="LEAD_ACTIVITY" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="CONTACT">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="LEAD_ACTIVITY">
+              <PropertyRef Name="IdContact" />
             </Dependent>
           </ReferentialConstraint>
         </Association>
@@ -4195,6 +4265,24 @@
                 <ScalarProperty Name="DEALER_ID" ColumnName="DEALER_ID" />
                 <ScalarProperty Name="BODY" ColumnName="BODY" />
                 <ScalarProperty Name="TITLE" ColumnName="TITLE" />
+                <ScalarProperty Name="ID" ColumnName="ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="LEAD_ACTIVITY">
+            <EntityTypeMapping TypeName="SWPModel.LEAD_ACTIVITY">
+              <MappingFragment StoreEntitySet="LEAD_ACTIVITY">
+                <ScalarProperty Name="IdContact" ColumnName="IdContact" />
+                <ScalarProperty Name="SAPLEADNO" ColumnName="SAPLEADNO" />
+                <ScalarProperty Name="SAPBPID" ColumnName="SAPBPID" />
+                <ScalarProperty Name="DATETIMEPROCESS" ColumnName="DATETIMEPROCESS" />
+                <ScalarProperty Name="SAP_PROCESSED" ColumnName="SAP_PROCESSED" />
+                <ScalarProperty Name="DATEADDED" ColumnName="DATEADDED" />
+                <ScalarProperty Name="REMARK" ColumnName="REMARK" />
+                <ScalarProperty Name="STATUS" ColumnName="STATUS" />
+                <ScalarProperty Name="CONTACT_NO" ColumnName="CONTACT_NO" />
+                <ScalarProperty Name="DEALER_ID" ColumnName="DEALER_ID" />
+                <ScalarProperty Name="LEADS_ID" ColumnName="LEADS_ID" />
                 <ScalarProperty Name="ID" ColumnName="ID" />
               </MappingFragment>
             </EntityTypeMapping>
