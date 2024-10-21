@@ -39,7 +39,7 @@ namespace SWP_API.SAP
                     return response;
                 }
 
-                var xml = XmlUtility.SerializeObject(request.VehicleDetails);
+                var xml = XmlUtility.SerializeObjectToPlainXML(request.VehicleDetails);
                 var webResponse = await SubmitXmlWebRequest(url, "POST", xml, username, password);
 
                 if (webResponse == null)
@@ -110,8 +110,9 @@ namespace SWP_API.SAP
                 var request = WebRequest.CreateHttp(url);
                 request.Method = method;
                 request.Credentials = new NetworkCredential(username, password);
-                request.ContentType = "application/json"; // Adjust this as needed
+                request.ContentType = "text/xml"; // Adjust this as needed
 
+                body = $@"$xmldata={body}";
                 byte[] postData = Encoding.UTF8.GetBytes(body);
                 request.ContentLength = postData.Length;
 

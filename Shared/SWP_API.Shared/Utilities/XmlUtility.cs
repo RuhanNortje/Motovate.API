@@ -4,6 +4,7 @@ using System.IO;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using System.Xml;
 using System.Xml.Serialization;
 
 namespace SWP_API.Shared.Utilities
@@ -138,6 +139,33 @@ namespace SWP_API.Shared.Utilities
             {
                 Handlers.ErrorHandler.LogException(ex);
                 return "";
+            }
+        }
+        public static string SerializeObjectToPlainXML<T>(T dataObject)
+        {
+            if (dataObject == null)
+            {
+                return string.Empty;
+            }
+            try
+            {
+                var emptyNamespaces = new XmlSerializerNamespaces(new[] { XmlQualifiedName.Empty });
+                var serializer = new XmlSerializer(dataObject.GetType());
+                var settings = new XmlWriterSettings();
+                settings.Indent = true;
+                settings.OmitXmlDeclaration = true;
+
+                using (var stream = new StringWriter())
+                using (var writer = XmlWriter.Create(stream, settings))
+                {
+                    serializer.Serialize(writer, dataObject, emptyNamespaces);
+                    return stream.ToString();
+                }
+            }
+            catch (Exception ex)
+            {
+                Handlers.ErrorHandler.LogException(ex);
+                return string.Empty;
             }
         }
 
