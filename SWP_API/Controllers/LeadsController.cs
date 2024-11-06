@@ -191,6 +191,7 @@ namespace SWP_API.Controllers
                 if (log?.ID > 0)
                 {
                     LeadsLogic logic = new LeadsLogic();
+                    request.SWP_LOG_ID = log.ID;
                     LeadsResponse response = await logic.SubmitLead(request);
 
 

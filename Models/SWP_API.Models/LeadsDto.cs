@@ -832,6 +832,9 @@ namespace SWP_API.Models
         public int ID { get; set; }
         [DataMember]
         [JsonIgnore]
+        public int SWP_LOG_ID { get; set; }
+        [DataMember]
+        [JsonIgnore]
         public string Integration_Company { get; set; }
         [DataMember]
         [JsonRequired]
