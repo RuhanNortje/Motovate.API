@@ -25,6 +25,7 @@ using SWP_API.EmailHub.RequestObject;
 using System.Collections.Generic;
 using System.Web.UI.WebControls;
 using SWP_API.Shared.Enums;
+using SWP_API.Models.CustomeDto;
 
 namespace SWP_API.Controllers
 {
@@ -34,6 +35,7 @@ namespace SWP_API.Controllers
     {
 
         private string NetworkLocation { get; } = ConfigurationManager.AppSettings["NetworkLocation"];
+        string DealDocumentationDirectory = ConfigurationManager.AppSettings["DealDocumentationDirectory"];
 
         [ResponseType(typeof(BookingResponse))]
         [HttpPost]
@@ -511,12 +513,19 @@ namespace SWP_API.Controllers
                                     FilePath = await GetTestDriveInvitePath()
                                 });
 
+                                response.BOOKINGSDto.BRAND = vehiclemodel.BRAND;
+                                response.BOOKINGSDto.MODEL_DESC = vehiclemodel.MODEL_DESC;
+                                var htmlBody = await bookinglogic.GenerateHTMLBody( new Models.RequestObjects.HTMLRequest() { 
+                                    bookingDto = response.BOOKINGSDto, 
+                                    DealerDto = dealer,
+                                    DealDocumentationPath = DealDocumentationDirectory
+                                });
                                 emailResponse = await emailHub.SendEmail(new EmailRequest
                                 {
 
-                                    Body = emailBody,
+                                    Body = htmlBody.HTMLBody,
                                     ToRecipients = new List<string>() { contact.EMAIL },
-                                    Subject = "Test drive booking confirmation",
+                                    Subject = "Confirmation of your Test Drive Booking",
                                     LocalIdUser = user.ID,
                                     Attachments = new List<string>() { calanderICSLocation },
                                     HasAttachment = true,

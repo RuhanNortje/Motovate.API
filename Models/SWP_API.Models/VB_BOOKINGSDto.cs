@@ -49,6 +49,12 @@ namespace SWP_API.Models
         [DataMember] public byte[] License_upload { get; set; }
         [DataMember] public string Created_By { get; set; }
 
+        //custom
+        [DataMember] public string BRAND { get; set; }
+        [DataMember] public string MODEL_DESC { get; set; }
+
+        //end custom
+
     }
 
     public class BookingResponse
@@ -64,6 +70,9 @@ namespace SWP_API.Models
         public bool emailSent { get; set; }
         [DataMember]
         public bool salesForceLeadCreated { get; set; }
+        [DataMember]
+        [JsonIgnore]
+        public VB_BOOKINGSDto BOOKINGSDto { get; set; }
     }
 
     public class BookingCreateRequest
@@ -170,8 +179,8 @@ namespace SWP_API.Models
         public static VB_BOOKINGSDto MapToDto(VB_BOOKINGS p)
         {
             using (var dealerRepo = new Repository<VB_VEHICLES>())
-            { 
-            
+            {
+
                 return new VB_BOOKINGSDto
                 {
                     ID = p.ID,

@@ -33,4 +33,13 @@ namespace SWP_API.Models.RequestObjects
         [DataMember]
         public string DealDocumentationPath { get; set; }
     }
+    public class HTMLRequest
+    {
+        [DataMember]
+        public VB_BOOKINGSDto bookingDto { get; set; }
+        [DataMember]
+        public DealerDto DealerDto { get; set; }
+        [DataMember]
+        public string DealDocumentationPath { get; set; }
+    }
 }

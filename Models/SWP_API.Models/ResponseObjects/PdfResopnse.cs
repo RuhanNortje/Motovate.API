@@ -1,4 +1,5 @@
-﻿using System;
+﻿using SWP_API.Shared.BaseClasses;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Runtime.Serialization;
@@ -29,5 +30,15 @@ namespace SWP_API.Models.ResponseObjects
         public bool IsSuccess { get; set; }
         [DataMember]
         public byte[] PhysicalDocument { get; set; }
+    }
+    public class HTMLResponse 
+    {
+        [DataMember]
+        public string Filename { get; set; }
+
+        [DataMember]
+        public string HTMLBody { get; set; }
+        [DataMember]
+        public bool IsSuccess{ get; set; }
     }
 }

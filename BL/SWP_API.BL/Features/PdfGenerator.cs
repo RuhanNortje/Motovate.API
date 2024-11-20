@@ -6,6 +6,7 @@ using SWP_API.Models.ResponseObjects;
 using SWP_API.Shared.Enums;
 using SWP_API.Shared.Extensions;
 using SWP_API.Shared.Handlers;
+using SWP_API.Shared.Utilities;
 using System;
 using System.Collections.Generic;
 using System.Diagnostics;
@@ -15,6 +16,7 @@ using System.Runtime.CompilerServices;
 using System.Text;
 using System.Threading.Tasks;
 using System.Xml;
+using System.Xml.Serialization;
 using System.Xml.Xsl;
 
 namespace SWP_API.BL.Features
@@ -548,6 +550,127 @@ namespace SWP_API.BL.Features
                 return xmlDocument;
             }
         }
+
+        [XmlRoot("bookingDetails")]
+        [Serializable]
+        public class BodayDetails
+        {
+            public string Customer { get; set; }
+            [XmlElement("Reference")]
+            public string BookingReference { get; set; }
+            [XmlElement("Date")]
+            public string BookingDate { get; set; }
+            [XmlElement("Time")]
+            public string BookingTime { get; set; }
+            [XmlElement("Model")]
+            public string Vehicle { get; set; }
+            [XmlElement("Dealer")]
+            public string DealerName { get; set; }
+            [XmlElement("Phone")]
+            public string DealerContactInfo { get; set; }
+            [XmlElement("email")]
+            public string DealerEmail { get; set; }
+        }
+        public async Task<HTMLResponse> CreateHTMLDocumentAndReturnFileName(HTMLRequest request)
+        {
+            var response = new HTMLResponse
+            {
+                IsSuccess = false,
+            };
+            try
+            {
+                //Get the template to use for test drive booking
+                ParameterLogic parameterLogic = new ParameterLogic();
+                string xslName = (await parameterLogic.GetByCategoryCodeAndDealerId("SYSTEM", "TestDrive_Confirm_Template_Name", request.DealerDto.DEALER_ID, true))?.PARAM_VALUE ?? "DefaultTestDriveConfirm";
+
+                if (xslName != "DefaultTestDriveConfirm")
+                {
+                    switch (request.DealerDto.BRAND.ToUpper())
+                    {
+                        case "AUDI":
+                            xslName = "AUDI_" + xslName;
+                            break;
+                        case "VW":
+                            xslName = "VW_" + xslName;
+                            break;
+                        case "COMMERCIAL":
+                            xslName = "COMMERCIAL_" + xslName;
+                            break;
+                    }
+                }
+
+                BodayDetails bodyDetails = new BodayDetails();
+                bodyDetails.Customer = request.bookingDto.CONTACT;
+                bodyDetails.BookingReference = request.bookingDto.ID.ToString();
+                bodyDetails.BookingDate = request.bookingDto.START_DATE.Date.ToShortDateString();
+                bodyDetails.BookingTime = request.bookingDto.START_DATE.TimeOfDay.ToString();
+                bodyDetails.Vehicle = $@"{request.bookingDto.BRAND} {request.bookingDto.MODEL_DESC}";
+                bodyDetails.DealerName = request.DealerDto.DEALER_NAME;
+                bodyDetails.DealerContactInfo = request.DealerDto.TEL1_NUMBER;
+                bodyDetails.DealerEmail = request.DealerDto.EMAIL;
+
+
+                XmlDocument xmlDocument = new XmlDocument();
+                xmlDocument.LoadXml(XmlUtility.SerializeObject(bodyDetails));
+
+
+                // Begin: Merge the xsl and xml into html
+                var xslFileName = Path.Combine(request.DealDocumentationPath, "XSL", $@"{xslName}.xsl");
+
+                var xslCompiledTransform = new XslCompiledTransform();
+                xslCompiledTransform.Load(xslFileName);
+                var fileName = Path.Combine(request.DealDocumentationPath, $@"TestDrive_Confirm_{request.bookingDto.ID}.html");
+                var xmlTextWriter = new XmlTextWriter(fileName, System.Text.Encoding.UTF8);
+                xslCompiledTransform.Transform(xmlDocument, xmlTextWriter);
+                xmlTextWriter.Flush();
+                xmlTextWriter.Close();
+                // End: Merge the xsl and xml into html
+
+                var utf = new UTF8Encoding();
+                var fileSize = new FileInfo(fileName).Length;
+                var fileStream = new FileStream(fileName, FileMode.Open, FileAccess.Read);
+                byte[] htmlByteArray;
+                using (BinaryReader binaryReader = new BinaryReader(fileStream))
+                {
+                    htmlByteArray = binaryReader.ReadBytes((int)fileSize);
+                }
+                string html = utf.GetString(htmlByteArray);
+                //html = html.Replace("[header]", headerString);
+
+                var newByteArray = Encoding.UTF8.GetBytes(html);
+                var stream = new MemoryStream(newByteArray);
+                var htmlFileName = $@"Merged_TestDrive_Confirm_{request.bookingDto.ID}.html";
+                var htmlFileWithPath = Path.Combine(request.DealDocumentationPath, htmlFileName);
+                fileStream = File.Create(htmlFileWithPath, (int)stream.Length);
+                var bytesInStream = new byte[stream.Length];
+                stream.Read(bytesInStream, 0, bytesInStream.Length);
+                // Use write method to write to the file specified above
+                fileStream.Write(bytesInStream, 0, bytesInStream.Length);
+                fileStream.Flush();
+                fileStream.Close();
+                stream.Flush();
+                stream.Close();
+
+
+                // End: Add Header
+
+
+                response.IsSuccess = true;
+                response.Filename = htmlFileName;
+                response.HTMLBody = File.ReadAllText(htmlFileWithPath);
+
+                return response;
+
+            }
+            catch (System.Exception ex)
+            {
+                ErrorHandler.LogException(ex);
+                return response;
+            }
+        }
+
+
+
         public PdfResopnse CreatePdfDocumentAndReturnFileName(PdfRequest request)
         {
             var response = new PdfResopnse
