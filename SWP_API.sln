@@ -22,6 +22,9 @@ EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SWP_API.BL", "BL\SWP_API.BL\SWP_API.BL.csproj", "{E5260072-F751-4916-A5F0-531F47995ECE}"
 EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Models", "Models", "{83E34456-BB82-4C43-8721-3046B7C818B5}"
+	ProjectSection(SolutionItems) = preProject
+		Models\SWP_API.Models\LeadSourceDto.cs = Models\SWP_API.Models\LeadSourceDto.cs
+	EndProjectSection
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SWP_API.Models", "Models\SWP_API.Models\SWP_API.Models.csproj", "{73C0C07A-4AE7-43C7-AB42-D48A7F0E14D8}"
 EndProject

@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.ComponentModel;
 using System.Linq;
 using System.Runtime.Serialization;
 using System.Text;
@@ -18,6 +19,18 @@ namespace SWP_API.Models
     [KnownType(typeof(UserDto))]
     public class UserDto
     {
+
+        public enum UserRolesEnum
+        {
+            [Description("FNIMEM"), EnumMember(Value = "FNIMEM")]
+            FinancePerson = 0,
+            [Description("SALEXE"), EnumMember(Value = "SALEXE")]
+            SalesExecutive = 1,
+            [Description("DEAPRI"), EnumMember(Value = "DEAPRI")]
+            DealerPrinciple = 2,
+            [Description("SALMAN"), EnumMember(Value = "SALMAN")]
+            SalesManager = 3,
+        }
 
         [DataMember]
         public int ID { get; set; }

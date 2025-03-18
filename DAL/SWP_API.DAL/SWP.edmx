@@ -446,6 +446,15 @@
           <Property Name="Configuration_Code" Type="varchar" MaxLength="150" />
           <Property Name="HD_ID" Type="varchar" MaxLength="150" />
         </EntityType>
+        <EntityType Name="Leads_Sources_Link">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Create_Date" Type="datetime" Nullable="false" />
+          <Property Name="IdLead" Type="int" Nullable="false" />
+          <Property Name="IdLeadSource" Type="int" Nullable="false" />
+        </EntityType>
         <EntityType Name="LOOKUPS">
           <Key>
             <PropertyRef Name="ID" />
@@ -1275,6 +1284,30 @@
             </Dependent>
           </ReferentialConstraint>
         </Association>
+        <Association Name="FK_Leads_Sources_Link_LEAD_SOURCES">
+          <End Role="LEAD_SOURCES" Type="Self.LEAD_SOURCES" Multiplicity="1" />
+          <End Role="Leads_Sources_Link" Type="Self.Leads_Sources_Link" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="LEAD_SOURCES">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="Leads_Sources_Link">
+              <PropertyRef Name="IdLeadSource" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Leads_Sources_Link_LEADS">
+          <End Role="LEADS" Type="Self.LEADS" Multiplicity="1" />
+          <End Role="Leads_Sources_Link" Type="Self.Leads_Sources_Link" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="LEADS">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="Leads_Sources_Link">
+              <PropertyRef Name="IdLead" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
         <Association Name="FK_LEADS_Titles">
           <End Role="Titles" Type="Self.Titles" Multiplicity="0..1" />
           <End Role="LEADS" Type="Self.LEADS" Multiplicity="*" />
@@ -1404,6 +1437,7 @@
           <EntitySet Name="LEAD_CATEGORIES" EntityType="Self.LEAD_CATEGORIES" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="LEAD_SOURCES" EntityType="Self.LEAD_SOURCES" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="LEADS" EntityType="Self.LEADS" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Leads_Sources_Link" EntityType="Self.Leads_Sources_Link" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="LOOKUPS" EntityType="Self.LOOKUPS" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="NOTIFICATION_MESSAGES" EntityType="Self.NOTIFICATION_MESSAGES" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="PARAMS_API" EntityType="Self.PARAMS_API" Schema="dbo" store:Type="Tables" />
@@ -1473,6 +1507,14 @@
           <AssociationSet Name="FK_InsuranceProvider_Lookups" Association="Self.FK_InsuranceProvider_Lookups">
             <End Role="LOOKUPS" EntitySet="LOOKUPS" />
             <End Role="QUOTES" EntitySet="QUOTES" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Leads_Sources_Link_LEAD_SOURCES" Association="Self.FK_Leads_Sources_Link_LEAD_SOURCES">
+            <End Role="LEAD_SOURCES" EntitySet="LEAD_SOURCES" />
+            <End Role="Leads_Sources_Link" EntitySet="Leads_Sources_Link" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Leads_Sources_Link_LEADS" Association="Self.FK_Leads_Sources_Link_LEADS">
+            <End Role="LEADS" EntitySet="LEADS" />
+            <End Role="Leads_Sources_Link" EntitySet="Leads_Sources_Link" />
           </AssociationSet>
           <AssociationSet Name="FK_LEADS_Titles" Association="Self.FK_LEADS_Titles">
             <End Role="Titles" EntitySet="Titles" />
@@ -1953,6 +1995,15 @@
             <End Role="CONTACT" EntitySet="CONTACTS" />
             <End Role="LEAD_ACTIVITY" EntitySet="LEAD_ACTIVITY" />
           </AssociationSet>
+          <EntitySet Name="Leads_Sources_Link" EntityType="SWPModel.Leads_Sources_Link" />
+          <AssociationSet Name="FK_Leads_Sources_Link_LEAD_SOURCES" Association="SWPModel.FK_Leads_Sources_Link_LEAD_SOURCES">
+            <End Role="LEAD_SOURCES" EntitySet="LEAD_SOURCES" />
+            <End Role="Leads_Sources_Link" EntitySet="Leads_Sources_Link" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Leads_Sources_Link_LEADS" Association="SWPModel.FK_Leads_Sources_Link_LEADS">
+            <End Role="LEAD" EntitySet="LEADS" />
+            <End Role="Leads_Sources_Link" EntitySet="Leads_Sources_Link" />
+          </AssociationSet>
         </EntityContainer>
         <EntityType Name="INTEGRATION_CLIENTS">
           <Key>
@@ -1973,6 +2024,7 @@
           <Property Name="Get_Leads" Type="Boolean" Nullable="false" />
           <Property Name="Update_Leads_OnChange" Type="Boolean" Nullable="false" />
           <Property Name="Create_Leads" Type="Boolean" Nullable="false" />
+          <NavigationProperty Name="Leads_Sources_Link" Relationship="SWPModel.FK_Leads_Sources_Link_LEAD_SOURCES" FromRole="LEAD_SOURCES" ToRole="Leads_Sources_Link" />
         </EntityType>
         <EntityType Name="SWP_API_Logs">
           <Key>
@@ -2260,6 +2312,7 @@
           <Property Name="HD_ID" Type="String" MaxLength="150" FixedLength="false" Unicode="false" />
           <NavigationProperty Name="Title1" Relationship="SWPModel.FK_LEADS_Titles" FromRole="LEAD" ToRole="Title" />
           <NavigationProperty Name="USER" Relationship="SWPModel.FK_LEADS_USERS" FromRole="LEAD" ToRole="USER" />
+          <NavigationProperty Name="Leads_Sources_Link" Relationship="SWPModel.FK_Leads_Sources_Link_LEADS" FromRole="LEAD" ToRole="Leads_Sources_Link" />
         </EntityType>
         <EntityType Name="VB_VEHICLES">
           <Key>
@@ -3106,6 +3159,41 @@
             </Principal>
             <Dependent Role="LEAD_ACTIVITY">
               <PropertyRef Name="IdContact" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityType Name="Leads_Sources_Link">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Create_Date" Type="DateTime" Nullable="false" Precision="3" />
+          <Property Name="IdLead" Type="Int32" Nullable="false" />
+          <Property Name="IdLeadSource" Type="Int32" Nullable="false" />
+          <NavigationProperty Name="LEAD_SOURCES" Relationship="SWPModel.FK_Leads_Sources_Link_LEAD_SOURCES" FromRole="Leads_Sources_Link" ToRole="LEAD_SOURCES" />
+          <NavigationProperty Name="LEAD" Relationship="SWPModel.FK_Leads_Sources_Link_LEADS" FromRole="Leads_Sources_Link" ToRole="LEAD" />
+        </EntityType>
+        <Association Name="FK_Leads_Sources_Link_LEAD_SOURCES">
+          <End Type="SWPModel.LEAD_SOURCES" Role="LEAD_SOURCES" Multiplicity="1" />
+          <End Type="SWPModel.Leads_Sources_Link" Role="Leads_Sources_Link" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="LEAD_SOURCES">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="Leads_Sources_Link">
+              <PropertyRef Name="IdLeadSource" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Leads_Sources_Link_LEADS">
+          <End Type="SWPModel.LEAD" Role="LEAD" Multiplicity="1" />
+          <End Type="SWPModel.Leads_Sources_Link" Role="Leads_Sources_Link" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="LEAD">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="Leads_Sources_Link">
+              <PropertyRef Name="IdLead" />
             </Dependent>
           </ReferentialConstraint>
         </Association>
@@ -4283,6 +4371,16 @@
                 <ScalarProperty Name="CONTACT_NO" ColumnName="CONTACT_NO" />
                 <ScalarProperty Name="DEALER_ID" ColumnName="DEALER_ID" />
                 <ScalarProperty Name="LEADS_ID" ColumnName="LEADS_ID" />
+                <ScalarProperty Name="ID" ColumnName="ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Leads_Sources_Link">
+            <EntityTypeMapping TypeName="SWPModel.Leads_Sources_Link">
+              <MappingFragment StoreEntitySet="Leads_Sources_Link">
+                <ScalarProperty Name="IdLeadSource" ColumnName="IdLeadSource" />
+                <ScalarProperty Name="IdLead" ColumnName="IdLead" />
+                <ScalarProperty Name="Create_Date" ColumnName="Create_Date" />
                 <ScalarProperty Name="ID" ColumnName="ID" />
               </MappingFragment>
             </EntityTypeMapping>

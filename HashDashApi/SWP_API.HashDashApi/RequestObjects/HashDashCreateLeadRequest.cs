@@ -9,7 +9,7 @@ namespace SWP_API.HashDashApi.ApiClasses.RequestObjects
     {
 
         [DataMember]
-        public HashDashUpdateLead HashDashUpdateLead { get; set; }
+        public HashDashSubmission HashDashCreateLead { get; set; }
 
     }
 }

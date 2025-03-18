@@ -14,6 +14,12 @@ namespace SWP_API.DAL
     
     public partial class LEAD
     {
+        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2214:DoNotCallOverridableMethodsInConstructors")]
+        public LEAD()
+        {
+            this.Leads_Sources_Link = new HashSet<Leads_Sources_Link>();
+        }
+    
         public int ID { get; set; }
         public int LEAD_CATEGORY_ID { get; set; }
         public int DEALER_ID { get; set; }
@@ -98,5 +104,7 @@ namespace SWP_API.DAL
     
         public virtual Title Title1 { get; set; }
         public virtual USER USER { get; set; }
+        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
+        public virtual ICollection<Leads_Sources_Link> Leads_Sources_Link { get; set; }
     }
 }

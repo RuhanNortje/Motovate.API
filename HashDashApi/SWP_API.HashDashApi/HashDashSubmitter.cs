@@ -38,6 +38,7 @@ namespace SWP_API.HashDashApi
         public HashDashSubmitter(int dealerid)
         {
             DealerID = dealerid;
+            
         }
         public async Task<HashDashUpdateQuoteResponse> SubmitQuoteUpdateToHashDash(HashDashUpdateQuoteRequest request)
         {
@@ -99,6 +100,24 @@ namespace SWP_API.HashDashApi
             };
             try
             {
+                using (var paramLogic = new ParamsAPILogic())
+                {
+                    //Get Params for the integration
+                    List<ParamsApiDto> paramsLst = await paramLogic.GetAllParamsForDealerByCategory(DealerID, "HashDash");
+                    UseHashDash = paramsLst.FirstOrDefault(x => x.CODE == "IsHashDashIntegrated")?.PARAM_VALUE == "Y" ? true : false;
+
+                    if (paramsLst.FirstOrDefault(x => x.CODE == "Use_PROD_URL")?.PARAM_VALUE == "Y" ? true : false)
+                    {
+                        URL = paramsLst.FirstOrDefault(x => x.CODE == "Lead_URL_PROD")?.PARAM_VALUE ?? "";
+                        APIKey = paramsLst.FirstOrDefault(x => x.CODE == "PROD_API_Key")?.PARAM_VALUE ?? "";
+                    }
+                    else
+                    {
+                        URL = paramsLst.FirstOrDefault(x => x.CODE == "Lead_URL_Staging")?.PARAM_VALUE ?? "";
+                        APIKey = paramsLst.FirstOrDefault(x => x.CODE == "VQA_API_Key")?.PARAM_VALUE ?? "";
+                    }
+                }
+
                 if (UseHashDash && !URL.IsNullOrWhitespace() && !APIKey.IsNullOrWhitespace())
                 {
                     response.FriendlyErrorMessage = $@"HashDash integration is not configured for this dealer";
@@ -139,14 +158,32 @@ namespace SWP_API.HashDashApi
             };
             try
             {
-                if (UseHashDash && !URL.IsNullOrWhitespace() && !APIKey.IsNullOrWhitespace())
+                using (var paramLogic = new ParamsAPILogic())
+                {
+                    //Get Params for the integration
+                    List<ParamsApiDto> paramsLst = await paramLogic.GetAllParamsForDealerByCategory(DealerID, "HashDash");
+                    UseHashDash = paramsLst.FirstOrDefault(x => x.CODE == "IsHashDashIntegrated")?.PARAM_VALUE == "Y" ? true : false;
+                    
+                    if(paramsLst.FirstOrDefault(x => x.CODE == "Use_PROD_URL")?.PARAM_VALUE == "Y" ? true : false)
+                            {
+                        URL = paramsLst.FirstOrDefault(x => x.CODE == "Lead_URL_PROD")?.PARAM_VALUE ?? "";
+                        APIKey = paramsLst.FirstOrDefault(x => x.CODE == "PROD_API_Key")?.PARAM_VALUE ?? "";
+                    }
+                    else
+                    {
+                        URL = paramsLst.FirstOrDefault(x => x.CODE == "Lead_URL_Staging")?.PARAM_VALUE ?? "";
+                        APIKey = paramsLst.FirstOrDefault(x => x.CODE == "VQA_API_Key")?.PARAM_VALUE ?? "";
+                    }
+                }
+
+                if (UseHashDash && (URL.IsNullOrWhitespace() || APIKey.IsNullOrWhitespace()))
                 {
                     response.FriendlyErrorMessage = $@"HashDash integration is not configured for this dealer";
                     return response;
                 }
 
-                var SerializedObject = Newtonsoft.Json.JsonConvert.SerializeObject(request.HashDashUpdateLead);
-                var restResponse = await DoWebRequest(URL, APIKey, ResouceCalls.leads.Description(), RestSharp.Method.Post, SerializedObject, "CreateLeads");
+                var SerializedObject = Newtonsoft.Json.JsonConvert.SerializeObject(request.HashDashCreateLead);
+                var restResponse = await DoWebRequest(URL, APIKey, ResouceCalls.leads.Description(), RestSharp.Method.Post, SerializedObject, "CreateLead");
                 if (!restResponse.IsSuccessful)
                 {
                     response.IsWebCallSuccess = false;

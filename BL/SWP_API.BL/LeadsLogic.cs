@@ -208,7 +208,7 @@ namespace SWP_API.BL
                         }
                         else
                         {
-
+                            response.dealerId = dealer.DEALER_ID;
                             LeadCategoryDto leadCategory = new LeadCategoryDto() { DEALER_ID = dealer.DEALER_ID, DESCRIPTION = request.LEAD_CategoryDescription };
                             leadCategory = await leadCategoryLogic.CreateOrUpdateWithCheck(leadCategory);
                             if (leadCategory == null)
@@ -249,7 +249,7 @@ namespace SWP_API.BL
 
                                     //Validate if we already received this lead...And only in unallocated state can we update the lead information.
                                     var existingLead = await data.LEADS.FirstOrDefaultAsync(x => x.SAP_LEADS_NUMBER == modelMap.SAP_LEADS_NUMBER);
-                                    var leadActivity = await data.LEAD_ACTIVITY.FirstOrDefaultAsync(x => x.LEADS_ID == existingLead.ID && (x.STATUS == "E0003" || x.STATUS == "E0008" || x.STATUS == "E0004"));
+                                    var leadActivity = existingLead != null ? await data.LEAD_ACTIVITY.FirstOrDefaultAsync(x => x.LEADS_ID == existingLead.ID && (x.STATUS == "E0003" || x.STATUS == "E0008" || x.STATUS == "E0004")) : null;
                                     if (leadActivity != null)
                                     {
                                         result = existingLead;
@@ -369,6 +369,16 @@ namespace SWP_API.BL
                                             result = data.LEADS.Add(modelMap);
                                             response.Message = "Lead created successfully.";
                                             response.Status = "Success";
+
+
+                                            //We need to push this into lead source link as well
+                                            Leads_Sources_Link leads_Sources_Link = new Leads_Sources_Link();
+                                            leads_Sources_Link.Create_Date = DateTime.Now;
+                                            leads_Sources_Link.IdLead = result.ID;
+                                            leads_Sources_Link.IdLeadSource = (int)modelMap.IdLeadSource;
+
+                                            data.Leads_Sources_Link.Add(leads_Sources_Link);
+
                                             await data.SaveChangesAsync();
                                         }
                                         else
@@ -393,16 +403,17 @@ namespace SWP_API.BL
 
                                     if (response.Status == "Success")
                                     {
+                                        var lstDealerApiParams = await paramApiLogic.GetAllParamsForDealer(dealer.DEALER_ID);
+
                                         #region (SAP reserve Vehicle)
 
                                         //Check if we need to reserve a vehicle in SAP
-                                        var lstDealerApiParams = await paramApiLogic.GetAllParamsForDealer(dealer.DEALER_ID);
-                                        var IntegratedForECommerce = lstDealerApiParams.FirstOrDefault(x => x.CATEGORY == "ECommerce" && x.CODE == "IntegratedForECommerce")?.PARAM_VALUE == "Y" ? true : false;
-                                        var EcommerceLeadCategories = lstDealerApiParams.FirstOrDefault(x => x.CATEGORY == "ECommerce" && x.CODE == "Lead_Cat_Lookup_IDs")?.PARAM_VALUE ?? "";
-                                        var reserveVehicleUrl = lstDealerApiParams.FirstOrDefault(x => x.CATEGORY == "SAP" && x.CODE == "Reserve_Vehicle_URL");
-                                        var reserveVehicle = lstDealerApiParams.FirstOrDefault(x => x.CATEGORY == "SAP" && x.CODE == "Reserve_Vehicle")?.PARAM_VALUE == "Y" ? true : false;
-                                        var sendFailedEmails = lstDealerApiParams.FirstOrDefault(x => x.CATEGORY == "SAP" && x.CODE == "Send_Reserve_Failed_Emails")?.PARAM_VALUE == "Y" ? true : false;
-                                        var reserveFailedEmails = lstDealerApiParams.FirstOrDefault(x => x.CATEGORY == "SAP" && x.CODE == "Reserve_Failed_Emails")?.PARAM_VALUE.Split(';').ToList();
+                                        var IntegratedForECommerce = lstDealerApiParams?.FirstOrDefault(x => x.CATEGORY == "ECommerce" && x.CODE == "IntegratedForECommerce")?.PARAM_VALUE == "Y" ? true : false;
+                                        var EcommerceLeadCategories = lstDealerApiParams?.FirstOrDefault(x => x.CATEGORY == "ECommerce" && x.CODE == "Lead_Cat_Lookup_IDs")?.PARAM_VALUE ?? "";
+                                        var reserveVehicleUrl = lstDealerApiParams?.FirstOrDefault(x => x.CATEGORY == "SAP" && x.CODE == "Reserve_Vehicle_URL");
+                                        var reserveVehicle = lstDealerApiParams?.FirstOrDefault(x => x.CATEGORY == "SAP" && x.CODE == "Reserve_Vehicle")?.PARAM_VALUE == "Y" ? true : false;
+                                        var sendFailedEmails = lstDealerApiParams?.FirstOrDefault(x => x.CATEGORY == "SAP" && x.CODE == "Send_Reserve_Failed_Emails")?.PARAM_VALUE == "Y" ? true : false;
+                                        var reserveFailedEmails = lstDealerApiParams?.FirstOrDefault(x => x.CATEGORY == "SAP" && x.CODE == "Reserve_Failed_Emails")?.PARAM_VALUE.Split(';').ToList();
 
                                         if (IntegratedForECommerce)
                                         {
@@ -1132,7 +1143,14 @@ namespace SWP_API.BL
                         //Do gender from ID number
                         if (!string.IsNullOrWhiteSpace(lead.ID_NUMBER))
                         {
-                            contact.GENDER = int.Parse(lead.ID_NUMBER.Substring(6, 4)) >= 5000 ? "M" : "F";
+                            try
+                            {
+                                contact.GENDER = int.Parse(lead.ID_NUMBER.Substring(6, 4)) >= 5000 ? "M" : "F";
+                            }
+                            catch (Exception)
+                            {
+                            }
+                           
                         }
 
 

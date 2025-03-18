@@ -82,6 +82,9 @@
     <Compile Include="LEAD.cs">
       <DependentUpon>SWP.tt</DependentUpon>
     </Compile>
+    <Compile Include="Leads_Sources_Link.cs">
+      <DependentUpon>SWP.tt</DependentUpon>
+    </Compile>
     <Compile Include="LEAD_ACTIVITY.cs">
       <DependentUpon>SWP.tt</DependentUpon>
     </Compile>

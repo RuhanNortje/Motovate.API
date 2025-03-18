@@ -1,6 +1,7 @@
 ﻿using SWP_API.DAL;
 using SWP_API.Models;
 using SWP_API.Shared.Enums;
+using SWP_API.Shared.Extensions;
 using SWP_API.Shared.Handlers;
 using SWP_API.Shared.Utilities;
 using System;
@@ -16,6 +17,36 @@ namespace SWP_API.BL
 {
     public class UserLogic : LogicBase<UserDto, USER>
     {
+        public async Task<UserDto> GetFirstUserForDealerWithRole(int DealerID, UserDto.UserRolesEnum roleEnum)
+        {
+            try
+            {
+                using (var data = new SWPEntities())
+                {
+                    var roleDesc = roleEnum.Description();
+                    var user = await data.USERS.FirstOrDefaultAsync(x => x.DEALER_ID == DealerID && x.ROLE_CODE == roleDesc && x.ACTIVE_YN == "Y");
+                    return user != null ? MapToDto(user) : null;
+
+                }
+            }
+            catch (DbEntityValidationException dbx)
+            {
+                var ErrorMessage = dbx.EntityValidationErrors
+                                   .SelectMany(x => x.ValidationErrors)
+                                   .Select(x => x.ErrorMessage);
+
+                var fullErrorMessage = string.Join(";", ErrorMessage);
+
+                var exceptionMessage = string.Concat(dbx.Message, " The validation errors are: ", fullErrorMessage);
+
+                throw new Exception(exceptionMessage);
+            }
+            catch (Exception ex)
+            {
+                ErrorHandler.LogException(ex);
+                return null;
+            }
+        }
         public async Task<UserDto> GetByUserIDandDealerID(string UserID, int DealerID)
         {
 
