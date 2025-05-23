@@ -30,6 +30,10 @@ using System.Runtime.Remoting.Messaging;
 using SWP_API.HashDashApi.ApiClasses.ResponseObjects;
 using SWP_API.Shared.RequestObjects;
 using System.Web.UI.WebControls;
+using SWP_API.NMIApi.RequestObjects;
+using SWP_API.NMIApi.ApiClasses;
+using SWP_API.NMIApi;
+using SWP_API.NMIApi.ResponseObjects;
 
 namespace SWP_API.Controllers
 {
@@ -200,17 +204,72 @@ namespace SWP_API.Controllers
 
                     log.FullResponse = $@"Status:{response.Status}|Message:{response.Message}|SWP_Lead_ID:{response.SWP_Lead_ID}";
 
+                    #region(Send To NMI)
+                    using (ParamsAPILogic paramAPIlogic = new ParamsAPILogic())
+                    using (UserLogic userLogic = new UserLogic())
+                    {
+                        var NMIParams = await paramAPIlogic.GetAllParamsForDealerByCategory(response.dealerId, "NMI_API");
+                        if (NMIParams?.Any() == true)
+                        {
+                            if (NMIParams.FirstOrDefault(x => x.CODE == "IsNMIIntegrated")?.PARAM_VALUE == "Y" ? true : false)
+                            {
 
+                                CreateNMILeadRequest createNMIRequest = new CreateNMILeadRequest();
+                                createNMIRequest.nmiLead = new NMIApi.ApiClasses.NMILead()
+                                {
+                                    dealershipID = response.dealerId,
+                                    source = request.Lead_Description,
+                                    leadTypeEnum = (int)NMILead.LeadTypeEnum.NEW,
+                                    customer = new NMICustomer()
+                                    {
+                                        firstName = request.FIRST_NAME,
+                                        lastName = request.LAST_NAME,
+                                        email = request.EMAIL_ADDRESS,
+                                        contactNumber = request.MobileNr
+                                    },
+                                    vehicle = new NMIVehicle()
+                                    {
+                                        vehicleMake = request.Brand,
+                                        vehicleModel = request.Model,
+                                    }
+                                   
+                                };
+
+                                NMISubmitter nmiSubmitter = new NMISubmitter();
+                                var submissionResponse = await nmiSubmitter.CreateLead(createNMIRequest);
+
+                                if (submissionResponse.APICallSuccess)
+                                {
+
+                                    if (submissionResponse.success)
+                                    {
+                                        response.Message += $@" NMI Lead created";
+                                    }
+                                    else
+                                    {
+                                        response.Message += $@" Failed to create NMI Lead : {submissionResponse.message}";
+                                    }
+                                }
+                                else
+                                {
+                                    response.Message += $@" NMI Webresponse failed : {submissionResponse.FriendlyErrorMessage}";
+                                }
+
+                            }
+                        }
+                    }
+                    #endregion
 
                     #region(Send To HashDash)
                     using (ParamsAPILogic paramAPIlogic = new ParamsAPILogic())
-                        using (UserLogic userLogic = new UserLogic())
+                    using (UserLogic userLogic = new UserLogic())
                     {
                         var HashDashParams = await paramAPIlogic.GetAllParamsForDealerByCategory(response.dealerId, "HashDash");
                         if (HashDashParams?.Any() == true)
                         {
                             if (HashDashParams.FirstOrDefault(x => x.CODE == "Send_Leads_To_Hashdash")?.PARAM_VALUE == "Y" ? true : false)
                             {
+
                                 //Get the first manager and assign the lead to them
                                 var managerUser = await userLogic.GetFirstUserForDealerWithRole(response.dealerId, UserDto.UserRolesEnum.SalesManager);
 
@@ -298,13 +357,14 @@ namespace SWP_API.Controllers
                                             };
 
                                             leadAct = (await laLogic.CreateAsync(new Shared.RequestObjects.CreateRequest<LeadActivityDto>(leadAct))).Item;
-                                            var updates = await SharedMethods.UpdateExternalLeadStatusLocalAsync(new ExternalLeadsStatusUpdateRequest() {
-                                                SWP_Lead_ID = lead.ID,  
+                                            var updates = await SharedMethods.UpdateExternalLeadStatusLocalAsync(new ExternalLeadsStatusUpdateRequest()
+                                            {
+                                                SWP_Lead_ID = lead.ID,
                                                 Status = "E0002",
                                                 Remark = "",
                                                 Reason = "0210",
 
-                                            } , IntegrationID); 
+                                            }, IntegrationID);
 
                                             if (updates.success)
                                             {
@@ -329,8 +389,9 @@ namespace SWP_API.Controllers
 
                                             leadAct = (await laLogic.CreateAsync(new Shared.RequestObjects.CreateRequest<LeadActivityDto>(leadConAct))).Item;
 
-                                            updates = await SharedMethods.UpdateExternalLeadStatusLocalAsync(new ExternalLeadsStatusUpdateRequest() {
-                                                SWP_Lead_ID = lead.ID,  
+                                            updates = await SharedMethods.UpdateExternalLeadStatusLocalAsync(new ExternalLeadsStatusUpdateRequest()
+                                            {
+                                                SWP_Lead_ID = lead.ID,
                                                 Status = "E0005",
                                                 Remark = "Lead Contacted",
                                                 Reason = "0510",
@@ -352,7 +413,7 @@ namespace SWP_API.Controllers
                                 else
                                 {
                                     log.FullResponse += $@"Failed to retrieve sales manager user for hashdash Leads Push - idLead:{response.SWP_Lead_ID}";
-                                    
+
                                 }
 
 
@@ -603,7 +664,7 @@ namespace SWP_API.Controllers
 
 
                         var leadLinkedSources = await leadSourceLinkLogic.GetLeadLinkedSources(request.SWP_Lead_ID);
-                        if(leadLinkedSources == null)
+                        if (leadLinkedSources == null)
                         {
                             log.FullResponse = $@"No valid lead source found:{lead.IdLeadSource}";
                             log = await SharedMethods.DoAPILog(log);
@@ -680,7 +741,7 @@ namespace SWP_API.Controllers
                                     ErrorHandler.LogMessage("Failed to save log mulesoft request json in the logs.");
                                 }
                                 var sfResponse = await submitter.UpdateLead(mulesoftRequest);
-                                if(sfResponse.success)
+                                if (sfResponse.success)
                                 {
                                     response.message += " Successfully updated SalesForce ";
 
@@ -702,7 +763,7 @@ namespace SWP_API.Controllers
                                 log.HadError = sfResponse.hadError;
                                 log.Call_Return_Date = DateTime.Now;
                                 log = await SharedMethods.DoAPILog(log);
-                                
+
 
                             }
                             else if (leadSrc.SourceName == "HashDash")
@@ -749,7 +810,7 @@ namespace SWP_API.Controllers
                                 if (hashDashResponse.IsSuccess)
                                 {
                                     response.message += hashDashResponse.SuccessMessage;
-                                    
+
                                 }
                                 else
                                 {
@@ -763,7 +824,7 @@ namespace SWP_API.Controllers
                                 log.HadError = response.hadError;
                                 log.Call_Return_Date = DateTime.Now;
                                 log = await SharedMethods.DoAPILog(log);
-                                
+
 
                             }
                             else
@@ -799,7 +860,7 @@ namespace SWP_API.Controllers
                 #region(Controller Request Default)
                 int IntegrationID = Request.Headers.GetValues("IntegrationID").FirstOrDefault().ToInt();
 
-                SWP_API_LOGControllerCreateResponse logResponse = await SharedMethods.DoControllerCallAPILog("Leads", "PushExternalLeadHashDash", IntegrationID, request);
+                SWP_API_LOGControllerCreateResponse logResponse = await SharedMethods.DoControllerCallAPILog("HashDash", "PushExternalLeadHashDash", IntegrationID, request);
 
                 if (!logResponse.IsSuccess)
                 {
@@ -824,17 +885,93 @@ namespace SWP_API.Controllers
 
                     var hashDashResponse = await submitter.CreateLead(request);
 
-                    if (hashDashResponse.IsSuccess)
+                    if (hashDashResponse.IsWebCallSuccess)
+                    {
+                        if (hashDashResponse.success)
+                        {
+                            response.success = true;
+                            response.message = hashDashResponse.SuccessMessage;
+                            response.FriendlyErrorMessage = hashDashResponse.FriendlyErrorMessage;
+                            log.HadError = false;
+                        }
+                        else
+                        {
+                            log.HadError = true;
+                            response.FriendlyErrorMessage = hashDashResponse.FriendlyErrorMessage;
+                        }
+                    }
+                    else
+                    {
+                        log.HadError = true;
+                        response.FriendlyErrorMessage = hashDashResponse.FriendlyErrorMessage;
+                    }
+
+
+                    log.FullResponse = $@"success:{response.success}|Message:{(response.success ? hashDashResponse.SuccessMessage :response.FriendlyErrorMessage)}";
+                    log = await SharedMethods.DoAPILog(log);
+                    response.id_swpApi_Log = log.ID;
+                    return Ok(response);
+                }
+                else
+                {
+                    ErrorHandler.LogMessage("Failed to save log for hash dash push external lead.");
+                    return InternalServerError();
+
+                }
+            }
+            catch (Exception ex)
+            {
+                ErrorHandler.LogException(ex);
+                return InternalServerError(ex);
+            }
+
+        }
+
+        [ResponseType(typeof(CreateNMILeadResponse))]
+        [HttpPost]
+        public async Task<IHttpActionResult> PushExternalLeadNMI([FromBody] CreateNMILeadRequest request)
+        {
+            try
+            {
+                #region(Controller Request Default)
+                int IntegrationID = Request.Headers.GetValues("IntegrationID").FirstOrDefault().ToInt();
+
+                SWP_API_LOGControllerCreateResponse logResponse = await SharedMethods.DoControllerCallAPILog("NMI", "PushExternalLeadNMI", IntegrationID, request);
+
+                if (!logResponse.IsSuccess)
+                {
+                    switch (logResponse.HttpStatusCode)
+                    {
+                        case HttpStatusCode.BadRequest:
+                            return BadRequest(logResponse.FriendlyErrorMessage);
+                        case HttpStatusCode.InternalServerError:
+                            return InternalServerError();
+                        default:
+                            return InternalServerError();
+                    }
+                }
+
+                var log = logResponse.log;
+                #endregion
+                if (log?.ID > 0)
+                {
+                    CreateNMILeadResponse response = new CreateNMILeadResponse() { success = false };
+
+                    NMISubmitter submitter = new NMISubmitter();
+
+                    var nmiResponse = await submitter.CreateLead(request);
+
+                    if (nmiResponse.APICallSuccess && nmiResponse.success)
                     {
                         response.success = true;
-                        response.message = hashDashResponse.SuccessMessage;
-                        response.FriendlyErrorMessage = hashDashResponse.FriendlyErrorMessage;
+                        response.message = nmiResponse.SuccessMessage;
+                        response.FriendlyErrorMessage = nmiResponse.FriendlyErrorMessage;
                         log.HadError = false;
                     }
                     else
                     {
                         log.HadError = true;
-                        response.FriendlyErrorMessage = hashDashResponse.FriendlyErrorMessage + hashDashResponse.message;
+                        response.FriendlyErrorMessage = nmiResponse.FriendlyErrorMessage + nmiResponse.message;
                     }
 
 
@@ -845,7 +982,7 @@ namespace SWP_API.Controllers
                 }
                 else
                 {
-                    ErrorHandler.LogMessage("Failed to save log for hash dash push external lead.");
+                    ErrorHandler.LogMessage("Failed to save log for nmi push external lead.");
                     return InternalServerError();
 
                 }

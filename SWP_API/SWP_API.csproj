@@ -418,6 +418,10 @@
       <Project>{F3D7C15C-B19F-48A1-B974-8A2C3BC55679}</Project>
       <Name>SWP_API.MuleSoft</Name>
     </ProjectReference>
+    <ProjectReference Include="..\NMIApi\SWP_API.NMIApi\SWP_API.NMIApi.csproj">
+      <Project>{E48B0E86-FFC5-4ADF-9522-567382F3FD95}</Project>
+      <Name>SWP_API.NMIApi</Name>
+    </ProjectReference>
     <ProjectReference Include="..\Shared\SWP_API.Shared\SWP_API.Shared.csproj">
       <Project>{05102e50-b7a0-47e3-9898-70cb0a240b63}</Project>
       <Name>SWP_API.Shared</Name>

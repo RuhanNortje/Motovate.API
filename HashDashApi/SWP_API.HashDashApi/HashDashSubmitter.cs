@@ -70,7 +70,7 @@ namespace SWP_API.HashDashApi
                 if (!restResponse.IsSuccessful)
                 {
                     response.IsWebCallSuccess = false;
-                    response.FriendlyErrorMessage = restResponse.ErrorMessage + $@" - Contact: {restResponse.Content}";
+                    response.FriendlyErrorMessage = restResponse.ErrorMessage + $@" - Web call content: {restResponse.Content}";
                     //ErrorHandler.LogMessage($@"Hash Dash Error: - " + restResponse.ErrorMessage + $@" - Contact: {restResponse.Content}");
                     return response;
                 }
@@ -187,17 +187,31 @@ namespace SWP_API.HashDashApi
                 if (!restResponse.IsSuccessful)
                 {
                     response.IsWebCallSuccess = false;
-                    response.FriendlyErrorMessage = restResponse.ErrorMessage + $@" - Contact: {restResponse.Content}";
+                    response.FriendlyErrorMessage = restResponse.ErrorMessage + $@" - Web call failed Content: {restResponse.Content}";
 
                     return response;
                 }
                 else
                 {
                     response = Newtonsoft.Json.JsonConvert.DeserializeObject<HashDashCreateLeadResponse>(restResponse.Content);
+                    response.IsWebCallSuccess = true;
+                    if (response.message.Contains("Lead exists"))
+                    {
+                        response.success = true;
+                    }
+
+                    if(response.success)
+                    {
+                        response.SuccessMessage = restResponse.Content;
+                        
+                    }
+                    else
+                    {
+                        response.FriendlyErrorMessage = response.message;
+                    }
                 }
 
-                response.SuccessMessage = restResponse.Content;
-                response.IsWebCallSuccess = true;
+               
                 return response;
             }
             catch (Exception ex)
