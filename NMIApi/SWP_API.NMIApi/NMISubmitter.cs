@@ -21,7 +21,8 @@ namespace SWP_API.NMIApi
         public bool UseNMI { get; set; }
         public string URL { get; set; }
         public string authGUID { get; set; }
-        public int DealerID { get; set; }
+        public string NMIDealershipID { get; set; }    
+
 
         private enum ResourceCalls
         {
@@ -40,21 +41,20 @@ namespace SWP_API.NMIApi
                 using (var paramLogic = new ParamsAPILogic())
                 {
                     //Get Params for the integration
-                    List<ParamsApiDto> paramsLst = await paramLogic.GetAllParamsForDealerByCategory(request.nmiLead.dealershipID, "NMI_API");
+                    List<ParamsApiDto> paramsLst = await paramLogic.GetAllParamsForDealerByCategory(request.DealerID, "NMI_API");
                     UseNMI = paramsLst.FirstOrDefault(x => x.CODE == "IsNMIIntegrated")?.PARAM_VALUE == "Y" ? true : false;
-
-
+                    NMIDealershipID = paramsLst.FirstOrDefault(x => x.CODE == "DealershipId")?.PARAM_VALUE ?? "";
                     URL = paramsLst.FirstOrDefault(x => x.CODE == "URL")?.PARAM_VALUE ?? "";
                     authGUID = paramsLst.FirstOrDefault(x => x.CODE == "authGUID")?.PARAM_VALUE ?? "";
 
                 }
 
-                if (UseNMI && (URL.IsNullOrWhitespace() || authGUID.IsNullOrWhitespace()))
+                if (UseNMI && (URL.IsNullOrWhitespace() || authGUID.IsNullOrWhitespace() || NMIDealershipID.IsNullOrWhitespace()))
                 {
                     response.FriendlyErrorMessage = $@"NMI integration is not configured for this dealer";
                     return response;
                 }
-
+                request.nmiLead.dealershipID = NMIDealershipID.ToInt();
                 var SerializedObject = Newtonsoft.Json.JsonConvert.SerializeObject(request.nmiLead);
                 var restResponse = await DoWebRequest(URL, authGUID, ResourceCalls.Leads.Description(), RestSharp.Method.Post, SerializedObject, "Lead");
                 if (!restResponse.IsSuccessful)

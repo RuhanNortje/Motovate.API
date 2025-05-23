@@ -15,6 +15,7 @@ namespace SWP_API.NMIApi.RequestObjects
     public class CreateNMILeadRequest
     {
 
+        [DataMember] public int DealerID { get; set; }
         [DataMember] public NMILead nmiLead { get; set; }
 
 

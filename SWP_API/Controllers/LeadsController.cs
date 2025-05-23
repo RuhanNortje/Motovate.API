@@ -215,9 +215,9 @@ namespace SWP_API.Controllers
                             {
 
                                 CreateNMILeadRequest createNMIRequest = new CreateNMILeadRequest();
+                                createNMIRequest.DealerID = response.dealerId;
                                 createNMIRequest.nmiLead = new NMIApi.ApiClasses.NMILead()
                                 {
-                                    dealershipID = response.dealerId,
                                     source = request.Lead_Description,
                                     leadTypeEnum = (int)NMILead.LeadTypeEnum.NEW,
                                     customer = new NMICustomer()
@@ -295,7 +295,9 @@ namespace SWP_API.Controllers
                                             {
                                                 LeadDepartmentID = (int)HashDashSubmission.LeadInfo.DepartmentCodes.Unkown,
                                                 ID = response.SWP_Lead_ID.ToString(),
-                                                UserID = managerUser?.HD_ID.ToInt() == 0 ? null : managerUser?.HD_ID.ToInt()
+                                                UserID = managerUser?.HD_ID.ToInt() == 0 ? null : managerUser?.HD_ID.ToInt(),
+                                                Description = request.Lead_Text
+                                                
                                             },
                                             leadVehicle = new HashDashSubmission.LeadVehicle()
                                             {

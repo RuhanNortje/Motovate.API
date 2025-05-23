@@ -39,6 +39,7 @@ namespace SWP_API.HashDashApi.ApiClasses.RequestObjects
             public int LeadDepartmentID { get; set; }
             public long? UserID { get; set; }
             public string ID { get; set; }
+            public string Description { get; set; }
         }
 
         public class ClientInfo
