@@ -1,4 +1,5 @@
-﻿using SWP_API.MuleSoft.APIClasses;
+﻿using Newtonsoft.Json;
+using SWP_API.MuleSoft.APIClasses;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -28,6 +29,12 @@ namespace SWP_API.MuleSoft.ResponseObjects
         public string FriendlyErrorMessage{ get; set; }
         [DataMember]
         public bool hadError { get; set; }
+        [DataMember]
+        [JsonIgnore]
+        public bool SFSuccess { get; set; }
+        [DataMember]
+        [JsonIgnore]
+        public bool HashDashSuccess { get; set; }
 
     }
 }

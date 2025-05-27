@@ -105,7 +105,7 @@ namespace SWP_API.Methods
                                     log.FullResponse = $@"Could not retrieve dealer with ID:{lead.DEALER_ID}";
                                     log = await SharedMethods.DoAPILog(log);
                                     returnResponse.FriendlyErrorMessage = $@"Could not retrieve dealer with ID.";
-                                    returnResponse.success = false;
+                                    returnResponse.SFSuccess = false;
                                     return returnResponse;
                                 }
                                 else
@@ -166,12 +166,14 @@ namespace SWP_API.Methods
                                 if (sfResponse.success)
                                 {
                                     response.message += " Successfully updated SalesForce ";
+                                    returnResponse.SFSuccess = true;
 
                                 }
                                 else
                                 {
                                     response.message += " Failed to update SalesForce";
                                     response.FriendlyErrorMessage += sfResponse.FriendlyErrorMessage;
+                                    returnResponse.SFSuccess = false;
                                 }
 
                                 requestLog.Call_Return_Date = DateTime.Now;
@@ -234,11 +236,13 @@ namespace SWP_API.Methods
                                if (hashDashResponse.IsSuccess)
                                 {
                                     response.message += hashDashResponse.SuccessMessage;
-                                    
+                                    returnResponse.HashDashSuccess = true;
+
                                 }
                                 else
                                 {
                                     response.message += "Failed to update hashdash";
+                                    returnResponse.HashDashSuccess = false;
                                 }
 
                                 response.FriendlyErrorMessage += hashDashResponse.FriendlyErrorMessage;
@@ -311,12 +315,9 @@ namespace SWP_API.Methods
                 string ErrorMessage = "";
                 try
                 {
-                    if (JsonPropertyValidator<object>.ValidateObj(request, out ErrorMessage))
-                    {
-                        string fullRequest = JsonConvert.SerializeObject(request);
-                        log.FullRequest = fullRequest;
-                    }
-                    else
+                    string fullRequest = JsonConvert.SerializeObject(request);
+                    log.FullRequest = fullRequest;
+                    if (!JsonPropertyValidator<object>.ValidateObj(request, out ErrorMessage))
                     {
                         log.FullResponse = $@"Json object validation failed. {ErrorMessage}";
                         log.HadError = true;

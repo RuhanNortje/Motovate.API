@@ -1216,12 +1216,15 @@ namespace SWP_API.BL
             //Begin: set date of birth from id number
             if (!string.IsNullOrWhiteSpace(lead.ID_NUMBER))
             {
-                var dateString =
-                $@"{((lead.ID_NUMBER.Substring(0, 2).ToInt() < 30 ? "20" : "19") + lead.ID_NUMBER.Substring(0, 2))}/{lead.ID_NUMBER.Substring(2, 2)}/{lead.ID_NUMBER.Substring(4, 2)}";
-                var canParse = DateTime.TryParseExact(dateString, "yyyy/MM/dd", CultureInfo.InvariantCulture, DateTimeStyles.None, out var TestedDate);
-                if (canParse)
+                if (lead.ID_NUMBER.Length == 13)
                 {
-                    parsedDate = TestedDate;
+                    var dateString =
+                    $@"{((lead.ID_NUMBER.Substring(0, 2).ToInt() < 30 ? "20" : "19") + lead.ID_NUMBER.Substring(0, 2))}/{lead.ID_NUMBER.Substring(2, 2)}/{lead.ID_NUMBER.Substring(4, 2)}";
+                    var canParse = DateTime.TryParseExact(dateString, "yyyy/MM/dd", CultureInfo.InvariantCulture, DateTimeStyles.None, out var TestedDate);
+                    if (canParse)
+                    {
+                        parsedDate = TestedDate;
+                    }
                 }
             }
 

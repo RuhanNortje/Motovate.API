@@ -179,7 +179,7 @@ namespace SWP_API.Controllers
 
                 SWP_API_LOGControllerCreateResponse logResponse = await SharedMethods.DoControllerCallAPILog("Leads", "SubmitLeadSalesForce", IntegrationID, request);
 
-                if (!logResponse.IsSuccess)
+                if (!logResponse.IsSuccess || logResponse.log.HadError == true)
                 {
                     switch (logResponse.HttpStatusCode)
                     {
@@ -368,7 +368,7 @@ namespace SWP_API.Controllers
 
                                             }, IntegrationID);
 
-                                            if (updates.success)
+                                            if (updates.success && updates.SFSuccess)
                                             {
                                                 response.Message += "Updated SF status to allocated. From HashDash";
                                             }
@@ -400,7 +400,7 @@ namespace SWP_API.Controllers
 
                                             }, IntegrationID);
 
-                                            if (updates.success)
+                                            if (updates.success && updates.SFSuccess)
                                             {
                                                 response.Message += "Updated SF status to contacted. From HashDash";
                                             }
@@ -454,7 +454,7 @@ namespace SWP_API.Controllers
                             LocalIdDealer = response.dealerId
                         });
 
-                        log.FullResponse = $@"Status:{response.Status}|Message:{response.Message}|SWP_Lead_ID:{response.SWP_Lead_ID}|FailureEmailSent:{emailResponse.IsSuccess}";
+                        log.FullResponse += $@"|FailureEmailSent:{emailResponse.IsSuccess}";
                     }
                     #endregion
 
