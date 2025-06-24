@@ -1,39 +1,40 @@
 ﻿using Newtonsoft.Json;
+using NLog.Fluent;
 using Swashbuckle.Swagger;
 using SWP_API.BL;
 using SWP_API.DAL;
+using SWP_API.EmailHub.RequestObject;
+using SWP_API.EmailHub.ResponseObjects;
+using SWP_API.HashDashApi;
+using SWP_API.HashDashApi.ApiClasses.RequestObjects;
+using SWP_API.HashDashApi.ApiClasses.ResponseObjects;
+using SWP_API.HashDashApi.ResponseObjects;
 using SWP_API.Methods;
 using SWP_API.Models;
 using SWP_API.MuleSoft;
 using SWP_API.MuleSoft.RequestObjects;
 using SWP_API.MuleSoft.ResponseObjects;
+using SWP_API.NMIApi;
+using SWP_API.NMIApi.ApiClasses;
+using SWP_API.NMIApi.RequestObjects;
+using SWP_API.NMIApi.ResponseObjects;
+using SWP_API.Shared.Enums;
 using SWP_API.Shared.Extensions;
 using SWP_API.Shared.Handlers;
+using SWP_API.Shared.RequestObjects;
 using SWP_API.Shared.Utilities;
 using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Net;
 using System.Net.Http;
+using System.Runtime.Remoting.Messaging;
 using System.Text;
 using System.Threading.Tasks;
 using System.Web.Http;
 using System.Web.Http.Description;
-using static SWP_API.Models.LeadsDto;
-using SWP_API.HashDashApi;
-using SWP_API.HashDashApi.ApiClasses.RequestObjects;
-using SWP_API.Shared.Enums;
-using SWP_API.HashDashApi.ResponseObjects;
-using SWP_API.EmailHub.RequestObject;
-using SWP_API.EmailHub.ResponseObjects;
-using System.Runtime.Remoting.Messaging;
-using SWP_API.HashDashApi.ApiClasses.ResponseObjects;
-using SWP_API.Shared.RequestObjects;
 using System.Web.UI.WebControls;
-using SWP_API.NMIApi.RequestObjects;
-using SWP_API.NMIApi.ApiClasses;
-using SWP_API.NMIApi;
-using SWP_API.NMIApi.ResponseObjects;
+using static SWP_API.Models.LeadsDto;
 
 namespace SWP_API.Controllers
 {
@@ -204,226 +205,7 @@ namespace SWP_API.Controllers
 
                     log.FullResponse = $@"Status:{response.Status}|Message:{response.Message}|SWP_Lead_ID:{response.SWP_Lead_ID}";
 
-                    #region(Send To NMI)
-                    using (ParamsAPILogic paramAPIlogic = new ParamsAPILogic())
-                    using (UserLogic userLogic = new UserLogic())
-                    {
-                        var NMIParams = await paramAPIlogic.GetAllParamsForDealerByCategory(response.dealerId, "NMI_API");
-                        if (NMIParams?.Any() == true)
-                        {
-                            if (NMIParams.FirstOrDefault(x => x.CODE == "IsNMIIntegrated")?.PARAM_VALUE == "Y" ? true : false)
-                            {
 
-                                CreateNMILeadRequest createNMIRequest = new CreateNMILeadRequest();
-                                createNMIRequest.DealerID = response.dealerId;
-                                createNMIRequest.nmiLead = new NMIApi.ApiClasses.NMILead()
-                                {
-                                    source = request.Lead_Description,
-                                    leadTypeEnum = (int)NMILead.LeadTypeEnum.NEW,
-                                    customer = new NMICustomer()
-                                    {
-                                        firstName = request.FIRST_NAME,
-                                        lastName = request.LAST_NAME,
-                                        email = request.EMAIL_ADDRESS,
-                                        contactNumber = request.MobileNr
-                                    },
-                                    vehicle = new NMIVehicle()
-                                    {
-                                        vehicleMake = request.Brand,
-                                        vehicleModel = request.Model,
-                                    }
-                                   
-                                };
-
-                                NMISubmitter nmiSubmitter = new NMISubmitter();
-                                var submissionResponse = await nmiSubmitter.CreateLead(createNMIRequest);
-
-                                if (submissionResponse.APICallSuccess)
-                                {
-
-                                    if (submissionResponse.success)
-                                    {
-                                        response.Message += $@" NMI Lead created";
-                                    }
-                                    else
-                                    {
-                                        response.Message += $@" Failed to create NMI Lead : {submissionResponse.message}";
-                                    }
-                                }
-                                else
-                                {
-                                    response.Message += $@" NMI Webresponse failed : {submissionResponse.FriendlyErrorMessage}";
-                                }
-
-                            }
-                        }
-                    }
-                    #endregion
-
-                    #region(Send To HashDash)
-                    using (ParamsAPILogic paramAPIlogic = new ParamsAPILogic())
-                    using (UserLogic userLogic = new UserLogic())
-                    {
-                        var HashDashParams = await paramAPIlogic.GetAllParamsForDealerByCategory(response.dealerId, "HashDash");
-                        if (HashDashParams?.Any() == true)
-                        {
-                            if (HashDashParams.FirstOrDefault(x => x.CODE == "Send_Leads_To_Hashdash")?.PARAM_VALUE == "Y" ? true : false)
-                            {
-
-                                //Get the first manager and assign the lead to them
-                                var managerUser = await userLogic.GetFirstUserForDealerWithRole(response.dealerId, UserDto.UserRolesEnum.SalesManager);
-
-                                int IdContact = 0;
-                                if (managerUser?.ID > 0)
-                                {
-                                    //We need to create a contact from lead before sending to hashdash
-                                    var leadContact = logic.CreateContactFromLead(response.SWP_Lead_ID, managerUser.ID);
-
-                                    if (leadContact == null)
-                                    {
-                                        log.FullResponse += $@" Failed to convert lead to contact for hashDash push: leadID: {response.SWP_Lead_ID}";
-                                    }
-                                    else
-                                    {
-                                        IdContact = leadContact.ID;
-
-                                        HashDashCreateLeadRequest createHashDashRequest = new HashDashCreateLeadRequest();
-                                        createHashDashRequest.HashDashCreateLead = new HashDashSubmission()
-                                        {
-                                            DealerCode = request.SWP_DealerCode.ToString(),
-                                            Lead = new HashDashSubmission.LeadInfo()
-                                            {
-                                                LeadDepartmentID = (int)HashDashSubmission.LeadInfo.DepartmentCodes.Unkown,
-                                                ID = response.SWP_Lead_ID.ToString(),
-                                                UserID = managerUser?.HD_ID.ToInt() == 0 ? null : managerUser?.HD_ID.ToInt(),
-                                                Description = request.Lead_Text
-                                                
-                                            },
-                                            leadVehicle = new HashDashSubmission.LeadVehicle()
-                                            {
-                                                Make = request.Brand,
-                                                Model = request.Model,
-                                                VIN = request.VINNr,
-                                                Reference = request.Lead_Description,
-                                            },
-                                            Client = new HashDashSubmission.ClientInfo()
-                                            {
-                                                ID = IdContact.ToString(),
-                                                FirstName = request.FIRST_NAME,
-                                                Surname = request.LAST_NAME,
-                                                Email = request.EMAIL_ADDRESS,
-                                                WorkNumber = request.WorkTelNr,
-                                                ContactNumber = request.MobileNr,
-                                                HomeNumber = request.HomeTelNr,
-                                                IDNumber = request.ID_Number,
-
-                                            }
-                                        };
-
-                                        HashDashSubmitter hashDashSubmitter = new HashDashSubmitter(response.dealerId);
-                                        var submissionResponse = await hashDashSubmitter.CreateLead(createHashDashRequest);
-
-                                        if (submissionResponse.success)
-                                        {
-                                            log.FullResponse += $@" Hashdash Create Lead: {submissionResponse.success} - {submissionResponse.message} - lead ref: {submissionResponse.lead_ref}";
-
-                                            //Update the lead
-                                            LeadsLogic lLogic = new LeadsLogic();
-                                            var lead = (await lLogic.GetByIdAsync(new Shared.RequestObjects.GetByIdRequest<LeadsDto>(response.SWP_Lead_ID))).Item;
-
-                                            lead.HD_ID = submissionResponse.lead_ref;
-                                            lead.ALLOCATED_YN = "Y";
-                                            lead.DATE_CONTACTED = DateTime.Now;
-                                            lead.CONTACTED_YN = "Y";
-                                            lead.DATE_ALLOCATED = DateTime.Now;
-                                            lead.REMARK += "Lead allocated and marked as contacted by Ebam after push to HashDash";
-                                            lead.IdUser = managerUser?.ID ?? null;
-
-                                            lead = (await lLogic.UpdateAsync(new Shared.RequestObjects.UpdateRequest<LeadsDto>(lead.ID, lead))).Item;
-
-                                            log.FullResponse += $@" Lead Auto Allocated";
-
-                                            Lead_ActivityLogic laLogic = new Lead_ActivityLogic();
-
-                                            //needs to do lead acitivity back to SF
-                                            //Allocated
-                                            LeadActivityDto leadAct = new LeadActivityDto()
-                                            {
-                                                LEADS_ID = lead.ID,
-                                                DEALER_ID = lead.DEALER_ID,
-                                                CONTACT_NO = 0,
-                                                STATUS = "E0002",
-                                                REMARK = "",
-                                                DATEADDED = DateTime.Now,
-                                                DATETIMEPROCESS = DateTime.Now,
-                                            };
-
-                                            leadAct = (await laLogic.CreateAsync(new Shared.RequestObjects.CreateRequest<LeadActivityDto>(leadAct))).Item;
-                                            var updates = await SharedMethods.UpdateExternalLeadStatusLocalAsync(new ExternalLeadsStatusUpdateRequest()
-                                            {
-                                                SWP_Lead_ID = lead.ID,
-                                                Status = "E0002",
-                                                Remark = "",
-                                                Reason = "0210",
-
-                                            }, IntegrationID);
-
-                                            if (updates.success && updates.SFSuccess)
-                                            {
-                                                response.Message += "Updated SF status to allocated. From HashDash";
-                                            }
-                                            else
-                                            {
-                                                response.Message += "Failed to update SF status to allocated. From HashDash";
-                                            }
-
-                                            //Contacted
-                                            LeadActivityDto leadConAct = new LeadActivityDto()
-                                            {
-                                                LEADS_ID = lead.ID,
-                                                DEALER_ID = lead.DEALER_ID,
-                                                CONTACT_NO = 0,
-                                                STATUS = "E0005",
-                                                REMARK = "Lead Contacted",
-                                                DATEADDED = DateTime.Now,
-                                                DATETIMEPROCESS = DateTime.Now,
-                                            };
-
-                                            leadAct = (await laLogic.CreateAsync(new Shared.RequestObjects.CreateRequest<LeadActivityDto>(leadConAct))).Item;
-
-                                            updates = await SharedMethods.UpdateExternalLeadStatusLocalAsync(new ExternalLeadsStatusUpdateRequest()
-                                            {
-                                                SWP_Lead_ID = lead.ID,
-                                                Status = "E0005",
-                                                Remark = "Lead Contacted",
-                                                Reason = "0510",
-
-                                            }, IntegrationID);
-
-                                            if (updates.success && updates.SFSuccess)
-                                            {
-                                                response.Message += "Updated SF status to contacted. From HashDash";
-                                            }
-                                            else
-                                            {
-                                                response.Message += "Failed to update SF status to contacted. From HashDash";
-                                            }
-                                        }
-                                    }
-
-                                }
-                                else
-                                {
-                                    log.FullResponse += $@"Failed to retrieve sales manager user for hashdash Leads Push - idLead:{response.SWP_Lead_ID}";
-
-                                }
-
-
-
-                            }
-                        }
-                    }
-                    #endregion
                     //Check if we need to send an email to SAP if reserved failed as manual intervention is required
                     #region send email 
 
@@ -461,6 +243,13 @@ namespace SWP_API.Controllers
 
                     log = await SharedMethods.DoAPILog(log);
 
+                    Task.Run(() =>
+                    {
+
+                        DoExternalLeadTasks(response.SWP_Lead_ID, log, IntegrationID);
+
+                    });
+
                     return Ok(response);
                 }
                 else
@@ -473,6 +262,251 @@ namespace SWP_API.Controllers
                 ErrorHandler.LogException(ex);
                 return InternalServerError(ex);
             }
+
+        }
+        private async void DoExternalLeadTasks(int idLead, SWP_API_LogDto log, int IntegrationID)
+        {
+            System.Threading.Thread.Sleep(1000);
+            string LogMessage = "External- ";
+
+            LeadsLogic logic = new LeadsLogic();
+            var lead = await logic.GetByLeadID(idLead);
+
+            #region(Send To NMI)
+            using (ParamsAPILogic paramAPIlogic = new ParamsAPILogic())
+            using (UserLogic userLogic = new UserLogic())
+            {
+                var NMIParams = await paramAPIlogic.GetAllParamsForDealerByCategory(lead.DEALER_ID, "NMI_API");
+                if (NMIParams?.Any() == true)
+                {
+                    if (NMIParams.FirstOrDefault(x => x.CODE == "IsNMIIntegrated")?.PARAM_VALUE == "Y" ? true : false)
+                    {
+
+                        CreateNMILeadRequest createNMIRequest = new CreateNMILeadRequest();
+                        createNMIRequest.DealerID = lead.DEALER_ID;
+                        createNMIRequest.nmiLead = new NMIApi.ApiClasses.NMILead()
+                        {
+                            source = lead.LEAD_DESC,
+                            leadTypeEnum = (int)NMILead.LeadTypeEnum.NEW,
+                            message = lead.LEAD_TEXT,
+                            customer = new NMICustomer()
+                            {
+                                firstName = lead.FIRST_NAME,
+                                lastName = lead.LAST_NAME,
+                                email = lead.EMAIL_ADDRESS,
+                                contactNumber = lead.MOBILE
+                               
+                            },
+                            vehicle = new NMIVehicle()
+                            {
+                                vehicleMake = lead.BRAND,
+                                vehicleModel = lead.MODEL_DESC,
+                                vehicleYear = "",
+                                stockBookNumber = ""
+                            }
+
+                        };
+
+                        NMISubmitter nmiSubmitter = new NMISubmitter();
+                        var submissionResponse = await nmiSubmitter.CreateLead(createNMIRequest);
+
+                        if (submissionResponse.APICallSuccess)
+                        {
+
+                            if (submissionResponse.success)
+                            {
+                                LogMessage += $@" NMI Lead created";
+                            }
+                            else
+                            {
+                                LogMessage += $@" Failed to create NMI Lead : {submissionResponse.message}";
+                            }
+                        }
+                        else
+                        {
+                            LogMessage += $@" NMI Webresponse failed : {submissionResponse.FriendlyErrorMessage}";
+                        }
+
+                    }
+                }
+            }
+            #endregion
+
+            #region(Send To HashDash)
+            using (ParamsAPILogic paramAPIlogic = new ParamsAPILogic())
+            using (UserLogic userLogic = new UserLogic())
+            using (DealerLogic dealerLogic = new DealerLogic())
+            {
+                var HashDashParams = await paramAPIlogic.GetAllParamsForDealerByCategory(lead.DEALER_ID, "HashDash");
+                if (HashDashParams?.Any() == true)
+                {
+                    if (HashDashParams.FirstOrDefault(x => x.CODE == "Send_Leads_To_Hashdash")?.PARAM_VALUE == "Y" ? true : false)
+                    {
+                        var dealer = (await dealerLogic.GetByIdAsync(new GetByIdRequest<DealerDto>(lead.DEALER_ID))).Item;
+                        //Get the first manager and assign the lead to them
+                        var managerUser = await userLogic.GetFirstUserForDealerWithRole(lead.DEALER_ID, UserDto.UserRolesEnum.SalesManager);
+
+                        int IdContact = 0;
+                        if (managerUser?.ID > 0)
+                        {
+                            //We need to create a contact from lead before sending to hashdash
+                            var leadContact = logic.CreateContactFromLead(lead.ID, managerUser.ID);
+
+                            if (leadContact == null)
+                            {
+                                LogMessage += $@" Failed to convert lead to contact for hashDash push: leadID: {lead.ID}";
+                            }
+                            else
+                            {
+                                IdContact = leadContact.ID;
+
+                                HashDashCreateLeadRequest createHashDashRequest = new HashDashCreateLeadRequest();
+                                createHashDashRequest.HashDashCreateLead = new HashDashSubmission()
+                                {
+                                    DealerCode = dealer.DEALER_CODE.ToString(),
+                                    Lead = new HashDashSubmission.LeadInfo()
+                                    {
+                                        LeadDepartmentID = (int)HashDashSubmission.LeadInfo.DepartmentCodes.Unkown,
+                                        ID = lead.ID.ToString(),
+                                        UserID = managerUser?.HD_ID.ToInt() == 0 ? null : managerUser?.HD_ID.ToInt(),
+                                        Description = lead.LEAD_TEXT
+
+                                    },
+                                    leadVehicle = new HashDashSubmission.LeadVehicle()
+                                    {
+                                        Make = lead.BRAND,
+                                        Model = lead.MODEL_DESC,
+                                        VIN = lead.VinNumber,
+                                        Reference = lead.LEAD_DESC,
+                                    },
+                                    Client = new HashDashSubmission.ClientInfo()
+                                    {
+                                        ID = IdContact.ToString(),
+                                        FirstName = lead.FIRST_NAME,
+                                        Surname = lead.LAST_NAME,
+                                        Email = lead.EMAIL_ADDRESS,
+                                        WorkNumber = lead.TELW,
+                                        ContactNumber = lead.MOBILE,
+                                        HomeNumber = lead.TELH,
+                                        IDNumber = lead.ID_NUMBER,
+
+                                    }
+                                };
+
+                                HashDashSubmitter hashDashSubmitter = new HashDashSubmitter(lead.DEALER_ID);
+                                var submissionResponse = await hashDashSubmitter.CreateLead(createHashDashRequest);
+
+                                if (submissionResponse.success)
+                                {
+                                    LogMessage += $@" Hashdash Create Lead: {submissionResponse.success} - {submissionResponse.message} - lead ref: {submissionResponse.lead_ref}";
+
+                                    //Update the lead
+                                    LeadsLogic lLogic = new LeadsLogic();
+
+                                    lead.HD_ID = submissionResponse.lead_ref;
+                                    lead.ALLOCATED_YN = "Y";
+                                    lead.DATE_CONTACTED = DateTime.Now;
+                                    lead.CONTACTED_YN = "Y";
+                                    lead.DATE_ALLOCATED = DateTime.Now;
+                                    lead.REMARK += "Lead allocated and marked as contacted by Ebam after push to HashDash";
+                                    lead.IdUser = managerUser?.ID ?? null;
+
+                                    lead = (await lLogic.UpdateAsync(new Shared.RequestObjects.UpdateRequest<LeadsDto>(lead.ID, lead))).Item;
+
+                                    LogMessage += $@" Lead Auto Allocated";
+
+                                    Lead_ActivityLogic laLogic = new Lead_ActivityLogic();
+
+                                    //needs to do lead acitivity back to SF
+                                    //Allocated
+                                    LeadActivityDto leadAct = new LeadActivityDto()
+                                    {
+                                        LEADS_ID = lead.ID,
+                                        DEALER_ID = lead.DEALER_ID,
+                                        CONTACT_NO = 0,
+                                        STATUS = "E0002",
+                                        REMARK = "",
+                                        DATEADDED = DateTime.Now,
+                                        DATETIMEPROCESS = DateTime.Now,
+                                    };
+
+                                    leadAct = (await laLogic.CreateAsync(new Shared.RequestObjects.CreateRequest<LeadActivityDto>(leadAct))).Item;
+                                    var updates = await SharedMethods.UpdateExternalLeadStatusLocalAsync(new ExternalLeadsStatusUpdateRequest()
+                                    {
+                                        SWP_Lead_ID = lead.ID,
+                                        Status = "E0002",
+                                        Remark = "",
+                                        Reason = "0210",
+
+                                    }, IntegrationID);
+
+                                    if (updates.success && updates.SFSuccess)
+                                    {
+                                        LogMessage += "Updated SF status to allocated. From HashDash";
+                                    }
+                                    else
+                                    {
+                                        LogMessage += "Failed to update SF status to allocated. From HashDash";
+                                    }
+
+                                    //Contacted
+                                    LeadActivityDto leadConAct = new LeadActivityDto()
+                                    {
+                                        LEADS_ID = lead.ID,
+                                        DEALER_ID = lead.DEALER_ID,
+                                        CONTACT_NO = 0,
+                                        STATUS = "E0005",
+                                        REMARK = "Lead Contacted",
+                                        DATEADDED = DateTime.Now,
+                                        DATETIMEPROCESS = DateTime.Now,
+                                    };
+
+                                    leadAct = (await laLogic.CreateAsync(new Shared.RequestObjects.CreateRequest<LeadActivityDto>(leadConAct))).Item;
+
+                                    updates = await SharedMethods.UpdateExternalLeadStatusLocalAsync(new ExternalLeadsStatusUpdateRequest()
+                                    {
+                                        SWP_Lead_ID = lead.ID,
+                                        Status = "E0005",
+                                        Remark = "Lead Contacted",
+                                        Reason = "0510",
+
+                                    }, IntegrationID);
+
+                                    if (updates.success && updates.SFSuccess)
+                                    {
+                                        LogMessage += "Updated SF status to contacted. From HashDash";
+                                    }
+                                    else
+                                    {
+                                        LogMessage += "Failed to update SF status to contacted. From HashDash";
+                                    }
+                                }
+                                else
+                                {
+                                    LogMessage += $@" Hashdash Create Lead FAILED: {submissionResponse.FriendlyErrorMessage}";
+                                }
+                            }
+
+                        }
+                        else
+                        {
+                            LogMessage += $@"Failed to retrieve sales manager user for hashdash Leads Push - idLead:{lead.ID}";
+
+                        }
+
+
+
+                    }
+                }
+            }
+            #endregion
+
+            //Save the updated log 
+            SWP_API_LogLogic apiLogLogic = new SWP_API_LogLogic();
+            log.FullResponse += $@" {LogMessage}";
+            log = (await apiLogLogic.UpdateAsync(new UpdateRequest<SWP_API_LogDto>(log.ID, log))).Item;
+
+
 
         }
 
@@ -909,7 +943,7 @@ namespace SWP_API.Controllers
                     }
 
 
-                    log.FullResponse = $@"success:{response.success}|Message:{(response.success ? hashDashResponse.SuccessMessage :response.FriendlyErrorMessage)}";
+                    log.FullResponse = $@"success:{response.success}|Message:{(response.success ? hashDashResponse.SuccessMessage : response.FriendlyErrorMessage)}";
                     log = await SharedMethods.DoAPILog(log);
                     response.id_swpApi_Log = log.ID;
                     return Ok(response);
