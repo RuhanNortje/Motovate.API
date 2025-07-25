@@ -410,6 +410,7 @@ namespace SWP_API.Controllers
                                     lead.DATE_ALLOCATED = DateTime.Now;
                                     lead.REMARK += "Lead allocated and marked as contacted by Ebam after push to HashDash";
                                     lead.IdUser = managerUser?.ID ?? null;
+                                    lead.USER_ID = managerUser?.USER_ID ?? null;
 
                                     lead = (await lLogic.UpdateAsync(new Shared.RequestObjects.UpdateRequest<LeadsDto>(lead.ID, lead))).Item;
 
