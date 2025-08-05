@@ -282,12 +282,26 @@ namespace SWP_API.Controllers
                     if (NMIParams.FirstOrDefault(x => x.CODE == "IsNMIIntegrated")?.PARAM_VALUE == "Y" ? true : false)
                     {
 
+                        //Do leadType mapping 
+                        var leadTypeID = (int)NMILead.LeadTypeEnum.USED;
+                        if (lead.Vehicle_Category != null)
+                        {
+                            if (lead.Vehicle_Category.ToLower() == "new")
+                            {
+                                leadTypeID = (int)NMILead.LeadTypeEnum.NEW;
+                            }
+                            else
+                            {
+                                leadTypeID = (int)NMILead.LeadTypeEnum.USED;
+                            }
+                        }
+
                         CreateNMILeadRequest createNMIRequest = new CreateNMILeadRequest();
                         createNMIRequest.DealerID = lead.DEALER_ID;
                         createNMIRequest.nmiLead = new NMIApi.ApiClasses.NMILead()
                         {
                             source = lead.LEAD_DESC,
-                            leadTypeEnum = (int)NMILead.LeadTypeEnum.NEW,
+                            leadTypeEnum = leadTypeID,
                             message = lead.LEAD_TEXT,
                             customer = new NMICustomer()
                             {
@@ -302,7 +316,7 @@ namespace SWP_API.Controllers
                                 vehicleMake = lead.BRAND,
                                 vehicleModel = lead.MODEL_DESC,
                                 vehicleYear = "",
-                                stockBookNumber = ""
+                                stockBookNumber = lead.Stock_ID
                             }
 
                         };
@@ -359,6 +373,20 @@ namespace SWP_API.Controllers
                             else
                             {
                                 IdContact = leadContact.ID;
+                                //Do department mapping 
+
+                                var depID = (int)HashDashSubmission.LeadInfo.DepartmentCodes.Unkown;
+                                if(lead.Vehicle_Category!= null)
+                                {
+                                    if(lead.Vehicle_Category.ToLower() == "new")
+                                    {
+                                        depID = (int)HashDashSubmission.LeadInfo.DepartmentCodes.NewCar;
+                                    }
+                                    else
+                                    {
+                                        depID = (int)HashDashSubmission.LeadInfo.DepartmentCodes.UsedCar;
+                                    }
+                                }
 
                                 HashDashCreateLeadRequest createHashDashRequest = new HashDashCreateLeadRequest();
                                 createHashDashRequest.HashDashCreateLead = new HashDashSubmission()
@@ -366,7 +394,7 @@ namespace SWP_API.Controllers
                                     DealerCode = dealer.DEALER_CODE.ToString(),
                                     Lead = new HashDashSubmission.LeadInfo()
                                     {
-                                        LeadDepartmentID = (int)HashDashSubmission.LeadInfo.DepartmentCodes.Unkown,
+                                        LeadDepartmentID = depID,
                                         ID = lead.ID.ToString(),
                                         UserID = managerUser?.HD_ID.ToInt() == 0 ? null : managerUser?.HD_ID.ToInt(),
                                         Description = lead.LEAD_TEXT
