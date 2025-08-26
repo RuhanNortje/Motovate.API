@@ -350,6 +350,26 @@
           <Property Name="SCRIPT_TEMPLATE" Type="image" />
           <Property Name="EXPIRY_DATE" Type="datetime" />
         </EntityType>
+        <EntityType Name="LEAD_NOTIFICATIONS">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Dealer_ID" Type="int" />
+          <Property Name="Lead_ID" Type="int" />
+          <Property Name="Lead_Reference_No" Type="varchar" MaxLength="200" />
+          <Property Name="Date_Inserted" Type="datetime" Nullable="false" />
+          <Property Name="Actioned" Type="bit" />
+          <Property Name="Actioned_Type" Type="char" MaxLength="1" />
+          <Property Name="Action_Success" Type="bit" />
+          <Property Name="Action_Count" Type="int" />
+          <Property Name="Email_Msg" Type="varchar(max)" />
+          <Property Name="Email_Date_Sent" Type="datetime" />
+          <Property Name="UserActioned" Type="bit" />
+          <Property Name="EscalationStage" Type="int" />
+          <Property Name="EscalationDate" Type="datetime" />
+          <Property Name="UserAction_Date" Type="datetime" />
+        </EntityType>
         <EntityType Name="LEAD_SOURCES">
           <Key>
             <PropertyRef Name="ID" />
@@ -720,7 +740,7 @@
           <Property Name="TOTAL_PROFIT" Type="money" />
           <Property Name="REG_AUTHORITY" Type="varchar" MaxLength="50" />
           <Property Name="SALES_TYPE" Type="varchar" MaxLength="50" />
-          <Property Name="FLEET_COMPANY" Type="varchar" MaxLength="50" />
+          <Property Name="FLEET_COMPANY" Type="varchar" MaxLength="100" />
           <Property Name="FLEET_CODE" Type="varchar" MaxLength="50" />
           <Property Name="CONDITION" Type="varchar" MaxLength="50" />
           <Property Name="FREEDOM_OF_CHOICE" Type="char" MaxLength="10" />
@@ -848,6 +868,8 @@
           <Property Name="VAT_INCLUSIVE_YN" Type="char" MaxLength="1" />
           <Property Name="MasterCarPlan_PlanCode" Type="varchar" MaxLength="25" />
           <Property Name="MasterCarPlan_PlanDesc" Type="varchar" MaxLength="250" />
+          <Property Name="Material_No" Type="varchar" MaxLength="150" />
+          <Property Name="Material_Desc" Type="varchar" MaxLength="250" />
         </EntityType>
         <EntityType Name="RefreshToken">
           <Key>
@@ -1128,6 +1150,18 @@
           <Property Name="IS_BILLABLE" Type="char" MaxLength="1" />
           <Property Name="IsVinLookupVehicle" Type="bit" />
         </EntityType>
+        <Association Name="FK__QUOTES__DEALER_I__1CEB591C">
+          <End Role="DEALERS" Type="Self.DEALERS" Multiplicity="1" />
+          <End Role="QUOTES" Type="Self.QUOTES" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="DEALERS">
+              <PropertyRef Name="DEALER_ID" />
+            </Principal>
+            <Dependent Role="QUOTES">
+              <PropertyRef Name="DEALER_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
         <Association Name="FK__USER_LEAD__Deale__68028F91">
           <End Role="DEALERS" Type="Self.DEALERS" Multiplicity="0..1" />
           <End Role="USER_LEADS_ASSIGN" Type="Self.USER_LEADS_ASSIGN" Multiplicity="*" />
@@ -1284,6 +1318,18 @@
             </Dependent>
           </ReferentialConstraint>
         </Association>
+        <Association Name="fk_Leads_LeadCategory">
+          <End Role="LEAD_CATEGORIES" Type="Self.LEAD_CATEGORIES" Multiplicity="1" />
+          <End Role="LEADS" Type="Self.LEADS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="LEAD_CATEGORIES">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="LEADS">
+              <PropertyRef Name="LEAD_CATEGORY_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
         <Association Name="FK_Leads_Sources_Link_LEAD_SOURCES">
           <End Role="LEAD_SOURCES" Type="Self.LEAD_SOURCES" Multiplicity="1" />
           <End Role="Leads_Sources_Link" Type="Self.Leads_Sources_Link" Multiplicity="*" />
@@ -1435,6 +1481,7 @@
           <EntitySet Name="INTEGRATION_CLIENTS" EntityType="Self.INTEGRATION_CLIENTS" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="LEAD_ACTIVITY" EntityType="Self.LEAD_ACTIVITY" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="LEAD_CATEGORIES" EntityType="Self.LEAD_CATEGORIES" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="LEAD_NOTIFICATIONS" EntityType="Self.LEAD_NOTIFICATIONS" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="LEAD_SOURCES" EntityType="Self.LEAD_SOURCES" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="LEADS" EntityType="Self.LEADS" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="Leads_Sources_Link" EntityType="Self.Leads_Sources_Link" Schema="dbo" store:Type="Tables" />
@@ -1456,6 +1503,10 @@
           <EntitySet Name="VB_BOOKINGS_MOVEMENT" EntityType="Self.VB_BOOKINGS_MOVEMENT" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="VB_VEHICLE_MODEL_MM" EntityType="Self.VB_VEHICLE_MODEL_MM" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="VB_VEHICLES" EntityType="Self.VB_VEHICLES" Schema="dbo" store:Type="Tables" />
+          <AssociationSet Name="FK__QUOTES__DEALER_I__1CEB591C" Association="Self.FK__QUOTES__DEALER_I__1CEB591C">
+            <End Role="DEALERS" EntitySet="DEALERS" />
+            <End Role="QUOTES" EntitySet="QUOTES" />
+          </AssociationSet>
           <AssociationSet Name="FK__USER_LEAD__Deale__68028F91" Association="Self.FK__USER_LEAD__Deale__68028F91">
             <End Role="DEALERS" EntitySet="DEALERS" />
             <End Role="USER_LEADS_ASSIGN" EntitySet="USER_LEADS_ASSIGN" />
@@ -1507,6 +1558,10 @@
           <AssociationSet Name="FK_InsuranceProvider_Lookups" Association="Self.FK_InsuranceProvider_Lookups">
             <End Role="LOOKUPS" EntitySet="LOOKUPS" />
             <End Role="QUOTES" EntitySet="QUOTES" />
+          </AssociationSet>
+          <AssociationSet Name="fk_Leads_LeadCategory" Association="Self.fk_Leads_LeadCategory">
+            <End Role="LEAD_CATEGORIES" EntitySet="LEAD_CATEGORIES" />
+            <End Role="LEADS" EntitySet="LEADS" />
           </AssociationSet>
           <AssociationSet Name="FK_Leads_Sources_Link_LEAD_SOURCES" Association="Self.FK_Leads_Sources_Link_LEAD_SOURCES">
             <End Role="LEAD_SOURCES" EntitySet="LEAD_SOURCES" />
@@ -1756,21 +1811,6 @@
           <NavigationProperty Name="QUOTES1" Relationship="SWPModel.FK_QUOTES_CONTACTS" FromRole="CONTACT" ToRole="QUOTE" />
           <NavigationProperty Name="LEAD_ACTIVITY" Relationship="SWPModel.FK_CONTACTS_LEADACTIVITY" FromRole="CONTACT" ToRole="LEAD_ACTIVITY" />
         </EntityType>
-        <EntityType Name="LEAD_CATEGORIES">
-          <Key>
-            <PropertyRef Name="ID" />
-          </Key>
-          <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
-          <Property Name="DEALER_ID" Type="Int32" Nullable="false" />
-          <Property Name="DESCRIPTION" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
-          <Property Name="SCRIPT_PATHNAME" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
-          <Property Name="ESCALATION_1" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
-          <Property Name="ESCALATION_2" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
-          <Property Name="ESCALATION_3" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
-          <Property Name="DELETED_YN" Type="String" MaxLength="1" FixedLength="true" Unicode="false" />
-          <Property Name="SCRIPT_TEMPLATE" Type="Binary" MaxLength="Max" FixedLength="false" />
-          <Property Name="EXPIRY_DATE" Type="DateTime" Precision="3" />
-        </EntityType>
         <EntityType Name="USER">
           <Key>
             <PropertyRef Name="ID" />
@@ -1846,11 +1886,11 @@
           <Property Name="HD_ID" Type="String" MaxLength="150" FixedLength="false" Unicode="false" />
           <NavigationProperty Name="VB_BOOKINGS" Relationship="SWPModel.FK__VB_BOOKIN__IdAss__7A00CFEB" FromRole="USER" ToRole="VB_BOOKINGS" />
           <NavigationProperty Name="VB_BOOKINGS1" Relationship="SWPModel.FK__VB_BOOKIN__IdVer__790CABB2" FromRole="USER" ToRole="VB_BOOKINGS" />
-          <NavigationProperty Name="LEADS" Relationship="SWPModel.FK_LEADS_USERS" FromRole="USER" ToRole="LEAD" />
           <NavigationProperty Name="USERS1" Relationship="SWPModel.FK__USERS__REPORTS_T__4ADBCCAE" FromRole="USER" ToRole="USER1" />
           <NavigationProperty Name="USER1" Relationship="SWPModel.FK__USERS__REPORTS_T__4ADBCCAE" FromRole="USER1" ToRole="USER" />
           <NavigationProperty Name="USERS11" Relationship="SWPModel.FK__USERS__REPORTS_T__4BCFF0E7" FromRole="USER" ToRole="USER1" />
           <NavigationProperty Name="USER2" Relationship="SWPModel.FK__USERS__REPORTS_T__4BCFF0E7" FromRole="USER1" ToRole="USER" />
+          <NavigationProperty Name="LEADS" Relationship="SWPModel.FK_LEADS_USERS" FromRole="USER" ToRole="LEAD" />
         </EntityType>
         <Association Name="FK_CONTACTS_USERS">
           <End Type="Self.USER" Multiplicity="0..1" Role="USERS" />
@@ -1866,7 +1906,6 @@
         </Association>
         <EntityContainer Name="SWPEntities" annotation:LazyLoadingEnabled="true">
           <EntitySet Name="CONTACTS" EntityType="Self.CONTACT" />
-          <EntitySet Name="LEAD_CATEGORIES" EntityType="Self.LEAD_CATEGORIES" />
           <EntitySet Name="USERS" EntityType="Self.USER" />
           <AssociationSet Name="FK_CONTACTS_USERS" Association="Self.FK_CONTACTS_USERS">
             <End EntitySet="USERS" Role="USERS" />
@@ -1892,7 +1931,6 @@
             <End Role="Title" EntitySet="Titles" />
             <End Role="USER" EntitySet="USERS" />
           </AssociationSet>
-          <EntitySet Name="LEADS" EntityType="SWPModel.LEAD" />
           <EntitySet Name="VB_VEHICLES" EntityType="SWPModel.VB_VEHICLES" />
           <EntitySet Name="VB_BOOKINGS" EntityType="SWPModel.VB_BOOKINGS" />
           <AssociationSet Name="FK_VbBookings_CONTACTS" Association="SWPModel.FK_VbBookings_CONTACTS">
@@ -1970,14 +2008,6 @@
           <EntitySet Name="SECURITY_ROLE" EntityType="SWPModel.SECURITY_ROLE" />
           <EntitySet Name="VB_BOOKINGS_MOVEMENT" EntityType="SWPModel.VB_BOOKINGS_MOVEMENT" />
           <EntitySet Name="NOTIFICATION_MESSAGES" EntityType="SWPModel.NOTIFICATION_MESSAGES" />
-          <AssociationSet Name="FK_LEADS_Titles" Association="SWPModel.FK_LEADS_Titles">
-            <End Role="Title" EntitySet="Titles" />
-            <End Role="LEAD" EntitySet="LEADS" />
-          </AssociationSet>
-          <AssociationSet Name="FK_LEADS_USERS" Association="SWPModel.FK_LEADS_USERS">
-            <End Role="USER" EntitySet="USERS" />
-            <End Role="LEAD" EntitySet="LEADS" />
-          </AssociationSet>
           <AssociationSet Name="FK_Tasks_Quotes" Association="SWPModel.FK_Tasks_Quotes">
             <End Role="QUOTE" EntitySet="QUOTES" />
             <End Role="TASK" EntitySet="TASKS" />
@@ -2000,10 +2030,29 @@
             <End Role="LEAD_SOURCES" EntitySet="LEAD_SOURCES" />
             <End Role="Leads_Sources_Link" EntitySet="Leads_Sources_Link" />
           </AssociationSet>
+          <AssociationSet Name="FK__QUOTES__DEALER_I__1CEB591C" Association="SWPModel.FK__QUOTES__DEALER_I__1CEB591C">
+            <End Role="DEALER" EntitySet="DEALERS" />
+            <End Role="QUOTE" EntitySet="QUOTES" />
+          </AssociationSet>
+          <EntitySet Name="LEAD_CATEGORIES" EntityType="SWPModel.LEAD_CATEGORIES" />
+          <EntitySet Name="LEADS" EntityType="SWPModel.LEAD" />
+          <AssociationSet Name="fk_Leads_LeadCategory" Association="SWPModel.fk_Leads_LeadCategory">
+            <End Role="LEAD_CATEGORIES" EntitySet="LEAD_CATEGORIES" />
+            <End Role="LEAD" EntitySet="LEADS" />
+          </AssociationSet>
           <AssociationSet Name="FK_Leads_Sources_Link_LEADS" Association="SWPModel.FK_Leads_Sources_Link_LEADS">
             <End Role="LEAD" EntitySet="LEADS" />
             <End Role="Leads_Sources_Link" EntitySet="Leads_Sources_Link" />
           </AssociationSet>
+          <AssociationSet Name="FK_LEADS_Titles" Association="SWPModel.FK_LEADS_Titles">
+            <End Role="Title" EntitySet="Titles" />
+            <End Role="LEAD" EntitySet="LEADS" />
+          </AssociationSet>
+          <AssociationSet Name="FK_LEADS_USERS" Association="SWPModel.FK_LEADS_USERS">
+            <End Role="USER" EntitySet="USERS" />
+            <End Role="LEAD" EntitySet="LEADS" />
+          </AssociationSet>
+          <EntitySet Name="LEAD_NOTIFICATIONS" EntityType="SWPModel.LEAD_NOTIFICATIONS" />
         </EntityContainer>
         <EntityType Name="INTEGRATION_CLIENTS">
           <Key>
@@ -2133,6 +2182,7 @@
           <Property Name="TimeZone" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
           <Property Name="TimeZoneId" Type="String" MaxLength="250" FixedLength="false" Unicode="false" />
           <NavigationProperty Name="USER_LEADS_ASSIGN" Relationship="SWPModel.FK__USER_LEAD__Deale__0E3CD2C2" FromRole="DEALER" ToRole="USER_LEADS_ASSIGN" />
+          <NavigationProperty Name="QUOTES" Relationship="SWPModel.FK__QUOTES__DEALER_I__1CEB591C" FromRole="DEALER" ToRole="QUOTE" />
         </EntityType>
         <EntityType Name="PARAMS_API">
           <Key>
@@ -2225,95 +2275,6 @@
             </Dependent>
           </ReferentialConstraint>
         </Association>
-        <EntityType Name="LEAD">
-          <Key>
-            <PropertyRef Name="ID" />
-          </Key>
-          <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
-          <Property Name="LEAD_CATEGORY_ID" Type="Int32" Nullable="false" />
-          <Property Name="DEALER_ID" Type="Int32" Nullable="false" />
-          <Property Name="USER_ID" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
-          <Property Name="CONTACT_NO" Type="Int32" />
-          <Property Name="TITLE" Type="String" MaxLength="10" FixedLength="false" Unicode="false" />
-          <Property Name="FIRST_NAME" Type="String" MaxLength="60" FixedLength="false" Unicode="false" />
-          <Property Name="LAST_NAME" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
-          <Property Name="EMAIL_ADDRESS" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
-          <Property Name="ID_NUMBER" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
-          <Property Name="TELH_CODE" Type="String" MaxLength="10" FixedLength="false" Unicode="false" />
-          <Property Name="TELH" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
-          <Property Name="TELW_CODE" Type="String" MaxLength="10" FixedLength="false" Unicode="false" />
-          <Property Name="TELW" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
-          <Property Name="MOBILE" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
-          <Property Name="FAX_CODE" Type="String" MaxLength="10" FixedLength="false" Unicode="false" />
-          <Property Name="FAX" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
-          <Property Name="BRAND" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
-          <Property Name="SERIES_CODE" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
-          <Property Name="MODEL_CODE" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
-          <Property Name="CHASSIS_NO" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
-          <Property Name="PRICE" Type="Decimal" Precision="19" Scale="4" />
-          <Property Name="REMARK" Type="String" MaxLength="2000" FixedLength="false" Unicode="false" />
-          <Property Name="CONTACTED_YN" Type="String" MaxLength="1" FixedLength="true" Unicode="false" />
-          <Property Name="CANCELLED_YN" Type="String" MaxLength="1" FixedLength="true" Unicode="false" />
-          <Property Name="CANCELLED_REASON" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
-          <Property Name="CANCELLED_BY" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
-          <Property Name="DATE_CREATED" Type="DateTime" Precision="3" />
-          <Property Name="DATE_MODIFIED" Type="DateTime" Precision="3" />
-          <Property Name="ALLOCATED_YN" Type="String" MaxLength="1" FixedLength="true" Unicode="false" />
-          <Property Name="DATE_ALLOCATED" Type="DateTime" Precision="3" />
-          <Property Name="KEEP_IN_VIEW_YN" Type="String" MaxLength="1" FixedLength="true" Unicode="false" />
-          <Property Name="DELETED_YN" Type="String" MaxLength="1" FixedLength="true" Unicode="false" />
-          <Property Name="EMAIL_LEAD_ID" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
-          <Property Name="LAST_TIME_LEAD_GIVEN" Type="DateTime" Precision="3" />
-          <Property Name="SAP_LEADS_NUMBER" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
-          <Property Name="PENDING" Type="String" MaxLength="1" FixedLength="true" Unicode="false" />
-          <Property Name="PENDING_DATE" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
-          <Property Name="LEAD_TEXT" Type="String" MaxLength="2000" FixedLength="false" Unicode="false" />
-          <Property Name="LEAD_DESC" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
-          <Property Name="HOT_COLD" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
-          <Property Name="SERIES_DESC" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
-          <Property Name="MODEL_DESC" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
-          <Property Name="DATE_CANCELLED" Type="DateTime" Precision="3" />
-          <Property Name="DATE_CONTACT_CREATED" Type="DateTime" Precision="3" />
-          <Property Name="DATE_CONTACTED" Type="DateTime" Precision="3" />
-          <Property Name="DATE_KEEP_IN_VIEW" Type="DateTime" Precision="3" />
-          <Property Name="MOBILE_CODE" Type="String" MaxLength="10" FixedLength="false" Unicode="false" />
-          <Property Name="IdTitle" Type="Int32" />
-          <Property Name="IdUser" Type="Int32" />
-          <Property Name="VinNumber" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
-          <Property Name="ALLOCATED_BY_USERID" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
-          <Property Name="ALLOCATED_BY_FULLNAME" Type="String" MaxLength="250" FixedLength="false" Unicode="false" />
-          <Property Name="TRADEIN_MAKE" Type="String" MaxLength="30" FixedLength="false" Unicode="false" />
-          <Property Name="TRADEIN_MODEL_DESC" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
-          <Property Name="TRADEIN_MODEL_YEAR" Type="Int32" />
-          <Property Name="TRADEIN_CONDITION" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
-          <Property Name="TRADEIN_MILEAGE" Type="Int32" />
-          <Property Name="TRADEIN_REGNO" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
-          <Property Name="TRADEIN_AMOUNT_OFFERED" Type="Decimal" Precision="18" Scale="2" />
-          <Property Name="TRADEIN_TRANSMISSION_TYPE" Type="String" MaxLength="1" FixedLength="true" Unicode="false" />
-          <Property Name="Customer_Marketing_OPT" Type="String" MaxLength="1" FixedLength="true" Unicode="false" />
-          <Property Name="Deposit" Type="Decimal" Precision="18" Scale="2" />
-          <Property Name="Interest_Rate" Type="Decimal" Precision="18" Scale="2" />
-          <Property Name="TRADEIN_MMCODE" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
-          <Property Name="UTC_DATE_CREATED" Type="DateTime" Precision="3" />
-          <Property Name="UTC_DATE_MODIFIED" Type="DateTime" Precision="3" />
-          <Property Name="UTC_DATE_ALLOCATED" Type="DateTime" Precision="3" />
-          <Property Name="UTC_LAST_TIME_LEAD_GIVEN" Type="DateTime" Precision="3" />
-          <Property Name="UTC_DATE_CANCELLED" Type="DateTime" Precision="3" />
-          <Property Name="UTC_DATE_CONTACT_CREATED" Type="DateTime" Precision="3" />
-          <Property Name="UTC_DATE_CONTACTED" Type="DateTime" Precision="3" />
-          <Property Name="UTC_DATE_KEEP_IN_VIEW" Type="DateTime" Precision="3" />
-          <Property Name="Is_MM_Lead" Type="Boolean" />
-          <Property Name="sent_to_Dealer" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
-          <Property Name="IdLeadSource" Type="Int32" />
-          <Property Name="SF_ID" Type="String" MaxLength="150" FixedLength="false" Unicode="false" />
-          <Property Name="Vehicle_Category" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
-          <Property Name="Stock_ID" Type="String" MaxLength="150" FixedLength="false" Unicode="false" />
-          <Property Name="Configuration_Code" Type="String" MaxLength="150" FixedLength="false" Unicode="false" />
-          <Property Name="HD_ID" Type="String" MaxLength="150" FixedLength="false" Unicode="false" />
-          <NavigationProperty Name="Title1" Relationship="SWPModel.FK_LEADS_Titles" FromRole="LEAD" ToRole="Title" />
-          <NavigationProperty Name="USER" Relationship="SWPModel.FK_LEADS_USERS" FromRole="LEAD" ToRole="USER" />
-          <NavigationProperty Name="Leads_Sources_Link" Relationship="SWPModel.FK_Leads_Sources_Link_LEADS" FromRole="LEAD" ToRole="Leads_Sources_Link" />
-        </EntityType>
         <EntityType Name="VB_VEHICLES">
           <Key>
             <PropertyRef Name="ID" />
@@ -2810,7 +2771,7 @@
           <Property Name="TOTAL_PROFIT" Type="Decimal" Precision="19" Scale="4" />
           <Property Name="REG_AUTHORITY" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
           <Property Name="SALES_TYPE" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
-          <Property Name="FLEET_COMPANY" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="FLEET_COMPANY" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
           <Property Name="FLEET_CODE" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
           <Property Name="CONDITION" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
           <Property Name="FREEDOM_OF_CHOICE" Type="String" MaxLength="10" FixedLength="true" Unicode="false" />
@@ -2944,6 +2905,9 @@
           <Property Name="MasterCarPlan_PlanCode" Type="String" MaxLength="25" FixedLength="false" Unicode="false" />
           <Property Name="MasterCarPlan_PlanDesc" Type="String" MaxLength="250" FixedLength="false" Unicode="false" />
           <NavigationProperty Name="TASKS" Relationship="SWPModel.FK_Tasks_Quotes" FromRole="QUOTE" ToRole="TASK" />
+          <Property Name="Material_No" Type="String" MaxLength="150" FixedLength="false" Unicode="false" />
+          <Property Name="Material_Desc" Type="String" MaxLength="250" FixedLength="false" Unicode="false" />
+          <NavigationProperty Name="DEALER" Relationship="SWPModel.FK__QUOTES__DEALER_I__1CEB591C" FromRole="QUOTE" ToRole="DEALER" />
         </EntityType>
         <Association Name="FK_CONTACTDRIVERS_QUOTES">
           <End Type="SWPModel.CONTACT" Role="CONTACT" Multiplicity="0..1" />
@@ -3072,30 +3036,6 @@
           <Property Name="DATE_CREATED" Type="DateTime" Precision="3" />
           <Property Name="DATE_READ" Type="DateTime" Precision="3" />
         </EntityType>
-        <Association Name="FK_LEADS_Titles">
-          <End Type="SWPModel.Title" Role="Title" Multiplicity="0..1" />
-          <End Type="SWPModel.LEAD" Role="LEAD" Multiplicity="*" />
-          <ReferentialConstraint>
-            <Principal Role="Title">
-              <PropertyRef Name="IdTitle" />
-            </Principal>
-            <Dependent Role="LEAD">
-              <PropertyRef Name="IdTitle" />
-            </Dependent>
-          </ReferentialConstraint>
-        </Association>
-        <Association Name="FK_LEADS_USERS">
-          <End Type="SWPModel.USER" Role="USER" Multiplicity="0..1" />
-          <End Type="SWPModel.LEAD" Role="LEAD" Multiplicity="*" />
-          <ReferentialConstraint>
-            <Principal Role="USER">
-              <PropertyRef Name="ID" />
-            </Principal>
-            <Dependent Role="LEAD">
-              <PropertyRef Name="IdUser" />
-            </Dependent>
-          </ReferentialConstraint>
-        </Association>
         <Association Name="FK_Tasks_Quotes">
           <End Type="SWPModel.QUOTE" Role="QUOTE" Multiplicity="0..1" />
           <End Type="SWPModel.TASK" Role="TASK" Multiplicity="*" />
@@ -3185,6 +3125,136 @@
             </Dependent>
           </ReferentialConstraint>
         </Association>
+        <Association Name="FK__QUOTES__DEALER_I__1CEB591C">
+          <End Type="SWPModel.DEALER" Role="DEALER" Multiplicity="1" />
+          <End Type="SWPModel.QUOTE" Role="QUOTE" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="DEALER">
+              <PropertyRef Name="DEALER_ID" />
+            </Principal>
+            <Dependent Role="QUOTE">
+              <PropertyRef Name="DEALER_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityType Name="LEAD_CATEGORIES">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="DEALER_ID" Type="Int32" Nullable="false" />
+          <Property Name="DESCRIPTION" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+          <Property Name="SCRIPT_PATHNAME" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+          <Property Name="ESCALATION_1" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="ESCALATION_2" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="ESCALATION_3" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="DELETED_YN" Type="String" MaxLength="1" FixedLength="true" Unicode="false" />
+          <Property Name="SCRIPT_TEMPLATE" Type="Binary" MaxLength="Max" FixedLength="false" />
+          <Property Name="EXPIRY_DATE" Type="DateTime" Precision="3" />
+          <NavigationProperty Name="LEADS" Relationship="SWPModel.fk_Leads_LeadCategory" FromRole="LEAD_CATEGORIES" ToRole="LEAD" />
+        </EntityType>
+        <EntityType Name="LEAD">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="LEAD_CATEGORY_ID" Type="Int32" Nullable="false" />
+          <Property Name="DEALER_ID" Type="Int32" Nullable="false" />
+          <Property Name="USER_ID" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="CONTACT_NO" Type="Int32" />
+          <Property Name="TITLE" Type="String" MaxLength="10" FixedLength="false" Unicode="false" />
+          <Property Name="FIRST_NAME" Type="String" MaxLength="60" FixedLength="false" Unicode="false" />
+          <Property Name="LAST_NAME" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+          <Property Name="EMAIL_ADDRESS" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="ID_NUMBER" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
+          <Property Name="TELH_CODE" Type="String" MaxLength="10" FixedLength="false" Unicode="false" />
+          <Property Name="TELH" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
+          <Property Name="TELW_CODE" Type="String" MaxLength="10" FixedLength="false" Unicode="false" />
+          <Property Name="TELW" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
+          <Property Name="MOBILE" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="FAX_CODE" Type="String" MaxLength="10" FixedLength="false" Unicode="false" />
+          <Property Name="FAX" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
+          <Property Name="BRAND" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="SERIES_CODE" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+          <Property Name="MODEL_CODE" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+          <Property Name="CHASSIS_NO" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="PRICE" Type="Decimal" Precision="19" Scale="4" />
+          <Property Name="REMARK" Type="String" MaxLength="2000" FixedLength="false" Unicode="false" />
+          <Property Name="CONTACTED_YN" Type="String" MaxLength="1" FixedLength="true" Unicode="false" />
+          <Property Name="CANCELLED_YN" Type="String" MaxLength="1" FixedLength="true" Unicode="false" />
+          <Property Name="CANCELLED_REASON" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+          <Property Name="CANCELLED_BY" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="DATE_CREATED" Type="DateTime" Precision="3" />
+          <Property Name="DATE_MODIFIED" Type="DateTime" Precision="3" />
+          <Property Name="ALLOCATED_YN" Type="String" MaxLength="1" FixedLength="true" Unicode="false" />
+          <Property Name="DATE_ALLOCATED" Type="DateTime" Precision="3" />
+          <Property Name="KEEP_IN_VIEW_YN" Type="String" MaxLength="1" FixedLength="true" Unicode="false" />
+          <Property Name="DELETED_YN" Type="String" MaxLength="1" FixedLength="true" Unicode="false" />
+          <Property Name="EMAIL_LEAD_ID" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+          <Property Name="LAST_TIME_LEAD_GIVEN" Type="DateTime" Precision="3" />
+          <Property Name="SAP_LEADS_NUMBER" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
+          <Property Name="PENDING" Type="String" MaxLength="1" FixedLength="true" Unicode="false" />
+          <Property Name="PENDING_DATE" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="LEAD_TEXT" Type="String" MaxLength="2000" FixedLength="false" Unicode="false" />
+          <Property Name="LEAD_DESC" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+          <Property Name="HOT_COLD" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="SERIES_DESC" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="MODEL_DESC" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+          <Property Name="DATE_CANCELLED" Type="DateTime" Precision="3" />
+          <Property Name="DATE_CONTACT_CREATED" Type="DateTime" Precision="3" />
+          <Property Name="DATE_CONTACTED" Type="DateTime" Precision="3" />
+          <Property Name="DATE_KEEP_IN_VIEW" Type="DateTime" Precision="3" />
+          <Property Name="MOBILE_CODE" Type="String" MaxLength="10" FixedLength="false" Unicode="false" />
+          <Property Name="IdTitle" Type="Int32" />
+          <Property Name="IdUser" Type="Int32" />
+          <Property Name="VinNumber" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="ALLOCATED_BY_USERID" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="ALLOCATED_BY_FULLNAME" Type="String" MaxLength="250" FixedLength="false" Unicode="false" />
+          <Property Name="TRADEIN_MAKE" Type="String" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Name="TRADEIN_MODEL_DESC" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+          <Property Name="TRADEIN_MODEL_YEAR" Type="Int32" />
+          <Property Name="TRADEIN_CONDITION" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
+          <Property Name="TRADEIN_MILEAGE" Type="Int32" />
+          <Property Name="TRADEIN_REGNO" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
+          <Property Name="TRADEIN_AMOUNT_OFFERED" Type="Decimal" Precision="18" Scale="2" />
+          <Property Name="TRADEIN_TRANSMISSION_TYPE" Type="String" MaxLength="1" FixedLength="true" Unicode="false" />
+          <Property Name="Customer_Marketing_OPT" Type="String" MaxLength="1" FixedLength="true" Unicode="false" />
+          <Property Name="Deposit" Type="Decimal" Precision="18" Scale="2" />
+          <Property Name="Interest_Rate" Type="Decimal" Precision="18" Scale="2" />
+          <Property Name="TRADEIN_MMCODE" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="UTC_DATE_CREATED" Type="DateTime" Precision="3" />
+          <Property Name="UTC_DATE_MODIFIED" Type="DateTime" Precision="3" />
+          <Property Name="UTC_DATE_ALLOCATED" Type="DateTime" Precision="3" />
+          <Property Name="UTC_LAST_TIME_LEAD_GIVEN" Type="DateTime" Precision="3" />
+          <Property Name="UTC_DATE_CANCELLED" Type="DateTime" Precision="3" />
+          <Property Name="UTC_DATE_CONTACT_CREATED" Type="DateTime" Precision="3" />
+          <Property Name="UTC_DATE_CONTACTED" Type="DateTime" Precision="3" />
+          <Property Name="UTC_DATE_KEEP_IN_VIEW" Type="DateTime" Precision="3" />
+          <Property Name="Is_MM_Lead" Type="Boolean" />
+          <Property Name="sent_to_Dealer" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+          <Property Name="IdLeadSource" Type="Int32" />
+          <Property Name="SF_ID" Type="String" MaxLength="150" FixedLength="false" Unicode="false" />
+          <Property Name="Vehicle_Category" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
+          <Property Name="Stock_ID" Type="String" MaxLength="150" FixedLength="false" Unicode="false" />
+          <Property Name="Configuration_Code" Type="String" MaxLength="150" FixedLength="false" Unicode="false" />
+          <Property Name="HD_ID" Type="String" MaxLength="150" FixedLength="false" Unicode="false" />
+          <NavigationProperty Name="LEAD_CATEGORIES" Relationship="SWPModel.fk_Leads_LeadCategory" FromRole="LEAD" ToRole="LEAD_CATEGORIES" />
+          <NavigationProperty Name="Leads_Sources_Link" Relationship="SWPModel.FK_Leads_Sources_Link_LEADS" FromRole="LEAD" ToRole="Leads_Sources_Link" />
+          <NavigationProperty Name="Title1" Relationship="SWPModel.FK_LEADS_Titles" FromRole="LEAD" ToRole="Title" />
+          <NavigationProperty Name="USER" Relationship="SWPModel.FK_LEADS_USERS" FromRole="LEAD" ToRole="USER" />
+        </EntityType>
+        <Association Name="fk_Leads_LeadCategory">
+          <End Type="SWPModel.LEAD_CATEGORIES" Role="LEAD_CATEGORIES" Multiplicity="1" />
+          <End Type="SWPModel.LEAD" Role="LEAD" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="LEAD_CATEGORIES">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="LEAD">
+              <PropertyRef Name="LEAD_CATEGORY_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
         <Association Name="FK_Leads_Sources_Link_LEADS">
           <End Type="SWPModel.LEAD" Role="LEAD" Multiplicity="1" />
           <End Type="SWPModel.Leads_Sources_Link" Role="Leads_Sources_Link" Multiplicity="*" />
@@ -3197,6 +3267,50 @@
             </Dependent>
           </ReferentialConstraint>
         </Association>
+        <Association Name="FK_LEADS_Titles">
+          <End Type="SWPModel.Title" Role="Title" Multiplicity="0..1" />
+          <End Type="SWPModel.LEAD" Role="LEAD" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Title">
+              <PropertyRef Name="IdTitle" />
+            </Principal>
+            <Dependent Role="LEAD">
+              <PropertyRef Name="IdTitle" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_LEADS_USERS">
+          <End Type="SWPModel.USER" Role="USER" Multiplicity="0..1" />
+          <End Type="SWPModel.LEAD" Role="LEAD" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="USER">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="LEAD">
+              <PropertyRef Name="IdUser" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityType Name="LEAD_NOTIFICATIONS">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Dealer_ID" Type="Int32" />
+          <Property Name="Lead_ID" Type="Int32" />
+          <Property Name="Lead_Reference_No" Type="String" MaxLength="200" FixedLength="false" Unicode="false" />
+          <Property Name="Date_Inserted" Type="DateTime" Nullable="false" Precision="3" />
+          <Property Name="Actioned" Type="Boolean" />
+          <Property Name="Actioned_Type" Type="String" MaxLength="1" FixedLength="true" Unicode="false" />
+          <Property Name="Action_Success" Type="Boolean" />
+          <Property Name="Action_Count" Type="Int32" />
+          <Property Name="Email_Msg" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+          <Property Name="Email_Date_Sent" Type="DateTime" Precision="3" />
+          <Property Name="UserActioned" Type="Boolean" />
+          <Property Name="EscalationStage" Type="Int32" />
+          <Property Name="EscalationDate" Type="DateTime" Precision="3" />
+          <Property Name="UserAction_Date" Type="DateTime" Precision="3" />
+        </EntityType>
       </Schema>
     </edmx:ConceptualModels>
     <!-- C-S mapping content -->
@@ -3391,22 +3505,6 @@
                 <ScalarProperty Name="UTC_LAST_DEAL_OFF_DATE" ColumnName="UTC_LAST_DEAL_OFF_DATE" />
                 <ScalarProperty Name="CUSTOMERREFERENCEID" ColumnName="CUSTOMERREFERENCEID" />
                 <ScalarProperty Name="Is_Vehicle_Trader" ColumnName="Is_Vehicle_Trader" />
-              </MappingFragment>
-            </EntityTypeMapping>
-          </EntitySetMapping>
-          <EntitySetMapping Name="LEAD_CATEGORIES">
-            <EntityTypeMapping TypeName="SWPModel.LEAD_CATEGORIES">
-              <MappingFragment StoreEntitySet="LEAD_CATEGORIES">
-                <ScalarProperty Name="ID" ColumnName="ID" />
-                <ScalarProperty Name="DEALER_ID" ColumnName="DEALER_ID" />
-                <ScalarProperty Name="DESCRIPTION" ColumnName="DESCRIPTION" />
-                <ScalarProperty Name="SCRIPT_PATHNAME" ColumnName="SCRIPT_PATHNAME" />
-                <ScalarProperty Name="ESCALATION_1" ColumnName="ESCALATION_1" />
-                <ScalarProperty Name="ESCALATION_2" ColumnName="ESCALATION_2" />
-                <ScalarProperty Name="ESCALATION_3" ColumnName="ESCALATION_3" />
-                <ScalarProperty Name="DELETED_YN" ColumnName="DELETED_YN" />
-                <ScalarProperty Name="SCRIPT_TEMPLATE" ColumnName="SCRIPT_TEMPLATE" />
-                <ScalarProperty Name="EXPIRY_DATE" ColumnName="EXPIRY_DATE" />
               </MappingFragment>
             </EntityTypeMapping>
           </EntitySetMapping>
@@ -3667,93 +3765,6 @@
               </MappingFragment>
             </EntityTypeMapping>
           </EntitySetMapping>
-          <EntitySetMapping Name="LEADS">
-            <EntityTypeMapping TypeName="SWPModel.LEAD">
-              <MappingFragment StoreEntitySet="LEADS">
-                <ScalarProperty Name="HD_ID" ColumnName="HD_ID" />
-                <ScalarProperty Name="Configuration_Code" ColumnName="Configuration_Code" />
-                <ScalarProperty Name="Stock_ID" ColumnName="Stock_ID" />
-                <ScalarProperty Name="Vehicle_Category" ColumnName="Vehicle_Category" />
-                <ScalarProperty Name="SF_ID" ColumnName="SF_ID" />
-                <ScalarProperty Name="IdLeadSource" ColumnName="IdLeadSource" />
-                <ScalarProperty Name="sent_to_Dealer" ColumnName="sent_to_Dealer" />
-                <ScalarProperty Name="Is_MM_Lead" ColumnName="Is_MM_Lead" />
-                <ScalarProperty Name="UTC_DATE_KEEP_IN_VIEW" ColumnName="UTC_DATE_KEEP_IN_VIEW" />
-                <ScalarProperty Name="UTC_DATE_CONTACTED" ColumnName="UTC_DATE_CONTACTED" />
-                <ScalarProperty Name="UTC_DATE_CONTACT_CREATED" ColumnName="UTC_DATE_CONTACT_CREATED" />
-                <ScalarProperty Name="UTC_DATE_CANCELLED" ColumnName="UTC_DATE_CANCELLED" />
-                <ScalarProperty Name="UTC_LAST_TIME_LEAD_GIVEN" ColumnName="UTC_LAST_TIME_LEAD_GIVEN" />
-                <ScalarProperty Name="UTC_DATE_ALLOCATED" ColumnName="UTC_DATE_ALLOCATED" />
-                <ScalarProperty Name="UTC_DATE_MODIFIED" ColumnName="UTC_DATE_MODIFIED" />
-                <ScalarProperty Name="UTC_DATE_CREATED" ColumnName="UTC_DATE_CREATED" />
-                <ScalarProperty Name="TRADEIN_MMCODE" ColumnName="TRADEIN_MMCODE" />
-                <ScalarProperty Name="Interest_Rate" ColumnName="Interest_Rate" />
-                <ScalarProperty Name="Deposit" ColumnName="Deposit" />
-                <ScalarProperty Name="Customer_Marketing_OPT" ColumnName="Customer_Marketing_OPT" />
-                <ScalarProperty Name="TRADEIN_TRANSMISSION_TYPE" ColumnName="TRADEIN_TRANSMISSION_TYPE" />
-                <ScalarProperty Name="TRADEIN_AMOUNT_OFFERED" ColumnName="TRADEIN_AMOUNT_OFFERED" />
-                <ScalarProperty Name="TRADEIN_REGNO" ColumnName="TRADEIN_REGNO" />
-                <ScalarProperty Name="TRADEIN_MILEAGE" ColumnName="TRADEIN_MILEAGE" />
-                <ScalarProperty Name="TRADEIN_CONDITION" ColumnName="TRADEIN_CONDITION" />
-                <ScalarProperty Name="TRADEIN_MODEL_YEAR" ColumnName="TRADEIN_MODEL_YEAR" />
-                <ScalarProperty Name="TRADEIN_MODEL_DESC" ColumnName="TRADEIN_MODEL_DESC" />
-                <ScalarProperty Name="TRADEIN_MAKE" ColumnName="TRADEIN_MAKE" />
-                <ScalarProperty Name="ALLOCATED_BY_FULLNAME" ColumnName="ALLOCATED_BY_FULLNAME" />
-                <ScalarProperty Name="ALLOCATED_BY_USERID" ColumnName="ALLOCATED_BY_USERID" />
-                <ScalarProperty Name="VinNumber" ColumnName="VinNumber" />
-                <ScalarProperty Name="IdUser" ColumnName="IdUser" />
-                <ScalarProperty Name="IdTitle" ColumnName="IdTitle" />
-                <ScalarProperty Name="MOBILE_CODE" ColumnName="MOBILE_CODE" />
-                <ScalarProperty Name="DATE_KEEP_IN_VIEW" ColumnName="DATE_KEEP_IN_VIEW" />
-                <ScalarProperty Name="DATE_CONTACTED" ColumnName="DATE_CONTACTED" />
-                <ScalarProperty Name="DATE_CONTACT_CREATED" ColumnName="DATE_CONTACT_CREATED" />
-                <ScalarProperty Name="DATE_CANCELLED" ColumnName="DATE_CANCELLED" />
-                <ScalarProperty Name="MODEL_DESC" ColumnName="MODEL_DESC" />
-                <ScalarProperty Name="SERIES_DESC" ColumnName="SERIES_DESC" />
-                <ScalarProperty Name="HOT_COLD" ColumnName="HOT_COLD" />
-                <ScalarProperty Name="LEAD_DESC" ColumnName="LEAD_DESC" />
-                <ScalarProperty Name="LEAD_TEXT" ColumnName="LEAD_TEXT" />
-                <ScalarProperty Name="PENDING_DATE" ColumnName="PENDING_DATE" />
-                <ScalarProperty Name="PENDING" ColumnName="PENDING" />
-                <ScalarProperty Name="SAP_LEADS_NUMBER" ColumnName="SAP_LEADS_NUMBER" />
-                <ScalarProperty Name="LAST_TIME_LEAD_GIVEN" ColumnName="LAST_TIME_LEAD_GIVEN" />
-                <ScalarProperty Name="EMAIL_LEAD_ID" ColumnName="EMAIL_LEAD_ID" />
-                <ScalarProperty Name="DELETED_YN" ColumnName="DELETED_YN" />
-                <ScalarProperty Name="KEEP_IN_VIEW_YN" ColumnName="KEEP_IN_VIEW_YN" />
-                <ScalarProperty Name="DATE_ALLOCATED" ColumnName="DATE_ALLOCATED" />
-                <ScalarProperty Name="ALLOCATED_YN" ColumnName="ALLOCATED_YN" />
-                <ScalarProperty Name="DATE_MODIFIED" ColumnName="DATE_MODIFIED" />
-                <ScalarProperty Name="DATE_CREATED" ColumnName="DATE_CREATED" />
-                <ScalarProperty Name="CANCELLED_BY" ColumnName="CANCELLED_BY" />
-                <ScalarProperty Name="CANCELLED_REASON" ColumnName="CANCELLED_REASON" />
-                <ScalarProperty Name="CANCELLED_YN" ColumnName="CANCELLED_YN" />
-                <ScalarProperty Name="CONTACTED_YN" ColumnName="CONTACTED_YN" />
-                <ScalarProperty Name="REMARK" ColumnName="REMARK" />
-                <ScalarProperty Name="PRICE" ColumnName="PRICE" />
-                <ScalarProperty Name="CHASSIS_NO" ColumnName="CHASSIS_NO" />
-                <ScalarProperty Name="MODEL_CODE" ColumnName="MODEL_CODE" />
-                <ScalarProperty Name="SERIES_CODE" ColumnName="SERIES_CODE" />
-                <ScalarProperty Name="BRAND" ColumnName="BRAND" />
-                <ScalarProperty Name="FAX" ColumnName="FAX" />
-                <ScalarProperty Name="FAX_CODE" ColumnName="FAX_CODE" />
-                <ScalarProperty Name="MOBILE" ColumnName="MOBILE" />
-                <ScalarProperty Name="TELW" ColumnName="TELW" />
-                <ScalarProperty Name="TELW_CODE" ColumnName="TELW_CODE" />
-                <ScalarProperty Name="TELH" ColumnName="TELH" />
-                <ScalarProperty Name="TELH_CODE" ColumnName="TELH_CODE" />
-                <ScalarProperty Name="ID_NUMBER" ColumnName="ID_NUMBER" />
-                <ScalarProperty Name="EMAIL_ADDRESS" ColumnName="EMAIL_ADDRESS" />
-                <ScalarProperty Name="LAST_NAME" ColumnName="LAST_NAME" />
-                <ScalarProperty Name="FIRST_NAME" ColumnName="FIRST_NAME" />
-                <ScalarProperty Name="TITLE" ColumnName="TITLE" />
-                <ScalarProperty Name="CONTACT_NO" ColumnName="CONTACT_NO" />
-                <ScalarProperty Name="USER_ID" ColumnName="USER_ID" />
-                <ScalarProperty Name="DEALER_ID" ColumnName="DEALER_ID" />
-                <ScalarProperty Name="LEAD_CATEGORY_ID" ColumnName="LEAD_CATEGORY_ID" />
-                <ScalarProperty Name="ID" ColumnName="ID" />
-              </MappingFragment>
-            </EntityTypeMapping>
-          </EntitySetMapping>
           <EntitySetMapping Name="VB_VEHICLES">
             <EntityTypeMapping TypeName="SWPModel.VB_VEHICLES">
               <MappingFragment StoreEntitySet="VB_VEHICLES">
@@ -3993,6 +4004,8 @@
           <EntitySetMapping Name="QUOTES">
             <EntityTypeMapping TypeName="SWPModel.QUOTE">
               <MappingFragment StoreEntitySet="QUOTES">
+                <ScalarProperty Name="Material_Desc" ColumnName="Material_Desc" />
+                <ScalarProperty Name="Material_No" ColumnName="Material_No" />
                 <ScalarProperty Name="MasterCarPlan_PlanDesc" ColumnName="MasterCarPlan_PlanDesc" />
                 <ScalarProperty Name="MasterCarPlan_PlanCode" ColumnName="MasterCarPlan_PlanCode" />
                 <ScalarProperty Name="VAT_INCLUSIVE_YN" ColumnName="VAT_INCLUSIVE_YN" />
@@ -4381,6 +4394,130 @@
                 <ScalarProperty Name="IdLeadSource" ColumnName="IdLeadSource" />
                 <ScalarProperty Name="IdLead" ColumnName="IdLead" />
                 <ScalarProperty Name="Create_Date" ColumnName="Create_Date" />
+                <ScalarProperty Name="ID" ColumnName="ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="LEAD_CATEGORIES">
+            <EntityTypeMapping TypeName="SWPModel.LEAD_CATEGORIES">
+              <MappingFragment StoreEntitySet="LEAD_CATEGORIES">
+                <ScalarProperty Name="EXPIRY_DATE" ColumnName="EXPIRY_DATE" />
+                <ScalarProperty Name="SCRIPT_TEMPLATE" ColumnName="SCRIPT_TEMPLATE" />
+                <ScalarProperty Name="DELETED_YN" ColumnName="DELETED_YN" />
+                <ScalarProperty Name="ESCALATION_3" ColumnName="ESCALATION_3" />
+                <ScalarProperty Name="ESCALATION_2" ColumnName="ESCALATION_2" />
+                <ScalarProperty Name="ESCALATION_1" ColumnName="ESCALATION_1" />
+                <ScalarProperty Name="SCRIPT_PATHNAME" ColumnName="SCRIPT_PATHNAME" />
+                <ScalarProperty Name="DESCRIPTION" ColumnName="DESCRIPTION" />
+                <ScalarProperty Name="DEALER_ID" ColumnName="DEALER_ID" />
+                <ScalarProperty Name="ID" ColumnName="ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="LEADS">
+            <EntityTypeMapping TypeName="SWPModel.LEAD">
+              <MappingFragment StoreEntitySet="LEADS">
+                <ScalarProperty Name="HD_ID" ColumnName="HD_ID" />
+                <ScalarProperty Name="Configuration_Code" ColumnName="Configuration_Code" />
+                <ScalarProperty Name="Stock_ID" ColumnName="Stock_ID" />
+                <ScalarProperty Name="Vehicle_Category" ColumnName="Vehicle_Category" />
+                <ScalarProperty Name="SF_ID" ColumnName="SF_ID" />
+                <ScalarProperty Name="IdLeadSource" ColumnName="IdLeadSource" />
+                <ScalarProperty Name="sent_to_Dealer" ColumnName="sent_to_Dealer" />
+                <ScalarProperty Name="Is_MM_Lead" ColumnName="Is_MM_Lead" />
+                <ScalarProperty Name="UTC_DATE_KEEP_IN_VIEW" ColumnName="UTC_DATE_KEEP_IN_VIEW" />
+                <ScalarProperty Name="UTC_DATE_CONTACTED" ColumnName="UTC_DATE_CONTACTED" />
+                <ScalarProperty Name="UTC_DATE_CONTACT_CREATED" ColumnName="UTC_DATE_CONTACT_CREATED" />
+                <ScalarProperty Name="UTC_DATE_CANCELLED" ColumnName="UTC_DATE_CANCELLED" />
+                <ScalarProperty Name="UTC_LAST_TIME_LEAD_GIVEN" ColumnName="UTC_LAST_TIME_LEAD_GIVEN" />
+                <ScalarProperty Name="UTC_DATE_ALLOCATED" ColumnName="UTC_DATE_ALLOCATED" />
+                <ScalarProperty Name="UTC_DATE_MODIFIED" ColumnName="UTC_DATE_MODIFIED" />
+                <ScalarProperty Name="UTC_DATE_CREATED" ColumnName="UTC_DATE_CREATED" />
+                <ScalarProperty Name="TRADEIN_MMCODE" ColumnName="TRADEIN_MMCODE" />
+                <ScalarProperty Name="Interest_Rate" ColumnName="Interest_Rate" />
+                <ScalarProperty Name="Deposit" ColumnName="Deposit" />
+                <ScalarProperty Name="Customer_Marketing_OPT" ColumnName="Customer_Marketing_OPT" />
+                <ScalarProperty Name="TRADEIN_TRANSMISSION_TYPE" ColumnName="TRADEIN_TRANSMISSION_TYPE" />
+                <ScalarProperty Name="TRADEIN_AMOUNT_OFFERED" ColumnName="TRADEIN_AMOUNT_OFFERED" />
+                <ScalarProperty Name="TRADEIN_REGNO" ColumnName="TRADEIN_REGNO" />
+                <ScalarProperty Name="TRADEIN_MILEAGE" ColumnName="TRADEIN_MILEAGE" />
+                <ScalarProperty Name="TRADEIN_CONDITION" ColumnName="TRADEIN_CONDITION" />
+                <ScalarProperty Name="TRADEIN_MODEL_YEAR" ColumnName="TRADEIN_MODEL_YEAR" />
+                <ScalarProperty Name="TRADEIN_MODEL_DESC" ColumnName="TRADEIN_MODEL_DESC" />
+                <ScalarProperty Name="TRADEIN_MAKE" ColumnName="TRADEIN_MAKE" />
+                <ScalarProperty Name="ALLOCATED_BY_FULLNAME" ColumnName="ALLOCATED_BY_FULLNAME" />
+                <ScalarProperty Name="ALLOCATED_BY_USERID" ColumnName="ALLOCATED_BY_USERID" />
+                <ScalarProperty Name="VinNumber" ColumnName="VinNumber" />
+                <ScalarProperty Name="IdUser" ColumnName="IdUser" />
+                <ScalarProperty Name="IdTitle" ColumnName="IdTitle" />
+                <ScalarProperty Name="MOBILE_CODE" ColumnName="MOBILE_CODE" />
+                <ScalarProperty Name="DATE_KEEP_IN_VIEW" ColumnName="DATE_KEEP_IN_VIEW" />
+                <ScalarProperty Name="DATE_CONTACTED" ColumnName="DATE_CONTACTED" />
+                <ScalarProperty Name="DATE_CONTACT_CREATED" ColumnName="DATE_CONTACT_CREATED" />
+                <ScalarProperty Name="DATE_CANCELLED" ColumnName="DATE_CANCELLED" />
+                <ScalarProperty Name="MODEL_DESC" ColumnName="MODEL_DESC" />
+                <ScalarProperty Name="SERIES_DESC" ColumnName="SERIES_DESC" />
+                <ScalarProperty Name="HOT_COLD" ColumnName="HOT_COLD" />
+                <ScalarProperty Name="LEAD_DESC" ColumnName="LEAD_DESC" />
+                <ScalarProperty Name="LEAD_TEXT" ColumnName="LEAD_TEXT" />
+                <ScalarProperty Name="PENDING_DATE" ColumnName="PENDING_DATE" />
+                <ScalarProperty Name="PENDING" ColumnName="PENDING" />
+                <ScalarProperty Name="SAP_LEADS_NUMBER" ColumnName="SAP_LEADS_NUMBER" />
+                <ScalarProperty Name="LAST_TIME_LEAD_GIVEN" ColumnName="LAST_TIME_LEAD_GIVEN" />
+                <ScalarProperty Name="EMAIL_LEAD_ID" ColumnName="EMAIL_LEAD_ID" />
+                <ScalarProperty Name="DELETED_YN" ColumnName="DELETED_YN" />
+                <ScalarProperty Name="KEEP_IN_VIEW_YN" ColumnName="KEEP_IN_VIEW_YN" />
+                <ScalarProperty Name="DATE_ALLOCATED" ColumnName="DATE_ALLOCATED" />
+                <ScalarProperty Name="ALLOCATED_YN" ColumnName="ALLOCATED_YN" />
+                <ScalarProperty Name="DATE_MODIFIED" ColumnName="DATE_MODIFIED" />
+                <ScalarProperty Name="DATE_CREATED" ColumnName="DATE_CREATED" />
+                <ScalarProperty Name="CANCELLED_BY" ColumnName="CANCELLED_BY" />
+                <ScalarProperty Name="CANCELLED_REASON" ColumnName="CANCELLED_REASON" />
+                <ScalarProperty Name="CANCELLED_YN" ColumnName="CANCELLED_YN" />
+                <ScalarProperty Name="CONTACTED_YN" ColumnName="CONTACTED_YN" />
+                <ScalarProperty Name="REMARK" ColumnName="REMARK" />
+                <ScalarProperty Name="PRICE" ColumnName="PRICE" />
+                <ScalarProperty Name="CHASSIS_NO" ColumnName="CHASSIS_NO" />
+                <ScalarProperty Name="MODEL_CODE" ColumnName="MODEL_CODE" />
+                <ScalarProperty Name="SERIES_CODE" ColumnName="SERIES_CODE" />
+                <ScalarProperty Name="BRAND" ColumnName="BRAND" />
+                <ScalarProperty Name="FAX" ColumnName="FAX" />
+                <ScalarProperty Name="FAX_CODE" ColumnName="FAX_CODE" />
+                <ScalarProperty Name="MOBILE" ColumnName="MOBILE" />
+                <ScalarProperty Name="TELW" ColumnName="TELW" />
+                <ScalarProperty Name="TELW_CODE" ColumnName="TELW_CODE" />
+                <ScalarProperty Name="TELH" ColumnName="TELH" />
+                <ScalarProperty Name="TELH_CODE" ColumnName="TELH_CODE" />
+                <ScalarProperty Name="ID_NUMBER" ColumnName="ID_NUMBER" />
+                <ScalarProperty Name="EMAIL_ADDRESS" ColumnName="EMAIL_ADDRESS" />
+                <ScalarProperty Name="LAST_NAME" ColumnName="LAST_NAME" />
+                <ScalarProperty Name="FIRST_NAME" ColumnName="FIRST_NAME" />
+                <ScalarProperty Name="TITLE" ColumnName="TITLE" />
+                <ScalarProperty Name="CONTACT_NO" ColumnName="CONTACT_NO" />
+                <ScalarProperty Name="USER_ID" ColumnName="USER_ID" />
+                <ScalarProperty Name="DEALER_ID" ColumnName="DEALER_ID" />
+                <ScalarProperty Name="LEAD_CATEGORY_ID" ColumnName="LEAD_CATEGORY_ID" />
+                <ScalarProperty Name="ID" ColumnName="ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="LEAD_NOTIFICATIONS">
+            <EntityTypeMapping TypeName="SWPModel.LEAD_NOTIFICATIONS">
+              <MappingFragment StoreEntitySet="LEAD_NOTIFICATIONS">
+                <ScalarProperty Name="UserAction_Date" ColumnName="UserAction_Date" />
+                <ScalarProperty Name="EscalationDate" ColumnName="EscalationDate" />
+                <ScalarProperty Name="EscalationStage" ColumnName="EscalationStage" />
+                <ScalarProperty Name="UserActioned" ColumnName="UserActioned" />
+                <ScalarProperty Name="Email_Date_Sent" ColumnName="Email_Date_Sent" />
+                <ScalarProperty Name="Email_Msg" ColumnName="Email_Msg" />
+                <ScalarProperty Name="Action_Count" ColumnName="Action_Count" />
+                <ScalarProperty Name="Action_Success" ColumnName="Action_Success" />
+                <ScalarProperty Name="Actioned_Type" ColumnName="Actioned_Type" />
+                <ScalarProperty Name="Actioned" ColumnName="Actioned" />
+                <ScalarProperty Name="Date_Inserted" ColumnName="Date_Inserted" />
+                <ScalarProperty Name="Lead_Reference_No" ColumnName="Lead_Reference_No" />
+                <ScalarProperty Name="Lead_ID" ColumnName="Lead_ID" />
+                <ScalarProperty Name="Dealer_ID" ColumnName="Dealer_ID" />
                 <ScalarProperty Name="ID" ColumnName="ID" />
               </MappingFragment>
             </EntityTypeMapping>

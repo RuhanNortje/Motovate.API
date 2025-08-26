@@ -18,6 +18,7 @@ namespace SWP_API.DAL
         public DEALER()
         {
             this.USER_LEADS_ASSIGN = new HashSet<USER_LEADS_ASSIGN>();
+            this.QUOTES = new HashSet<QUOTE>();
         }
     
         public int DEALER_ID { get; set; }
@@ -111,5 +112,7 @@ namespace SWP_API.DAL
     
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<USER_LEADS_ASSIGN> USER_LEADS_ASSIGN { get; set; }
+        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
+        public virtual ICollection<QUOTE> QUOTES { get; set; }
     }
 }

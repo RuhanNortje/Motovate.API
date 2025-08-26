@@ -75,6 +75,7 @@
     <Compile Include="RefreshTokenLogic.cs" />
     <Compile Include="RegisterLogic.cs" />
     <Compile Include="SECURITY_ROLELogic.cs" />
+    <Compile Include="LeadNotificationsLogic.cs" />
     <Compile Include="TaskLogic.cs" />
     <Compile Include="TitleLogic.cs" />
     <Compile Include="UserLogic.cs" />

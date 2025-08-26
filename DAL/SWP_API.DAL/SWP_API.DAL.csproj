@@ -91,6 +91,9 @@
     <Compile Include="LEAD_CATEGORIES.cs">
       <DependentUpon>SWP.tt</DependentUpon>
     </Compile>
+    <Compile Include="LEAD_NOTIFICATIONS.cs">
+      <DependentUpon>SWP.tt</DependentUpon>
+    </Compile>
     <Compile Include="LEAD_SOURCES.cs">
       <DependentUpon>SWP.tt</DependentUpon>
     </Compile>

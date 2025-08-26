@@ -28,7 +28,6 @@ namespace SWP_API.DAL
         }
     
         public virtual DbSet<CONTACT> CONTACTS { get; set; }
-        public virtual DbSet<LEAD_CATEGORIES> LEAD_CATEGORIES { get; set; }
         public virtual DbSet<USER> USERS { get; set; }
         public virtual DbSet<INTEGRATION_CLIENTS> INTEGRATION_CLIENTS { get; set; }
         public virtual DbSet<LEAD_SOURCES> LEAD_SOURCES { get; set; }
@@ -38,7 +37,6 @@ namespace SWP_API.DAL
         public virtual DbSet<LOOKUP> LOOKUPS { get; set; }
         public virtual DbSet<REGISTER> REGISTERs { get; set; }
         public virtual DbSet<Title> Titles { get; set; }
-        public virtual DbSet<LEAD> LEADS { get; set; }
         public virtual DbSet<VB_VEHICLES> VB_VEHICLES { get; set; }
         public virtual DbSet<VB_BOOKINGS> VB_BOOKINGS { get; set; }
         public virtual DbSet<VB_VEHICLE_MODEL_MM> VB_VEHICLE_MODEL_MM { get; set; }
@@ -55,6 +53,9 @@ namespace SWP_API.DAL
         public virtual DbSet<NOTIFICATION_MESSAGES> NOTIFICATION_MESSAGES { get; set; }
         public virtual DbSet<LEAD_ACTIVITY> LEAD_ACTIVITY { get; set; }
         public virtual DbSet<Leads_Sources_Link> Leads_Sources_Link { get; set; }
+        public virtual DbSet<LEAD_CATEGORIES> LEAD_CATEGORIES { get; set; }
+        public virtual DbSet<LEAD> LEADS { get; set; }
+        public virtual DbSet<LEAD_NOTIFICATIONS> LEAD_NOTIFICATIONS { get; set; }
     
         public virtual ObjectResult<SP_GETVBVehicles_Result> SP_GETVBVehicles(Nullable<int> dealerID, string userID)
         {

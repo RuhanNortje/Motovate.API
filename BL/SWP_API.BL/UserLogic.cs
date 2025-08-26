@@ -17,6 +17,35 @@ namespace SWP_API.BL
 {
     public class UserLogic : LogicBase<UserDto, USER>
     {
+        public async Task<List<UserDto>> GetAllNotificationUsersByDealerId(int DealerID)
+        {
+            try
+            {
+                using (var data = new SWPEntities())
+                {
+                    var user = await data.USERS.Where(x => x.DEALER_ID == DealerID && x.ACTIVE_YN == "Y" && x.EMAIL_ADDRESS.Length > 0).ToListAsync();
+                    return user.Any() == true ? user.Select(x => MapToDto(x)).ToList() : null;
+
+                }
+            }
+            catch (DbEntityValidationException dbx)
+            {
+                var ErrorMessage = dbx.EntityValidationErrors
+                                   .SelectMany(x => x.ValidationErrors)
+                                   .Select(x => x.ErrorMessage);
+
+                var fullErrorMessage = string.Join(";", ErrorMessage);
+
+                var exceptionMessage = string.Concat(dbx.Message, " The validation errors are: ", fullErrorMessage);
+
+                throw new Exception(exceptionMessage);
+            }
+            catch (Exception ex)
+            {
+                ErrorHandler.LogException(ex);
+                return null;
+            }
+        }
         public async Task<UserDto> GetFirstUserForDealerWithRole(int DealerID, UserDto.UserRolesEnum roleEnum)
         {
             try

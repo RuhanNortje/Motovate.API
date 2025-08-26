@@ -68,6 +68,7 @@
     <Compile Include="SECURITY_ROLEDto.cs" />
     <Compile Include="TaskDto.cs" />
     <Compile Include="TimePeriod_hours.cs" />
+    <Compile Include="LeadNotificationsDto.cs" />
     <Compile Include="TitleDto.cs" />
     <Compile Include="UserDto.cs" />
     <Compile Include="DealerDto.cs" />

@@ -185,6 +185,20 @@ namespace SWP_API.Models
             }
             protected set { }
         }
+        [DataMember]
+        public string FullName
+        {
+            get
+            {
+                var cultureInfo = Thread.CurrentThread.CurrentCulture;
+                var textInfo = cultureInfo.TextInfo;
+                //todo: ergh not my best work. Dont judge 
+                var fname = FIRST_NAME ?? string.Empty;
+                var lname = LAST_NAME ?? string.Empty;               
+                return textInfo.ToTitleCase(fname.ToLower()) + " " + textInfo.ToTitleCase(lname.ToLower());
+            }
+            protected set { }
+        }
     }
 
     public static class UserDtoMapper

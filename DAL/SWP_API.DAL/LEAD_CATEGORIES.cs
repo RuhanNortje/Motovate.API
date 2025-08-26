@@ -14,6 +14,12 @@ namespace SWP_API.DAL
     
     public partial class LEAD_CATEGORIES
     {
+        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2214:DoNotCallOverridableMethodsInConstructors")]
+        public LEAD_CATEGORIES()
+        {
+            this.LEADS = new HashSet<LEAD>();
+        }
+    
         public int ID { get; set; }
         public int DEALER_ID { get; set; }
         public string DESCRIPTION { get; set; }
@@ -24,5 +30,8 @@ namespace SWP_API.DAL
         public string DELETED_YN { get; set; }
         public byte[] SCRIPT_TEMPLATE { get; set; }
         public Nullable<System.DateTime> EXPIRY_DATE { get; set; }
+    
+        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
+        public virtual ICollection<LEAD> LEADS { get; set; }
     }
 }

@@ -20,9 +20,9 @@ namespace SWP_API.DAL
             this.CONTACTS = new HashSet<CONTACT>();
             this.VB_BOOKINGS = new HashSet<VB_BOOKINGS>();
             this.VB_BOOKINGS1 = new HashSet<VB_BOOKINGS>();
-            this.LEADS = new HashSet<LEAD>();
             this.USERS1 = new HashSet<USER>();
             this.USERS11 = new HashSet<USER>();
+            this.LEADS = new HashSet<LEAD>();
         }
     
         public int ID { get; set; }
@@ -101,12 +101,12 @@ namespace SWP_API.DAL
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<VB_BOOKINGS> VB_BOOKINGS1 { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
-        public virtual ICollection<LEAD> LEADS { get; set; }
-        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<USER> USERS1 { get; set; }
         public virtual USER USER1 { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<USER> USERS11 { get; set; }
         public virtual USER USER2 { get; set; }
+        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
+        public virtual ICollection<LEAD> LEADS { get; set; }
     }
 }

@@ -323,6 +323,8 @@ namespace SWP_API.DAL
         public string VAT_INCLUSIVE_YN { get; set; }
         public string MasterCarPlan_PlanCode { get; set; }
         public string MasterCarPlan_PlanDesc { get; set; }
+        public string Material_No { get; set; }
+        public string Material_Desc { get; set; }
     
         public virtual CONTACT CONTACT { get; set; }
         public virtual CONTACT CONTACT1 { get; set; }
@@ -332,5 +334,6 @@ namespace SWP_API.DAL
         public virtual ICollection<QUOTE_OPTIONS> QUOTE_OPTIONS { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<TASK> TASKS { get; set; }
+        public virtual DEALER DEALER { get; set; }
     }
 }

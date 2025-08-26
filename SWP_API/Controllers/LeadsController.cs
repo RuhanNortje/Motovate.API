@@ -1,8 +1,10 @@
-﻿using Newtonsoft.Json;
+﻿using Microsoft.AspNet.Identity;
+using Newtonsoft.Json;
 using NLog.Fluent;
 using Swashbuckle.Swagger;
 using SWP_API.BL;
 using SWP_API.DAL;
+using SWP_API.EmailHub;
 using SWP_API.EmailHub.RequestObject;
 using SWP_API.EmailHub.ResponseObjects;
 using SWP_API.HashDashApi;
@@ -25,10 +27,13 @@ using SWP_API.Shared.RequestObjects;
 using SWP_API.Shared.Utilities;
 using System;
 using System.Collections.Generic;
+using System.Data.Entity;
 using System.Linq;
 using System.Net;
 using System.Net.Http;
+using System.Runtime.InteropServices;
 using System.Runtime.Remoting.Messaging;
+using System.Security.Cryptography;
 using System.Text;
 using System.Threading.Tasks;
 using System.Web.Http;
@@ -246,7 +251,7 @@ namespace SWP_API.Controllers
                     Task.Run(() =>
                     {
 
-                        DoExternalLeadTasks(response.SWP_Lead_ID, log, IntegrationID);
+                        DoExternalLeadTasks(response.SWP_Lead_ID, log, IntegrationID, response.isNewLead);
 
                     });
 
@@ -264,13 +269,166 @@ namespace SWP_API.Controllers
             }
 
         }
-        private async void DoExternalLeadTasks(int idLead, SWP_API_LogDto log, int IntegrationID)
+        private async void DoExternalLeadTasks(int idLead, SWP_API_LogDto log, int IntegrationID, bool IsNewLead)
         {
             System.Threading.Thread.Sleep(1000);
             string LogMessage = "External- ";
 
             LeadsLogic logic = new LeadsLogic();
+            UserLogic uLogic = new UserLogic();
+            ParameterLogic pLogic = new ParameterLogic();
             var lead = await logic.GetByLeadID(idLead);
+
+            #region(Send notification Email)
+
+
+            LogMessage += $@"|Email Notification:";
+
+            if (IsNewLead)
+            {
+
+                var emailUsrLst = await uLogic.GetAllNotificationUsersByDealerId(lead.DEALER_ID);
+                var URLlink = (await pLogic.GetByCategoryCodeAndDealerId("Leads", "LEADLINK", lead.DEALER_ID, false))?.PARAM_VALUE ?? "";
+                var esca1 = (await pLogic.GetByCategoryCodeAndDealerId("LEADS", "ESCALTIONTIME1", lead.DEALER_ID, false))?.PARAM_VALUE.ToInt() ?? 1;
+
+                var EmailsNew = emailUsrLst.Where(x => x.UseDefaultNewVehicleLeads == "Y").ToList();
+                var EmailsUsed = emailUsrLst.Where(x => x.UseDefaultMasterCarPreOwnedVehicleLeads == "Y").ToList();
+
+                var isUsedLead = false;
+                string vCat = lead.Vehicle_Category.ToLower();
+
+                if (vCat != "new")
+                {
+                    isUsedLead = true;
+                }
+
+                if (!isUsedLead && EmailsNew.Any() == false)
+                {
+                    LogMessage += $@" No new notification user found|";
+                }
+                else if (isUsedLead && EmailsUsed.Any() == false)
+                {
+                    LogMessage += $@" No used notification user found|";
+                }
+
+                EmailHub.EmailHub emailHub = new EmailHub.EmailHub();
+                EmailResponse emailResponse = new EmailResponse();
+
+                if (!isUsedLead) //New
+                {
+                    foreach (var Useritem in EmailsNew)
+                    {
+                        var draft = SharedMethods.ProcessDraftMail(null, lead, Useritem, URLlink, esca1.ToString());
+                        var emailContents = draft.Header + draft.Body + $@" </br></br>" + draft.Footer;
+                        var notificationEmailResponse = await emailHub.SendEmail(new EmailRequest
+                        {
+
+                            Body = emailContents,
+                            ToRecipients = new List<string>() { draft.Email },
+                            Subject = "New leads available to action",
+                            HasAttachment = false,
+                            ShouldSend = true,
+                            RequiresAPIBase = true,
+                            dealerID = lead.DEALER_ID,
+                            LocalIdDealer = lead.DEALER_ID
+                        });
+
+                        LeadNotificationsDto leadNot = new LeadNotificationsDto();
+                        leadNot.Dealer_ID = lead.DEALER_ID;
+                        leadNot.Lead_ID = lead.ID;
+                        leadNot.Lead_Reference_No = lead.SAP_LEADS_NUMBER;
+                        leadNot.Date_Inserted = DateTime.Now;
+                        leadNot.Actioned = false;
+                        leadNot.Action_Success = false;
+
+
+                        if (notificationEmailResponse.IsSuccess)
+                        {
+                            leadNot.Actioned = true;
+                            leadNot.Actioned_Type = "S";
+                            leadNot.Action_Success = true;
+                            leadNot.Action_Count = 1;
+                            leadNot.Email_Date_Sent = DateTime.Now;
+                            leadNot.Email_Msg = "";
+                            leadNot.EscalationDate = DateTime.Now;
+
+                            LogMessage += $@" Successfully sent email to : {draft.Email}|";
+                        }
+                        else
+                        {
+                            leadNot.Actioned = true;
+                            leadNot.Actioned_Type = "S";
+                            leadNot.Action_Success = false;
+                            leadNot.Action_Count++;
+                            leadNot.Email_Msg = notificationEmailResponse.FriendlyErrorMessage;
+                            leadNot.Email_Date_Sent = DateTime.Now;
+                            leadNot.EscalationDate = DateTime.Now;
+
+                            LogMessage += $@" Failed to send email to : {draft.Email}|";
+                        }
+                    }
+                }
+                else
+                {
+                    foreach (var Useritem in EmailsUsed)
+                    {
+                        var draft = SharedMethods.ProcessDraftMail(null, lead, Useritem, URLlink, esca1.ToString());
+                        var emailContents = draft.Header + draft.Body + $@" </br></br>" + draft.Footer;
+                        var notificationEmailResponse = await emailHub.SendEmail(new EmailRequest
+                        {
+
+                            Body = emailContents,
+                            ToRecipients = new List<string>() { draft.Email },
+                            Subject = "New leads available to action",
+                            HasAttachment = false,
+                            ShouldSend = true,
+                            RequiresAPIBase = true,
+                            dealerID = lead.DEALER_ID,
+                            LocalIdDealer = lead.DEALER_ID
+                        });
+
+                        LeadNotificationsDto leadNot = new LeadNotificationsDto();
+                        leadNot.Dealer_ID = lead.DEALER_ID;
+                        leadNot.Lead_ID = lead.ID;
+                        leadNot.Lead_Reference_No = lead.SAP_LEADS_NUMBER;
+                        leadNot.Date_Inserted = DateTime.Now;
+                        leadNot.Actioned = false;
+                        leadNot.Action_Success = false;
+
+
+                        if (notificationEmailResponse.IsSuccess)
+                        {
+                            leadNot.Actioned = true;
+                            leadNot.Actioned_Type = "S";
+                            leadNot.Action_Success = true;
+                            leadNot.Action_Count = 1;
+                            leadNot.Email_Date_Sent = DateTime.Now;
+                            leadNot.Email_Msg = "";
+                            leadNot.EscalationDate = DateTime.Now;
+
+                            LogMessage += $@" Successfully sent email to : {draft.Email}|";
+                        }
+                        else
+                        {
+                            leadNot.Actioned = true;
+                            leadNot.Actioned_Type = "S";
+                            leadNot.Action_Success = false;
+                            leadNot.Action_Count++;
+                            leadNot.Email_Msg = notificationEmailResponse.FriendlyErrorMessage;
+                            leadNot.Email_Date_Sent = DateTime.Now;
+                            leadNot.EscalationDate = DateTime.Now;
+
+                            LogMessage += $@" Failed to send email to : {draft.Email}|";
+                        }
+                    }
+                }
+            }
+            else
+            {
+                LogMessage += $@" Not new lead|";
+            }
+
+            #endregion
 
             #region(Send To NMI)
             using (ParamsAPILogic paramAPIlogic = new ParamsAPILogic())
@@ -281,6 +439,7 @@ namespace SWP_API.Controllers
                 {
                     if (NMIParams.FirstOrDefault(x => x.CODE == "IsNMIIntegrated")?.PARAM_VALUE == "Y" ? true : false)
                     {
+                        LogMessage += $@" NMI Process :";
 
                         //Do leadType mapping 
                         var leadTypeID = (int)NMILead.LeadTypeEnum.USED;
@@ -309,7 +468,7 @@ namespace SWP_API.Controllers
                                 lastName = lead.LAST_NAME,
                                 email = lead.EMAIL_ADDRESS,
                                 contactNumber = lead.MOBILE
-                               
+
                             },
                             vehicle = new NMIVehicle()
                             {
@@ -329,16 +488,16 @@ namespace SWP_API.Controllers
 
                             if (submissionResponse.success)
                             {
-                                LogMessage += $@" NMI Lead created";
+                                LogMessage += $@" Lead created|";
                             }
                             else
                             {
-                                LogMessage += $@" Failed to create NMI Lead : {submissionResponse.message}";
+                                LogMessage += $@" Failed to create Lead : {submissionResponse.message}|";
                             }
                         }
                         else
                         {
-                            LogMessage += $@" NMI Webresponse failed : {submissionResponse.FriendlyErrorMessage}";
+                            LogMessage += $@" Webresponse failed : {submissionResponse.FriendlyErrorMessage}|";
                         }
 
                     }
@@ -356,6 +515,8 @@ namespace SWP_API.Controllers
                 {
                     if (HashDashParams.FirstOrDefault(x => x.CODE == "Send_Leads_To_Hashdash")?.PARAM_VALUE == "Y" ? true : false)
                     {
+                        LogMessage += $@" HadhDash Process :";
+
                         var dealer = (await dealerLogic.GetByIdAsync(new GetByIdRequest<DealerDto>(lead.DEALER_ID))).Item;
                         //Get the first manager and assign the lead to them
                         var managerUser = await userLogic.GetFirstUserForDealerWithRole(lead.DEALER_ID, UserDto.UserRolesEnum.SalesManager);
@@ -368,7 +529,7 @@ namespace SWP_API.Controllers
 
                             if (leadContact == null)
                             {
-                                LogMessage += $@" Failed to convert lead to contact for hashDash push: leadID: {lead.ID}";
+                                LogMessage += $@" Failed to convert lead to contact for hashDash push: leadID: {lead.ID}|";
                             }
                             else
                             {
@@ -376,9 +537,9 @@ namespace SWP_API.Controllers
                                 //Do department mapping 
 
                                 var depID = (int)HashDashSubmission.LeadInfo.DepartmentCodes.Unkown;
-                                if(lead.Vehicle_Category!= null)
+                                if (lead.Vehicle_Category != null)
                                 {
-                                    if(lead.Vehicle_Category.ToLower() == "new")
+                                    if (lead.Vehicle_Category.ToLower() == "new")
                                     {
                                         depID = (int)HashDashSubmission.LeadInfo.DepartmentCodes.NewCar;
                                     }
@@ -426,7 +587,7 @@ namespace SWP_API.Controllers
 
                                 if (submissionResponse.success)
                                 {
-                                    LogMessage += $@" Hashdash Create Lead: {submissionResponse.success} - {submissionResponse.message} - lead ref: {submissionResponse.lead_ref}";
+                                    LogMessage += $@"{submissionResponse.success} - {submissionResponse.message} - lead ref: {submissionResponse.lead_ref}|";
 
                                     //Update the lead
                                     LeadsLogic lLogic = new LeadsLogic();
@@ -442,7 +603,7 @@ namespace SWP_API.Controllers
 
                                     lead = (await lLogic.UpdateAsync(new Shared.RequestObjects.UpdateRequest<LeadsDto>(lead.ID, lead))).Item;
 
-                                    LogMessage += $@" Lead Auto Allocated";
+                                    LogMessage += $@" Lead Auto Allocated|";
 
                                     Lead_ActivityLogic laLogic = new Lead_ActivityLogic();
 
@@ -471,11 +632,11 @@ namespace SWP_API.Controllers
 
                                     if (updates.success && updates.SFSuccess)
                                     {
-                                        LogMessage += "Updated SF status to allocated. From HashDash";
+                                        LogMessage += " Updated SF status to allocated|";
                                     }
                                     else
                                     {
-                                        LogMessage += "Failed to update SF status to allocated. From HashDash";
+                                        LogMessage += " Failed to update SF status to allocated|";
                                     }
 
                                     //Contacted
@@ -503,23 +664,23 @@ namespace SWP_API.Controllers
 
                                     if (updates.success && updates.SFSuccess)
                                     {
-                                        LogMessage += "Updated SF status to contacted. From HashDash";
+                                        LogMessage += " Updated SF status to contacted|";
                                     }
                                     else
                                     {
-                                        LogMessage += "Failed to update SF status to contacted. From HashDash";
+                                        LogMessage += " Failed to update SF status to contacted|";
                                     }
                                 }
                                 else
                                 {
-                                    LogMessage += $@" Hashdash Create Lead FAILED: {submissionResponse.FriendlyErrorMessage}";
+                                    LogMessage += $@" Create Lead FAILED: {submissionResponse.FriendlyErrorMessage}|";
                                 }
                             }
 
                         }
                         else
                         {
-                            LogMessage += $@"Failed to retrieve sales manager user for hashdash Leads Push - idLead:{lead.ID}";
+                            LogMessage += $@"Failed to retrieve sales manager user for Leads Push - idLead:{lead.ID}|";
 
                         }
 

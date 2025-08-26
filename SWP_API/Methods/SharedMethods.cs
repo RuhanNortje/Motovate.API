@@ -1,12 +1,13 @@
 ﻿using Newtonsoft.Json;
+using NLog.Fluent;
 using SWP_API.BL;
-using SWP_API.HashDashApi.ApiClasses.RequestObjects;
 using SWP_API.HashDashApi;
+using SWP_API.HashDashApi.ApiClasses.RequestObjects;
 using SWP_API.Models;
 using SWP_API.Models.CustomeDto;
+using SWP_API.MuleSoft;
 using SWP_API.MuleSoft.RequestObjects;
 using SWP_API.MuleSoft.ResponseObjects;
-using SWP_API.MuleSoft;
 using SWP_API.Shared.Enums;
 using SWP_API.Shared.Extensions;
 using SWP_API.Shared.Handlers;
@@ -18,21 +19,80 @@ using System.Net;
 using System.Text;
 using System.Threading.Tasks;
 using System.Web;
-using System.Web.Http.Description;
 using System.Web.Http;
+using System.Web.Http.Description;
 
 namespace SWP_API.Methods
 {
+
     public static class SharedMethods
     {
+        public class draftMails
+        {
+            public string Header { get; set; }
+            public string Body { get; set; }
+            public string Footer { get; set; }
+            public string Email { get; set; }
+            public int UserId { get; set; }
 
+            public bool NewItem { get; set; }
+
+        }
+        public static draftMails ProcessDraftMail(draftMails draft, LeadsDto lead, UserDto user, string URLLink, string escTime)
+        {
+            try
+            {
+                //Get Information related to draft
+                var itemIDLink = URLLink + $@"{lead.ID}";
+                string LeadRefHyperlink = $@"<a href='{itemIDLink}'>{lead.SAP_LEADS_NUMBER}</a>";
+                var CategoryName = lead.LEAD_CATEGORIESDESCRIPTION;
+                var fullName = user.FullName;
+                var email = user.EMAIL_ADDRESS;
+                var LeadModelDesc = lead.MODEL_DESC;
+
+                //Now create/edit draft 
+
+                var mailToBeAdded = new draftMails();
+                mailToBeAdded.Header = $@"Dear {fullName},";
+                mailToBeAdded.Body = $@" </br></br> New lead {LeadRefHyperlink} created on {DateTime.Now} from {CategoryName} {lead.LEAD_DESC} for {LeadModelDesc} is in Sales Workplace. 
+                                             </br></br> Please contact the customer urgently and update the lead status within {escTime} hour(s). </br></br>";
+                mailToBeAdded.Footer = $@"Kind Regards</br></br> Volkswagen Group South Africa";
+                mailToBeAdded.Email = email;
+                mailToBeAdded.UserId = user.ID;
+
+                mailToBeAdded.NewItem = true;
+
+                return mailToBeAdded;
+
+                //else
+                //{
+                //    draft.Body += $@" </br></br> New lead {LeadRefHyperlink} created on {noteItem.Date_Inserted} from {CategoryName} {lead.LEAD_DESC} for {LeadModelDesc} is in Sales Workplace. 
+                //                             </br></br> Please contact the customer urgently and update the lead status within {escTime} hour(s). </br></br>";
+
+                //    //check if the lead notification ID has been added for update
+                //    var notID = draft.LeadNotification_ID.FirstOrDefault(x => x == noteItem.ID);
+                //    if (notID <= 0)
+                //    {
+                //        draft.LeadNotification_ID.Add(noteItem.ID);
+                //    }
+                //    draft.NewItem = false;
+                //    return draft;
+                //}
+            }
+            catch (Exception ex)
+            {
+                ErrorHandler.LogException(ex);
+                return null;
+            }
+
+        }
         public static async Task<UpdateLeadResponse> UpdateExternalLeadStatusLocalAsync([FromBody] ExternalLeadsStatusUpdateRequest request, int IntegrationID)
         {
             UpdateLeadResponse returnResponse = new UpdateLeadResponse();
             try
             {
 
-               
+
 
                 #region(Controller Request Default)
                 var integrationClient = AuthenticationLogic.GetIntegrationClient(IntegrationID);
@@ -72,7 +132,7 @@ namespace SWP_API.Methods
                         var leadLinkedSources = await leadSourceLinkLogic.GetLeadLinkedSources(request.SWP_Lead_ID);
                         if (leadLinkedSources == null)
                         {
-                            
+
 
                             log.FullResponse = $@"No valid lead source found.";
                             log = await SharedMethods.DoAPILog(log);
@@ -82,7 +142,7 @@ namespace SWP_API.Methods
                         }
 
                         leadLinkedSources = leadLinkedSources.Where(x => x.SourceCanUpdate)?.ToList();
-                        if(leadLinkedSources?.Any() == false)
+                        if (leadLinkedSources?.Any() == false)
                         {
                             log.FullResponse = $@"No lead source found with updates to set";
                             log = await SharedMethods.DoAPILog(log);
@@ -187,7 +247,7 @@ namespace SWP_API.Methods
                                 log.HadError = sfResponse.hadError;
                                 log.Call_Return_Date = DateTime.Now;
                                 log = await SharedMethods.DoAPILog(log);
-                      
+
 
                             }
                             else if (leadSrc.SourceName == "HashDash")
@@ -233,7 +293,7 @@ namespace SWP_API.Methods
 
                                 });
 
-                               if (hashDashResponse.IsSuccess)
+                                if (hashDashResponse.IsSuccess)
                                 {
                                     response.message += hashDashResponse.SuccessMessage;
                                     returnResponse.HashDashSuccess = true;
@@ -252,7 +312,7 @@ namespace SWP_API.Methods
                                 log.HadError = response.hadError;
                                 log.Call_Return_Date = DateTime.Now;
                                 log = await SharedMethods.DoAPILog(log);
-                                
+
 
                             }
                             else

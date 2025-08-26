@@ -30,7 +30,7 @@ namespace SWP_API.BL
                 using (var data = new SWPEntities())
                 {
                     var lead = await data.LEADS.FirstOrDefaultAsync(x => x.ID == ID);
-                    return lead != null ? MapToDto(lead) : null;
+                    return lead != null ? LeadsDtoMapper.MapModelToDto(lead) : null;
                 }
             }
             catch (DbEntityValidationException dbx)
@@ -369,6 +369,7 @@ namespace SWP_API.BL
                                             result = data.LEADS.Add(modelMap);
                                             response.Message = "Lead created successfully.";
                                             response.Status = "Success";
+                                            response.isNewLead = true;
 
 
                                             //We need to push this into lead source link as well

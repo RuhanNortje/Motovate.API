@@ -333,7 +333,8 @@ namespace SWP_API.Models
                 Stock_ID = model.Stock_ID,
                 Configuration_Code = model.Configuration_Code,
                 HD_ID = model.HD_ID,
-                sent_to_Dealer = model.sent_to_Dealer
+                sent_to_Dealer = model.sent_to_Dealer,
+                LEAD_CATEGORIESDESCRIPTION = model.LEAD_CATEGORIES?.DESCRIPTION  ?? "N/A"
 
             };
         }
@@ -655,6 +656,9 @@ namespace SWP_API.Models
         public int SWP_Lead_ID { get; set; }
         [DataMember]
         public string Status { get; set; }
+        [DataMember]
+        [JsonIgnore]
+        public bool isNewLead { get; set; }
         public bool EcommerceIntegrated { get; set; }
         public bool SuccessfullyReserved { get; set; }
         public List<string> emailAddresses { get; set; }
