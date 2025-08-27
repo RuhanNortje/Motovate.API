@@ -1462,6 +1462,11 @@
             </Dependent>
           </ReferentialConstraint>
         </Association>
+        <Function Name="sp_APIExtract_ContactQuoteDetails" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="FromDate" Type="datetime" Mode="In" />
+          <Parameter Name="ToDate" Type="datetime" Mode="In" />
+          <Parameter Name="DealerIDs" Type="varchar(max)" Mode="In" />
+        </Function>
         <Function Name="SP_DoContactTransfer" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
           <Parameter Name="ContactNo" Type="int" Mode="In" />
           <Parameter Name="DealerID" Type="int" Mode="In" />
@@ -2053,6 +2058,11 @@
             <End Role="LEAD" EntitySet="LEADS" />
           </AssociationSet>
           <EntitySet Name="LEAD_NOTIFICATIONS" EntityType="SWPModel.LEAD_NOTIFICATIONS" />
+          <FunctionImport Name="sp_APIExtract_ContactQuoteDetails" ReturnType="Collection(SWPModel.sp_APIExtract_ContactQuoteDetails_Result)">
+            <Parameter Name="FromDate" Mode="In" Type="DateTime" />
+            <Parameter Name="ToDate" Mode="In" Type="DateTime" />
+            <Parameter Name="DealerIDs" Mode="In" Type="String" />
+          </FunctionImport>
         </EntityContainer>
         <EntityType Name="INTEGRATION_CLIENTS">
           <Key>
@@ -3311,6 +3321,43 @@
           <Property Name="EscalationDate" Type="DateTime" Precision="3" />
           <Property Name="UserAction_Date" Type="DateTime" Precision="3" />
         </EntityType>
+        <ComplexType Name="sp_APIExtract_ContactQuoteDetails_Result">
+          <Property Type="String" Name="TITLE" Nullable="true" MaxLength="30" />
+          <Property Type="String" Name="NAME" Nullable="true" MaxLength="60" />
+          <Property Type="String" Name="SURNAME" Nullable="true" MaxLength="100" />
+          <Property Type="String" Name="MOBILE" Nullable="true" MaxLength="50" />
+          <Property Type="String" Name="EMAIL" Nullable="true" MaxLength="50" />
+          <Property Type="String" Name="ADDRESS1" Nullable="true" MaxLength="200" />
+          <Property Type="String" Name="ADDRESS2" Nullable="true" MaxLength="100" />
+          <Property Type="String" Name="SUBURB" Nullable="true" MaxLength="100" />
+          <Property Type="String" Name="CITY" Nullable="true" MaxLength="40" />
+          <Property Type="String" Name="BRAND" Nullable="true" MaxLength="50" />
+          <Property Type="String" Name="SERIES" Nullable="true" MaxLength="100" />
+          <Property Type="String" Name="ORDER_TYPE" Nullable="false" MaxLength="100" />
+          <Property Type="Int32" Name="QUOTE_NO" Nullable="false" />
+          <Property Type="String" Name="VIN" Nullable="true" MaxLength="25" />
+          <Property Type="String" Name="COLOUR" Nullable="true" MaxLength="100" />
+          <Property Type="String" Name="QUOTE_STATUS" Nullable="true" MaxLength="40" />
+          <Property Type="Int32" Name="DEALER_CODE" Nullable="false" />
+          <Property Type="String" Name="DEALER_NAME" Nullable="false" MaxLength="50" />
+          <Property Type="String" Name="SALES_EXEC" Nullable="false" MaxLength="101" />
+          <Property Type="String" Name="ID_NUMBER" Nullable="true" MaxLength="20" />
+          <Property Type="String" Name="POSTAL_CODE" Nullable="true" MaxLength="20" />
+          <Property Type="DateTime" Name="CONTACT_ADDED" Nullable="true" Precision="23" />
+          <Property Type="DateTime" Name="CONTACT_UPDATED" Nullable="true" Precision="23" />
+          <Property Type="String" Name="COMPANY_NAME" Nullable="true" MaxLength="100" />
+          <Property Type="String" Name="COMPANY_ADDRESS1" Nullable="true" MaxLength="100" />
+          <Property Type="String" Name="COMPANY_ADDRESS2" Nullable="true" MaxLength="100" />
+          <Property Type="String" Name="COMPANY_SUBURB" Nullable="true" MaxLength="100" />
+          <Property Type="String" Name="COMPANY_CITY" Nullable="true" MaxLength="40" />
+          <Property Type="String" Name="COMPANY_POSTAL_CODE" Nullable="true" MaxLength="20" />
+          <Property Type="DateTime" Name="QUOTE_CREATED" Nullable="false" Precision="23" />
+          <Property Type="DateTime" Name="OTP_PRINTED" Nullable="true" Precision="23" />
+          <Property Type="DateTime" Name="SENT_TO_FNI" Nullable="true" Precision="23" />
+          <Property Type="DateTime" Name="OTP_SIGNED" Nullable="true" Precision="23" />
+          <Property Type="DateTime" Name="DELIVERY_DATE" Nullable="true" Precision="23" />
+          <Property Type="DateTime" Name="CANCELLATION_DATE" Nullable="true" Precision="23" />
+        </ComplexType>
       </Schema>
     </edmx:ConceptualModels>
     <!-- C-S mapping content -->
@@ -4522,6 +4569,47 @@
               </MappingFragment>
             </EntityTypeMapping>
           </EntitySetMapping>
+          <FunctionImportMapping FunctionImportName="sp_APIExtract_ContactQuoteDetails" FunctionName="SWPModel.Store.sp_APIExtract_ContactQuoteDetails">
+            <ResultMapping>
+              <ComplexTypeMapping TypeName="SWPModel.sp_APIExtract_ContactQuoteDetails_Result">
+                <ScalarProperty Name="TITLE" ColumnName="TITLE" />
+                <ScalarProperty Name="NAME" ColumnName="NAME" />
+                <ScalarProperty Name="SURNAME" ColumnName="SURNAME" />
+                <ScalarProperty Name="MOBILE" ColumnName="MOBILE" />
+                <ScalarProperty Name="EMAIL" ColumnName="EMAIL" />
+                <ScalarProperty Name="ADDRESS1" ColumnName="ADDRESS1" />
+                <ScalarProperty Name="ADDRESS2" ColumnName="ADDRESS2" />
+                <ScalarProperty Name="SUBURB" ColumnName="SUBURB" />
+                <ScalarProperty Name="CITY" ColumnName="CITY" />
+                <ScalarProperty Name="BRAND" ColumnName="BRAND" />
+                <ScalarProperty Name="SERIES" ColumnName="SERIES" />
+                <ScalarProperty Name="ORDER_TYPE" ColumnName="ORDER_TYPE" />
+                <ScalarProperty Name="QUOTE_NO" ColumnName="QUOTE NO" />
+                <ScalarProperty Name="VIN" ColumnName="VIN" />
+                <ScalarProperty Name="COLOUR" ColumnName="COLOUR" />
+                <ScalarProperty Name="QUOTE_STATUS" ColumnName="QUOTE STATUS" />
+                <ScalarProperty Name="DEALER_CODE" ColumnName="DEALER_CODE" />
+                <ScalarProperty Name="DEALER_NAME" ColumnName="DEALER_NAME" />
+                <ScalarProperty Name="SALES_EXEC" ColumnName="SALES_EXEC" />
+                <ScalarProperty Name="ID_NUMBER" ColumnName="ID_NUMBER" />
+                <ScalarProperty Name="POSTAL_CODE" ColumnName="POSTAL_CODE" />
+                <ScalarProperty Name="CONTACT_ADDED" ColumnName="CONTACT_ADDED" />
+                <ScalarProperty Name="CONTACT_UPDATED" ColumnName="CONTACT_UPDATED" />
+                <ScalarProperty Name="COMPANY_NAME" ColumnName="COMPANY_NAME" />
+                <ScalarProperty Name="COMPANY_ADDRESS1" ColumnName="COMPANY_ADDRESS1" />
+                <ScalarProperty Name="COMPANY_ADDRESS2" ColumnName="COMPANY_ADDRESS2" />
+                <ScalarProperty Name="COMPANY_SUBURB" ColumnName="COMPANY_SUBURB" />
+                <ScalarProperty Name="COMPANY_CITY" ColumnName="COMPANY_CITY" />
+                <ScalarProperty Name="COMPANY_POSTAL_CODE" ColumnName="COMPANY_POSTAL_CODE" />
+                <ScalarProperty Name="QUOTE_CREATED" ColumnName="QUOTE_CREATED" />
+                <ScalarProperty Name="OTP_PRINTED" ColumnName="OTP_PRINTED" />
+                <ScalarProperty Name="SENT_TO_FNI" ColumnName="SENT_TO_FNI" />
+                <ScalarProperty Name="OTP_SIGNED" ColumnName="OTP_SIGNED" />
+                <ScalarProperty Name="DELIVERY_DATE" ColumnName="DELIVERY_DATE" />
+                <ScalarProperty Name="CANCELLATION_DATE" ColumnName="CANCELLATION_DATE" />
+              </ComplexTypeMapping>
+            </ResultMapping>
+          </FunctionImportMapping>
         </EntityContainerMapping>
       </Mapping>
     </edmx:Mappings>

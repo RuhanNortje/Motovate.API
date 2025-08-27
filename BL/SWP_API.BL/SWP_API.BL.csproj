@@ -62,6 +62,7 @@
   <ItemGroup>
     <Compile Include="AuthenticationLogic.cs" />
     <Compile Include="Features\PdfGenerator.cs" />
+    <Compile Include="APIExtractionLogic.cs" />
     <Compile Include="LeadSourceLinkLogic.cs" />
     <Compile Include="Lead_ActivityLogic.cs" />
     <Compile Include="NotificationMessageLogic.cs" />

@@ -94,5 +94,22 @@ namespace SWP_API.DAL
     
             return ((IObjectContextAdapter)this).ObjectContext.ExecuteFunction("SP_DoContactTransfer", contactNoParameter, dealerIDParameter, transferToUserIDParameter, transferFromUserIDParameter, transferredByUserIDParameter);
         }
+    
+        public virtual ObjectResult<sp_APIExtract_ContactQuoteDetails_Result> sp_APIExtract_ContactQuoteDetails(Nullable<System.DateTime> fromDate, Nullable<System.DateTime> toDate, string dealerIDs)
+        {
+            var fromDateParameter = fromDate.HasValue ?
+                new ObjectParameter("FromDate", fromDate) :
+                new ObjectParameter("FromDate", typeof(System.DateTime));
+    
+            var toDateParameter = toDate.HasValue ?
+                new ObjectParameter("ToDate", toDate) :
+                new ObjectParameter("ToDate", typeof(System.DateTime));
+    
+            var dealerIDsParameter = dealerIDs != null ?
+                new ObjectParameter("DealerIDs", dealerIDs) :
+                new ObjectParameter("DealerIDs", typeof(string));
+    
+            return ((IObjectContextAdapter)this).ObjectContext.ExecuteFunction<sp_APIExtract_ContactQuoteDetails_Result>("sp_APIExtract_ContactQuoteDetails", fromDateParameter, toDateParameter, dealerIDsParameter);
+        }
     }
 }
