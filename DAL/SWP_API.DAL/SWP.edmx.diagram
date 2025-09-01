@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+ <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <edmx:Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <!-- Diagram content (shape and connector positions) -->
+    <edmx:Diagrams>
+      <Diagram DiagramId="bd7489552ad94596a8600a21ac12bfd9" Name="Diagram1" ZoomLevel="16">
+        <EntityTypeShape EntityType="SWPModel.CONTACT" PointX="3" PointY="2.625" Width="1.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="SWPModel.USER" Width="1.5" PointX="0.75" PointY="13.625" IsExpanded="true" />
+        <AssociationConnector ManuallyRouted="false" Association="SWPModel.FK_CONTACTS_USERS" />
+        <EntityTypeShape EntityType="SWPModel.INTEGRATION_CLIENTS" Width="1.5" PointX="5.375" PointY="0.75" />
+        <EntityTypeShape EntityType="SWPModel.LEAD_SOURCES" Width="1.5" PointX="5.375" PointY="15.5" />
+        <EntityTypeShape EntityType="SWPModel.SWP_API_Logs" Width="1.5" PointX="8.375" PointY="0.75" />
+        <EntityTypeShape EntityType="SWPModel.DEALER" Width="1.5" PointX="10.375" PointY="0.75" />
+        <EntityTypeShape EntityType="SWPModel.PARAMS_API" Width="1.5" PointX="12.375" PointY="0.75" />
+        <EntityTypeShape EntityType="SWPModel.LOOKUP" Width="1.5" PointX="12.875" PointY="9.625" />
+        <EntityTypeShape EntityType="SWPModel.REGISTER" Width="1.5" PointX="17.75" PointY="3.5" />
+        <EntityTypeShape EntityType="SWPModel.Title" Width="1.5" PointX="10.625" PointY="20.375" />
+        <AssociationConnector Association="SWPModel.FK_CONTACTS_LOOKUPS_Category" />
+        <AssociationConnector Association="SWPModel.FK_CONTACTS_Titles" />
+        <AssociationConnector Association="SWPModel.FK_USERS_Titles" />
+        <EntityTypeShape EntityType="SWPModel.VB_VEHICLES" Width="1.5" PointX="14.375" PointY="0.75" />
+        <EntityTypeShape EntityType="SWPModel.VB_BOOKINGS" Width="1.5" PointX="5.25" PointY="25.5" />
+        <AssociationConnector Association="SWPModel.FK_VbBookings_CONTACTS" />
+        <EntityTypeShape EntityType="SWPModel.VB_VEHICLE_MODEL_MM" Width="1.5" PointX="12.375" PointY="6.75" />
+        <EntityTypeShape EntityType="SWPModel.PARAMS_PRO" Width="1.5" PointX="12.375" PointY="14.75" />
+        <EntityTypeShape EntityType="SWPModel.TASK" Width="1.5" PointX="5.25" PointY="33.75" />
+        <AssociationConnector Association="SWPModel.FK_TASKS_CONTACTS" />
+        <AssociationConnector Association="SWPModel.FK__VB_BOOKIN__VB_VE__52E702CA" />
+        <AssociationConnector Association="SWPModel.FK__VB_VEHICL__MODEL__51F2DE91" />
+        <EntityTypeShape EntityType="SWPModel.RefreshToken" Width="1.5" PointX="14.375" PointY="14.75" />
+        <AssociationConnector Association="SWPModel.FK__VB_BOOKIN__IdAss__7A00CFEB" />
+        <AssociationConnector Association="SWPModel.FK__VB_BOOKIN__IdVer__790CABB2" />
+        <EntityTypeShape EntityType="SWPModel.CONTACT_USERS" Width="1.5" PointX="5.25" PointY="45.375" />
+        <AssociationConnector Association="SWPModel.FK_CONTACT_USERS_CONTACTS" />
+        <EntityTypeShape EntityType="SWPModel.QUOTE_OPTIONS" Width="1.5" PointX="22.375" PointY="28.125" />
+        <EntityTypeShape EntityType="SWPModel.QUOTE" Width="1.5" PointX="20.125" PointY="0.75" />
+        <AssociationConnector Association="SWPModel.FK_CONTACTDRIVERS_QUOTES" />
+        <AssociationConnector Association="SWPModel.FK_QUOTES_CONTACTS" />
+        <AssociationConnector Association="SWPModel.FK_InsuranceProvider_Lookups" />
+        <AssociationConnector Association="SWPModel.FK_QUOTES_OrderType_LOOKUPS" />
+        <AssociationConnector Association="SWPModel.FK_QUOTE_OPTIONS_QUOTES" />
+        <EntityTypeShape EntityType="SWPModel.DEALER_GROUPS" Width="1.5" PointX="15.375" PointY="7.75" />
+        <EntityTypeShape EntityType="SWPModel.USER_LEADS_ASSIGN" Width="1.5" PointX="12.625" PointY="23.625" />
+        <AssociationConnector Association="SWPModel.FK__USER_LEAD__Deale__0E3CD2C2" />
+        <EntityTypeShape EntityType="SWPModel.SECURITY_ROLE" Width="1.5" PointX="15.375" PointY="10.75" />
+        <AssociationConnector Association="SWPModel.FK_Tasks_Quotes" />
+        <AssociationConnector Association="SWPModel.FK__USERS__REPORTS_T__4ADBCCAE" />
+        <AssociationConnector Association="SWPModel.FK__USERS__REPORTS_T__4BCFF0E7" />
+        <EntityTypeShape EntityType="SWPModel.LEAD_ACTIVITY" Width="1.5" PointX="5.25" PointY="49" />
+        <AssociationConnector Association="SWPModel.FK_CONTACTS_LEADACTIVITY" />
+        <EntityTypeShape EntityType="SWPModel.Leads_Sources_Link" Width="1.5" PointX="14.625" PointY="18.25" />
+        <AssociationConnector Association="SWPModel.FK_Leads_Sources_Link_LEAD_SOURCES" />
+        <AssociationConnector Association="SWPModel.FK__QUOTES__DEALER_I__1CEB591C" />
+        <EntityTypeShape EntityType="SWPModel.LEAD_CATEGORIES" Width="1.5" PointX="14.625" PointY="26.875" />
+        <EntityTypeShape EntityType="SWPModel.LEAD" Width="1.5" PointX="16.875" PointY="13.75" />
+        <AssociationConnector Association="SWPModel.fk_Leads_LeadCategory" />
+        <AssociationConnector Association="SWPModel.FK_Leads_Sources_Link_LEADS" />
+        <AssociationConnector Association="SWPModel.FK_LEADS_Titles" />
+        <AssociationConnector Association="SWPModel.FK_LEADS_USERS" />
+        <EntityTypeShape EntityType="SWPModel.LEAD_NOTIFICATIONS" Width="1.5" PointX="5.375" PointY="3.75" />
+      </Diagram>
+    </edmx:Diagrams>
+  </edmx:Designer>
+</edmx:Edmx>

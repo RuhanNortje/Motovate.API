@@ -1,0 +1,194 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.3.32825.248
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SWP_API", "SWP_API\SWP_API.csproj", "{50591123-390B-4F76-89D4-5D68E3FD2DCB}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "ErrorHandler", "ErrorHandler", "{2B0270E8-B953-4734-8C23-F00D1DFFC8C1}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SWP_API.ErrorHandler", "ErrorHandler\SWP_API.ErrorHandler\SWP_API.ErrorHandler.csproj", "{FA1A8725-2A0E-4BE4-9E36-44D569D0D0D2}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Shared", "Shared", "{E1A094A6-AC5A-4C71-8F2D-9CE41D88B552}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SWP_API.Shared", "Shared\SWP_API.Shared\SWP_API.Shared.csproj", "{05102E50-B7A0-47E3-9898-70CB0A240B63}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "DAL", "DAL", "{7BDFD49F-8BF5-4934-A290-C267F739FDD1}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SWP_API.DAL", "DAL\SWP_API.DAL\SWP_API.DAL.csproj", "{56AB3DC2-898C-4157-A7DA-F08236B13F9D}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "BL", "BL", "{AC046FC4-1490-4F50-8911-AAEFF1B4BBB9}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SWP_API.BL", "BL\SWP_API.BL\SWP_API.BL.csproj", "{E5260072-F751-4916-A5F0-531F47995ECE}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Models", "Models", "{83E34456-BB82-4C43-8721-3046B7C818B5}"
+	ProjectSection(SolutionItems) = preProject
+		Models\SWP_API.Models\LeadsDto.cs = Models\SWP_API.Models\LeadsDto.cs
+		Models\SWP_API.Models\LeadSourceDto.cs = Models\SWP_API.Models\LeadSourceDto.cs
+	EndProjectSection
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SWP_API.Models", "Models\SWP_API.Models\SWP_API.Models.csproj", "{73C0C07A-4AE7-43C7-AB42-D48A7F0E14D8}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "MuleSoft", "MuleSoft", "{EFE6364C-09D3-48B8-B196-095D010C039E}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SWP_API.MuleSoft", "MuleSoft\SWP_API.MuleSoft\SWP_API.MuleSoft.csproj", "{F3D7C15C-B19F-48A1-B974-8A2C3BC55679}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "EmailClients", "EmailClients", "{4CB33914-968D-449E-9062-9E44A5946883}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SWP_API.EmailClients.Smtp", "SWP.EmailClients.Smtp\SWP_API.EmailClients.Smtp.csproj", "{5A2E5D63-B541-4AAA-98E8-6073BF683053}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SWP_API.EmailHub", "SWP.EmailHub\SWP_API.EmailHub.csproj", "{6E1E4615-240F-4432-9FD3-8ABE0279ECDB}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "IXApi", "IXApi", "{6E4D95C1-BFCD-442E-9182-8791AB3DAC48}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SWP_API.IXApi", "IXApi\SWP_API.IXApi\SWP_API.IXApi.csproj", "{E68C1F46-9364-4A45-9465-2A3E104BA0D2}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "HashDashApi", "HashDashApi", "{C7A29DF8-AE88-4EF2-B97D-4789708008C2}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SWP_API.HashDashApi", "HashDashApi\SWP_API.HashDashApi\SWP_API.HashDashApi.csproj", "{00885AF5-2026-4B12-ABAF-0C04342B658A}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "SAP", "SAP", "{DECAD0D1-0EE8-4289-B515-730BB9360164}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SWP_API.SAP", "SAP\SWP_API.SAP\SWP_API.SAP.csproj", "{6C3768D5-37EE-4850-BD11-1FAF78BA27FD}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "NMIApi", "NMIApi", "{D7B6C738-ADEF-4DBC-9100-3C324A7CB439}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SWP_API.NMIApi", "NMIApi\SWP_API.NMIApi\SWP_API.NMIApi.csproj", "{E48B0E86-FFC5-4ADF-9522-567382F3FD95}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{50591123-390B-4F76-89D4-5D68E3FD2DCB}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{50591123-390B-4F76-89D4-5D68E3FD2DCB}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{50591123-390B-4F76-89D4-5D68E3FD2DCB}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{50591123-390B-4F76-89D4-5D68E3FD2DCB}.Release|Any CPU.Build.0 = Release|Any CPU
+		{FA1A8725-2A0E-4BE4-9E36-44D569D0D0D2}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{FA1A8725-2A0E-4BE4-9E36-44D569D0D0D2}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{FA1A8725-2A0E-4BE4-9E36-44D569D0D0D2}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{FA1A8725-2A0E-4BE4-9E36-44D569D0D0D2}.Release|Any CPU.Build.0 = Release|Any CPU
+		{05102E50-B7A0-47E3-9898-70CB0A240B63}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{05102E50-B7A0-47E3-9898-70CB0A240B63}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{05102E50-B7A0-47E3-9898-70CB0A240B63}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{05102E50-B7A0-47E3-9898-70CB0A240B63}.Release|Any CPU.Build.0 = Release|Any CPU
+		{56AB3DC2-898C-4157-A7DA-F08236B13F9D}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{56AB3DC2-898C-4157-A7DA-F08236B13F9D}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{56AB3DC2-898C-4157-A7DA-F08236B13F9D}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{56AB3DC2-898C-4157-A7DA-F08236B13F9D}.Release|Any CPU.Build.0 = Release|Any CPU
+		{E5260072-F751-4916-A5F0-531F47995ECE}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{E5260072-F751-4916-A5F0-531F47995ECE}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{E5260072-F751-4916-A5F0-531F47995ECE}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{E5260072-F751-4916-A5F0-531F47995ECE}.Release|Any CPU.Build.0 = Release|Any CPU
+		{73C0C07A-4AE7-43C7-AB42-D48A7F0E14D8}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{73C0C07A-4AE7-43C7-AB42-D48A7F0E14D8}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{73C0C07A-4AE7-43C7-AB42-D48A7F0E14D8}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{73C0C07A-4AE7-43C7-AB42-D48A7F0E14D8}.Release|Any CPU.Build.0 = Release|Any CPU
+		{F3D7C15C-B19F-48A1-B974-8A2C3BC55679}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{F3D7C15C-B19F-48A1-B974-8A2C3BC55679}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{F3D7C15C-B19F-48A1-B974-8A2C3BC55679}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{F3D7C15C-B19F-48A1-B974-8A2C3BC55679}.Release|Any CPU.Build.0 = Release|Any CPU
+		{5A2E5D63-B541-4AAA-98E8-6073BF683053}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{5A2E5D63-B541-4AAA-98E8-6073BF683053}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{5A2E5D63-B541-4AAA-98E8-6073BF683053}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{5A2E5D63-B541-4AAA-98E8-6073BF683053}.Release|Any CPU.Build.0 = Release|Any CPU
+		{6E1E4615-240F-4432-9FD3-8ABE0279ECDB}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{6E1E4615-240F-4432-9FD3-8ABE0279ECDB}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{6E1E4615-240F-4432-9FD3-8ABE0279ECDB}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{6E1E4615-240F-4432-9FD3-8ABE0279ECDB}.Release|Any CPU.Build.0 = Release|Any CPU
+		{E68C1F46-9364-4A45-9465-2A3E104BA0D2}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{E68C1F46-9364-4A45-9465-2A3E104BA0D2}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{E68C1F46-9364-4A45-9465-2A3E104BA0D2}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{E68C1F46-9364-4A45-9465-2A3E104BA0D2}.Release|Any CPU.Build.0 = Release|Any CPU
+		{00885AF5-2026-4B12-ABAF-0C04342B658A}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{00885AF5-2026-4B12-ABAF-0C04342B658A}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{00885AF5-2026-4B12-ABAF-0C04342B658A}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{00885AF5-2026-4B12-ABAF-0C04342B658A}.Release|Any CPU.Build.0 = Release|Any CPU
+		{6C3768D5-37EE-4850-BD11-1FAF78BA27FD}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{6C3768D5-37EE-4850-BD11-1FAF78BA27FD}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{6C3768D5-37EE-4850-BD11-1FAF78BA27FD}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{6C3768D5-37EE-4850-BD11-1FAF78BA27FD}.Release|Any CPU.Build.0 = Release|Any CPU
+		{E48B0E86-FFC5-4ADF-9522-567382F3FD95}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{E48B0E86-FFC5-4ADF-9522-567382F3FD95}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{E48B0E86-FFC5-4ADF-9522-567382F3FD95}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{E48B0E86-FFC5-4ADF-9522-567382F3FD95}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(NestedProjects) = preSolution
+		{FA1A8725-2A0E-4BE4-9E36-44D569D0D0D2} = {2B0270E8-B953-4734-8C23-F00D1DFFC8C1}
+		{05102E50-B7A0-47E3-9898-70CB0A240B63} = {E1A094A6-AC5A-4C71-8F2D-9CE41D88B552}
+		{56AB3DC2-898C-4157-A7DA-F08236B13F9D} = {7BDFD49F-8BF5-4934-A290-C267F739FDD1}
+		{E5260072-F751-4916-A5F0-531F47995ECE} = {AC046FC4-1490-4F50-8911-AAEFF1B4BBB9}
+		{73C0C07A-4AE7-43C7-AB42-D48A7F0E14D8} = {83E34456-BB82-4C43-8721-3046B7C818B5}
+		{F3D7C15C-B19F-48A1-B974-8A2C3BC55679} = {EFE6364C-09D3-48B8-B196-095D010C039E}
+		{5A2E5D63-B541-4AAA-98E8-6073BF683053} = {4CB33914-968D-449E-9062-9E44A5946883}
+		{6E1E4615-240F-4432-9FD3-8ABE0279ECDB} = {4CB33914-968D-449E-9062-9E44A5946883}
+		{E68C1F46-9364-4A45-9465-2A3E104BA0D2} = {6E4D95C1-BFCD-442E-9182-8791AB3DAC48}
+		{00885AF5-2026-4B12-ABAF-0C04342B658A} = {C7A29DF8-AE88-4EF2-B97D-4789708008C2}
+		{6C3768D5-37EE-4850-BD11-1FAF78BA27FD} = {DECAD0D1-0EE8-4289-B515-730BB9360164}
+		{E48B0E86-FFC5-4ADF-9522-567382F3FD95} = {D7B6C738-ADEF-4DBC-9100-3C324A7CB439}
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {4680B2D6-62ED-433B-8594-928BD9B7937B}
+	EndGlobalSection
+	GlobalSection(TeamFoundationVersionControl) = preSolution
+		SccNumberOfProjects = 14
+		SccEnterpriseProvider = {4CA58AB2-18FA-4F8D-95D4-32DDF27D184C}
+		SccTeamFoundationServer = https://avantedge.visualstudio.com/
+		SccLocalPath0 = .
+		SccProjectUniqueName1 = SWP_API\\SWP_API.csproj
+		SccProjectName1 = SWP_API
+		SccLocalPath1 = SWP_API
+		SccProjectUniqueName2 = ErrorHandler\\SWP_API.ErrorHandler\\SWP_API.ErrorHandler.csproj
+		SccProjectTopLevelParentUniqueName2 = SWP_API.sln
+		SccProjectName2 = ErrorHandler/SWP_API.ErrorHandler
+		SccLocalPath2 = ErrorHandler\\SWP_API.ErrorHandler
+		SccProjectUniqueName3 = Shared\\SWP_API.Shared\\SWP_API.Shared.csproj
+		SccProjectTopLevelParentUniqueName3 = SWP_API.sln
+		SccProjectName3 = Shared/SWP_API.Shared
+		SccLocalPath3 = Shared\\SWP_API.Shared
+		SccProjectUniqueName4 = DAL\\SWP_API.DAL\\SWP_API.DAL.csproj
+		SccProjectTopLevelParentUniqueName4 = SWP_API.sln
+		SccProjectName4 = DAL/SWP_API.DAL
+		SccLocalPath4 = DAL\\SWP_API.DAL
+		SccProjectUniqueName5 = BL\\SWP_API.BL\\SWP_API.BL.csproj
+		SccProjectTopLevelParentUniqueName5 = SWP_API.sln
+		SccProjectName5 = BL/SWP_API.BL
+		SccLocalPath5 = BL\\SWP_API.BL
+		SccProjectUniqueName6 = Models\\SWP_API.Models\\SWP_API.Models.csproj
+		SccProjectTopLevelParentUniqueName6 = SWP_API.sln
+		SccProjectName6 = Models/SWP_API.Models
+		SccLocalPath6 = Models\\SWP_API.Models
+		SccProjectUniqueName7 = MuleSoft\\SWP_API.MuleSoft\\SWP_API.MuleSoft.csproj
+		SccProjectTopLevelParentUniqueName7 = SWP_API.sln
+		SccProjectName7 = MuleSoft/SWP_API.MuleSoft
+		SccLocalPath7 = MuleSoft\\SWP_API.MuleSoft
+		SccProjectUniqueName8 = SWP.EmailHub\\SWP_API.EmailHub.csproj
+		SccProjectTopLevelParentUniqueName8 = SWP_API.sln
+		SccProjectName8 = SWP.EmailHub
+		SccLocalPath8 = SWP.EmailHub
+		SccProjectUniqueName9 = SWP.EmailClients.Smtp\\SWP_API.EmailClients.Smtp.csproj
+		SccProjectTopLevelParentUniqueName9 = SWP_API.sln
+		SccProjectName9 = SWP.EmailClients.Smtp
+		SccLocalPath9 = SWP.EmailClients.Smtp
+		SccProjectUniqueName10 = IXApi\\SWP_API.IXApi\\SWP_API.IXApi.csproj
+		SccProjectTopLevelParentUniqueName10 = SWP_API.sln
+		SccProjectName10 = IXApi/SWP_API.IXApi
+		SccLocalPath10 = IXApi\\SWP_API.IXApi
+		SccProjectUniqueName11 = HashDashApi\\SWP_API.HashDashApi\\SWP_API.HashDashApi.csproj
+		SccProjectTopLevelParentUniqueName11 = SWP_API.sln
+		SccProjectName11 = HashDashApi/SWP_API.HashDashApi
+		SccLocalPath11 = HashDashApi\\SWP_API.HashDashApi
+		SccProjectUniqueName12 = SAP\\SWP_API.SAP\\SWP_API.SAP.csproj
+		SccProjectTopLevelParentUniqueName12 = SWP_API.sln
+		SccProjectName12 = SAP/SWP_API.SAP
+		SccLocalPath12 = SAP\\SWP_API.SAP
+		SccProjectUniqueName13 = NMIApi\\SWP_API.NMIApi\\SWP_API.NMIApi.csproj
+		SccProjectTopLevelParentUniqueName13 = SWP_API.sln
+		SccProjectName13 = NMIApi/SWP_API.NMIApi
+		SccLocalPath13 = NMIApi\\SWP_API.NMIApi
+	EndGlobalSection
+EndGlobal
